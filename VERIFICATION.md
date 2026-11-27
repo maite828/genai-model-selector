@@ -1,3 +1,20 @@
+# Cierre de consistencia y nota metodologica (27/11/2026)
+
+- 75 identificadores unicos vinculados a respuestas originales.
+- 69 propuestas recalculadas desde los anclajes y los pesos de la rubrica.
+- Seis capturas pendientes sin notas ni ceros inventados.
+- Fuentes, rubrica, anotaciones y pruebas coinciden con sus hashes del paquete IA.
+- Los 15 codigos probados coinciden con los hashes del ejecutor aislado y
+  sus 93 fixtures se reconcilian con las referencias originales: 84 superados.
+- Fichas humanas de Maite y Arturo identicas, byte a byte, a los paquetes
+  independientes anteriores; ambas siguen sin cumplimentar.
+- Validaciones humanas acreditadas: cero. No hay acuerdo entre evaluadores
+  ni consenso calculado. El cierre es tecnico, no una segunda opinion humana.
+- No se realizan nuevas inferencias ni se carga calidad en el catalogo.
+- Texto propuesto para la memoria en evaluation/calibration/ASSISTED_EVALUATION_METHOD.md.
+
+---
+
 # Revision asistida para Maite (27/11/2026)
 
 - 69 propuestas IA con evidencia y calculo de Q; seis filas pendientes sin nota.

@@ -120,3 +120,13 @@ las fichas humanas, comprueba su integridad y produce un paquete separado.
 Las notas abiertas son propuestas razonadas de IA, no resultados de un algoritmo
 de correccion exacta ni juicio humano. La validacion de Maite y la comparacion
 con Arturo quedan pendientes y la ayuda debe declararse en la metodologia.
+
+## Texto metodologico y cierre de consistencia
+
+[Nota metodologica propuesta](ASSISTED_EVALUATION_METHOD.md): describe la evaluacion
+asistida realmente realizada y sus limites, manteniendo separada la validacion
+humana pendiente. El cierre contrasta los 75 identificadores, recalcula 69
+propuestas, deja seis filas sin nota y verifica las evidencias de los 93 fixtures
+contra los casos originales. Los hashes y las fichas humanas se contrastan con
+los paquetes previos. La coherencia tecnica no acredita todos los juicios
+subjetivos ni convierte la asistencia en doble revision humana o consenso.
