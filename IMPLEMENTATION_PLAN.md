@@ -8,7 +8,18 @@ Este plan convierte las observaciones del director en entregables verificables.
 Los estados se actualizan al ejecutar las comprobaciones. No equivale a declarar
 terminado el TFM ni a aprobar con antelacion el protocolo experimental revisado.
 
-## Corte actual: 27/11, objetivo 07/12/2026
+## Actualización de energía del 28/11/2026
+
+La captura sostenida se ha completado y reproducido: 240 muestras, dos
+respuestas terminadas por modelo y cobertura temporal de 86,82 % y 96,08 %.
+La evidencia está en `evaluation/evidence/energy-sustained.json`.
+Se ha contrastado la instrumentación operativa; no se declara calibración
+física, consumo AC del equipo ni comparación experimental de modelos.
+Los siguientes trabajos del núcleo siguen siendo calidad empírica y revisión
+humana, privacidad independiente y evaluación reproducible. No se repite la
+captura de factibilidad como sustituto de esos trabajos.
+
+## Corte histórico: 27/11, objetivo 07/12/2026
 
 La matriz vigente de los 43 compromisos está en [DELIVERY_MATRIX.md](DELIVERY_MATRIX.md).
 El incremento 0.3 incorpora un agente local con herramientas y aclaración;

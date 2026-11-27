@@ -1,0 +1,164 @@
+{
+  "date_local": "2026-11-28",
+  "timezone": "Europe/Madrid",
+  "purpose": "exploratory local integration and sensor feasibility; not P1/P2/P3 or final energy benchmark",
+  "controller_version": "sustained-energy-v2",
+  "workload_version": "energy-sustained-writing-v1",
+  "capture_plan": {
+    "minimum_block_seconds": 20,
+    "maximum_block_seconds": 90,
+    "minimum_calls": 2,
+    "maximum_calls": 6,
+    "minimum_coverage": 0.8,
+    "minimum_covered_samples": 10,
+    "fixed_order": true,
+    "allows_energy_ranking": false
+  },
+  "status": "completed_capture_accepted",
+  "reanalysis_matches_original": true,
+  "source_files_match_recorded_hashes": true,
+  "capture_summary": {
+    "source": "Apple powermetrics; cpu_power,gpu_power,ane_power",
+    "source_sha256": "2ee8cd43467523d2e5b33b2810587f3ecb91ce322ecb5138b66fc6b1a3789f9c",
+    "parser_version": "powermetrics-plist-v2",
+    "evidence_kind": "estimated",
+    "measurement_boundary": "soc_subsystems",
+    "scope": "whole-host CPU+GPU+ANE only; not per-process, not whole-device AC",
+    "integration": "sum of interval-average watts multiplied by actual interval seconds",
+    "samples": 240,
+    "duration_seconds": 242.384469484,
+    "energy_joules": 1185.928143286828,
+    "energy_kwh": 0.0003294244842463411,
+    "mean_watts": 4.892756313189084,
+    "components_joules": {
+      "cpu": 289.4299963111941,
+      "gpu": 896.4787534778699,
+      "ane": 0.01899999779219336
+    },
+    "accuracy_independently_validated": false,
+    "limitations": [
+      "Apple software power estimates; sensor accuracy is not calibrated.",
+      "Other applications contribute; no automatic attribution to Ollama.",
+      "Excludes other components and power-supply losses.",
+      "Not directly billable household electricity."
+    ]
+  },
+  "generation_blocks": [
+    {
+      "model": "llama3.2:latest",
+      "duration_seconds": 27.886569540947676,
+      "execution_count": 2,
+      "executions": [
+        {
+          "http_status": 200,
+          "status": "completed",
+          "latency_ms": 15021.042,
+          "output_tokens": 558,
+          "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+        },
+        {
+          "http_status": 200,
+          "status": "completed",
+          "latency_ms": 12852.672,
+          "output_tokens": 558,
+          "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+        }
+      ],
+      "energy_window": {
+        "requested_duration_seconds": 27.886767864227295,
+        "covered_duration_seconds": 24.210084571,
+        "coverage_fraction": 0.8681567074704385,
+        "samples": 24,
+        "energy_joules": 307.3319557885213,
+        "energy_kwh": 8.536998771903371e-05,
+        "evidence_kind": "estimated",
+        "measurement_boundary": "soc_subsystems",
+        "timestamp_uncertainty_seconds": 1,
+        "edge_intervals_excluded": true,
+        "scope": "CPU+GPU+ANE host estimates during fully enclosed sample intervals only; not an entire-request estimate",
+        "attribution": "all host activity; no claim of exclusive model or process energy",
+        "marginal_electricity_eur": null
+      },
+      "capture_assessment": {
+        "accepted": true,
+        "conditions": {
+          "all_generation_completed": true,
+          "minimum_calls_met": true,
+          "minimum_block_duration_met": true,
+          "minimum_coverage_met": true,
+          "minimum_sample_count_met": true
+        },
+        "thresholds": {
+          "minimum_calls": 2,
+          "minimum_block_seconds": 20,
+          "minimum_coverage": 0.8,
+          "minimum_covered_samples": 10
+        },
+        "scope": "operational capture suitability only; not sensor accuracy, quality or energy ranking"
+      }
+    },
+    {
+      "model": "qwen2.5:latest",
+      "duration_seconds": 52.51586795784533,
+      "execution_count": 2,
+      "executions": [
+        {
+          "http_status": 200,
+          "status": "completed",
+          "latency_ms": 27971.2,
+          "output_tokens": 526,
+          "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+        },
+        {
+          "http_status": 200,
+          "status": "completed",
+          "latency_ms": 24527.826,
+          "output_tokens": 526,
+          "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+        }
+      ],
+      "energy_window": {
+        "requested_duration_seconds": 52.51610803604126,
+        "covered_duration_seconds": 50.458946438,
+        "coverage_fraction": 0.9608279883073313,
+        "samples": 50,
+        "energy_joules": 640.5801480572053,
+        "energy_kwh": 0.00017793893001589035,
+        "evidence_kind": "estimated",
+        "measurement_boundary": "soc_subsystems",
+        "timestamp_uncertainty_seconds": 1,
+        "edge_intervals_excluded": true,
+        "scope": "CPU+GPU+ANE host estimates during fully enclosed sample intervals only; not an entire-request estimate",
+        "attribution": "all host activity; no claim of exclusive model or process energy",
+        "marginal_electricity_eur": null
+      },
+      "capture_assessment": {
+        "accepted": true,
+        "conditions": {
+          "all_generation_completed": true,
+          "minimum_calls_met": true,
+          "minimum_block_duration_met": true,
+          "minimum_coverage_met": true,
+          "minimum_sample_count_met": true
+        },
+        "thresholds": {
+          "minimum_calls": 2,
+          "minimum_block_seconds": 20,
+          "minimum_coverage": 0.8,
+          "minimum_covered_samples": 10
+        },
+        "scope": "operational capture suitability only; not sensor accuracy, quality or energy ranking"
+      }
+    }
+  ],
+  "electricity_cost_eur": null,
+  "quality_ranking_supported": false,
+  "energy_ranking_supported": false,
+  "limitations": [
+    "Operational feasibility and partial temporal coverage only; no independent sensor calibration.",
+    "Estimated whole-host CPU/GPU/ANE energy, not per-process or whole-device AC energy.",
+    "Two calls per model, fixed order, same prompt repeated, cold/warm effects; no final comparative experiment.",
+    "Uncovered edges remain unknown; energy is not extrapolated to entire requests.",
+    "No human quality ratings or incorporation into P1/P2/P3 or the routing catalogue."
+  ]
+}

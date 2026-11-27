@@ -143,10 +143,35 @@ señala la limitación y conserva los datos.
 La comprobación previa sin sensor terminó correctamente con ambos modelos:
 unos 16,35 segundos y 558 tokens con Llama, y 32,07 segundos y 526 tokens
 con Qwen. Son observaciones de factibilidad de esta tarea, no resultados
-de calidad ni una comparación de eficiencia. La captura ampliada todavía
-no se ha ejecutado.
+de calidad ni una comparación de eficiencia. En ese corte de preparación todavía no se había ejecutado la captura ampliada.
 
 Se conservan el orden fijo de los modelos y los efectos de carga/calentamiento
 en las trazas. No se concluye un ranking energético con este diseño. Tampoco
 se convierte la energía estimada de CPU/GPU/ANE en consumo de enchufe ni en
 un gasto eléctrico real. Todos los datos originales permanecen fuera de Git.
+
+## Captura ampliada verificada el 28 de noviembre de 2026
+
+La versión sostenida registró 240 muestras durante 242,38 segundos. Se completaron
+dos generaciones con cada modelo. El reanálisis del archivo original coincide
+con el informe guardado y los hashes del código coinciden con los registrados
+al iniciar la captura. Ambos bloques cumplen los criterios operativos fijados
+antes de ejecutar el ensayo.
+
+| Modelo | Duración del bloque | Tiempo cubierto | Cobertura temporal | Muestras interiores |
+| --- | --- | --- | --- | --- |
+| Llama 3.2 | 27,89 s | 24,21 s | 86,82 % | 24 |
+| Qwen 2.5 | 52,52 s | 50,46 s | 96,08 % | 50 |
+
+En los intervalos cubiertos, las estimaciones del conjunto CPU/GPU/ANE son
+307,33 J y 640,58 J, respectivamente. Son bloques de distinta duración y
+salida, con orden fijo y carga/calentamiento; estas cifras no constituyen
+un ranking ni se extrapolan a las ventanas completas o a cada solicitud.
+La cobertura temporal no es una medida de precisión del sensor ni un intervalo
+de confianza.
+
+El [resumen verificable](../evidence/energy-sustained.json) conserva alcance,
+criterios, digests, tiempos y limitaciones. Los archivos originales permanecen
+en `data/`, excluidos de Git. El ensayo no valida la calidad de las respuestas,
+no pertenece a P1/P2/P3 y no modifica el catálogo. El consumo en el enchufe,
+el coste eléctrico real y la amortización completa siguen sin determinar.

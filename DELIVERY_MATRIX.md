@@ -3,7 +3,7 @@
 Fuente: TFM actualizado v2, SHA-256 `0ecf46fd8da5aeb1f6ce2a4daa967b0a9d285af5ed5405a41b24d74916109140`.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
-| ID | Compromiso de la memoria | Estado a 27/11 | Evidencia o carencia |
+| ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
 | --- | --- | --- | --- |
 | CA-01 | Bloqueo de remotos restringidos y sin autorización en todos los perfiles. — Probado funcionalmente; captura de red pendiente. | Política probada; captura global pendiente | 864/864 aplicaciones correctas; no es exhaustividad del detector |
 | CA-02 | Persistencia de decisión sin contenido, con exclusiones y puntuaciones. — Probado en base temporal; esquema ampliado pendiente. | Persistencia probada; revisión del esquema pendiente | test_router.py |
@@ -18,9 +18,9 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-03 | Clasificación avanzada y reclasificación con incertidumbre. — Ampliación — OE3 | Agente local implementado; validación independiente pendiente | agent.py; test_agent.py; evaluation/verify_agent.py |
 | RF-04 | Consultar catálogo versionado y declarar origen sintético o empírico. — Núcleo — OE2, OE4 | Implementado | catalogue.py; test_catalogue.py |
 | RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo pendiente — OE2 | Carga implementada; calidad empírica sin consolidar | catalogue.py; P1 parcial, 0 fichas humanas validadas |
-| RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad integrada en ejecución; supuestos privados de tarifa y compra registrados; energía y amortización pendientes | resources.py; costing.py; test_resources.py; test_costing.py |
+| RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad integrada en ejecución; supuestos privados de tarifa y compra registrados; energía AC y amortización pendientes | resources.py; costing.py; test_resources.py; test_costing.py |
 | RF-07 | Excluir destinos prohibidos antes de ordenar; registrar motivos. — Núcleo — OE3 | Política probada; detector y red integral pendientes | privacy.py; router.py; test_external.py |
-| RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Integración de muestras implementada; sensor y emisiones pendientes | resources.py; valores desconocidos conservados como null |
+| RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Sensor SoC operativo contrastado; cobertura aceptada en ambos bloques; energía AC y emisiones pendientes | energy.py; evaluation/evidence/energy-sustained.json; AC y emisiones desconocidas como null |
 | RF-09 | Aplicar restricciones, WSM y desempate estable. — Núcleo — OE4, OE7 | Implementado y probado | router.py; test_router.py |
 | RF-10 | Ejecutar destino local y registrar estado; validar vacíos, truncación y formato. — Núcleo implementado; recuperación programada — OE4 | Implementado; ejecución real local acreditada | execution.py; test_execution.py; verificación local |
 | RF-11 | Abstenerse con conjunto vacío sin relajar restricciones. — Núcleo — OE4 | Implementado y probado | test_router.py; test_agent.py |
@@ -73,3 +73,5 @@ Sensor: seis muestras reales de powermetrics leídas y contrastadas en macOS. Po
 Primera captura controlada completada: 120 muestras y seis generaciones terminadas. Reanálisis v2 conserva el fallo inicial por redondeo. Las ventanas breves impiden comparación energética (Llama sin cobertura interior y Qwen parcial); electricidad del ordenador completo y ranking energético siguen pendientes. La coincidencia literal 0/3 y 3/3 se conserva como comprobación de desarrollo, sin puntuación global.
 
 Ensayo ampliado preparado: tarea larga comprobada localmente (16,35 s Llama; 32,07 s Qwen), control de duración y criterios de cobertura definidos antes de la siguiente captura. Sensor de 240 muestras; validación del diseño con transportes simulados. Aún sin captura ampliada ni ranking energético.
+
+Corte energético del 28/11/2026: captura sostenida de 240 muestras, cuatro generaciones completadas y cobertura temporal del 86,82 % y 96,08 %. Reanálisis idéntico y hashes de código contrastados. Se cierra la comprobación operativa de lectura, sincronización conservadora y aceptación de cobertura. Precisión física del sensor, consumo AC, coste real, amortización y comparación experimental siguen pendientes. No se necesita repetir este ensayo de factibilidad ni incorporar estos valores al catálogo.
