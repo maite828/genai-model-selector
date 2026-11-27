@@ -234,3 +234,11 @@ Las comprobaciones de GitHub Actions usan un ejecutor estándar en este reposito
 público, sin secretos ni inferencias reales. La configuración se encuentra en
 `.github/workflows/tests.yml`. Su resultado debe comprobarse después de publicar;
 la existencia del archivo no acredita una ejecución superada.
+
+## Contabilidad posterior a la generación local
+
+La [guía de energía y costes](evaluation/energy/README.md) describe la lectura
+de supuestos privados, la separación entre electricidad y amortización y la
+comprobación del sensor en el Mac. La traza incorpora `execution.local_cost`.
+Sin energía medida o supuestos completos conserva `null`; los precios reales
+no sustituyen las métricas sintéticas del catálogo.

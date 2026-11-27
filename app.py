@@ -17,6 +17,7 @@ from execution import ExecutionPolicy, execute_local
 from external import load_external, readiness, execute_external, test_free_connection
 from agent import AgentPolicy, agent_route
 from resources import snapshot
+from costing import attach_local_accounting
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv('TFM_DB_PATH', ROOT / 'data' / 'decisions.sqlite'))
@@ -118,6 +119,7 @@ async def execute_model(request: RouteRequest):
         response, status = await execute_external(result, effective, EXTERNAL, CATALOGUE, REMOTE_LEDGER)
     else:
         response, status = await execute_local(result, effective, LOCAL_BINDINGS, OLLAMA, EXECUTION_POLICY)
+        attach_local_accounting(result)
     result['host_resources_after'] = snapshot()
     save(result)
     if status != 200:

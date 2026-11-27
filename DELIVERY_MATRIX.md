@@ -18,7 +18,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-03 | Clasificación avanzada y reclasificación con incertidumbre. — Ampliación — OE3 | Agente local implementado; validación independiente pendiente | agent.py; test_agent.py; evaluation/verify_agent.py |
 | RF-04 | Consultar catálogo versionado y declarar origen sintético o empírico. — Núcleo — OE2, OE4 | Implementado | catalogue.py; test_catalogue.py |
 | RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo pendiente — OE2 | Carga implementada; calidad empírica sin consolidar | catalogue.py; P1 parcial, 0 fichas humanas validadas |
-| RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Cálculo implementado; medición y supuestos reales pendientes | resources.py; test_resources.py |
+| RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad integrada en ejecución; supuestos privados de tarifa y compra registrados; energía y amortización pendientes | resources.py; costing.py; test_resources.py; test_costing.py |
 | RF-07 | Excluir destinos prohibidos antes de ordenar; registrar motivos. — Núcleo — OE3 | Política probada; detector y red integral pendientes | privacy.py; router.py; test_external.py |
 | RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Integración de muestras implementada; sensor y emisiones pendientes | resources.py; valores desconocidos conservados como null |
 | RF-09 | Aplicar restricciones, WSM y desempate estable. — Núcleo — OE4, OE7 | Implementado y probado | router.py; test_router.py |
@@ -65,3 +65,5 @@ Este calendario no convierte datos pendientes en resultados. Si una dependencia 
 El presupuesto remoto continúa en 0 EUR y las cuotas de Groq no se han ampliado. No se han abierto P2/P3. Las propuestas de evaluación hechas por IA no equivalen a validaciones de Maite ni de Arturo.
 
 CI del código `848a19a` superada en [GitHub Actions](https://github.com/maite828/genai-model-selector/actions/runs/46070839859): instalación limpia, compilación y 106 pruebas. No incluye inferencia real en Linux ni medición de cobertura.
+
+Incremento de contabilidad: 83 pruebas del núcleo superadas. La traza local incorpora coste eléctrico y amortización separados; los valores no calculables permanecen null. La captura de potencia requiere autenticación de administrador en Terminal. No hay medición energética real ni supuestos de vida útil adoptados.

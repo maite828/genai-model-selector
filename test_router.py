@@ -149,6 +149,8 @@ class ApiTests(unittest.TestCase):
             history=self.client.get('/api/history').json()
             self.assertNotIn('Respuesta local',json.dumps(history))
             self.assertFalse(history[0]['execution']['energy_measured'])
+            self.assertIsNone(history[0]['execution']['local_cost']['marginal_eur'])
+            self.assertIsNone(history[0]['execution']['local_cost']['complete_eur'])
             self.assertEqual(history[0]['execution']['model_digest'], 'test-digest')
             self.assertEqual(history[0]['execution']['context_tokens'], 4096)
             payload = fake.post.call_args.kwargs['json']
