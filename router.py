@@ -1,6 +1,5 @@
 """Deterministic routing over a validated, versioned catalogue."""
 import os
-import re
 import time
 from datetime import datetime, timezone
 from typing import Literal, TypedDict
@@ -10,8 +9,9 @@ os.environ['LANGSMITH_TRACING'] = 'false'
 os.environ['LANGCHAIN_TRACING_V2'] = 'false'
 
 from langgraph.graph import StateGraph, START, END
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from catalogue import CATALOGUE, CRITERIA, Catalogue, effective_weights
+from privacy import inspect_privacy
 
 VERSION = CATALOGUE.version
 WEIGHTS = {
@@ -34,6 +34,14 @@ class RouteRequest(BaseModel):
     min_quality: float = Field(default=0, ge=0, le=1)
     output_tokens: int = Field(default=512, ge=32, le=2048)
     expected_format: Literal['text', 'json'] = 'text'
+    analysis_mode: Literal['declared', 'agent'] = 'declared'
+    task_mode: Literal['declared', 'automatic'] = 'declared'
+
+    @model_validator(mode='after')
+    def compatible_analysis(self):
+        if self.task_mode == 'automatic' and self.analysis_mode != 'agent':
+            raise ValueError('Automatic task detection requires the local agent.')
+        return self
 
     @field_validator('prompt')
     @classmethod
@@ -54,12 +62,11 @@ class State(TypedDict, total=False):
 
 def analyze(state):
     req = state['request']
-    # Conservative heuristic only: user-declared sensitivity remains authoritative.
-    signals = bool(re.search(r'[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b\d{8}[A-Za-z]\b|\b(?:paciente|diagn[oó]stico|contrase[nñ]a|historia cl[ií]nica)\b', req['prompt'], re.I))
-    restricted = req['privacy'] != 'public' or signals or not req['allow_remote']
-    return {'analysis': {'local_only': restricted, 'sensitive_signal': signals,
+    privacy = inspect_privacy(req['prompt'], req['privacy'], req['allow_remote'])
+    return {'analysis': {**privacy,
                          'input_tokens_estimated': max(1, (len(req['prompt']) + 3) // 4),
-                         'task': req['task'], 'classifier': 'user-task + local-heuristic-v1'}}
+                         'task': req['task'], 'classifier': 'user-task + '+privacy['policy_version']}}
+
 
 
 def evaluate(state):

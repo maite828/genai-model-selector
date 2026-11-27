@@ -27,7 +27,8 @@ async function api(path, body, method='POST') {
 }
 function showError(err) { $('error').textContent=err.message; $('error').hidden=false; }
 function requestBody() {
-  return {prompt:$('prompt').value, task:$('task').value, privacy:$('privacy').value,
+  return {prompt:$('prompt').value, task:$('task').value==='automatic'?'summary':$('task').value,
+    analysis_mode:$('agent-mode').checked?'agent':'declared', task_mode:$('task').value==='automatic'?'automatic':'declared', privacy:$('privacy').value,
     allow_remote:$('allow-remote').checked, profile, max_cost:Number($('budget').value),
     min_quality:Number($('min-quality').value)/100, output_tokens:Number($('tokens').value), expected_format:$('expected-format').value};
 }
@@ -44,6 +45,7 @@ function weights() {
   canvas.setAttribute('aria-label',`Pesos: calidad ${Math.round(w[0]*100)}%, coste ${Math.round(w[1]*100)}%, emisiones ${Math.round(w[2]*100)}%`);
 }
 function updateForm() {
+  if($('task').value==='automatic')$('agent-mode').checked=true;
   $('allow-remote').disabled=$('privacy').value!=='public';
   if($('allow-remote').disabled)$('allow-remote').checked=false;
   $('char-count').textContent=$('prompt').value.length.toLocaleString('es-ES')+' / 20.000';
@@ -71,10 +73,10 @@ function renderDecision() {
   $('decision-status').textContent=c?'Seleccionado':'Abstención';
   $('decision-status').className='badge '+(c?'success':'warning');
   const allowed=r.candidates.filter(x=>x.eligible).length;
-  $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${c?'RESULTADO DE LA SELECCIÓN':'SIN CANDIDATOS ADMISIBLES'}</p>
-    <h3>${c?escape(c.name):'Abstención'}</h3><p>${c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha enviado la solicitud a ningún modelo.'}</p></div>
+  $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${c?'RESULTADO DE LA SELECCIÓN':r.agent?.status==='needs_clarification'?'ACLARACIÓN NECESARIA':r.agent?.status==='failed'?'ANÁLISIS NO COMPLETADO':'SIN CANDIDATOS ADMISIBLES'}</p>
+    <h3>${c?escape(c.name):'Abstención'}</h3><p>${c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.clarification?escape(r.clarification.message):r.agent?.status==='failed'?'El agente local no ha podido completar el análisis. Puedes declarar el tipo de tarea y desactivar el agente.':r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha ejecutado un modelo generador.'}</p></div>
     ${c?`<div class="decision-metrics"><div><span>Puntuación WSM</span><strong>${fmt(c.score)}</strong><small>Utilidad normalizada</small></div><div><span>Coste estimado</span><strong>${fmt(c.cost,4)} €</strong><small>${evidenceName(c.evidence?.cost)}</small></div><div><span>Emisiones estimadas</span><strong>${fmt(c.emissions,3)}</strong><small>gCO₂e · ${evidenceName(c.evidence?.emissions)}</small></div></div>`:''}
-    <ol class="trace"><li><span class="step">1</span><div><strong>Análisis local completado</strong><small>${r.analysis.input_tokens_estimated} tokens de entrada estimados · Tarea declarada</small></div></li>
+    <ol class="trace"><li><span class="step">1</span><div><strong>Comprobación local de restricciones</strong><small>${r.analysis.input_tokens_estimated} tokens de entrada estimados · ${r.analysis.task_source==='agent'?'Tarea analizada por agente local':'Tarea declarada'}</small></div></li>
     <li><span class="step">2</span><div><strong>${r.analysis.local_only?'Privacidad: solo modelos locales':'Candidatos locales y remotos permitidos'}</strong><small>${r.analysis.sensitive_signal?'Señal sensible detectada por heurística local.':'Política aplicada antes de la comparación.'}</small></div></li>
     <li><span class="step">3</span><div><strong>${allowed} candidatos admisibles</strong><small>Filtro de privacidad, coste y calidad mínima</small></div></li>
     <li><span class="step">4</span><div><strong>${c?'Decisión registrada':'Abstención registrada'}</strong><small>${escape(r.catalog_version)} · Sin guardar el contenido</small></div></li></ol>`;
@@ -86,6 +88,12 @@ function renderDecision() {
     $('execute-btn').lastChild.textContent=c.location==='local'?'Ejecutar en Ollama':'Ejecutar en proveedor externo';
     $('execution-note').textContent=binding?`Destino ${c.location==='local'?'local':'externo'}: ${binding}. Calidad: ${evidenceName(c.evidence?.quality).toLowerCase()}.`:
       c.location==='remote'?'Conexión externa preparada y desactivada. Presupuesto API: '+fmt(config.api_budget_eur,2)+' €.':'Modelo Ollama sin vincular. Solo selección, sin generación.';
+  }
+  if(r.agent){
+    const panel=document.createElement('div');panel.className='agent-result';
+    const status={completed:'Análisis completado',needs_clarification:'Necesita aclaración',failed:'Análisis no completado'}[r.agent.status]||r.agent.status;
+    panel.innerHTML=`<h4>Agente local · ${escape(status)}</h4><p>${escape(r.clarification?.message || 'Tipo de tarea: '+({knowledge:'Conocimiento',reasoning:'Razonamiento',code:'Código',summary:'Resumen',writing:'Redacción'})[r.agent.effective_task])}</p><small>${escape(r.agent.requested_model)} · ${fmt(r.agent.latency_ms/1000,2)} s</small><ol>${r.agent.steps.map(step=>`<li>${step.tools.map(name=>escape(({inspect_request:'Revisó la solicitud',inspect_catalogue:'Consultó el catálogo',inspect_models:'Comprobó los modelos locales',submit_analysis:'Concluyó el análisis',request_clarification:'Pidió una aclaración'})[name]||'Herramienta de análisis')).join(' → ')}</li>`).join('')}</ol>`;
+    $('decision').append(panel);
   }
   renderTable();
 }

@@ -1,4 +1,4 @@
-# Selector TFM: prototipo 0.2
+# Selector TFM: prototipo 0.3
 
 Implementacion local funcional del selector multicriterio de Echeverry y Torres.
 No es un sistema productivo ni constituye evidencia experimental del TFM.
@@ -46,8 +46,9 @@ La entrada se aproxima a un token por cuatro caracteres: no es tokenizacion real
 El filtro de presupuesto compara estimaciones, no garantiza gasto efectivo.
 Los limites de normalizacion se conservan aunque se excluyan candidatos.
 
-El analizador usa la tarea declarada y unas pocas expresiones locales para
-senales sensibles. No es un clasificador entrenado, DLP ni garantia juridica.
+El modo predeterminado conserva la tarea declarada. El modo agéntico opcional
+usa un modelo local con herramientas de consulta y aclaración. Ambos aplican
+reglas locales para señales sensibles. No es un clasificador entrenado, DLP ni garantia juridica.
 Los datos internos/sensibles siempre excluyen remotos. La configuracion entregada no envia solicitudes a proveedores remotos, incluso
 si su candidato resulta ganador: conexion desactivada y presupuesto API 0 EUR.
 
@@ -106,8 +107,8 @@ respecto del piloto y de P2/P3. El preparador genera 25 solicitudes sin solucion
 75 asignaciones y dos fichas de 75 filas inicialmente vacias, sin usar red ni API.
 Cinco casos por familia son exploratorios: no completan el objetivo de P1 ni
 habilitan puntuaciones definitivas. La primera captura parcial ya conserva 69 de 75 respuestas; faltan seis de Groq
-por cuota diaria. La revision humana y las pruebas funcionales de codigo siguen
-pendientes.
+por cuota diaria. La revisión humana sigue pendiente. Se ejecutaron 93 fixtures de código
+en Docker aislado, con 84 superados; no equivalen a una puntuación global de calidad.
 
 ```sh
 .venv/bin/python evaluation/calibration/prepare.py
@@ -196,3 +197,40 @@ Comprobacion adicional de los paquetes de evaluacion:
 - Ollama: https://docs.ollama.com/api/generate
 
 Estas fuentes documentan las integraciones, no respaldan los valores sinteticos.
+
+## Agente local y cierre al 7 de diciembre
+
+En Tipo de tarea se puede elegir «Detectar con agente local». El Qwen instalado
+debe admitir herramientas; no se descarga ningún modelo automáticamente.
+El modelo decide qué consultas realizar y puede pedir una aclaración.
+Solo dispone de herramientas permitidas y no puede modificar privacidad,
+presupuesto, pesos ni ejecutar proveedores. Los fallos detienen la selección.
+Hay límites de cinco turnos, ocho llamadas y 120 segundos de análisis.
+La certeza cualitativa del modelo no es una probabilidad calibrada.
+El tiempo del agente se añade al del selector y a la posterior generación.
+
+La [matriz de 43 compromisos](DELIVERY_MATRIX.md) conserva los requisitos de la
+memoria y el calendario de cierre. El catálogo predeterminado continúa siendo
+de demostración; el agente no lo convierte en evidencia empírica.
+
+Comprobaciones reproducibles, desde la raíz del repositorio:
+
+```sh
+.venv/bin/python -m unittest -q
+.venv/bin/python -m unittest discover -s evaluation/calibration -q
+.venv/bin/python -m unittest discover -s evaluation/pilot -q
+.venv/bin/python evaluation/privacy/evaluate.py --output data/verification-agent/privacy-development.json
+.venv/bin/python evaluation/benchmark_overhead.py --pairs 1000
+# Requiere Ollama y los dos modelos locales instalados; consume recursos locales.
+.venv/bin/python evaluation/verify_agent.py --execute
+```
+
+La última comprobación hace inferencia real; las pruebas unitarias usan
+transportes simulados. Sus casos son de desarrollo, no P3. El control de destinos
+de ese proceso Python no inspecciona el tráfico propio de Ollama ni de todo el equipo.
+Los informes locales quedan en `data/`, excluidos de Git.
+
+Las comprobaciones de GitHub Actions usan un ejecutor estándar en este repositorio
+público, sin secretos ni inferencias reales. La configuración se encuentra en
+`.github/workflows/tests.yml`. Su resultado debe comprobarse después de publicar;
+la existencia del archivo no acredita una ejecución superada.

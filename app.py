@@ -15,17 +15,20 @@ from router import CATALOG, VERSION, WEIGHTS, RouteRequest, route
 from catalogue import CATALOGUE, effective_weights
 from execution import ExecutionPolicy, execute_local
 from external import load_external, readiness, execute_external, test_free_connection
+from agent import AgentPolicy, agent_route
+from resources import snapshot
 
 ROOT = Path(__file__).resolve().parent
-DB_PATH = ROOT / 'data' / 'decisions.sqlite'
+DB_PATH = Path(os.getenv('TFM_DB_PATH', ROOT / 'data' / 'decisions.sqlite'))
 TOKEN = secrets.token_urlsafe(32)
 OLLAMA = 'http://127.0.0.1:11434'
 LOCAL_BINDINGS = {'local-small': os.getenv('TFM_LOCAL_SMALL', ''),
                   'local-large': os.getenv('TFM_LOCAL_LARGE', '')}
 EXECUTION_POLICY = ExecutionPolicy()
+AGENT_POLICY = AgentPolicy(model=os.getenv('TFM_AGENT_MODEL', 'qwen2.5:latest'))
 EXTERNAL = load_external()
 REMOTE_LEDGER = ROOT / 'data' / 'remote_budget.sqlite'
-app = FastAPI(title='Selector TFM', version='0.2.0')
+app = FastAPI(title='Selector TFM', version='0.3.0')
 
 
 @app.middleware('http')
@@ -70,7 +73,8 @@ def config():
             'bindings': LOCAL_BINDINGS,
             'external': readiness(EXTERNAL, CATALOGUE),
             'remote_execution': any(p['ready'] for p in readiness(EXTERNAL, CATALOGUE)['providers']),
-            'api_budget_eur': float(EXTERNAL.budget_eur)}
+            'api_budget_eur': float(EXTERNAL.budget_eur),
+            'agent': {'model': AGENT_POLICY.model, 'local_only': True, 'max_steps': AGENT_POLICY.max_steps}}
 
 
 @app.get('/api/health')
@@ -85,9 +89,19 @@ def health():
         return {'ollama': False, 'models': []}
 
 
+async def prepare_decision(request):
+    observed = snapshot()
+    if request.analysis_mode == 'agent':
+        result, effective = await agent_route(request, task_mode=request.task_mode, policy=AGENT_POLICY)
+    else:
+        result, effective = route(request), request
+    result['host_resources_before'] = observed
+    return result, effective
+
+
 @app.post('/api/route')
-def select_model(request: RouteRequest):
-    result = route(request)
+async def select_model(request: RouteRequest):
+    result, _ = await prepare_decision(request)
     save(result)
     return result
 
@@ -95,15 +109,16 @@ def select_model(request: RouteRequest):
 @app.post('/api/execute')
 async def execute_model(request: RouteRequest):
     # Re-evaluate on the server; never trust a client-supplied model or decision.
-    result = route(request)
+    result, effective = await prepare_decision(request)
     selected = result['selected']
     if not selected:
         save(result)
-        raise HTTPException(409, 'Abstencion: ningun modelo cumple las restricciones.')
+        return JSONResponse({'detail':'No hay una selección ejecutable. Revisa la aclaración o los motivos de abstención.', 'decision':result}, status_code=409)
     if selected['location'] == 'remote':
-        response, status = await execute_external(result, request, EXTERNAL, CATALOGUE, REMOTE_LEDGER)
+        response, status = await execute_external(result, effective, EXTERNAL, CATALOGUE, REMOTE_LEDGER)
     else:
-        response, status = await execute_local(result, request, LOCAL_BINDINGS, OLLAMA, EXECUTION_POLICY)
+        response, status = await execute_local(result, effective, LOCAL_BINDINGS, OLLAMA, EXECUTION_POLICY)
+    result['host_resources_after'] = snapshot()
     save(result)
     if status != 200:
         return JSONResponse({'detail': 'La ejecucion no se ha completado. Consulta la traza de intentos; no se han relajado las restricciones.',

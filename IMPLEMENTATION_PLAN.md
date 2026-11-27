@@ -8,6 +8,21 @@ Este plan convierte las observaciones del director en entregables verificables.
 Los estados se actualizan al ejecutar las comprobaciones. No equivale a declarar
 terminado el TFM ni a aprobar con antelacion el protocolo experimental revisado.
 
+## Corte actual: 27/11, objetivo 07/12/2026
+
+La matriz vigente de los 43 compromisos está en [DELIVERY_MATRIX.md](DELIVERY_MATRIX.md).
+El incremento 0.3 incorpora un agente local con herramientas y aclaración;
+las restricciones y WSM siguen siendo deterministas. Hay 77 pruebas del núcleo,
+20 de calibración y 9 del piloto. La revisión de privacidad de desarrollo
+obtuvo 17 TP, 4 FP, 12 TN y 3 FN; 864/864 aplicaciones correctas de la política.
+Esto no cierra privacidad ni acredita cero envíos indebidos globales.
+Se ha medido la sobrecarga del decisor en 1000 pares (mediana 0,396 ms);
+no incluye agente, generación ni persistencia. Energía real, calidad consolidada,
+P2/P3, validación humana, CI y actualización de la memoria permanecen pendientes.
+
+Las secciones siguientes conservan los cortes históricos; sus estados no
+sustituyen la matriz vigente.
+
 ## Hitos y dependencias
 
 | Hito | Trabajo | Criterio de cierre | Estado |

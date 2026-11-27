@@ -3,6 +3,7 @@ import asyncio
 import json
 import math
 import time
+from resources import generation_timings
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
@@ -118,6 +119,7 @@ async def execute_local(result, request, bindings, endpoint, policy):
                                 current.update(done_reason=data.get('done_reason'),
                                     input_tokens=data.get('prompt_eval_count'), output_tokens=data.get('eval_count'))
                                 text = validate_output(data, request.expected_format)
+                                current['provider_timings_ms'] = generation_timings(data)
                                 current.update(status='completed', model_digest=model.get('digest'))
                                 execution.update(status='completed', model=binding, model_digest=model.get('digest'),
                                     context_tokens=4096, done_reason=data.get('done_reason'),
