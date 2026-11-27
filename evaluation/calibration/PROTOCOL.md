@@ -78,3 +78,13 @@ No sustituir coste local por cero. El precio de Groq es cero condicionado a su
 cuota Free; no representa el coste energetico ni el precio comercial del modelo.
 Energia y emisiones no medidas siguen null. La calidad no completa los datos de
 coste local necesarios para habilitar un catalogo empirico operativo.
+
+## Implementacion de captura exploratoria
+
+El ejecutor reanudable `capture.py` ya conecta este material con los dos modelos
+locales y Groq Free, sin WSM. Por defecto no genera; `--execute` activa la captura.
+Guarda intenciones y respuestas, conserva truncamientos disponibles y respeta la
+cuota compartida. La agenda ejecutada se declara por bloques locales con una
+secuencia remota concurrente, no como el contrabalanceo propuesto inicialmente.
+La captura actual sigue siendo exploratoria: la revision humana de rubrica y la
+preparacion de P2/P3 pendientes impiden presentarla como evaluacion final cerrada.

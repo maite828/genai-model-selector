@@ -275,7 +275,7 @@ async def test_free_connection(config, ledger):
     return record, text, status
 
 
-async def execute_provider(result, request, config, provider, ledger):
+async def execute_provider(result, request, config, provider, ledger, *, capture_payload=None):
     started = time.perf_counter()
     execution = {'status': 'blocked', 'reason': None, 'attempts': [], 'policy_version': 'external-v2',
                  'mode': config.mode, 'energy_measured': False, 'energy_kwh': None,
@@ -323,7 +323,10 @@ async def execute_provider(result, request, config, provider, ledger):
             async with httpx.AsyncClient(timeout=config.timeout_seconds, trust_env=False, follow_redirects=False) as client:
                 response = await client.post(provider.endpoint, headers=headers, json=adapter.payload(provider, request))
                 response.raise_for_status()
-                generation = adapter.parse(response.json(), request.expected_format)
+                data = response.json()
+                if capture_payload is not None:
+                    capture_payload(data)
+                generation = adapter.parse(data, request.expected_format)
         execution.update(status='completed', reason=None, model=generation.model,
                          done_reason=generation.finish_reason, input_tokens=generation.input_tokens,
                          output_tokens=generation.output_tokens)

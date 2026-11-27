@@ -34,3 +34,46 @@ Cinco casos por familia sirven para descubrir problemas; no completan el objetiv
 de P1 (100 casos) ni justifican puntuaciones definitivas. P2/P3 siguen reservadas,
 sin enunciados preparados. Groq necesita al menos dos dias con el limite actual
 para 25 intentos. Este comando no consume cuota ni usa la clave de Groq.
+
+## Captura reanudable
+
+`capture.py` verifica los hashes del material preparado y que las solicitudes
+no incluyan las soluciones. Por defecto solo muestra el plan, sin leer claves:
+
+```sh
+.venv/bin/python evaluation/calibration/capture.py data/calibration/IDENTIFICADOR
+```
+
+Para ejecutar la captura exploratoria autorizada:
+
+```sh
+.venv/bin/python evaluation/calibration/capture.py data/calibration/IDENTIFICADOR --execute
+```
+
+Los modelos locales se capturan secuencialmente, agrupados por modelo para limitar
+recargas. Groq usa una segunda secuencia con intervalos y el contador compartido.
+Esto cambia el orden rotado propuesto en la preparacion: se registra como ejecucion
+por bloques sin contrabalanceo. Los tiempos son descriptivos, no un ensayo causal
+sobre hardware o modelo. No se ejecuta codigo generado ni se puntua automaticamente.
+
+Cada resultado se guarda inmediatamente en `RESTRINGIDO_responses.jsonl`. El diario
+escribe la intencion antes del envio y evita repetir un intento interrumpido. Un
+resultado local incierto detiene las inferencias locales; requiere recuperacion
+antes de seguir. No borrar el diario para reintentar ni tratar cuotas como fallos.
+La reanudacion omite resultados ya registrados, incluidos los fallidos. No repite
+respuestas malas para mejorar el promedio.
+
+Si la cuota Free de hoy no permite terminar, se dejan casos pendientes. Reanudar
+otro dia UTC con el mismo comando y los mismos materiales, software y configuracion:
+
+```sh
+.venv/bin/python evaluation/calibration/capture.py data/calibration/IDENTIFICADOR --models groq-free --execute
+```
+
+Los paquetes de revision se generan en subcarpetas nuevas de `review_snapshots/`,
+sin sobrescribir fichas anteriores. Cada paquete contiene los mismos identificadores
+anonimos para Maite y Arturo, en su orden independiente. Las salidas truncadas se
+conservan si el proveedor devuelve texto; los datos desconocidos quedan pendientes.
+`capture_manifest.json` indica progreso, fallos, versiones y el ultimo paquete.
+El estado `finished` significa que hay resultado para las 75 asignaciones, no que
+las 75 respuestas sean correctas ni que la revision humana este terminada.
