@@ -242,3 +242,12 @@ de supuestos privados, la separación entre electricidad y amortización y la
 comprobación del sensor en el Mac. La traza incorpora `execution.local_cost`.
 Sin energía medida o supuestos completos conserva `null`; los precios reales
 no sustituyen las métricas sintéticas del catálogo.
+
+## Auditoría del avance de calidad y memoria
+
+`evaluation/calibration/status.py` contrasta entradas congeladas, referencias JSON,
+fuentes de código contra sus comprobaciones históricas y estado de las fichas.
+No ejecuta modelos ni código generado, ni convierte propuestas IA en revisiones
+humanas. El corte público está en `evaluation/evidence/quality-progress.json`.
+La ficha de la memoria v3 está en `evaluation/evidence/thesis-v3.json`; el Word
+y los documentos privados de respaldo se conservan fuera del repositorio.

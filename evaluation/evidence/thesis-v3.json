@@ -1,0 +1,38 @@
+{
+  "date_local": "2026-11-28",
+  "timezone": "Europe/Madrid",
+  "document": "TFE_Echeverry_Torres_TFM_actualizado_v3.docx",
+  "document_sha256": "a865e6ae8f8117f8bbe5910d308656e3daef43c1a916e5729eb75a2245617eb4",
+  "retained_source_sha256": "0ecf46fd8da5aeb1f6ce2a4daa967b0a9d285af5ed5405a41b24d74916109140",
+  "code_cut": "919eda7d56d98a0e58259f1d5017c244b01f8c0b",
+  "pages": 84,
+  "index_entries": 96,
+  "tables": 25,
+  "figures": 9,
+  "styles_numbering_headers_footers_and_relationships_preserved": true,
+  "section_geometry_preserved": true,
+  "fields_and_bookmarks_preserved": true,
+  "original_document_unchanged": true,
+  "document_uploaded_to_repository": false,
+  "test_counts": [
+    97,
+    22,
+    9
+  ],
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46081208122",
+  "scope": [
+    "Bounded local analysis agent",
+    "Demonstrated UI and software checks",
+    "Development privacy results and limitations",
+    "Paired graph overhead measurements",
+    "Estimated host-subsystem energy and temporal coverage",
+    "Frozen P1 progress and pending human review"
+  ],
+  "remaining": [
+    "Complete P1 material and characterization",
+    "Actual human review",
+    "Independent privacy and whole-host network assessment",
+    "Whole-device AC energy and defensible complete cost",
+    "Frozen P2/P3 and final comparisons"
+  ]
+}
