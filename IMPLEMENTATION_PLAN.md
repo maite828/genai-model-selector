@@ -88,3 +88,16 @@ no validadas. Se han preparado criterios, seis referencias JSON y 31 fixtures
 de codigo; no son pruebas superadas por los modelos. Matriz de 75 respuestas
 previstas y dos fichas independientes vacias. Captura, revision humana, ampliacion
 a cien casos y P2/P3 siguen pendientes. El preparador no usa red ni la clave.
+
+## Captura exploratoria parcial realizada (27/11/2026)
+
+Ejecutor reanudable y diario de intenciones implementados, con respuestas y
+cuadernos anonimizados fuera de Git. Se han capturado 69/75 respuestas: 25 de
+Llama, 25 de Qwen y 19 de Groq. Todas terminaron sin truncamiento detectado.
+Se difieren seis de Groq por el limite local de 20 intentos diarios compartido
+con la prueba de conexion previa. No se ha aumentado la cuota ni el presupuesto.
+
+Las 18 respuestas con referencia JSON son objetos validos; nueve coinciden
+completamente con la referencia predefinida. Esto no es Q ni un ranking global.
+Pruebas funcionales de codigo y valoraciones humanas siguen pendientes.
+P2/P3 no se han abierto y el catalogo sigue sin calidad empirica cargada.

@@ -105,7 +105,9 @@ publicos ficticios nuevos, cinco por familia, su rubrica y la separacion propues
 respecto del piloto y de P2/P3. El preparador genera 25 solicitudes sin soluciones,
 75 asignaciones y dos fichas de 75 filas inicialmente vacias, sin usar red ni API.
 Cinco casos por familia son exploratorios: no completan el objetivo de P1 ni
-habilitan puntuaciones definitivas. La captura de este lote sigue pendiente.
+habilitan puntuaciones definitivas. La primera captura parcial ya conserva 69 de 75 respuestas; faltan seis de Groq
+por cuota diaria. La revision humana y las pruebas funcionales de codigo siguen
+pendientes.
 
 ```sh
 .venv/bin/python evaluation/calibration/prepare.py

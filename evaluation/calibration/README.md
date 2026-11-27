@@ -77,3 +77,20 @@ conservan si el proveedor devuelve texto; los datos desconocidos quedan pendient
 `capture_manifest.json` indica progreso, fallos, versiones y el ultimo paquete.
 El estado `finished` significa que hay resultado para las 75 asignaciones, no que
 las 75 respuestas sean correctas ni que la revision humana este terminada.
+
+## Primera captura parcial disponible
+
+69/75 respuestas: Llama 25, Qwen 25, Groq 19. Faltan seis de Groq por cuota
+diaria, sin aumentar el limite local de veinte. Las fichas siguen sin notas humanas.
+Una respuesta con finalizacion correcta no implica contenido correcto.
+
+El auditor auxiliar compara solamente las seis referencias JSON publicadas por
+modelo, sin ejecutar codigo ni asignar Q:
+
+```sh
+.venv/bin/python evaluation/calibration/objective_checks.py data/calibration/IDENTIFICADOR
+```
+
+Conserva un informe restringido nuevo con hashes. En la primera captura hay 18
+objetos validos y nueve coincidencias completas con referencia. No usar este
+recuento como calidad global ni sustituir con el las dos valoraciones humanas.

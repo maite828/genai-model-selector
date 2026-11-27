@@ -1,3 +1,30 @@
+# Captura exploratoria parcial P1 (27/11/2026)
+
+- Ejecutor: commit `50eb8483473f1ef449cef0fd7ceaf10b62574df9`, copia limpia al iniciar.
+- 69/75 respuestas reales: Llama 25, Qwen 25, Groq 19; 69 con finalizacion stop
+  y formato de salida valido, sin truncamientos detectados. No acredita correccion.
+- Seis casos de Groq pendientes por cuota local; la prueba de conexion previa
+  ocupa el vigesimo intento del dia. Ningun reintento ni alternativa de pago.
+- Entorno: macOS ARM64, Python 3.14.5; contexto local 4096, salida maxima 512,
+  temperatura 0 y semilla 42. Groq con su preset de esfuerzo bajo y limite 512.
+- Digests locales completos conservados en capture_manifest.json. Bloques locales
+  y secuencia remota concurrente: sin contrabalanceo ni comparacion causal de tiempos.
+- 18 objetos JSON validos; nueve coincidencias completas con sus referencias.
+  Auditor auxiliar, sin notas Q ni consenso humano; no sustituye la rubrica.
+- Codigo generado: no ejecutado. Puntuaciones humanas: pendientes en ambas fichas.
+- Los cuadernos independientes incluyen 69 respuestas y seis filas no ejecutadas,
+  sin identificadores de modelo ni tiempos. Respuestas originales y clave de
+  correspondencia permanecen fuera de Git.
+- Comprobaciones nuevas satisfactorias: siete del ejecutor y tres del auditor
+  JSON. Con las 72 anteriores, 82 pruebas automatizadas en total. Las pruebas
+  del software usan proveedores simulados; la captura descrita usa modelos reales.
+- Registro: data/calibration/prepared_20261127T020051Z_f76d11f7/capture_manifest.json.
+- SHA-256 de las respuestas originales: 9073e6648bc24780e7cfef22426bbf6f811001e4d64afd3c1bfe46f391bcfb2c.
+- API configurada 0 EUR y cuenta Free confirmada; coste facturado no verificado.
+  Sin energia ni emisiones medidas. P2/P3 no abiertas, catalogo sin calibracion final.
+
+---
+
 # Material inicial de calibracion P1 (27/11/2026)
 
 - 25 casos nuevos, cinco por familia, todos publicos y sinteticos.
