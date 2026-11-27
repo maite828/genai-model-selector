@@ -1,3 +1,74 @@
+# Ampliacion externa preparada (27/11/2026)
+
+- 49 pruebas del nucleo satisfactorias, incluidas 14 de configuracion, contrato,
+  privacidad, presupuesto persistente/concurrente y flujo externo HTTP simulado.
+- Las 9 pruebas de paquetes de evaluacion se conservan y se verifican aparte.
+- No se han realizado llamadas reales a proveedores externos ni consumido API.
+- Configuracion efectiva: `enabled=false`, `budget_eur=0`, ningun proveedor elegido.
+- Informe `external.py` sin red; plantillas con dominios invalidos y tarifas null.
+- Pantalla de catalogo verificada en navegador: Conexion externa preparada,
+  Desactivada, Presupuesto API 0,00 EUR.
+- La reserva persiste tras fallos/reinicios. No equivale a gasto facturado ni
+  garantiza un limite contractual si las tarifas o limites declarados son incorrectos.
+- Adaptador implementado: Chat Completions compatible. Otros contratos nativos
+  requieren adaptador y pruebas. Ver `EXTERNAL_PROVIDERS.md`.
+
+El corte 0.2 anterior y sus pruebas locales reales se conservan a continuacion.
+No se han repetido inferencias locales para esta ampliacion exclusivamente externa.
+
+---
+
+# Verificacion del incremento 0.2
+
+Fecha: 27 de noviembre de 2026. Copia local modificada sobre el commit
+`e04b26763f552f47ab4683e97cc6ad67b5284d20`; no identifica aun un nuevo commit.
+Presupuesto de API: 0 EUR. Ejecucion remota deshabilitada.
+
+## Comprobaciones actuales
+
+- 35 pruebas automatizadas del nucleo satisfactorias (antes eran 20).
+- 9 pruebas de consolidacion y paquetes de evaluacion satisfactorias.
+- Compilacion de la interfaz Vite 6.4.3 correcta.
+- Catalogo vacio empirico: conserva null y se abstiene; fuentes y muestras
+  obligatorias al introducir calidad. Verificado en pruebas automatizadas.
+- Salidas vacias, truncadas y JSON invalido rechazados; alternativa local solo
+  admisible; reintentos HTTP limitados; timeout sin segunda inferencia incierta.
+  Estas situaciones de fallo se han inducido con proveedor simulado.
+- Seleccion de coste y formato JSON comprobados en navegador; remoto excluido
+  por politica interna. Generacion real desde la interfaz: llama3.2:latest,
+  objeto JSON con estado LISTO, 11 tokens de salida, 2517,840 ms.
+- El navegador presento bloqueos temporales de control durante la confirmacion;
+  la comprobacion posterior mostro la respuesta completa y los controles activos.
+
+## Entorno y llamadas reales
+
+Apple M4, Mac16,12, 16 GiB de memoria total, Ollama 0.30.10. Python 3.14.5.
+Los modelos ya estaban instalados; no se descargaron ni se contrato ningun servicio.
+Temperatura 0, semilla 42, contexto 4096. Captura de entorno y hashes:
+`data/verification-v02/20261127T011936Z/verification.json` (archivo local ignorado).
+
+| Modelo | Digest | Comprobacion | Resultado tecnico |
+| --- | --- | --- | --- |
+| llama3.2:latest | a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72 | Texto, perfil coste | Completado; stop; 4 tokens; 242,921 ms |
+| qwen2.5:latest | 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e | Objeto JSON, perfil calidad | Completado; stop; 11 tokens; 4718,521 ms |
+
+Las duraciones corresponden a solicitudes distintas y estados de carga distintos:
+no permiten comparar rendimiento. El modelo pequeno no cumplio la coincidencia
+literal esperada de la prueba de texto. La comprobacion de contenido queda como
+`advisory_content_match=false`; no invalida que la conexion y el contrato tecnico
+funcionen y no se transforma en una puntuacion de calidad. Un primer intento del
+script se detuvo por esa coincidencia literal; su registro fallido se conserva en
+`data/verification-v02/20261127T011838Z/verification.json`. El script actual separa
+el contrato tecnico de esa observacion de contenido y comprueba ambos modelos.
+
+Las pruebas reales siguen utilizando el catalogo sintetico. No se ha medido
+calidad empirica, energia, emisiones ni coste electrico. No se ha ejecutado P3.
+La recuperacion no acredita autonomia multiagente. La memoria revisada anterior
+conserva el corte 0.1 y requiere sincronizacion posterior con un commit nuevo.
+Las capturas locales estan en `data/verification-v02/selection-completed.jpg`.
+
+---
+
 # Verificacion del prototipo 0.1
 
 Fecha: 29 de septiembre de 2026.

@@ -1,0 +1,10 @@
+{
+  "version": "demo-2026-09-v1",
+  "mode": "demonstration",
+  "active_criteria": ["quality", "cost", "emissions"],
+  "models": [
+    {"id":"local-small","name":"Local compacto","location":"local","quality":{"knowledge":0.70,"reasoning":0.59,"code":0.64,"summary":0.78,"writing":0.74},"eur_per_1k":0.001,"g_per_1k":0.06,"evidence":{"quality":{"kind":"synthetic"},"cost":{"kind":"synthetic"},"emissions":{"kind":"synthetic"}}},
+    {"id":"local-large","name":"Local avanzado","location":"local","quality":{"knowledge":0.85,"reasoning":0.82,"code":0.86,"summary":0.88,"writing":0.86},"eur_per_1k":0.004,"g_per_1k":0.18,"evidence":{"quality":{"kind":"synthetic"},"cost":{"kind":"synthetic"},"emissions":{"kind":"synthetic"}}},
+    {"id":"remote","name":"Remoto de referencia","location":"remote","quality":{"knowledge":0.94,"reasoning":0.94,"code":0.95,"summary":0.94,"writing":0.95},"eur_per_1k":0.012,"g_per_1k":0.35,"evidence":{"quality":{"kind":"synthetic"},"cost":{"kind":"synthetic"},"emissions":{"kind":"synthetic"}}}
+  ]
+}

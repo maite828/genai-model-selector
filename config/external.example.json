@@ -1,0 +1,43 @@
+{
+  "enabled": false,
+  "budget_eur": "0",
+  "budget_period": "unapproved",
+  "catalogue_sha256": null,
+  "timeout_seconds": 60,
+  "providers": [
+    {
+      "id": "compatible-a",
+      "candidate_id": "remote",
+      "protocol": "chat_completions",
+      "endpoint": "https://provider-a.invalid/v1/chat/completions",
+      "model": "REPLACE_MODEL_ID",
+      "key_env": "TFM_PROVIDER_A_KEY",
+      "auth": "bearer",
+      "output_parameter": "max_completion_tokens",
+      "json_mode": false,
+      "temperature": null,
+      "input_token_ceiling": 8192,
+      "output_token_ceiling": 2048,
+      "input_eur_per_million": null,
+      "output_eur_per_million": null,
+      "pricing_reference": null
+    },
+    {
+      "id": "compatible-b",
+      "candidate_id": "remote-alternative",
+      "protocol": "chat_completions",
+      "endpoint": "https://provider-b.invalid/v1/chat/completions?api-version=REPLACE_VERSION",
+      "model": "REPLACE_DEPLOYMENT_ID",
+      "key_env": "TFM_PROVIDER_B_KEY",
+      "auth": "api-key",
+      "output_parameter": "max_tokens",
+      "json_mode": false,
+      "temperature": null,
+      "input_token_ceiling": 8192,
+      "output_token_ceiling": 2048,
+      "input_eur_per_million": null,
+      "output_eur_per_million": null,
+      "pricing_reference": null
+    }
+  ]
+}

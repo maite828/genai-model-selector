@@ -4,10 +4,17 @@ import './style.css';
 const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck};
 const $ = (id) => document.getElementById(id);
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = (value, digits=3) => Number(value).toLocaleString('es-ES', {minimumFractionDigits:digits, maximumFractionDigits:digits});
+const fmt = (value, digits=3) => value == null || !Number.isFinite(Number(value)) ? 'N/D' : Number(value).toLocaleString('es-ES', {minimumFractionDigits:digits, maximumFractionDigits:digits});
+const evidenceName = (entry) => ({synthetic:'Sintético',observed:'Observado',estimated:'Estimado',unknown:'Sin evidencia'}[entry?.kind] || 'Sin evidencia');
 const profileNames = {balanced:'Equilibrio', quality:'Calidad', cost:'Coste', emissions:'Emisiones'};
 const executionNames = {completed:'Ejecución local', failed:'Ejecución fallida', blocked:'Ejecución bloqueada'};
 let config, profile='balanced', current=null, busy=false;
+function destination(candidate){
+  if(!candidate)return null;
+  if(candidate.location==='local')return config?.bindings[candidate.id] || null;
+  const provider=config?.external?.providers.find(p=>p.candidate_id===candidate.id && p.ready);
+  return provider?.model || null;
+}
 const emptyDecision = $('decision').innerHTML;
 
 async function api(path, body, method='POST') {
@@ -15,14 +22,14 @@ async function api(path, body, method='POST') {
     headers:{'Content-Type':'application/json', 'X-Session-Token':config?.token || ''},
     ...(body === undefined ? {} : {body:JSON.stringify(body)})});
   const data = await res.json();
-  if(!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Revisa los valores de la solicitud.');
+  if(!res.ok) {const error=new Error(typeof data.detail === 'string' ? data.detail : 'Revisa los valores de la solicitud.');error.decision=data.decision;throw error;}
   return data;
 }
 function showError(err) { $('error').textContent=err.message; $('error').hidden=false; }
 function requestBody() {
   return {prompt:$('prompt').value, task:$('task').value, privacy:$('privacy').value,
     allow_remote:$('allow-remote').checked, profile, max_cost:Number($('budget').value),
-    min_quality:Number($('min-quality').value)/100, output_tokens:Number($('tokens').value)};
+    min_quality:Number($('min-quality').value)/100, output_tokens:Number($('tokens').value), expected_format:$('expected-format').value};
 }
 function weights() {
   if(!config)return;
@@ -41,19 +48,21 @@ function updateForm() {
   if($('allow-remote').disabled)$('allow-remote').checked=false;
   $('char-count').textContent=$('prompt').value.length.toLocaleString('es-ES')+' / 20.000';
   $('quality-value').textContent=$('min-quality').value+'%';
+  document.querySelectorAll('[data-profile="emissions"]').forEach(button=>button.disabled=busy || (config && !config.active_criteria.includes('emissions')));
 }
 function invalidate() {
   current=null;$('decision').innerHTML=emptyDecision;$('decision-status').textContent='Pendiente';
   $('decision-status').className='badge neutral';$('export').disabled=true;
   $('execution').hidden=true;$('response').hidden=true;$('response').textContent='';$('error').hidden=true;
   updateForm();renderTable();
+  if($('empty-summary') && config)$('empty-summary').textContent=`${config.catalog.length} candidatos · WSM`;
 }
 function renderTable() {
   const candidates=current?.candidates || config?.catalog || [];
   $('comparison-body').innerHTML=candidates.map(c=>`<tr class="${current?.selected?.id===c.id?'selected':''}">
     <td>${escape(c.name)}${c.reasons?.length?`<small>${escape(c.reasons.join(' · '))}</small>`:''}</td>
     <td><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span></td>
-    <td>${current?fmt(c.quality*100,0)+'%':'—'}</td><td>${current?fmt(c.cost,5)+' €':'—'}</td>
+    <td>${current?(c.quality==null?'N/D':fmt(c.quality*100,0)+'%'):'—'}</td><td>${current?fmt(c.cost,5)+' €':'—'}</td>
     <td>${current?fmt(c.emissions,3)+' gCO₂e':'—'}</td>
     <td>${current?(c.eligible?`<div class="score-cell"><span class="score-bar"><b style="width:${c.score*100}%"></b></span>${fmt(c.score,3)}</div>`:'Excluido'):'Sin evaluar'}</td></tr>`).join('');
 }
@@ -63,8 +72,8 @@ function renderDecision() {
   $('decision-status').className='badge '+(c?'success':'warning');
   const allowed=r.candidates.filter(x=>x.eligible).length;
   $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${c?'RESULTADO DE LA SELECCIÓN':'SIN CANDIDATOS ADMISIBLES'}</p>
-    <h3>${c?escape(c.name):'Abstención'}</h3><p>${c?`Mayor puntuación WSM con el perfil ${profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de 3 candidatos admisibles.`:'Ningún candidato cumple todas las restricciones. No se ha enviado la solicitud a ningún modelo.'}</p></div>
-    ${c?`<div class="decision-metrics"><div><span>Puntuación WSM</span><strong>${fmt(c.score)}</strong><small>Utilidad normalizada</small></div><div><span>Coste estimado</span><strong>${fmt(c.cost,4)} €</strong><small>Dato sintético</small></div><div><span>Emisiones estimadas</span><strong>${fmt(c.emissions,3)}</strong><small>gCO₂e · Dato sintético</small></div></div>`:''}
+    <h3>${c?escape(c.name):'Abstención'}</h3><p>${c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha enviado la solicitud a ningún modelo.'}</p></div>
+    ${c?`<div class="decision-metrics"><div><span>Puntuación WSM</span><strong>${fmt(c.score)}</strong><small>Utilidad normalizada</small></div><div><span>Coste estimado</span><strong>${fmt(c.cost,4)} €</strong><small>${evidenceName(c.evidence?.cost)}</small></div><div><span>Emisiones estimadas</span><strong>${fmt(c.emissions,3)}</strong><small>gCO₂e · ${evidenceName(c.evidence?.emissions)}</small></div></div>`:''}
     <ol class="trace"><li><span class="step">1</span><div><strong>Análisis local completado</strong><small>${r.analysis.input_tokens_estimated} tokens de entrada estimados · Tarea declarada</small></div></li>
     <li><span class="step">2</span><div><strong>${r.analysis.local_only?'Privacidad: solo modelos locales':'Candidatos locales y remotos permitidos'}</strong><small>${r.analysis.sensitive_signal?'Señal sensible detectada por heurística local.':'Política aplicada antes de la comparación.'}</small></div></li>
     <li><span class="step">3</span><div><strong>${allowed} candidatos admisibles</strong><small>Filtro de privacidad, coste y calidad mínima</small></div></li>
@@ -72,10 +81,11 @@ function renderDecision() {
   $('export').disabled=false;
   $('execution').hidden=!c;
   if(c){
-    const binding=config.bindings[c.id];
+    const binding=destination(c);
     $('execute-btn').disabled=!binding;
-    $('execution-note').textContent=binding?`Destino local: ${binding}. Métricas del catálogo aún sin calibrar.`:
-      c.location==='remote'?'Ejecución remota no habilitada.':'Modelo Ollama sin vincular. Solo selección, sin generación.';
+    $('execute-btn').lastChild.textContent=c.location==='local'?'Ejecutar en Ollama':'Ejecutar en proveedor externo';
+    $('execution-note').textContent=binding?`Destino ${c.location==='local'?'local':'externo'}: ${binding}. Calidad: ${evidenceName(c.evidence?.quality).toLowerCase()}.`:
+      c.location==='remote'?'Conexión externa preparada y desactivada. Presupuesto API: '+fmt(config.api_budget_eur,2)+' €.':'Modelo Ollama sin vincular. Solo selección, sin generación.';
   }
   renderTable();
 }
@@ -110,10 +120,11 @@ function download(data){
 }
 $('execute-btn').addEventListener('click',async()=>{
   if(busy || !current?.selected)return;
-  if(!confirm('¿Ejecutar esta solicitud en el modelo local de Ollama? Puede tardar y consumir recursos del equipo.'))return;
+  const external=current.selected.location==='remote';
+  if(!confirm(external?'¿Enviar esta solicitud pública al proveedor externo configurado? Se reservará presupuesto de API.':'¿Ejecutar esta solicitud en el modelo local de Ollama? Puede tardar y consumir recursos del equipo.'))return;
   $('execute-btn').disabled=true;setBusy(true);$('error').hidden=true;
   $('response').hidden=true;$('response').textContent='';
-  try{const result=await api('execute',requestBody());current=result.decision;renderDecision();$('response').textContent=result.response;$('response').hidden=false;$('execution-note').textContent=`Respuesta local · ${fmt(current.execution.latency_ms/1000,2)} s · ${current.execution.output_tokens??'N/D'} tokens de salida · Energía no medida`;}catch(err){showError(err);}finally{setBusy(false);$('execute-btn').disabled=!config.bindings[current?.selected?.id];}
+  try{const result=await api('execute',requestBody());current=result.decision;renderDecision();$('response').textContent=result.response;$('response').hidden=false;$('execution-note').textContent=`Respuesta ${external?'externa':'local'} · ${fmt(current.execution.latency_ms/1000,2)} s · ${current.execution.output_tokens??'N/D'} tokens de salida · Energía no medida`;}catch(err){if(err.decision){current=err.decision;renderDecision();}showError(err);}finally{setBusy(false);$('execute-btn').disabled=!destination(current?.selected);}
 });
 async function showHistory(){
   const rows=await api('history');
@@ -139,6 +150,12 @@ createIcons({icons});updateForm();
 async function initialize(){try{
   config=await api('config');weights();renderTable();
   $('catalog-version').textContent=config.version;
-  $('catalog-list').innerHTML=config.catalog.map(c=>`<div class="catalog-row"><div><h3>${escape(c.name)}</h3><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span></div><div><small>Calidad sintética por tarea</small><strong>${fmt(Math.min(...Object.values(c.quality))*100,0)}–${fmt(Math.max(...Object.values(c.quality))*100,0)}%</strong></div><div><small>€/1.000 tokens · Sintético</small><strong>${fmt(c.eur_per_1k,3)}</strong></div><div><small>gCO₂e/1.000 tokens · Sintético</small><strong>${fmt(c.g_per_1k,2)}</strong></div></div>`).join('');
+  $('external-status').textContent=`Conexión externa preparada · ${config.remote_execution?'Habilitada para los destinos configurados':'Desactivada'} · Presupuesto API: ${fmt(config.api_budget_eur,2)} €`;
+  if(config.catalog_mode==='empirical'){
+    $('catalog-state').textContent='Catálogo de caracterización';
+    $('catalog-evidence').textContent=config.catalog.some(c=>Object.values(c.quality).some(v=>v==null)||c.eur_per_1k==null)?'Datos pendientes de caracterización.':'Valores con procedencia declarada.';
+  }
+  $('catalog-list').innerHTML=config.catalog.map(c=>{const q=Object.values(c.quality).filter(v=>v!=null);return `<div class="catalog-row"><div><h3>${escape(c.name)}</h3><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span></div><div><small>Calidad · ${evidenceName(c.evidence?.quality)}</small><strong>${q.length?fmt(Math.min(...q)*100,0)+'–'+fmt(Math.max(...q)*100,0)+'%':'N/D'}</strong></div><div><small>€/1.000 tokens · ${evidenceName(c.evidence?.cost)}</small><strong>${fmt(c.eur_per_1k,3)}</strong></div><div><small>gCO₂e/1.000 tokens · ${evidenceName(c.evidence?.emissions)}</small><strong>${fmt(c.g_per_1k,2)}</strong></div></div>`;}).join('');
+  updateForm();if($('empty-summary'))$('empty-summary').textContent=`${config.catalog.length} candidatos · WSM`;
 }catch(err){showError(err);$('route-btn').disabled=true;}}
 initialize();

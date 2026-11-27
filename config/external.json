@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "budget_eur": "0",
+  "budget_period": "unapproved",
+  "catalogue_sha256": null,
+  "timeout_seconds": 60,
+  "providers": []
+}

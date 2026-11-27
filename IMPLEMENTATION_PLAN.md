@@ -1,0 +1,75 @@
+# Plan de cierre del prototipo y evaluacion
+
+Fecha: 27 de noviembre de 2026. Presupuesto de API autorizado: **0 EUR**.
+Nucleo: dos modelos locales. Ninguna fase requiere llamadas a proveedores de pago.
+La ejecucion local conserva costes de electricidad y hardware que deben estimarse.
+
+Este plan convierte las observaciones del director en entregables verificables.
+Los estados se actualizan al ejecutar las comprobaciones. No equivale a declarar
+terminado el TFM ni a aprobar con antelacion el protocolo experimental revisado.
+
+## Hitos y dependencias
+
+| Hito | Trabajo | Criterio de cierre | Estado |
+| --- | --- | --- | --- |
+| H1 Configuracion y entorno | Catalogo JSON validado; procedencia, null, hash; versiones, hardware, digest y parametros locales | Catalogo invalido rechazado; desconocidos no se convierten en cero; snapshot del entorno y dos modelos contrastados | Implementado y probado; entorno y dos modelos contrastados el 27/11; memoria disponible durante lotes por registrar |
+| H2 Ejecucion robusta | Validacion de texto/JSON, fin de generacion, intentos limitados, alternativa local admisible, tiempos y trazas | Ningun vacio/truncado como exito; recuperacion solo dentro de las restricciones; timeout sin duplicar generacion incierta; prueba real con ambos modelos | Implementado; 35 pruebas del nucleo, llamadas reales con ambos modelos y generacion JSON desde la interfaz verificadas; recuperacion inducida solo simulada |
+| H3 Privacidad verificable | Politicas versionadas, reconocedores con motivo, bateria etiquetada y verificacion de conexiones | Separar detector, filtro y envios; precision, exhaustividad y falsos negativos con denominadores; instrucciones del prompt sin autoridad sobre las reglas | Pendiente; existen reglas y pruebas basicas |
+| H4 Perfiles empiricos | Nuevos grupos semanticos P1/P2/P3; puntuacion con procedencia; perfiles por modelo y familia; control de incertidumbre | Veinte casos P1 por familia/modelo; revision de tareas abiertas; piloto excluido; P2 diagnostica; ningun ajuste con P3 | Pendiente; plantilla vacia y carga con fuentes disponibles |
+| H5 Recursos y contabilidad | Capturar latencia/tokens, separar carga e inferencia; energia con alcance validado; coste marginal y completo | Medidas con unidad, fuente y limites; energia ausente como null; sin ordenar emisiones no estimables; coste local nunca supuesto gratuito | Tiempos de seleccion e intentos implementados; energia y coste real pendientes |
+| H6 Experimento reproducible | Congelar protocolo, catalogo y digest; B1 y B2; matriz y ejecuciones operativas; analisis emparejado | Reproducir tablas desde archivos; conservar fallos/abstenciones; separar calidad, cobertura y errores; resultados exploratorios | Pendiente; no se ha abierto P3 |
+| H7 Entrega y revision | CI, cobertura de ramas relevantes, instalacion reproducible, capturas actuales, contribuciones y memoria sincronizada | Instalacion limpia; evidencia por requisito; fuentes y autorias revisadas; pendientes declarados | Pendiente; memoria anterior identifica el commit 0.1 y debe conservar ese corte |
+
+Orden: H1 y H2 -> H3 -> H4 y validacion de H5 -> H6 -> H7.
+La validacion ambiental empieza temprano para no descubrir su inviabilidad al final.
+Cada hito termina con pruebas y un registro local; las mediciones no se sustituyen
+por completar una casilla de la memoria.
+
+## Protocolo de trabajo propuesto
+
+- P1: 100 solicitudes nuevas, 20 por familia; 200 respuestas de dos modelos.
+- P2: 25 solicitudes nuevas, cinco por familia; 50 respuestas. Diagnostico exploratorio.
+- P3: 75 solicitudes nuevas, 15 por familia; 150 respuestas, con decisiones congeladas.
+- P3-op: diez solicitudes de P3 por tres estrategias; 30 inferencias nuevas.
+- Total propuesto: 430 inferencias. El piloto previo queda fuera de estas particiones.
+- Un perfil primario y dos comparadores: B1, mejor admisible por familia en P1;
+  B2, menor coste admisible con la misma politica y calidad minima.
+- Si no existe evidencia ambiental comparable, congelar explicitamente calidad-coste
+  y declarar la limitacion. No eliminar un criterio silenciosamente en cada solicitud.
+- Las cifras son una propuesta que debe acordarse antes de construir y abrir P3.
+  No se ejecutara un lote final solo por existir este plan.
+
+## Limites del incremento 0.2
+
+La recuperacion sigue siendo una maquina de estados programada. No se afirma
+autonomia multiagente por usar LangGraph o reintentar una llamada. La denominacion
+final y la necesidad de mas autonomia se resolveran con evidencia y con el director.
+
+El timeout cancela la espera HTTP. No acredita que Ollama haya detenido la GPU.
+Por eso, tras timeout, respuesta incompleta o error de transporte, se registra
+resultado incierto y se detiene esa solicitud sin lanzar otra generacion.
+Las salidas invalidas ya terminadas permiten pasar a otra alternativa local;
+las respuestas HTTP transitorias tienen como maximo un reintento por modelo.
+
+Los valores con fuentes declaradas no estan automaticamente auditados. El catalogo
+empirico vacio debe abstenerse hasta contar con calidad y coste; la implementacion
+de la carga no constituye una caracterizacion realizada.
+
+## Decisiones externas pendientes
+
+- Confirmar con el director el alcance y el titulo acorde a la autonomia demostrada.
+- Registrar la revision humana de respuestas abiertas y las contribuciones reales.
+- Confirmar acceso a una medicion energetica defendible en Apple M4; de no existir,
+  informar la limitacion y mantener la validacion ambiental como escenarios.
+- Confirmar fecha de deposito y disponibilidad del equipo para los lotes.
+- API remota y SUS quedan fuera del nucleo con presupuesto 0 EUR; no se habilitaran
+  ni contrataran servicios automaticamente.
+
+## Ampliacion externa preparada sin gasto (27/11/2026)
+
+El modulo `external.py` ya separa configuracion, adaptador y politica. Esta integrado
+en `/api/execute`, con reserva persistente, privacidad y presupuesto comprobados
+con transporte simulado. La guia `EXTERNAL_PROVIDERS.md` documenta la seleccion
+posterior. Se implementa Chat Completions compatible; otros protocolos requieren
+otro adaptador. Conexion real desactivada, API 0 EUR, sin proveedor elegido. Esto
+no cierra H4 ni H6 ni incorpora resultados remotos al experimento local.

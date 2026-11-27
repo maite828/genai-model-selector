@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import httpx
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch, MagicMock, AsyncMock
 
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
@@ -102,7 +102,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.client.get('/api/history').json(),[])
 
     def test_unconfigured_execution_never_contacts_provider(self):
-        with patch.object(app.httpx, 'Client') as client:
+        with patch.object(app.httpx, 'AsyncClient') as client:
             res = self.client.post('/api/execute', json={'prompt':'x'}, headers=self.headers)
             self.assertEqual(res.status_code,409)
             client.assert_not_called()
@@ -111,8 +111,8 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(record['execution']['reason'], 'destination_not_configured')
 
     def test_provider_failure_is_recorded_without_content(self):
-        with patch.dict(app.LOCAL_BINDINGS, {'local-small':'test-local'}), patch.object(app.httpx,'Client') as client:
-            client.return_value.__enter__.return_value.get.side_effect = httpx.ConnectError('unavailable')
+        with patch.dict(app.LOCAL_BINDINGS, {'local-small':'test-local'}), patch.object(app.httpx,'AsyncClient') as client:
+            client.return_value.__aenter__.return_value.get.side_effect = httpx.ConnectError('unavailable')
             res = self.client.post('/api/execute', json={'prompt':'Private request', 'profile':'cost'}, headers=self.headers)
             self.assertEqual(res.status_code,502)
         records = self.client.get('/api/history').json()
@@ -129,19 +129,20 @@ class ApiTests(unittest.TestCase):
             conn.execute('SELECT 1')
 
     def test_remote_execution_is_disabled(self):
-        with patch.object(app.httpx, 'Client') as client:
+        with patch.object(app.httpx, 'AsyncClient') as client:
             res = self.client.post('/api/execute', json={'prompt':'x', 'privacy':'public', 'allow_remote':True, 'profile':'quality', 'min_quality':.93}, headers=self.headers)
             self.assertEqual(res.status_code,409)
             client.assert_not_called()
 
     def test_local_execution_with_mock_provider(self):
         fake = MagicMock()
-        fake.get.return_value.json.return_value = {'models':[{'name':'test-local', 'digest':'test-digest'}]}
+        tags = MagicMock(); tags.json.return_value = {'models':[{'name':'test-local', 'digest':'test-digest'}]}
+        fake.get = AsyncMock(return_value=tags)
         info = MagicMock(); info.json.return_value = {'details':{'family':'test'}}
-        completion = MagicMock(); completion.json.return_value = {'response':'Respuesta local', 'done':True, 'eval_count':3}
-        fake.post.side_effect = [info, completion]
-        with patch.dict(app.LOCAL_BINDINGS, {'local-small':'test-local'}), patch.object(app.httpx,'Client') as client:
-            client.return_value.__enter__.return_value=fake
+        completion = MagicMock(); completion.json.return_value = {'response':'Respuesta local', 'done':True, 'done_reason':'stop', 'eval_count':3}
+        fake.post = AsyncMock(side_effect=[info, completion])
+        with patch.dict(app.LOCAL_BINDINGS, {'local-small':'test-local'}), patch.object(app.httpx,'AsyncClient') as client:
+            client.return_value.__aenter__.return_value=fake
             res=self.client.post('/api/execute',json={'prompt':'x','profile':'cost'},headers=self.headers)
             self.assertEqual(res.status_code,200)
             self.assertEqual(res.json()['response'],'Respuesta local')
@@ -156,9 +157,10 @@ class ApiTests(unittest.TestCase):
 
     def test_cloud_alias_is_blocked(self):
         fake=MagicMock()
-        fake.get.return_value.json.return_value={'models':[{'name':'innocent-alias','remote_host':'https://cloud.example'}]}
-        with patch.dict(app.LOCAL_BINDINGS, {'local-small':'innocent-alias'}), patch.object(app.httpx,'Client') as client:
-            client.return_value.__enter__.return_value=fake
+        tags=MagicMock(); tags.json.return_value={'models':[{'name':'innocent-alias','remote_host':'https://cloud.example'}]}
+        fake.get=AsyncMock(return_value=tags)
+        with patch.dict(app.LOCAL_BINDINGS, {'local-small':'innocent-alias'}), patch.object(app.httpx,'AsyncClient') as client:
+            client.return_value.__aenter__.return_value=fake
             res=self.client.post('/api/execute',json={'prompt':'x','profile':'cost'},headers=self.headers)
             self.assertEqual(res.status_code,409)
             fake.post.assert_not_called()

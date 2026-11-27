@@ -1,0 +1,9 @@
+{
+  "version":"empirical-unpopulated-v1",
+  "mode":"empirical",
+  "active_criteria":["quality","cost"],
+  "models":[
+    {"id":"local-small","name":"Llama 3.2 local","location":"local","quality":{"knowledge":null,"reasoning":null,"code":null,"summary":null,"writing":null},"eur_per_1k":null,"g_per_1k":null,"evidence":{"quality":{"kind":"unknown"},"cost":{"kind":"unknown"},"emissions":{"kind":"unknown"}}},
+    {"id":"local-large","name":"Qwen2.5 local","location":"local","quality":{"knowledge":null,"reasoning":null,"code":null,"summary":null,"writing":null},"eur_per_1k":null,"g_per_1k":null,"evidence":{"quality":{"kind":"unknown"},"cost":{"kind":"unknown"},"emissions":{"kind":"unknown"}}}
+  ]
+}

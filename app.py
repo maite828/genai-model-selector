@@ -4,7 +4,6 @@ import os
 from pathlib import Path
 import secrets
 import sqlite3
-import time
 from contextlib import contextmanager
 
 import httpx
@@ -13,6 +12,9 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from router import CATALOG, VERSION, WEIGHTS, RouteRequest, route
+from catalogue import CATALOGUE, effective_weights
+from execution import ExecutionPolicy, execute_local
+from external import load_external, readiness, execute_external
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / 'data' / 'decisions.sqlite'
@@ -20,7 +22,10 @@ TOKEN = secrets.token_urlsafe(32)
 OLLAMA = 'http://127.0.0.1:11434'
 LOCAL_BINDINGS = {'local-small': os.getenv('TFM_LOCAL_SMALL', ''),
                   'local-large': os.getenv('TFM_LOCAL_LARGE', '')}
-app = FastAPI(title='Selector TFM', version='0.1.0')
+EXECUTION_POLICY = ExecutionPolicy()
+EXTERNAL = load_external()
+REMOTE_LEDGER = ROOT / 'data' / 'remote_budget.sqlite'
+app = FastAPI(title='Selector TFM', version='0.2.0')
 
 
 @app.middleware('http')
@@ -57,8 +62,15 @@ def save(result):
 
 @app.get('/api/config')
 def config():
-    return {'token': TOKEN, 'catalog': CATALOG, 'version': VERSION, 'weights': WEIGHTS,
-            'bindings': LOCAL_BINDINGS, 'remote_execution': False}
+    return {'token': TOKEN, 'catalog': CATALOG, 'version': VERSION,
+            'weights': {name: effective_weights(value, CATALOGUE) for name, value in WEIGHTS.items()},
+            'catalog_sha256': CATALOGUE.digest, 'catalog_mode': CATALOGUE.mode,
+            'active_criteria': CATALOGUE.active_criteria,
+            'execution_policy': EXECUTION_POLICY.model_dump(),
+            'bindings': LOCAL_BINDINGS,
+            'external': readiness(EXTERNAL, CATALOGUE),
+            'remote_execution': any(p['ready'] for p in readiness(EXTERNAL, CATALOGUE)['providers']),
+            'api_budget_eur': float(EXTERNAL.budget_eur)}
 
 
 @app.get('/api/health')
@@ -81,55 +93,22 @@ def select_model(request: RouteRequest):
 
 
 @app.post('/api/execute')
-def execute_model(request: RouteRequest):
+async def execute_model(request: RouteRequest):
     # Re-evaluate on the server; never trust a client-supplied model or decision.
     result = route(request)
     selected = result['selected']
     if not selected:
         save(result)
         raise HTTPException(409, 'Abstencion: ningun modelo cumple las restricciones.')
-    binding = LOCAL_BINDINGS.get(selected['id'])
-    if selected['location'] != 'local' or not binding:
-        result['execution'] = {'status': 'blocked', 'reason': 'destination_not_configured'}
-        save(result)
-        raise HTTPException(409, 'Ejecucion no configurada para este modelo. No se ha enviado la solicitud.')
-    started = time.perf_counter()
-    try:
-        with httpx.Client(timeout=120, trust_env=False) as client:
-            tags = client.get(OLLAMA + '/api/tags')
-            tags.raise_for_status()
-            installed = tags.json().get('models', [])
-            model = next((m for m in installed if m.get('name') == binding), None)
-            # Fail closed for Ollama cloud-backed models, including locally named aliases.
-            if not model or model.get('remote_host') or model.get('remote_model') or 'cloud' in binding.lower():
-                raise HTTPException(409, 'El modelo debe estar instalado localmente y no ser un modelo cloud.')
-            info = client.post(OLLAMA + '/api/show', json={'model': binding})
-            info.raise_for_status()
-            if info.json().get('remote_host') or info.json().get('remote_model'):
-                raise HTTPException(409, 'Se ha bloqueado un modelo respaldado por la nube.')
-            res = client.post(OLLAMA + '/api/generate', json={'model': binding, 'prompt': request.prompt,
-                              'stream': False, 'keep_alive': '2m',
-                              'options': {'temperature': 0, 'num_ctx': 4096, 'num_predict': request.output_tokens}})
-            res.raise_for_status()
-            data = res.json()
-            if not isinstance(data.get('response'), str) or not data.get('done'):
-                raise ValueError('Incomplete response')
-    except HTTPException:
-        result['execution'] = {'status': 'blocked', 'reason': 'local_model_required', 'model': binding}
-        save(result)
-        raise
-    except (httpx.HTTPError, ValueError, KeyError):
-        result['execution'] = {'status': 'failed', 'model': binding}
-        save(result)
-        raise HTTPException(502, 'Ollama no ha completado la respuesta. Comprueba el servicio y el modelo local.')
-    result['execution'] = {'status': 'completed', 'model': binding,
-                           'model_digest': model.get('digest'), 'context_tokens': 4096,
-                           'done_reason': data.get('done_reason'),
-                           'latency_ms': round((time.perf_counter() - started) * 1000),
-                           'input_tokens': data.get('prompt_eval_count'), 'output_tokens': data.get('eval_count'),
-                           'energy_measured': False}
+    if selected['location'] == 'remote':
+        response, status = await execute_external(result, request, EXTERNAL, CATALOGUE, REMOTE_LEDGER)
+    else:
+        response, status = await execute_local(result, request, LOCAL_BINDINGS, OLLAMA, EXECUTION_POLICY)
     save(result)
-    return {'decision': result, 'response': data['response']}
+    if status != 200:
+        return JSONResponse({'detail': 'La ejecucion no se ha completado. Consulta la traza de intentos; no se han relajado las restricciones.',
+                             'decision': result}, status_code=status)
+    return {'decision': result, 'response': response}
 
 
 @app.get('/api/history')

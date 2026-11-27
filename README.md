@@ -1,6 +1,6 @@
-# Selector TFM: prototipo 0.1
+# Selector TFM: prototipo 0.2
 
-Primera implementacion funcional del selector multicriterio de Echeverry y Torres.
+Implementacion local funcional del selector multicriterio de Echeverry y Torres.
 No es un sistema productivo ni constituye evidencia experimental del TFM.
 
 Repositorio: https://github.com/maite828/genai-model-selector
@@ -25,10 +25,11 @@ Si el puerto esta ocupado, elegir otro con `--port` y abrir ese mismo puerto.
 ## Implementado
 
 - FastAPI, flujo determinista LangGraph y frontend local sin servicios externos.
-- Tres candidatos abstractos; cuatro perfiles WSM del documento del TFM.
+- Catalogo configurable y validado; tres candidatos sinteticos por defecto.
+- Cuatro perfiles WSM; procedencia, muestras y valores desconocidos explicitos.
 - Privacidad, coste estimado y calidad de referencia como filtros previos.
 - Abstencion si no quedan candidatos. Desempate por coste y luego identificador.
-- Normalizacion min-max sobre los tres modelos del catalogo completo por tarea.
+- Normalizacion min-max sobre los valores conocidos del catalogo completo por tarea.
 - Comparacion, traza, historial SQLite y exportacion JSON.
 - Estados separados para seleccion, abstencion, ejecucion completada, bloqueada y fallida.
 - Adaptador Ollama para ejecucion local, sin descargas automaticas.
@@ -47,8 +48,8 @@ Los limites de normalizacion se conservan aunque se excluyan candidatos.
 
 El analizador usa la tarea declarada y unas pocas expresiones locales para
 senales sensibles. No es un clasificador entrenado, DLP ni garantia juridica.
-Los datos internos/sensibles siempre excluyen remotos. En esta version no se
-envian solicitudes a proveedores remotos, incluso si su candidato resulta ganador.
+Los datos internos/sensibles siempre excluyen remotos. La configuracion entregada no envia solicitudes a proveedores remotos, incluso
+si su candidato resulta ganador: conexion desactivada y presupuesto API 0 EUR.
 
 ## Vinculacion local opcional
 
@@ -77,8 +78,8 @@ y verifica que el destino existe localmente. Bloquea los metadatos remote_host,
 remote_model y los nombres cloud; no reintenta con proveedores externos.
 La vinculacion NO convierte las metricas sinteticas en mediciones del modelo.
 Se registran latencia y tokens si Ollama los devuelve; no energia.
-La integracion real requiere prueba en el hardware del grupo. Las pruebas
-automatizadas del adaptador utilizan respuestas simuladas.
+Las pruebas automatizadas del adaptador utilizan respuestas simuladas. Las
+comprobaciones locales reales se registran aparte y no calibran la calidad.
 
 ## Privacidad y trazabilidad
 
@@ -111,12 +112,58 @@ criterios esperados, pruebas de referencia de codigo, rubrica de doble
 evaluacion y ficha de valoracion. Su ejecutor captura 40 respuestas locales y
 prepara paquetes anonimizados; las puntuaciones requieren revision humana.
 
-1. Acordar hardware y modelos concretos y caracterizar su rendimiento.
-2. Sustituir el catalogo sintetico por uno medido, versionado y congelado.
-3. Definir politicas y conectar el proveedor remoto con consentimiento explicito.
-4. Instrumentar energia, incertidumbre y costes, incluida la sobrecarga.
-5. Desarrollar y justificar decisiones agenticas, recuperacion y validacion de salidas.
-6. Ejecutar piloto, baselines y evaluacion final con particiones independientes.
+El [plan de implementacion](IMPLEMENTATION_PLAN.md) detalla siete hitos y sus
+criterios de cierre. El presupuesto remoto actual es **0 EUR**; los proveedores
+remotos y SUS quedan fuera del nucleo. La recuperacion programada no acredita
+por si sola autonomia multiagente. La caracterizacion empirica, medicion de
+recursos y evaluacion final siguen pendientes.
+
+## Conexion externa preparada
+
+El [modulo externo y guia de adopcion](EXTERNAL_PROVIDERS.md) permite configurar
+APIs compatibles con Chat Completions sin cambiar el selector. Incluye contratos
+de adaptacion, autenticacion fuera del codigo, informe sin red, reserva
+presupuestaria persistente y pruebas HTTP simuladas. La conexion real sigue
+desactivada con 0 EUR; no se ha elegido ni probado un proveedor real.
+
+## Catalogo y ejecucion 0.2
+
+El catalogo por defecto es `config/catalogue.demo.json`, con datos sinteticos.
+Para comprobar la carga empirica sin inventar mediciones:
+
+```sh
+TFM_CATALOG_PATH=config/catalogue.empirical.template.json .venv/bin/python run_local.py
+```
+
+La plantilla mantiene los valores desconocidos como `null` y debe abstenerse.
+Para introducir valores empiricos exige fuente y, para calidad, numero de
+muestras por familia. Una fuente declarada sigue necesitando revision cientifica.
+El hash del catalogo queda en cada decision. Solo se desactiva un criterio de
+forma explicita en la configuracion, nunca para rescatar una solicitud particular.
+
+Se valida el fin de generacion y la salida no vacia; el formato JSON requiere un
+objeto valido. Maximo dos modelos locales admisibles y un reintento por modelo
+ante ciertos errores HTTP transitorios. Una salida terminada pero invalida permite
+probar la alternativa. Un timeout o error de transporte detiene la solicitud:
+cancelar la espera HTTP no demuestra que la GPU haya detenido la inferencia.
+Limites: 90 segundos por intento y 180 segundos totales. La traza registra
+intentos y tiempos sin guardar el contenido. Energia y emisiones reales son `null`.
+
+Con Ollama y el prototipo activos, repetir la comprobacion de integracion local
+(solo dos solicitudes ficticias; no calibra calidad):
+
+```sh
+.venv/bin/python evaluation/verify_local.py
+```
+
+El registro con versiones, digests y hashes del codigo queda en `data/verification-v02/`.
+El gasto de API es cero; se consumen recursos locales.
+
+Comprobacion adicional de los paquetes de evaluacion:
+
+```sh
+.venv/bin/python -m unittest discover -s evaluation/pilot -p 'test_*.py' -v
+```
 
 ## Fuentes tecnicas
 

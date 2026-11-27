@@ -1,6 +1,7 @@
-"""Deterministic routing over an explicitly synthetic, versioned catalogue."""
+"""Deterministic routing over a validated, versioned catalogue."""
 import os
 import re
+import time
 from datetime import datetime, timezone
 from typing import Literal, TypedDict
 from uuid import uuid4
@@ -10,25 +11,16 @@ os.environ['LANGCHAIN_TRACING_V2'] = 'false'
 
 from langgraph.graph import StateGraph, START, END
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from catalogue import CATALOGUE, CRITERIA, Catalogue, effective_weights
 
-VERSION = 'demo-2026-09-v1'
+VERSION = CATALOGUE.version
 WEIGHTS = {
     'balanced': [0.34, 0.33, 0.33],
     'quality': [0.60, 0.20, 0.20],
     'cost': [0.20, 0.60, 0.20],
     'emissions': [0.20, 0.20, 0.60],
 }
-CATALOG = [
-    {'id': 'local-small', 'name': 'Local compacto', 'location': 'local',
-     'quality': {'knowledge': .70, 'reasoning': .59, 'code': .64, 'summary': .78, 'writing': .74},
-     'eur_per_1k': .001, 'g_per_1k': .06},
-    {'id': 'local-large', 'name': 'Local avanzado', 'location': 'local',
-     'quality': {'knowledge': .85, 'reasoning': .82, 'code': .86, 'summary': .88, 'writing': .86},
-     'eur_per_1k': .004, 'g_per_1k': .18},
-    {'id': 'remote', 'name': 'Remoto de referencia', 'location': 'remote',
-     'quality': {'knowledge': .94, 'reasoning': .94, 'code': .95, 'summary': .94, 'writing': .95},
-     'eur_per_1k': .012, 'g_per_1k': .35},
-]
+CATALOG = [m.model_dump() for m in CATALOGUE.models]
 
 
 class RouteRequest(BaseModel):
@@ -41,6 +33,7 @@ class RouteRequest(BaseModel):
     max_cost: float = Field(default=.02, ge=0, le=10)
     min_quality: float = Field(default=0, ge=0, le=1)
     output_tokens: int = Field(default=512, ge=32, le=2048)
+    expected_format: Literal['text', 'json'] = 'text'
 
     @field_validator('prompt')
     @classmethod
@@ -55,6 +48,8 @@ class State(TypedDict, total=False):
     analysis: dict
     candidates: list
     result: dict
+    catalogue: dict
+    phase_ms: dict
 
 
 def analyze(state):
@@ -71,18 +66,26 @@ def evaluate(state):
     req, analysis = state['request'], state['analysis']
     scale = (analysis['input_tokens_estimated'] + req['output_tokens']) / 1000
     candidates = []
-    for model in CATALOG:
+    for model in state['catalogue']['models']:
         quality = model['quality'][req['task']]
-        cost = model['eur_per_1k'] * scale
+        cost = model['eur_per_1k'] * scale if model['eur_per_1k'] is not None else None
+        emissions = model['g_per_1k'] * scale if model['g_per_1k'] is not None else None
         reasons = []
         if model['location'] == 'remote' and analysis['local_only']:
             reasons.append('Politica de privacidad: solo local')
-        if cost > req['max_cost']:
+        if cost is None:
+            reasons.append('Coste sin evidencia: presupuesto no verificable')
+        elif cost > req['max_cost']:
             reasons.append('Supera el presupuesto estimado')
-        if quality < req['min_quality']:
-            reasons.append('Calidad de demostracion inferior al umbral')
+        if quality is None:
+            reasons.append('Calidad sin evidencia para esta familia')
+        elif quality < req['min_quality']:
+            reasons.append('Calidad de referencia inferior al umbral')
+        if 'emissions' in state['catalogue']['active_criteria'] and emissions is None:
+            reasons.append('Emisiones no estimables para el perfil activo')
         candidates.append({'id': model['id'], 'name': model['name'], 'location': model['location'],
-                           'quality': quality, 'cost': cost, 'emissions': model['g_per_1k'] * scale,
+                           'quality': quality, 'cost': cost, 'emissions': emissions,
+                           'evidence': model['evidence'],
                            'eligible': not reasons, 'reasons': reasons})
     return {'candidates': candidates}
 
@@ -90,25 +93,33 @@ def evaluate(state):
 def decide(state):
     req = state['request']
     candidates = state['candidates']
-    weights = WEIGHTS[req['profile']]
+    catalogue = Catalogue.model_validate(state['catalogue'])
+    weights = effective_weights(WEIGHTS[req['profile']], catalogue)
     # Bounds use the full frozen catalogue, never just the admissible subset.
-    bounds = {key: (min(c[key] for c in candidates), max(c[key] for c in candidates))
-              for key in ('quality', 'cost', 'emissions')}
+    bounds = {}
+    for key in CRITERIA:
+        available = [c[key] for c in candidates if c[key] is not None]
+        bounds[key] = (min(available), max(available)) if available else (None, None)
     for candidate in candidates:
         values = []
-        for key in ('quality', 'cost', 'emissions'):
+        for key in CRITERIA:
             low, high = bounds[key]
+            if key not in catalogue.active_criteria or candidate[key] is None:
+                values.append(None)
+                continue
             value = (candidate[key] - low) / (high - low) if high > low else 1.0
             if key != 'quality' and high > low:
                 value = 1 - value
             values.append(value)
         candidate['normalized'] = dict(zip(('quality', 'cost', 'emissions'), values))
-        candidate['contributions'] = [v * w for v, w in zip(values, weights)]
-        candidate['score'] = sum(candidate['contributions']) if candidate['eligible'] else None
+        candidate['contributions'] = [v * w if v is not None else None for v, w in zip(values, weights)]
+        candidate['score'] = sum(v for v in candidate['contributions'] if v is not None) if candidate['eligible'] else None
     admissible = sorted((c for c in candidates if c['eligible']), key=lambda c: (-c['score'], c['cost'], c['id']))
     winner = admissible[0] if admissible else None
     return {'result': {'id': str(uuid4()), 'created_at': datetime.now(timezone.utc).isoformat(),
-                      'catalog_version': VERSION, 'metric_source': 'synthetic-demonstration',
+                      'catalog_version': catalogue.version, 'catalog_sha256': catalogue.digest,
+                      'metric_source': 'synthetic-demonstration' if catalogue.mode == 'demonstration' else 'empirical-catalogue',
+                      'active_criteria': catalogue.active_criteria,
                       'status': 'selected' if winner else 'abstained', 'selected': winner,
                       'analysis': state['analysis'], 'weights': weights,
                       'constraints': {k: v for k, v in req.items() if k != 'prompt'},
@@ -118,10 +129,22 @@ def decide(state):
                       'execution': None}}
 
 
+def timed_node(name, function):
+    def invoke(state):
+        started = time.perf_counter()
+        update = function(state)
+        elapsed = (time.perf_counter()-started)*1000
+        update['phase_ms'] = {**state.get('phase_ms', {}), name: elapsed}
+        if 'result' in update:
+            update['result']['phase_ms'] = update['phase_ms']
+        return update
+    return invoke
+
+
 builder = StateGraph(State)
-builder.add_node('analyze', analyze)
-builder.add_node('evaluate', evaluate)
-builder.add_node('decide', decide)
+builder.add_node('analyze', timed_node('analyze', analyze))
+builder.add_node('evaluate', timed_node('evaluate', evaluate))
+builder.add_node('decide', timed_node('decide', decide))
 builder.add_edge(START, 'analyze')
 builder.add_edge('analyze', 'evaluate')
 builder.add_edge('evaluate', 'decide')
@@ -129,5 +152,9 @@ builder.add_edge('decide', END)
 graph = builder.compile()
 
 
-def route(request: RouteRequest):
-    return graph.invoke({'request': request.model_dump()})['result']
+def route(request: RouteRequest, catalogue: Catalogue | None = None):
+    snapshot = (catalogue or CATALOGUE).model_dump()
+    started = time.perf_counter()
+    result = graph.invoke({'request': request.model_dump(), 'catalogue': snapshot})['result']
+    result['selection_latency_ms'] = (time.perf_counter()-started)*1000
+    return result
