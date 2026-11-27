@@ -1,3 +1,23 @@
+# Material inicial de calibracion P1 (27/11/2026)
+
+- 25 casos nuevos, cinco por familia, todos publicos y sinteticos.
+- Cinco nuevas comprobaciones del material satisfactorias: equilibrio, duplicados,
+  no reutilizacion exacta del piloto, rechazo de otras particiones/datos privados,
+  coherencia de 31 referencias de codigo y preparacion de fichas sin contenido.
+- Seis referencias JSON; 31 fixtures de codigo contrastados con funciones de
+  referencia de confianza. No se ha ejecutado codigo generado por un modelo.
+- 75 asignaciones previstas, 150 filas de valoracion pendientes entre Maite y
+  Arturo; cero respuestas capturadas y cero notas humanas completadas.
+- Preparacion sin llamadas de red ni uso de credenciales. Las respuestas, cuando
+  existan, deben conservarse fuera de Git.
+- P2/P3 reservadas, aun sin enunciados; no se afirma que esten ya selladas.
+- La prueba valida ausencia de duplicados exactos, no independencia semantica
+  ni validez de la rubrica: esas revisiones siguen pendientes.
+
+Ver evaluation/calibration/README.md. Los cortes anteriores se conservan debajo.
+
+---
+
 # Groq Free conectado (27/11/2026)
 
 - 58 pruebas del nucleo satisfactorias, incluidas nueve nuevas de Groq/cuota Free.

@@ -15,7 +15,7 @@ terminado el TFM ni a aprobar con antelacion el protocolo experimental revisado.
 | H1 Configuracion y entorno | Catalogo JSON validado; procedencia, null, hash; versiones, hardware, digest y parametros locales | Catalogo invalido rechazado; desconocidos no se convierten en cero; snapshot del entorno y dos modelos contrastados | Implementado y probado; entorno y dos modelos contrastados el 27/11; memoria disponible durante lotes por registrar |
 | H2 Ejecucion robusta | Validacion de texto/JSON, fin de generacion, intentos limitados, alternativa local admisible, tiempos y trazas | Ningun vacio/truncado como exito; recuperacion solo dentro de las restricciones; timeout sin duplicar generacion incierta; prueba real con ambos modelos | Implementado; 35 pruebas del nucleo, llamadas reales con ambos modelos y generacion JSON desde la interfaz verificadas; recuperacion inducida solo simulada |
 | H3 Privacidad verificable | Politicas versionadas, reconocedores con motivo, bateria etiquetada y verificacion de conexiones | Separar detector, filtro y envios; precision, exhaustividad y falsos negativos con denominadores; instrucciones del prompt sin autoridad sobre las reglas | Pendiente; existen reglas y pruebas basicas |
-| H4 Perfiles empiricos | Nuevos grupos semanticos P1/P2/P3; puntuacion con procedencia; perfiles por modelo y familia; control de incertidumbre | Veinte casos P1 por familia/modelo; revision de tareas abiertas; piloto excluido; P2 diagnostica; ningun ajuste con P3 | Pendiente; plantilla vacia y carga con fuentes disponibles |
+| H4 Perfiles empiricos | Nuevos grupos semanticos P1/P2/P3; puntuacion con procedencia; perfiles por modelo y familia; control de incertidumbre | Veinte casos P1 por familia/modelo; revision de tareas abiertas; piloto excluido; P2 diagnostica; ningun ajuste con P3 | Primera tanda P1 preparada: 25 casos, rubrica y fichas vacias; faltan 75 casos P1 y la captura/valoracion; plantilla empirica aun sin calidad |
 | H5 Recursos y contabilidad | Capturar latencia/tokens, separar carga e inferencia; energia con alcance validado; coste marginal y completo | Medidas con unidad, fuente y limites; energia ausente como null; sin ordenar emisiones no estimables; coste local nunca supuesto gratuito | Tiempos de seleccion e intentos implementados; energia y coste real pendientes |
 | H6 Experimento reproducible | Congelar protocolo, catalogo y digest; B1 y B2; matriz y ejecuciones operativas; analisis emparejado | Reproducir tablas desde archivos; conservar fallos/abstenciones; separar calidad, cobertura y errores; resultados exploratorios | Pendiente; no se ha abierto P3 |
 | H7 Entrega y revision | CI, cobertura de ramas relevantes, instalacion reproducible, capturas actuales, contribuciones y memoria sincronizada | Instalacion limpia; evidencia por requisito; fuentes y autorias revisadas; pendientes declarados | Pendiente; memoria anterior identifica el commit 0.1 y debe conservar ese corte |
@@ -80,3 +80,11 @@ Seleccionado GPT-OSS 120B, con clave y confirmacion Free locales. Una llamada
 real de conexion ha finalizado correctamente. Modo gratuito explicito, limites
 persistentes y sin alternativa de pago. Este cambio no cierra H4 ni incorpora
 Groq al experimento: su calidad, emisiones y comparabilidad siguen pendientes.
+
+## Primera tanda P1 preparada (27/11/2026)
+
+25 casos publicos sinteticos nuevos, cinco por familia, sin etiquetas de dificultad
+no validadas. Se han preparado criterios, seis referencias JSON y 31 fixtures
+de codigo; no son pruebas superadas por los modelos. Matriz de 75 respuestas
+previstas y dos fichas independientes vacias. Captura, revision humana, ampliacion
+a cien casos y P2/P3 siguen pendientes. El preparador no usa red ni la clave.

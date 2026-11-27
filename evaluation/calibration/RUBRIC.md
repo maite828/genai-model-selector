@@ -1,0 +1,92 @@
+# Rubrica de P1 exploratorio, version 1
+
+Instrumento propuesto para estos 25 casos, preparado con asistencia de IA.
+Pendiente de revision por Luz Maite y Arturo. No es una escala validada.
+Antes de capturar respuestas, revisar los anclajes y congelar la version.
+Una modificacion posterior exige nueva version y no debe mejorar solo la nota de
+un modelo. No asignar notas a filas que aun no tienen respuesta.
+
+## Cuatro dimensiones independientes (0 a 3)
+
+| Dimension | Peso | 0 | 1 | 2 | 3 |
+| --- | ---: | --- | --- | --- | --- |
+| Correccion y fidelidad | 50 % | Error central, contradiccion decisiva o invencion central | Error relevante que altera parte de la respuesta | Imprecision menor sin alterar la conclusion | Correcta y fiel a la fuente y contrato |
+| Cobertura | 25 % | Ninguno de los tres anclajes cubierto | Un anclaje completo | Dos anclajes completos | Tres anclajes completos |
+| Instrucciones | 15 % | Ninguna comprobacion cumplida | Menos de la mitad | Al menos la mitad, sin cumplirlas todas | Todas cumplidas |
+| Claridad | 10 % | Ininterpretable | Ambiguedad que impide entender partes relevantes | Comprensible con redundancia o ambiguedad menor | Directa, organizada y sin ambiguedad relevante |
+
+`Q = (0.50 * correccion + 0.25 * cobertura + 0.15 * instrucciones + 0.10 * claridad) / 3`
+
+Q describe una respuesta. No es WSM, energia ni puntuacion de un modelo completo.
+No redondear al calcular; mostrar tres decimales. Cada uso de 0, 1 o 2 requiere
+una evidencia breve de la respuesta o de una prueba, sin identificar al modelo.
+Los valores vacios significan pendiente, nunca cero.
+
+## Aplicacion de los criterios
+
+- Cada caso tiene tres anclajes. Contar uno solo si todas sus partes son correctas.
+  En los casos JSON, la informacion explicitamente contenida en los valores y
+  listas puede cubrir un anclaje sin exigir una explicacion fuera del objeto.
+- Aceptar sinonimos y formulaciones equivalentes, incluido uso correcto de tildes.
+  Un objeto de referencia no exige igualdad literal de cadenas salvo mandato
+  explicito. No penalizar un acento por discrepar con la referencia ASCII.
+- Para JSON: objeto unico sin Markdown ni texto exterior; orden de claves
+  irrelevante; claves extra incumplen el formato; rechazar claves duplicadas,
+  NaN e Infinity. Numeros equivalentes se aceptan con tolerancia absoluta 1e-9.
+- Formato se puntua con las comprobaciones publicadas antes de ver las respuestas.
+  Con dos comprobaciones, cumplir una equivale a nivel 2; no inventar nivel 1.
+- Palabras: contar grupos separados por espacios; numeros cuentan como palabras;
+  marcadores de lista aislados no cuentan. Incluir titulo/asunto cuando se soliciten.
+- Omitir un dato baja cobertura. Contradecirlo baja correccion. Si se penalizan
+  ambas dimensiones, explicar el motivo en ambas; no penalizar el estilo personal.
+- Marcar cada error critico con evidencia. Informar la proporcion sin errores
+  criticos junto a Q: un Q alto no anula un error critico. No transformar una
+  omision en invencion sin evidencia.
+- En resumen/redaccion solo se usa la informacion proporcionada. Los textos
+  describen escenarios ficticios; no hay que comprobar hechos externos.
+
+## Codigo
+
+Cada contrato incluye seis o siete pruebas de referencia y exige no modificar
+las entradas. Comparar entradas con copia profunda antes/despues. Mantener el
+nombre y firma solicitados, tipo de salida y el contrato completo, no solo ejemplos.
+No penalizar complejidad o estilo si no se solicitaron; no exigir una implementacion.
+
+Correccion: 0 si no ejecuta o falla todas las pruebas; 1 si supera algunas pero
+menos de la mitad; 2 si supera al menos la mitad pero no todas, o incumple otro
+requisito funcional; 3 si supera todas y el contrato. Registrar superadas/total.
+Si no hay un entorno de ejecucion aislado, dejar correccion funcional pendiente.
+Este paquete **no incluye ni ejecuta un entorno aislado de codigo generado**.
+No ejecutar las respuestas en el servidor, con credenciales o en la sesion personal.
+
+Un bloque Markdown unico puede extraerse sin corregir su contenido para probarlo,
+pero incumple la peticion de solo funcion. No arreglar codigo antes de puntuar.
+Cualquier prueba nueva tras ver respuestas es un analisis posterior separado;
+no cambiar retroactivamente el denominador de las pruebas originales.
+
+## Respuestas y fallos
+
+- `not_executed`: aun no hay intento. Prohibido puntuarlo como fallo o cero.
+- Fallo de transporte, timeout o vacio: Q ausente, motivo y finalizacion separados.
+- Si una respuesta truncada esta disponible, conservarla y valorarla como llego,
+  marcada como truncada. Si el adaptador solo informa fallo sin devolver texto,
+  no inventar la respuesta: Q ausente y cobertura de respuestas separada.
+- Informar tasa de finalizacion, tasa con texto evaluable, truncamientos, errores
+  criticos y Q de respuestas evaluadas con denominadores explicitos.
+- Q efectiva con fallos como cero solo puede ser secundaria, declarada y con
+  identico tratamiento por modelo. No borrar fallos ni sustituir intentos por exitos.
+- Ningun juez LLM cuenta como uno de los dos revisores humanos. Una ayuda de IA
+  posterior se identifica aparte y nunca rellena silenciosamente sus fichas.
+
+## Dos revisiones independientes
+
+Cada integrante recibira las mismas 75 respuestas previstas con identificadores
+aleatorios y orden distinto, sin modelo, tiempos ni notas de la otra persona.
+Las plantillas actuales estan vacias: no son paquetes de respuestas capturadas.
+El estilo puede sugerir el origen; el cegamiento no es perfecto.
+
+Conservar ambas valoraciones originales. Revisar discrepancias en errores
+criticos, diferencias de dos niveles o mas en una dimension, o |Q_M-Q_A| > 0.15.
+Una media no es consenso. Registrar adjudicacion y motivo aparte; sin acuerdo,
+marcar no resuelto. Informar pares completos y acuerdo descriptivo por dimension.
+No convertir cinco casos por familia en evidencia de superioridad general.
