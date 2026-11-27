@@ -1,0 +1,33 @@
+{
+  "enabled": false,
+  "mode": "free_only",
+  "budget_eur": "0",
+  "budget_period": "unapproved",
+  "catalogue_sha256": "524d712b3c2a9a6f5c3c6158b52ac12782ce582cdd7a675588e9b52438ea339b",
+  "timeout_seconds": 60,
+  "free_daily_limit": 20,
+  "free_total_limit": 100,
+  "free_min_interval_seconds": 30,
+  "free_plan_confirmed_at": null,
+  "providers": [
+    {
+      "id": "groq-free",
+      "candidate_id": "remote",
+      "protocol": "chat_completions",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "model": "openai/gpt-oss-120b",
+      "key_env": "GROQ_API_KEY",
+      "auth": "bearer",
+      "output_parameter": "max_completion_tokens",
+      "json_mode": true,
+      "temperature": null,
+      "reasoning_effort": "low",
+      "include_reasoning": false,
+      "input_token_ceiling": 2048,
+      "output_token_ceiling": 1024,
+      "input_eur_per_million": "0",
+      "output_eur_per_million": "0",
+      "pricing_reference": "https://console.groq.com/docs/rate-limits ; solo cuenta Free sin facturacion habilitada; confirmado localmente antes de enviar"
+    }
+  ]
+}

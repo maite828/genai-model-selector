@@ -6,6 +6,7 @@ import argparse
 import asyncio
 from contextlib import closing
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from decimal import Decimal, ROUND_CEILING
 import ipaddress
 import json
@@ -23,6 +24,8 @@ from catalogue import Catalogue, load_catalogue
 from execution import InvalidOutput, validate_output
 
 ROOT = Path(__file__).resolve().parent
+FREE_GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions'
+FREE_GROQ_MODEL = 'openai/gpt-oss-120b'
 
 
 class Provider(BaseModel):
@@ -37,6 +40,8 @@ class Provider(BaseModel):
     output_parameter: Literal['max_tokens', 'max_completion_tokens'] = 'max_tokens'
     json_mode: bool = False
     temperature: float | None = Field(default=None, ge=0, le=2)
+    reasoning_effort: Literal['low', 'medium', 'high'] | None = None
+    include_reasoning: bool | None = None
     input_token_ceiling: int = Field(ge=1024, le=2000000)
     output_token_ceiling: int = Field(ge=32, le=2048)
     input_eur_per_million: Decimal | None = Field(default=None, ge=0)
@@ -66,6 +71,11 @@ class Provider(BaseModel):
 class ExternalConfig(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True, allow_inf_nan=False)
     enabled: bool = False
+    mode: Literal['paid', 'free_only'] = 'paid'
+    free_plan_confirmed_at: datetime | None = None
+    free_daily_limit: int = Field(default=20, ge=1, le=100)
+    free_total_limit: int = Field(default=100, ge=1, le=1000)
+    free_min_interval_seconds: int = Field(default=30, ge=1, le=300)
     budget_eur: Decimal = Field(default=Decimal('0'), ge=0)
     budget_period: str = Field(default='unapproved', pattern=r'^[a-zA-Z0-9_-]+$')
     catalogue_sha256: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
@@ -86,20 +96,32 @@ def load_external(path=None):
     return ExternalConfig.model_validate_json(path.read_text(encoding='utf-8'))
 
 
-def blockers(config, catalogue, provider):
+def blockers(config, catalogue, provider, *, connection_test=False):
     reasons = []
     if not config.enabled:
         reasons.append('external_disabled')
-    if config.budget_eur <= 0:
-        reasons.append('api_budget_zero')
-    if config.budget_period == 'unapproved':
-        reasons.append('budget_period_unapproved')
-    if catalogue.mode != 'empirical' or catalogue.digest != config.catalogue_sha256:
+    if config.mode == 'paid':
+        if config.budget_eur <= 0:
+            reasons.append('api_budget_zero')
+        if config.budget_period == 'unapproved':
+            reasons.append('budget_period_unapproved')
+    else:
+        confirmed = config.free_plan_confirmed_at
+        age = (datetime.now(timezone.utc) - confirmed).total_seconds() if confirmed and confirmed.tzinfo else None
+        if age is None or not 0 <= age <= 7*86400:
+            reasons.append('free_plan_confirmation_required')
+        if config.budget_eur != 0:
+            reasons.append('free_mode_requires_zero_budget')
+    if not connection_test and (catalogue.mode != 'empirical' or catalogue.digest != config.catalogue_sha256):
         reasons.append('empirical_catalogue_not_bound')
     if provider is None:
         return reasons + ['destination_not_configured']
+    if config.mode == 'free_only' and (provider.id != 'groq-free' or provider.model != FREE_GROQ_MODEL
+            or provider.endpoint != FREE_GROQ_ENDPOINT or provider.auth != 'bearer'
+            or provider.input_eur_per_million != 0 or provider.output_eur_per_million != 0):
+        reasons.append('free_destination_not_allowlisted')
     candidate = next((m for m in catalogue.models if m.id == provider.candidate_id), None)
-    if candidate is None or candidate.location != 'remote':
+    if not connection_test and (candidate is None or candidate.location != 'remote'):
         reasons.append('remote_candidate_not_found')
     if provider.endpoint.split('/')[2].split(':')[0].endswith('.invalid'):
         reasons.append('placeholder_endpoint')
@@ -115,11 +137,14 @@ def blockers(config, catalogue, provider):
 
 def readiness(config, catalogue):
     # No endpoint probes, key values, or key variable names in the public report.
-    return {'enabled': config.enabled, 'budget_eur': float(config.budget_eur),
+    return {'enabled': config.enabled, 'mode': config.mode, 'budget_eur': float(config.budget_eur),
+            'free_daily_limit': config.free_daily_limit, 'free_total_limit': config.free_total_limit,
             'network_probe_performed': False,
             'providers': [{'id': p.id, 'candidate_id': p.candidate_id, 'model': p.model,
                            'protocol': p.protocol, 'ready': not blockers(config, catalogue, p),
-                           'blockers': blockers(config, catalogue, p)} for p in config.providers]}
+                           'blockers': blockers(config, catalogue, p),
+                           'connection_test_ready': config.mode == 'free_only' and not blockers(config, catalogue, p, connection_test=True),
+                           'connection_test_blockers': blockers(config, catalogue, p, connection_test=True)} for p in config.providers]}
 
 
 @dataclass
@@ -142,6 +167,10 @@ class ChatCompletions:
                 'stream': False, provider.output_parameter: request.output_tokens}
         if provider.temperature is not None:
             body['temperature'] = provider.temperature
+        if provider.reasoning_effort is not None:
+            body['reasoning_effort'] = provider.reasoning_effort
+        if provider.include_reasoning is not None:
+            body['include_reasoning'] = provider.include_reasoning
         if request.expected_format == 'json' and provider.json_mode:
             body['response_format'] = {'type': 'json_object'}
         return body
@@ -186,9 +215,26 @@ def reserve(path, period, decision_id, amount_micro_eur, limit_micro_eur):
     return True
 
 
+def reserve_free(path, decision_id, daily_limit, total_limit, interval, now=None):
+    """Count attempts before sending, including failed/uncertain calls; never reset on restart."""
+    timestamp = time.time() if now is None else now
+    day_start = int(timestamp // 86400) * 86400
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(path, timeout=5)) as conn, conn:
+        conn.execute('CREATE TABLE IF NOT EXISTS free_attempts (decision_id TEXT PRIMARY KEY, created_at REAL NOT NULL)')
+        conn.execute('BEGIN IMMEDIATE')
+        total, daily, last = conn.execute('SELECT COUNT(*), COALESCE(SUM(created_at>=?),0), MAX(created_at) FROM free_attempts', (day_start,)).fetchone()
+        if total >= total_limit or daily >= daily_limit or (last is not None and timestamp-last < interval):
+            return False
+        try:
+            conn.execute('INSERT INTO free_attempts VALUES (?,?)', (decision_id, timestamp))
+        except sqlite3.IntegrityError:
+            return False
+    return True
+
+
 async def execute_external(result, request, config: ExternalConfig, catalogue: Catalogue, ledger):
-    started = time.perf_counter()
-    execution = {'status': 'blocked', 'reason': None, 'attempts': [], 'policy_version': 'external-v1',
+    execution = {'status': 'blocked', 'reason': None, 'attempts': [], 'policy_version': 'external-v2',
                  'energy_measured': False, 'energy_kwh': None, 'emissions_g': None,
                  'outcome_unknown': False}
     result['execution'] = execution
@@ -205,6 +251,36 @@ async def execute_external(result, request, config: ExternalConfig, catalogue: C
     if reasons:
         execution.update(reason=reasons[0], blockers=reasons)
         return None, 409
+    return await execute_provider(result, request, config, provider, ledger)
+
+
+async def test_free_connection(config, ledger):
+    """Fixed public JSON check; no WSM score, empirical quality, or user prompt."""
+    from uuid import uuid4
+    from router import RouteRequest
+    provider = next((p for p in config.providers if p.id == 'groq-free'), None)
+    record = {'id': str(uuid4()), 'created_at': datetime.now(timezone.utc).isoformat(),
+              'status': 'connection_test', 'selected': None, 'trace': [],
+              'constraints': {'profile': 'quality', 'privacy': 'public'},
+              'purpose': 'fixed public integration check; not a model selection or quality evaluation'}
+    reasons = blockers(config, load_catalogue(), provider, connection_test=True)
+    if config.mode != 'free_only':
+        reasons.append('connection_test_free_only')
+    if reasons:
+        record['execution'] = {'status': 'blocked', 'reason': reasons[0], 'blockers': reasons}
+        return record, None, 409
+    request = RouteRequest(prompt='Devuelve solo este objeto JSON: {"estado":"LISTO"}.',
+                           privacy='public', allow_remote=True, expected_format='json', output_tokens=512, max_cost=0)
+    text, status = await execute_provider(record, request, config, provider, ledger)
+    return record, text, status
+
+
+async def execute_provider(result, request, config, provider, ledger):
+    started = time.perf_counter()
+    execution = {'status': 'blocked', 'reason': None, 'attempts': [], 'policy_version': 'external-v2',
+                 'mode': config.mode, 'energy_measured': False, 'energy_kwh': None,
+                 'emissions_g': None, 'outcome_unknown': False}
+    result['execution'] = execution
     if request.output_tokens > provider.output_token_ceiling:
         execution['reason'] = 'output_limit_exceeded'
         return None, 409
@@ -224,18 +300,20 @@ async def execute_external(result, request, config: ExternalConfig, catalogue: C
     if amount > int(Decimal(str(request.max_cost)) * 1000000):
         execution['reason'] = 'request_budget_insufficient_for_reservation'
         return None, 409
-    # Zero prices do not bypass the explicit positive-budget gate above.
+    # Paid mode requires a positive budget; explicit free mode reserves attempt quota.
     try:
-        reserved = reserve(ledger, config.budget_period, result['id'], amount, limit)
+        reserved = (reserve_free(ledger, result['id'], config.free_daily_limit, config.free_total_limit,
+                                config.free_min_interval_seconds) if config.mode == 'free_only'
+                    else reserve(ledger, config.budget_period, result['id'], amount, limit))
     except sqlite3.Error:
         execution['reason'] = 'budget_ledger_unavailable'
         return None, 409
     if not reserved:
-        execution['reason'] = 'budget_exhausted_or_duplicate'
+        execution['reason'] = 'free_quota_interval_or_duplicate' if config.mode == 'free_only' else 'budget_exhausted_or_duplicate'
         return None, 409
     execution.update(status='failed', provider_id=provider.id, requested_model=provider.model,
                      reserved_eur=amount/1000000, cost_actual_eur=None)
-    attempt = {'candidate_id': selected['id'], 'provider_id': provider.id, 'status': 'started'}
+    attempt = {'candidate_id': provider.candidate_id, 'provider_id': provider.id, 'status': 'started'}
     execution['attempts'].append(attempt)
     secret = os.environ[provider.key_env].strip()
     headers = {'Authorization': 'Bearer '+secret} if provider.auth == 'bearer' else {'api-key': secret}

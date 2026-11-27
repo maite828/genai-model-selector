@@ -1,3 +1,19 @@
+# Groq Free conectado (27/11/2026)
+
+- 58 pruebas del nucleo satisfactorias, incluidas nueve nuevas de Groq/cuota Free.
+- Nueve pruebas de paquetes de evaluacion conservadas por separado.
+- Compilacion de interfaz correcta.
+- Una llamada real de conexion con GPT-OSS 120B: HTTP 200, stop, objeto JSON valido,
+  109 tokens de entrada, 30 de salida y 388,688 ms. No es calidad ni benchmark.
+- Cuenta Free confirmada por el usuario con captura. Clave privada solo en data,
+  excluida de Git. API configurada 0 EUR; coste facturado no verificado.
+- Sin llamadas remotas con datos privados ni puntuaciones empiricas inventadas.
+- Registro local: data/verification-groq/connection.json. Ver GROQ_FREE.md.
+
+Los cortes previos se conservan a continuacion.
+
+---
+
 # Ampliacion externa preparada (27/11/2026)
 
 - 49 pruebas del nucleo satisfactorias, incluidas 14 de configuracion, contrato,

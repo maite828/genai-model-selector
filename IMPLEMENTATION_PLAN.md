@@ -73,3 +73,10 @@ con transporte simulado. La guia `EXTERNAL_PROVIDERS.md` documenta la seleccion
 posterior. Se implementa Chat Completions compatible; otros protocolos requieren
 otro adaptador. Conexion real desactivada, API 0 EUR, sin proveedor elegido. Esto
 no cierra H4 ni H6 ni incorpora resultados remotos al experimento local.
+
+## Groq Free conectado (27/11/2026)
+
+Seleccionado GPT-OSS 120B, con clave y confirmacion Free locales. Una llamada
+real de conexion ha finalizado correctamente. Modo gratuito explicito, limites
+persistentes y sin alternativa de pago. Este cambio no cierra H4 ni incorpora
+Groq al experimento: su calidad, emisiones y comparabilidad siguen pendientes.

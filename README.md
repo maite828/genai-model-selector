@@ -118,13 +118,21 @@ remotos y SUS quedan fuera del nucleo. La recuperacion programada no acredita
 por si sola autonomia multiagente. La caracterizacion empirica, medicion de
 recursos y evaluacion final siguen pendientes.
 
+## Groq Free seleccionado
+
+La [guia de Groq](GROQ_FREE.md) describe el arranque con `run_groq.py` y la
+configuracion segura mediante `groq_setup.py`. GPT-OSS 120B ya completo una prueba
+real de conexion en una cuenta Free. Hay limite persistente de intentos, presupuesto
+API 0 EUR y una unica ruta permitida. La calidad de Groq sigue sin caracterizar.
+Cada integrante necesita su propia configuracion y clave local; no se publica.
+
 ## Conexion externa preparada
 
 El [modulo externo y guia de adopcion](EXTERNAL_PROVIDERS.md) permite configurar
 APIs compatibles con Chat Completions sin cambiar el selector. Incluye contratos
 de adaptacion, autenticacion fuera del codigo, informe sin red, reserva
-presupuestaria persistente y pruebas HTTP simuladas. La conexion real sigue
-desactivada con 0 EUR; no se ha elegido ni probado un proveedor real.
+presupuestaria persistente y pruebas HTTP simuladas. La configuracion generica sigue desactivada. El preset separado de Groq permite
+cuota gratuita con plan Free confirmado y credenciales locales; ver guia anterior.
 
 ## Catalogo y ejecucion 0.2
 

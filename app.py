@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from router import CATALOG, VERSION, WEIGHTS, RouteRequest, route
 from catalogue import CATALOGUE, effective_weights
 from execution import ExecutionPolicy, execute_local
-from external import load_external, readiness, execute_external
+from external import load_external, readiness, execute_external, test_free_connection
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / 'data' / 'decisions.sqlite'
@@ -116,6 +116,14 @@ def history():
     with database() as conn:
         rows = conn.execute('SELECT body FROM decisions ORDER BY rowid DESC LIMIT 100').fetchall()
     return [json.loads(row[0]) for row in rows]
+
+
+@app.post('/api/external/test')
+async def test_external_connection():
+    record, response, status = await test_free_connection(EXTERNAL, REMOTE_LEDGER)
+    save(record)
+    return JSONResponse({'decision': record, 'response': response,
+                         'detail': 'Prueba publica de conexion; no es una evaluacion de calidad.'}, status_code=status)
 
 
 @app.delete('/api/history')

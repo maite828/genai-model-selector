@@ -1,5 +1,10 @@
 # Conexion externa intercambiable
 
+**Actualizacion:** se ha seleccionado y probado Groq Free con GPT-OSS 120B.
+Ver [guia de Groq](GROQ_FREE.md). El modo generico de pago conserva las reglas
+descritas abajo; la excepcion gratuita es explicita, con lista de destinos y cuota.
+El registro inicial siguiente corresponde al incremento previo a esta seleccion.
+
 Estado del 27 de noviembre de 2026: implementada y probada **sin llamadas reales**.
 Presupuesto autorizado: **0 EUR**. `config/external.json` desactiva la conexion,
 no contiene credenciales ni proveedor elegido. La ejecucion local sigue independiente.
@@ -85,7 +90,7 @@ No hay un endpoint web para introducir URLs arbitrarias o claves desde solicitud
 
 ## Presupuesto y limites
 
-Con 0 EUR, incluso si `enabled` se cambia a true, no se abre el cliente HTTP.
+En modo `paid`, con 0 EUR, incluso si `enabled` se cambia a true, no se abre el cliente HTTP.
 Una clave presente tampoco activa la conexion. Faltas de tarifas, credenciales,
 modelo o hash bloquean antes de enviar.
 

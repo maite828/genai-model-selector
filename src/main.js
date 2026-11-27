@@ -7,7 +7,7 @@ const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;
 const fmt = (value, digits=3) => value == null || !Number.isFinite(Number(value)) ? 'N/D' : Number(value).toLocaleString('es-ES', {minimumFractionDigits:digits, maximumFractionDigits:digits});
 const evidenceName = (entry) => ({synthetic:'Sintético',observed:'Observado',estimated:'Estimado',unknown:'Sin evidencia'}[entry?.kind] || 'Sin evidencia');
 const profileNames = {balanced:'Equilibrio', quality:'Calidad', cost:'Coste', emissions:'Emisiones'};
-const executionNames = {completed:'Ejecución local', failed:'Ejecución fallida', blocked:'Ejecución bloqueada'};
+const executionNames = {completed:'Ejecución completada', failed:'Ejecución fallida', blocked:'Ejecución bloqueada'};
 let config, profile='balanced', current=null, busy=false;
 function destination(candidate){
   if(!candidate)return null;
@@ -121,14 +121,14 @@ function download(data){
 $('execute-btn').addEventListener('click',async()=>{
   if(busy || !current?.selected)return;
   const external=current.selected.location==='remote';
-  if(!confirm(external?'¿Enviar esta solicitud pública al proveedor externo configurado? Se reservará presupuesto de API.':'¿Ejecutar esta solicitud en el modelo local de Ollama? Puede tardar y consumir recursos del equipo.'))return;
+  if(!confirm(external?(config.external.mode==='free_only'?'¿Enviar esta solicitud pública a Groq con el plan Free confirmado? Se contará un intento de la cuota gratuita.':'¿Enviar esta solicitud pública al proveedor externo configurado? Se reservará presupuesto de API.'):'¿Ejecutar esta solicitud en el modelo local de Ollama? Puede tardar y consumir recursos del equipo.'))return;
   $('execute-btn').disabled=true;setBusy(true);$('error').hidden=true;
   $('response').hidden=true;$('response').textContent='';
   try{const result=await api('execute',requestBody());current=result.decision;renderDecision();$('response').textContent=result.response;$('response').hidden=false;$('execution-note').textContent=`Respuesta ${external?'externa':'local'} · ${fmt(current.execution.latency_ms/1000,2)} s · ${current.execution.output_tokens??'N/D'} tokens de salida · Energía no medida`;}catch(err){if(err.decision){current=err.decision;renderDecision();}showError(err);}finally{setBusy(false);$('execute-btn').disabled=!destination(current?.selected);}
 });
 async function showHistory(){
   const rows=await api('history');
-  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.selected?.name||'Abstención')} <span class="badge neutral">${executionNames[r.execution?.status]||(r.status==='abstained'?'Abstención':'Selección')}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Sin decisiones registradas</h3></div>';
+  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.purpose?'Prueba de conexión Groq':r.selected?.name||'Abstención')} <span class="badge neutral">${executionNames[r.execution?.status]||(r.status==='abstained'?'Abstención':'Selección')}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Sin decisiones registradas</h3></div>';
   document.querySelectorAll('.history-download').forEach(btn=>btn.addEventListener('click',()=>download(rows.find(r=>r.id===btn.dataset.id))));createIcons({icons});
 }
 async function checkHealth(){
@@ -145,12 +145,29 @@ document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('clic
 }));
 $('clear-history').addEventListener('click',async()=>{if(confirm('¿Borrar todas las decisiones guardadas en este equipo?')){try{await api('history',undefined,'DELETE');await showHistory();}catch(err){$('history-list').textContent=err.message;}}});
 $('refresh-health').addEventListener('click',checkHealth);
+$('test-external-btn').addEventListener('click',async()=>{
+  const button=$('test-external-btn');button.disabled=true;
+  $('external-test-result').textContent='Probando con una solicitud pública fija…';
+  try{
+    const result=await api('external/test',{});
+    $('external-test-result').textContent=`Conexión completada · ${fmt(result.decision.execution.latency_ms/1000,2)} s · ${result.response}\nPrueba de conexión; no mide la calidad del modelo.`;
+  }catch(err){$('external-test-result').textContent='Prueba no completada. Comprueba el plan Free, la clave y el intervalo de 30 segundos. No se reintentará automáticamente.';}
+  finally{button.disabled=!config.external?.providers.some(p=>p.connection_test_ready);}
+});
 new ResizeObserver(weights).observe($('weights-chart'));
 createIcons({icons});updateForm();
 async function initialize(){try{
   config=await api('config');weights();renderTable();
   $('catalog-version').textContent=config.version;
   $('external-status').textContent=`Conexión externa preparada · ${config.remote_execution?'Habilitada para los destinos configurados':'Desactivada'} · Presupuesto API: ${fmt(config.api_budget_eur,2)} €`;
+  if(config.external?.mode==='free_only'){
+    const provider=config.external.providers.find(p=>p.id==='groq-free');
+    const reasons=provider?.connection_test_blockers || [];
+    const state=reasons.includes('free_plan_confirmation_required')?'Pendiente de confirmar plan Free':reasons.includes('credentials_missing')?'Pendiente de clave':provider?.connection_test_ready?'Lista para probar; calidad pendiente de caracterización':'Desactivada';
+    $('external-status').textContent=`Groq · ${provider?.model || ''} · ${state} · API: 0 € · Máximo ${config.external.free_daily_limit} intentos/día`;
+  }
+  $('test-external-btn').hidden=!config.external?.providers.some(p=>p.id==='groq-free');
+  $('test-external-btn').disabled=!config.external?.providers.some(p=>p.connection_test_ready);
   if(config.catalog_mode==='empirical'){
     $('catalog-state').textContent='Catálogo de caracterización';
     $('catalog-evidence').textContent=config.catalog.some(c=>Object.values(c.quality).some(v=>v==null)||c.eur_per_1k==null)?'Datos pendientes de caracterización.':'Valores con procedencia declarada.';
