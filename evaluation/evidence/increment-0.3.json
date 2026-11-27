@@ -127,7 +127,13 @@
     "Actual energy and local cost assumptions",
     "P2/P3",
     "Final statistical results",
-    "Thesis synchronization",
-    "CI execution not yet verified"
-  ]
+    "Thesis synchronization"
+  ],
+  "ci": {
+    "status": "success",
+    "code_commit": "848a19a",
+    "run_url": "https://github.com/maite828/genai-model-selector/actions/runs/46070839859",
+    "environment": "GitHub Ubuntu 24.04, Python 3.14, Node 22",
+    "scope": "fresh dependency install, frontend build, 106 mocked tests; no real model calls"
+  }
 }

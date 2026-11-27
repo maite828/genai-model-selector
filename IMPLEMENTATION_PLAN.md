@@ -18,7 +18,9 @@ obtuvo 17 TP, 4 FP, 12 TN y 3 FN; 864/864 aplicaciones correctas de la política
 Esto no cierra privacidad ni acredita cero envíos indebidos globales.
 Se ha medido la sobrecarga del decisor en 1000 pares (mediana 0,396 ms);
 no incluye agente, generación ni persistencia. Energía real, calidad consolidada,
-P2/P3, validación humana, CI y actualización de la memoria permanecen pendientes.
+P2/P3, validación humana, cobertura y actualización de la memoria permanecen pendientes.
+La CI del código 848a19a ha superado instalación limpia, compilación y 106 pruebas
+en Ubuntu 24.04; no ejecuta modelos reales.
 
 Las secciones siguientes conservan los cortes históricos; sus estados no
 sustituyen la matriz vigente.

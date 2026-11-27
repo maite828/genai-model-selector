@@ -34,8 +34,8 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería obligatoria de privacidad, abstención, empates, ausencias, proveedor y trazabilidad; cobertura y CI se informarán cuando se midan. | 106 pruebas automáticas superadas; CI y cobertura pendientes | 77 núcleo + 20 calibración + 9 piloto |
-| RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y otros sistemas pendientes | requirements.lock; package-lock.json |
+| RNF-05 | Pruebas — Batería obligatoria de privacidad, abstención, empates, ausencias, proveedor y trazabilidad; cobertura y CI se informarán cuando se midan. | 106 pruebas automáticas superadas; CI Linux superada; cobertura pendiente | 77 núcleo + 20 calibración + 9 piloto; Actions 46070839859 |
+| RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Revisión parcial; SUS opcional pendiente | Interfaz de aclaración comprobada |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
 | RP-01 | Procesamiento local previo. El analizador, los mensajes entre componentes y la generación de explicaciones se ejecutarán localmente. Ningún contenido de la solicitud saldrá del entorno local antes de que se haya determinado la admisibilidad del destino. | Implementado localmente; inspección global pendiente | agent.py; evaluation/verify_agent.py |
@@ -63,3 +63,5 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 Este calendario no convierte datos pendientes en resultados. Si una dependencia no se cumple, se registra el incumplimiento y se comunica; el alcance no se reduce automáticamente. AHP/TOPSIS y SUS siguen identificados como ampliaciones en la memoria.
 
 El presupuesto remoto continúa en 0 EUR y las cuotas de Groq no se han ampliado. No se han abierto P2/P3. Las propuestas de evaluación hechas por IA no equivalen a validaciones de Maite ni de Arturo.
+
+CI del código `848a19a` superada en [GitHub Actions](https://github.com/maite828/genai-model-selector/actions/runs/46070839859): instalación limpia, compilación y 106 pruebas. No incluye inferencia real en Linux ni medición de cobertura.
