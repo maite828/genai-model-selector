@@ -101,3 +101,11 @@ Las 18 respuestas con referencia JSON son objetos validos; nueve coinciden
 completamente con la referencia predefinida. Esto no es Q ni un ranking global.
 Pruebas funcionales de codigo y valoraciones humanas siguen pendientes.
 P2/P3 no se han abierto y el catalogo sigue sin calidad empirica cargada.
+
+## Propuesta asistida para Maite (27/11/2026)
+
+Preparadas 69 propuestas identificadas como IA y 14 casos prioritarios, sin
+validar como Maite ni modificar las fichas de los dos integrantes. Ejecutados
+93 fixtures de codigo en Docker aislado: 84 superados. Revision humana de Maite,
+revision independiente de Arturo y seis respuestas remotas siguen pendientes.
+No se incorpora calidad propuesta automaticamente al catalogo.

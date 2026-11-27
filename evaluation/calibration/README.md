@@ -94,3 +94,29 @@ modelo, sin ejecutar codigo ni asignar Q:
 Conserva un informe restringido nuevo con hashes. En la primera captura hay 18
 objetos validos y nueve coincidencias completas con referencia. No usar este
 recuento como calidad global ni sustituir con el las dos valoraciones humanas.
+
+## Revision asistida y pruebas reales de codigo
+
+El paquete de Maite tiene una propuesta IA para las 69 respuestas disponibles,
+con evidencias, Q calculada y 14 casos prioritarios. No se ha rellenado la ficha
+humana original, no es un segundo revisor humano y no se ha validado como Maite.
+Las seis respuestas pendientes siguen sin nota. Los paquetes de Arturo no cambian.
+
+`code_checks.py` ejecuta solamente las funciones revisadas en un contenedor Python
+identificado por digest, sin red, montajes, credenciales del host ni escritura en
+la raiz, con usuario sin privilegios y limites de recursos. Comprueba las pruebas
+originales y observaciones de no mutacion/objeto nuevo exigidas por el enunciado.
+En esta captura: 84/93 fixtures superados; 11/15 respuestas pasan todas las
+comprobaciones realizadas. No es una prueba exhaustiva ni una garantia general.
+
+```sh
+docker pull python:3.12-slim
+.venv/bin/python evaluation/calibration/code_checks.py data/calibration/IDENTIFICADOR
+```
+
+`review_assist.py` no genera notas subjetivas por si mismo: valida y exporta
+anotaciones IA identificadas guardadas en el directorio restringido. Conserva
+las fichas humanas, comprueba su integridad y produce un paquete separado.
+Las notas abiertas son propuestas razonadas de IA, no resultados de un algoritmo
+de correccion exacta ni juicio humano. La validacion de Maite y la comparacion
+con Arturo quedan pendientes y la ayuda debe declararse en la metodologia.

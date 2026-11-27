@@ -1,3 +1,24 @@
+# Revision asistida para Maite (27/11/2026)
+
+- 69 propuestas IA con evidencia y calculo de Q; seis filas pendientes sin nota.
+- 14 casos de revision prioritaria. Cero validaciones humanas acreditadas.
+- 15 funciones probadas en Docker, 84/93 fixtures originales superados.
+- 11 respuestas pasan todos los fixtures y las observaciones de identidad/no
+  mutacion solicitadas por los contratos. No equivale a correccion exhaustiva.
+- Imagen Python 3.12: sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b.
+- Sin red ni montajes del anfitrion; raiz de solo lectura, usuario 65534,
+  capacidades retiradas, 128 MiB, medio CPU, 32 procesos; CPU 2 s y pared 12 s.
+  Sondas de aislamiento satisfactorias antes de ejecutar las funciones revisadas.
+- Tres pruebas nuevas satisfactorias: fraccion ponderada, rechazo de notas
+  invalidas/sin evidencia y rechazo de codigo no admitido sin ejecutarlo.
+- CSV y HTML revisados: origen IA explicito, seis pendientes sin cero, Q como
+  fraccion exacta y fichas originales de Maite y Arturo preservadas por hash.
+- No se han ejecutado llamadas adicionales a Groq ni cambiado el catalogo.
+- El informe se mantiene como archivo privado local; solo se publica software
+  y resumen metodologico. Puntuaciones propuestas no equivalen a consenso humano.
+
+---
+
 # Captura exploratoria parcial P1 (27/11/2026)
 
 - Ejecutor: commit `50eb8483473f1ef449cef0fd7ceaf10b62574df9`, copia limpia al iniciar.
