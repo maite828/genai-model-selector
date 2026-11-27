@@ -100,7 +100,7 @@ recuento como calidad global ni sustituir con el las dos valoraciones humanas.
 El paquete de Maite tiene una propuesta IA para las 69 respuestas disponibles,
 con evidencias, Q calculada y 14 casos prioritarios. No se ha rellenado la ficha
 humana original, no es un segundo revisor humano y no se ha validado como Maite.
-Las seis respuestas pendientes siguen sin nota. Los paquetes de Arturo no cambian.
+Las seis respuestas pendientes siguen sin nota. Las fichas humanas originales de ambos integrantes no cambian.
 
 `code_checks.py` ejecuta solamente las funciones revisadas en un contenedor Python
 identificado por digest, sin red, montajes, credenciales del host ni escritura en
@@ -130,3 +130,16 @@ propuestas, deja seis filas sin nota y verifica las evidencias de los 93 fixture
 contra los casos originales. Los hashes y las fichas humanas se contrastan con
 los paquetes previos. La coherencia tecnica no acredita todos los juicios
 subjetivos ni convierte la asistencia en doble revision humana o consenso.
+
+## Revision adicional destinada a Arturo
+
+El exportador admite `--reviewer Arturo` (por defecto, Maite). Selecciona las
+anotaciones IA del destinatario y exporta un paquete separado con campos de
+validacion pendientes, sin completar ninguna ficha humana.
+
+La pasada adicional de Arturo revisa las mismas 69 respuestas y las propuestas
+IA previas, con el mismo asistente y contexto. Incluye cinco ajustes razonados y
+17 casos prioritarios; las seis capturas pendientes siguen sin nota. Reutiliza
+los resultados objetivos originales tras comprobar los hashes del codigo.
+No es una segunda muestra, una revision humana independiente ni consenso.
+No se calculan estadisticas de acuerdo entre estas dos propuestas IA.

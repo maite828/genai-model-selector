@@ -1,3 +1,21 @@
+# Revision adicional asistida destinada a Arturo (27/11/2026)
+
+- 75 filas: 69 propuestas IA y seis capturas pendientes sin nota.
+- Mismo asistente y contexto, con acceso a las propuestas IA anteriores;
+  procedencia explicita en informe, anotaciones y resumen exportado.
+- Cinco ajustes de interpretacion documentados; 17 casos prioritarios.
+- Reutilizadas las comprobaciones originales: 84/93 fixtures, tras contrastar
+  los hashes de las 15 funciones. No hay nuevas ejecuciones ni llamadas API.
+- Ambas fichas humanas originales preservadas byte a byte. Cero validaciones
+  humanas; sin consenso ni acuerdo entre evaluadores calculado.
+- Cinco pruebas del exportador satisfactorias, incluidas dos nuevas para
+  Arturo: destino, procedencia, pendientes, preservacion y escape HTML;
+  rechazo de destinatarios no admitidos.
+- Informe HTML revisado visualmente. Paquete y notas se conservan localmente;
+  solo software y documentacion metodologica se publican en el repositorio.
+
+---
+
 # Cierre de consistencia y nota metodologica (27/11/2026)
 
 - 75 identificadores unicos vinculados a respuestas originales.
