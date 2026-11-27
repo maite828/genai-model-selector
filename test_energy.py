@@ -60,3 +60,11 @@ class EnergyTests(unittest.TestCase):
         self.assertEqual(window['energy_joules'],3*window['covered_duration_seconds'])
         missing=summarize_window(result,start+100,start+110)
         self.assertIsNone(missing['energy_joules']);self.assertEqual(missing['coverage_fraction'],0)
+
+    def test_independently_rounded_six_digit_fields_are_accepted(self):
+        s=sample();p=s['processor']
+        p.update(cpu_power=1000.04,gpu_power=10000.,combined_power=11000.,cpu_energy=1000,gpu_energy=10000)
+        result=parse_powermetrics(encode(s))
+        self.assertEqual(result['mean_watts'],11)
+        p['combined_power']=11001.
+        with self.assertRaises(InvalidEnergyCapture):parse_powermetrics(encode(s))

@@ -1,0 +1,109 @@
+{
+  "purpose": "exploratory local integration and sensor feasibility; not P1/P2/P3 or final energy benchmark",
+  "original_controller_status": "failed",
+  "original_failure_type": "InvalidEnergyCapture",
+  "reanalysis_status": "reanalysis_completed",
+  "rounding_correction": "Bounded by the six significant digits of the Apple %g formatter; not an arbitrary fixed epsilon.",
+  "capture": {
+    "parser_version": "powermetrics-plist-v2",
+    "evidence_kind": "estimated",
+    "measurement_boundary": "soc_subsystems",
+    "samples": 120,
+    "duration_seconds": 121.234232697,
+    "accuracy_independently_validated": false,
+    "limitations": [
+      "Apple software power estimates; sensor accuracy is not calibrated.",
+      "Other applications contribute; no automatic attribution to Ollama.",
+      "Excludes other components and power-supply losses.",
+      "Not directly billable household electricity."
+    ]
+  },
+  "phases": [
+    {
+      "kind": "before_workload",
+      "model": null,
+      "executions": 0,
+      "completed_executions": 0,
+      "exact_word_matches": 0,
+      "generation_latency_ms": [],
+      "energy_window": {
+        "requested_duration_seconds": 5.0004048347473145,
+        "covered_duration_seconds": 2.0200513740000003,
+        "coverage_fraction": 0.4039775659688321,
+        "samples": 2,
+        "energy_joules": 1.033000252924002,
+        "energy_kwh": 2.869445147011117e-07,
+        "evidence_kind": "estimated",
+        "measurement_boundary": "soc_subsystems",
+        "timestamp_uncertainty_seconds": 1,
+        "edge_intervals_excluded": true,
+        "scope": "CPU+GPU+ANE host estimates during fully enclosed sample intervals only; not an entire-request estimate",
+        "attribution": "all host activity; no claim of exclusive model or process energy",
+        "marginal_electricity_eur": null
+      }
+    },
+    {
+      "kind": "generation_block",
+      "model": "llama3.2:latest",
+      "executions": 3,
+      "completed_executions": 3,
+      "exact_word_matches": 0,
+      "generation_latency_ms": [
+        2525.647,
+        266.629,
+        230.791
+      ],
+      "energy_window": {
+        "requested_duration_seconds": 3.0373427867889404,
+        "covered_duration_seconds": 0,
+        "coverage_fraction": 0.0,
+        "samples": 0,
+        "energy_joules": null,
+        "energy_kwh": null,
+        "evidence_kind": "estimated",
+        "measurement_boundary": "soc_subsystems",
+        "timestamp_uncertainty_seconds": 1,
+        "edge_intervals_excluded": true,
+        "scope": "CPU+GPU+ANE host estimates during fully enclosed sample intervals only; not an entire-request estimate",
+        "attribution": "all host activity; no claim of exclusive model or process energy",
+        "marginal_electricity_eur": null
+      }
+    },
+    {
+      "kind": "generation_block",
+      "model": "qwen2.5:latest",
+      "executions": 3,
+      "completed_executions": 3,
+      "exact_word_matches": 3,
+      "generation_latency_ms": [
+        4176.949,
+        296.119,
+        248.979
+      ],
+      "energy_window": {
+        "requested_duration_seconds": 4.746499061584473,
+        "covered_duration_seconds": 2.0220147490000002,
+        "coverage_fraction": 0.42600129543162973,
+        "samples": 2,
+        "energy_joules": 9.18600377141768,
+        "energy_kwh": 2.551667714282689e-06,
+        "evidence_kind": "estimated",
+        "measurement_boundary": "soc_subsystems",
+        "timestamp_uncertainty_seconds": 1,
+        "edge_intervals_excluded": true,
+        "scope": "CPU+GPU+ANE host estimates during fully enclosed sample intervals only; not an entire-request estimate",
+        "attribution": "all host activity; no claim of exclusive model or process energy",
+        "marginal_electricity_eur": null
+      }
+    }
+  ],
+  "electricity_cost_eur": null,
+  "energy_ranking_supported": false,
+  "limitations": [
+    "Fixed model order, cold and warm runs mixed; no efficiency comparison.",
+    "The six word-response tests are a development smoke test, not global quality scores.",
+    "Short generation blocks do not provide full energy coverage after conservative timestamp margins.",
+    "No rescaling or missing-energy zero imputation; no whole-device AC measurement.",
+    "Original failed controller report and raw capture preserved privately."
+  ]
+}

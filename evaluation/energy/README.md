@@ -91,3 +91,30 @@ para rellenar los bordes. Ventanas demasiado cortas quedan sin energía.
 Las estimaciones pertenecen al conjunto del host durante esos intervalos y
 no se atribuyen exclusivamente a Ollama. No son consumo de enchufe ni se
 multiplican por la tarifa doméstica para obtener un gasto real.
+
+## Resultado de la primera captura controlada
+
+La captura produjo 120 muestras (121,23 segundos) y seis ejecuciones terminadas,
+tres por modelo. El primer lector rechazó dos muestras porque su tolerancia
+fija no contemplaba el redondeo independiente de los campos `%g` de Apple.
+El lector v2 calcula la cota de redondeo de cada campo con seis cifras
+significativas; continúa rechazando discrepancias superiores a esa cota.
+Se conservan el informe fallido y los datos originales. El reanálisis se
+guarda en un archivo nuevo y no ejecuta más inferencias:
+
+```sh
+.venv/bin/python evaluation/energy/analyze.py data/energy-controlled-CARPETA
+```
+
+Los bloques de generación duraron unos 3,04 segundos con Llama y 4,75 segundos
+con Qwen. Tras los márgenes temporales conservadores, Llama no dispone de
+intervalos utilizables y Qwen tiene cobertura parcial. La captura es válida
+para comprobar la integración, pero no permite un ranking energético ni
+calcular electricidad del ordenador completo. En la evaluación energética
+se necesitan cargas sostenidas y sincronización mejor resuelta antes de
+atribuir energía por solicitud; repetir este caso corto no resuelve la limitación.
+
+En la comprobación literal de la palabra solicitada hubo 0/3 coincidencias
+con Llama y 3/3 con Qwen. La finalización correcta de la generación no se
+confunde con seguir exactamente la instrucción. Estos seis casos no estiman
+la calidad general ni se incorporan a P1 o al catálogo.

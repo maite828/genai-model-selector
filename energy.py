@@ -22,6 +22,12 @@ def _number(value):
     return value
 
 
+def _rounding_bound(value):
+    # The installed Apple formatter uses C %g: six significant digits.
+    # Each independently printed real may differ by half its last decimal unit.
+    return .5*10**(math.floor(math.log10(value))-5) if value>0 else 0
+
+
 def parse_powermetrics(raw):
     if not isinstance(raw,bytes) or not raw or len(raw)>50_000_000:
         raise InvalidEnergyCapture('Empty or oversized sensor capture')
@@ -45,7 +51,8 @@ def parse_powermetrics(raw):
             if processor.get('invalid') is True:raise InvalidEnergyCapture('Invalid processor sample')
             power={k:_number(processor.get(k+'_power')) for k in ['cpu','gpu','ane']}
             combined=_number(processor.get('combined_power'))
-            if abs(sum(power.values())-combined)>.01:
+            rounding_bound=sum(_rounding_bound(v) for v in power.values())+_rounding_bound(combined)+1e-6
+            if abs(sum(power.values())-combined)>rounding_bound:
                 raise InvalidEnergyCapture('Combined power disagrees with component sum')
             # Independent dimensional check using the observed integer mJ fields.
             for k in power:
@@ -60,7 +67,7 @@ def parse_powermetrics(raw):
     duration=sum(x['duration_seconds'] for x in intervals)
     joules=sum(x['watts']*x['duration_seconds'] for x in intervals)
     return {'source':'Apple powermetrics; cpu_power,gpu_power,ane_power',
-        'source_sha256':hashlib.sha256(raw).hexdigest(),'parser_version':'powermetrics-plist-v1',
+        'source_sha256':hashlib.sha256(raw).hexdigest(),'parser_version':'powermetrics-plist-v2',
         'evidence_kind':'estimated','measurement_boundary':'soc_subsystems',
         'scope':'whole-host CPU+GPU+ANE only; not per-process, not whole-device AC',
         'integration':'sum of interval-average watts multiplied by actual interval seconds',
