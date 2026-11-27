@@ -70,10 +70,10 @@ Los fixtures de potencia, tarifas y hardware de las pruebas son sintéticos.
 Estos controles verifican el cálculo y sus límites; no validan un sensor ni
 miden el consumo real del prototipo.
 
-## Captura controlada de los dos modelos
+## Primera versión de la captura controlada de los dos modelos
 
-`controlled.command` arranca el controlador con el usuario normal y solo
-eleva la herramienta de Apple. Captura 120 muestras de un segundo, registra
+La primera versión de `controlled.command` arrancaba el controlador con el usuario
+normal y solo elevaba la herramienta de Apple. Capturó 120 muestras de un segundo, registra
 un periodo previo de cinco segundos y ejecuta tres solicitudes públicas
 fijas con cada modelo local instalado. No accede a proveedores externos ni
 descarga modelos. Los archivos quedan privados en `data/energy-controlled-*`.
@@ -118,3 +118,35 @@ En la comprobación literal de la palabra solicitada hubo 0/3 coincidencias
 con Llama y 3/3 con Qwen. La finalización correcta de la generación no se
 confunde con seguir exactamente la instrucción. Estos seis casos no estiman
 la calidad general ni se incorporan a P1 o al catálogo.
+
+## Ensayo ampliado preparado antes de la siguiente captura
+
+La versión actual de `controlled.command` usa `sustained-energy-v2`. El sensor
+registra 240 muestras de aproximadamente un segundo, unos cuatro minutos.
+La tarea pública pide desarrollar una explicación para estudiantes sobre
+organización de proyectos de software; no reutiliza P1, P2 ni P3.
+
+Cada modelo recibe al menos dos solicitudes. Se continúa hasta alcanzar
+20 segundos de actividad, con un máximo de seis llamadas y 90 segundos por
+bloque. Cada llamada tiene como máximo 40 segundos o el presupuesto temporal
+restante del bloque, sin reintentos ni cambio de modelo. No se añade espera
+para aparentar una generación más larga. Un fallo interrumpe las llamadas
+de ese bloque y un resultado incierto detiene toda nueva generación.
+
+Antes de esta captura se fijan los criterios operativos: al menos dos llamadas
+terminadas, bloque de 20 segundos, diez muestras interiores y cobertura
+energética mínima del 80 %. Se registran en `capture_plan`; el reanálisis usa
+los umbrales guardados en el informe. No son criterios de precisión física
+ni permiten extrapolar el 20 % no cubierto. Si no se cumplen, el informe
+señala la limitación y conserva los datos.
+
+La comprobación previa sin sensor terminó correctamente con ambos modelos:
+unos 16,35 segundos y 558 tokens con Llama, y 32,07 segundos y 526 tokens
+con Qwen. Son observaciones de factibilidad de esta tarea, no resultados
+de calidad ni una comparación de eficiencia. La captura ampliada todavía
+no se ha ejecutado.
+
+Se conservan el orden fijo de los modelos y los efectos de carga/calentamiento
+en las trazas. No se concluye un ranking energético con este diseño. Tampoco
+se convierte la energía estimada de CPU/GPU/ANE en consumo de enchufe ni en
+un gasto eléctrico real. Todos los datos originales permanecen fuera de Git.

@@ -30,3 +30,22 @@ class ReanalysisTests(unittest.TestCase):
             (folder/'powermetrics.plist').write_bytes(encode(sample()))
             with self.assertRaises(ValueError):analyze(folder)
             self.assertFalse(list(folder.glob('analysis-*.json')))
+
+    def test_sustained_version_uses_240_samples_and_saved_plan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);start=datetime(2026,1,1,tzinfo=timezone.utc).timestamp()
+            original={'status':'completed_capture_accepted','purpose':'synthetic test',
+                'expected_samples':240,'controller_version':'sustained-energy-v2',
+                'capture_plan':{'minimum_coverage':.99},
+                'phases':[{'kind':'generation_block','model':'synthetic','start_unix':start,'end_unix':start+30,
+                           'observed_monotonic_seconds':30,'executions':[
+                               {'http_status':200,'execution':{'status':'completed','latency_ms':10000}},
+                               {'http_status':200,'execution':{'status':'completed','latency_ms':10000}}]}]}
+            (folder/'experiment.json').write_text(json.dumps(original))
+            (folder/'powermetrics.plist').write_bytes(encode(*[sample(i) for i in range(240)]))
+            _,result=analyze(folder)
+            phase=result['phases'][0]
+            self.assertEqual(result['capture']['samples'],240)
+            self.assertIsNone(phase['exact_word_matches'])
+            self.assertFalse(phase['capture_assessment']['accepted'])
+            self.assertEqual(phase['capture_assessment']['thresholds']['minimum_coverage'],.99)
