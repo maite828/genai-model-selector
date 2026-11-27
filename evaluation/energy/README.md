@@ -16,8 +16,9 @@ no incluye el agente analizador ni el tiempo fuera de esa ventana.
 
 Se comprobó que el `powermetrics` instalado admite los muestreadores de CPU,
 GPU y ANE. El intento sin privilegios fue rechazado y el intento no interactivo
-con `sudo` requirió contraseña. Por tanto, no hay muestras reales de potencia
-capturadas con este incremento.
+con `sudo` requirió contraseña. La captura interactiva posterior del usuario obtuvo seis muestras válidas
+en unos 6,05 segundos. Es una prueba de disponibilidad del sensor, sin una
+inferencia controlada; no constituye una línea base de reposo.
 
 El archivo `probe.command` permite una comprobación interactiva de seis muestras
 al ejecutarlo en Terminal. Solo la herramienta de Apple recibe privilegios.
@@ -26,10 +27,18 @@ privados, en una carpeta nueva de `data/energy-probe-*`. No ejecuta modelos,
 no descarga software y no cambia configuraciones del sistema. La contraseña
 se introduce exclusivamente en la Terminal, nunca en el chat.
 
-Después de la captura se deben inspeccionar las claves, unidades y duración
-reales antes de implementar o validar un lector para ese Mac. No existe aún
-un lector validado de esta salida. No se extrapola energía de una inferencia
-a partir de esta prueba de disponibilidad del sensor.
+El lector `energy.py` se ha contrastado con esa captura y con pruebas sintéticas.
+Lee `processor.cpu_power`, `gpu_power`, `ane_power` y `combined_power` en mW y
+`elapsed_ns` en nanosegundos. Contrasta la suma de componentes y la relación
+potencia × tiempo con los campos enteros de energía en mJ. Las etiquetas mW
+se comprobaron en la herramienta instalada; el [lector original de asitop](https://github.com/tlkh/asitop/blob/main/asitop/parsers.py)
+también convierte `combined_power` dividiendo por 1000. Esta comprobación de
+formato y unidades no calibra la precisión física del sensor.
+
+La potencia es una media por intervalo: la integración suma W × segundos de
+cada muestra, incluida la primera, sin volver a sumar la copia de GPU del
+bloque superior. Una muestra ausente o inválida no se sustituye por cero.
+No se extrapola energía de una inferencia a partir de esta captura.
 
 El manual local de Apple advierte que los valores de potencia son estimados
 y pueden ser imprecisos. La energía de CPU/GPU/ANE no equivale al consumo del
@@ -60,3 +69,25 @@ Verificación:
 Los fixtures de potencia, tarifas y hardware de las pruebas son sintéticos.
 Estos controles verifican el cálculo y sus límites; no validan un sensor ni
 miden el consumo real del prototipo.
+
+## Captura controlada de los dos modelos
+
+`controlled.command` arranca el controlador con el usuario normal y solo
+eleva la herramienta de Apple. Captura 120 muestras de un segundo, registra
+un periodo previo de cinco segundos y ejecuta tres solicitudes públicas
+fijas con cada modelo local instalado. No accede a proveedores externos ni
+descarga modelos. Los archivos quedan privados en `data/energy-controlled-*`.
+
+Cada llamada tiene un máximo de 15 segundos y un solo intento. Un resultado
+incierto detiene nuevas generaciones. El sensor tiene un límite de 120 muestras;
+si el controlador falla antes, puede continuar hasta ese límite. La prueba
+es exploratoria y no pertenece a P1, P2 ni P3. El orden es fijo y no permite
+comparar eficiencia entre modelos: incluye efectos de carga y calentamiento.
+
+La resolución de las fechas del sensor es de un segundo. El informe solo
+integra intervalos enteros dentro de cada fase, añadiendo un margen conservador
+de un segundo en cada borde. Declara tiempo cubierto y cobertura, sin escalar
+para rellenar los bordes. Ventanas demasiado cortas quedan sin energía.
+Las estimaciones pertenecen al conjunto del host durante esos intervalos y
+no se atribuyen exclusivamente a Ollama. No son consumo de enchufe ni se
+multiplican por la tarifa doméstica para obtener un gasto real.

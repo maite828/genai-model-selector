@@ -1,0 +1,27 @@
+{
+  "parser_version": "powermetrics-plist-v1",
+  "evidence_kind": "estimated",
+  "measurement_boundary": "soc_subsystems",
+  "scope": "whole-host CPU+GPU+ANE only; not per-process, not whole-device AC",
+  "integration": "sum of interval-average watts multiplied by actual interval seconds",
+  "samples": 6,
+  "duration_seconds": 6.054843123,
+  "energy_joules": 3.899999472995267,
+  "energy_kwh": 1.0833331869431299e-06,
+  "mean_watts": 0.6441123896638514,
+  "components_joules": {
+    "cpu": 3.899999472995267,
+    "gpu": 0.0,
+    "ane": 0.0
+  },
+  "accuracy_independently_validated": false,
+  "limitations": [
+    "Apple software power estimates; sensor accuracy is not calibrated.",
+    "Other applications contribute; no automatic attribution to Ollama.",
+    "Excludes other components and power-supply losses.",
+    "Not directly billable household electricity."
+  ],
+  "purpose": "sensor availability probe only; no controlled inference and not an idle baseline",
+  "controlled_workload_executed": false,
+  "energy_cost_eur": null
+}

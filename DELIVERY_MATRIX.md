@@ -67,3 +67,5 @@ El presupuesto remoto continúa en 0 EUR y las cuotas de Groq no se han ampliado
 CI del código `848a19a` superada en [GitHub Actions](https://github.com/maite828/genai-model-selector/actions/runs/46070839859): instalación limpia, compilación y 106 pruebas. No incluye inferencia real en Linux ni medición de cobertura.
 
 Incremento de contabilidad: 83 pruebas del núcleo superadas. La traza local incorpora coste eléctrico y amortización separados; los valores no calculables permanecen null. La captura de potencia requiere autenticación de administrador en Terminal. No hay medición energética real ni supuestos de vida útil adoptados.
+
+Sensor: seis muestras reales de powermetrics leídas y contrastadas en macOS. Potencia estimada de CPU/GPU/ANE, sin carga controlada ni precisión calibrada. Lector y controlador de prueba local preparados; la captura con ambos modelos aún no se ha ejecutado. El acceso automático a Terminal fue bloqueado por la herramienta, por lo que el controlador requiere arranque interactivo del usuario. No se calcula coste eléctrico a partir de esta sonda parcial.
