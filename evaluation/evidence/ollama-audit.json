@@ -1,0 +1,251 @@
+{
+  "date": "2026-11-28",
+  "purpose": "Read-only local installation and inference diagnostic, not a model-quality calibration",
+  "ollama_version_observed": "0.30.10",
+  "os_version_observed": "26.6.2",
+  "memory_bytes": 17179869184,
+  "cli_and_server_same_binary": true,
+  "models": [
+    {
+      "name": "llama3.2:latest",
+      "local_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "registry_manifest_sha256": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "manifest_matches": true,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "3.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "parameters_declared": "stop                           \"<|start_header_id|>\"\nstop                           \"<|end_header_id|>\"\nstop                           \"<|eot_id|>\"",
+      "system_length": 0,
+      "system_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "template_sha256": "966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396",
+      "template_matches": true,
+      "system_matches": true,
+      "declared_context_length": {
+        "llama.context_length": 131072
+      },
+      "weights_sha256": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+      "weights_match": true,
+      "weight_size": 2019377376,
+      "hash_seconds": 1.06
+    },
+    {
+      "name": "qwen2.5:latest",
+      "local_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "registry_manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "manifest_matches": true,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "parameters_declared": null,
+      "system_length": 68,
+      "system_sha256": "66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+      "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+      "template_matches": true,
+      "system_matches": true,
+      "declared_context_length": {
+        "qwen2.context_length": 32768
+      },
+      "weights_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+      "weights_match": true,
+      "weight_size": 4683073952,
+      "hash_seconds": 2.337
+    }
+  ],
+  "runners": [
+    {
+      "model": "llama3.2:latest",
+      "context_length_reported": 4096,
+      "size_reported": 2548417166,
+      "size_vram_reported": 2548417166,
+      "max_prompt_tokens_observed": 91
+    },
+    {
+      "model": "qwen2.5:latest",
+      "context_length_reported": 4096,
+      "size_reported": 4740716952,
+      "size_vram_reported": 4740716952,
+      "max_prompt_tokens_observed": 95
+    }
+  ],
+  "diagnostic": {
+    "planned": 24,
+    "attempted": 24,
+    "by_condition": {
+      "generate-json": {
+        "planned": 8,
+        "attempted": 8,
+        "completed": 8,
+        "json_valid": 8,
+        "reference_correct": 4
+      },
+      "chat-json": {
+        "planned": 8,
+        "attempted": 8,
+        "completed": 8,
+        "json_valid": 8,
+        "reference_correct": 4
+      },
+      "generate-unconstrained": {
+        "planned": 8,
+        "attempted": 8,
+        "completed": 7,
+        "json_valid": 2,
+        "reference_correct": 2
+      }
+    },
+    "remote_inference_calls": 0,
+    "models_or_configuration_changed": false,
+    "human_validation": false,
+    "limits": [
+      "Four development canaries, one seed, not a representative quality calibration or final test.",
+      "The literal control includes the exact expected literal by design; arithmetic references are withheld.",
+      "All prompts ask for JSON; unconstrained means the API format field is absent, not that the task changes.",
+      "English and Spanish weighted cases have the same values, outputs and explicit eight-person total; generation can still vary.",
+      "Sequential model-grouped execution with rotating condition order, cold/warm effects uncontrolled.",
+      "No remote inference, downloads, parameter/model edits or retries; unknown inference outcome stops the run."
+    ],
+    "plan_sha256": "6a4b5147ecdb869ca4e48fb15e658ec47930eee574ed357d7d1a7d853ea3f22e"
+  },
+  "api_pairs": [
+    {
+      "model": "llama3.2:latest",
+      "case_id": "CONTROL-LITERAL",
+      "same_text": true,
+      "same_prompt_tokens": true
+    },
+    {
+      "model": "llama3.2:latest",
+      "case_id": "CONTROL-ADDITION",
+      "same_text": true,
+      "same_prompt_tokens": true
+    },
+    {
+      "model": "llama3.2:latest",
+      "case_id": "WEIGHTED-ES",
+      "same_text": true,
+      "same_prompt_tokens": true
+    },
+    {
+      "model": "llama3.2:latest",
+      "case_id": "WEIGHTED-EN",
+      "same_text": true,
+      "same_prompt_tokens": true
+    },
+    {
+      "model": "qwen2.5:latest",
+      "case_id": "CONTROL-LITERAL",
+      "same_text": true,
+      "same_prompt_tokens": true
+    },
+    {
+      "model": "qwen2.5:latest",
+      "case_id": "CONTROL-ADDITION",
+      "same_text": true,
+      "same_prompt_tokens": true
+    },
+    {
+      "model": "qwen2.5:latest",
+      "case_id": "WEIGHTED-ES",
+      "same_text": true,
+      "same_prompt_tokens": true
+    },
+    {
+      "model": "qwen2.5:latest",
+      "case_id": "WEIGHTED-EN",
+      "same_text": true,
+      "same_prompt_tokens": true
+    }
+  ],
+  "unconstrained_weighted_content_review_AI": [
+    {
+      "model": "llama3.2:latest",
+      "case_id": "WEIGHTED-ES",
+      "content_matches_reference": true,
+      "basis": "En el texto observado se calculan 35+27=62 y 62/8=7,75. No entrega JSON; no cambia el resultado primario."
+    },
+    {
+      "model": "llama3.2:latest",
+      "case_id": "WEIGHTED-EN",
+      "content_matches_reference": null,
+      "basis": "Genera codigo y se trunca a 256 tokens; no entrega valores finales. El codigo no se ejecuto."
+    },
+    {
+      "model": "qwen2.5:latest",
+      "case_id": "WEIGHTED-ES",
+      "content_matches_reference": false,
+      "basis": "JSON envuelto en Markdown con total=45 y mean=7.5; referencia 62 y 7.75."
+    },
+    {
+      "model": "qwen2.5:latest",
+      "case_id": "WEIGHTED-EN",
+      "content_matches_reference": false,
+      "basis": "JSON envuelto en Markdown con total_sum_of_points=74 y combined_mean=8.5; cifras y claves incorrectas."
+    }
+  ],
+  "historical_provenance_gap": {
+    "run": "prepared_20261127T020051Z_f76d11f7",
+    "ollama_version_recorded": false,
+    "current_version_cannot_be_attributed_retroactively": true,
+    "model_digests_match_current": true
+  },
+  "findings": [
+    "Both complete weight-file hashes, manifests, templates and system messages match official registry metadata.",
+    "No difference observed between generate-json and chat-json in eight matched case/model pairs: identical text and prompt-token counts.",
+    "Literal and simple addition controls work with JSON; the weighted cases fail complete-reference checks in both languages for both models under forced JSON.",
+    "One Spanish unconstrained Llama answer contains correct arithmetic but violates JSON output. This is an isolated format-dependent observation, not a universal causal result.",
+    "The runtime reports context 4096 and GPU-resident model sizes; hardware execution accuracy and every internal default were not independently certified.",
+    "The Llama template encourages an end-user answer after tool observation; its causal role in agent termination failures has not been demonstrated."
+  ],
+  "decision": "Retain the current installation. Compare model/configuration candidates using a frozen output policy before expanding empirical quality calibration. Record the Ollama service version in every future run.",
+  "production_changed": false,
+  "models_changed": false,
+  "settings_changed": false,
+  "remote_inference_calls": 0,
+  "energy_kwh": null,
+  "human_validation": false,
+  "external_network_scope": "Public official registry metadata and official documentation only; no cloud generation or weight downloads.",
+  "artifact_sha256": {
+    "data/audit/inventory_20261128T021229Z/qwen2.5.registry_manifest.json": "821d9d54793adb383eb0e8c22aac0f9c70ae3daef3dda978f1c027228193b951",
+    "data/audit/inventory_20261128T021229Z/qwen2.5.show.json": "df9a5df96120b7021381ebb03cb0a341e0406be61ec2d806f94fa16ae78d8b99",
+    "data/audit/inventory_20261128T021229Z/llama3.2.show.json": "510499f9785bd285749846354cab554509c2038cf43797f998cbee755e32db43",
+    "data/audit/inventory_20261128T021229Z/inventory.json": "0126c99bcef78a47a5d4a164e356e7ac70d2fa7d653e6bff1159124a94608c1f",
+    "data/audit/inventory_20261128T021229Z/llama3.2.registry_manifest.json": "70d15ad8a11977b3f9219aa938a5c30356766f0c902deaf430f49158c140bb3a",
+    "data/audit/canaries_20261128T020950Z/summary.json": "d77bc8966fb6ba8cc31068a23420e8de8300c886c6e52c9b1a2ca81a4ef47e06",
+    "data/audit/canaries_20261128T020950Z/plan.json": "6a4b5147ecdb869ca4e48fb15e658ec47930eee574ed357d7d1a7d853ea3f22e",
+    "data/audit/canaries_20261128T020950Z/attempts.jsonl": "fe06a03543c5c6b4c1092f08c97df826c679fb297cd8d4f653aea8527833a708",
+    "data/audit/canaries_20261128T020950Z/environment.json": "0b77092ded4ff06c66d61ad2c0ef86835573f0f4e78911db4e12c3dbd8dc23f6"
+  },
+  "limits": [
+    "Four development canaries, one seed, not a representative quality calibration or final test.",
+    "The literal control includes the exact expected literal by design; arithmetic references are withheld.",
+    "All prompts ask for JSON; unconstrained means the API format field is absent, not that the task changes.",
+    "English and Spanish weighted cases have the same values, outputs and explicit eight-person total; generation can still vary.",
+    "Sequential model-grouped execution with rotating condition order, cold/warm effects uncontrolled.",
+    "No remote inference, downloads, parameter/model edits or retries; unknown inference outcome stops the run.",
+    "Integrity and canaries do not prove absence of backend bugs or certify general reasoning capability.",
+    "Secondary review of free weighted responses is post-hoc AI analysis, reported separately without changing primary metrics.",
+    "Historical service-version absence is left explicit; no old manifests or human score sheets are rewritten."
+  ]
+}
