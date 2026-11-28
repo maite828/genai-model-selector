@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente: TFM actualizado v2, SHA-256 `0ecf46fd8da5aeb1f6ce2a4daa967b0a9d285af5ed5405a41b24d74916109140`.
+Fuente vigente: TFM actualizado v3, SHA-256 `a865e6ae8f8117f8bbe5910d308656e3daef43c1a916e5729eb75a2245617eb4`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería obligatoria de privacidad, abstención, empates, ausencias, proveedor y trazabilidad; cobertura y CI se informarán cuando se midan. | 106 pruebas automáticas superadas; CI Linux superada; cobertura pendiente | 77 núcleo + 20 calibración + 9 piloto; Actions 46070839859 |
+| RNF-05 | Pruebas — Batería obligatoria de privacidad, abstención, empates, ausencias, proveedor y trazabilidad; cobertura y CI se informarán cuando se midan. | 156 pruebas automáticas superadas; CI Linux superada; cobertura pendiente | 117 núcleo + 22 calibración + 9 piloto + 4 mejora + 4 selección; Actions 46131220380 |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Revisión parcial; SUS opcional pendiente | Interfaz de aclaración comprobada |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -83,3 +83,6 @@ Incremento de verificación del 28/11: contrato JSON opcional integrado en API y
 Auditoría del 28/11: entorno actual acreditado con Ollama 0.30.10, 16 GiB, pesos completos/plantillas/sistemas contrastados con registro oficial y contexto 4.096 reportado por runner. Los digests coinciden con los declarados en P1, pero la versión del servicio no fue guardada en aquella captura y permanece desconocida retrospectivamente. Se registraron 24 controles, incluidos fallos y un truncamiento; no se identificó una diferencia generate/chat en las ocho parejas JSON. No es calibración de calidad ni validación de hipótesis. Fuente: evaluation/evidence/ollama-audit.json. Próximo trabajo: comparación de candidatos bajo política de salida fija y registro completo del entorno de cada nuevo lote.
 
 Comparación de candidatos del 28/11: 50 respuestas completas y cinco calentamientos, cinco modelos locales con versiones/digests y política fijados. Se obtuvieron 43/60 pruebas funcionales de código superadas; las Q propuestas por IA y las sensibilidades se conservan aparte, sin validación humana ni carga al catálogo. Gemma se prioriza para caracterización adicional y Llama 3.2 como referencia compacta; se mantienen los generadores activos y el analizador. La versión local anterior de Gemma es internamente consistente pero no coincide con el latest actual del registro; disponibilidad reproducible pendiente antes de adoptar. Pasaron 156 pruebas locales del software. Evidencia: evaluation/evidence/local-model-comparison.json. Esto no cierra P1 ni abre P2/P3.
+
+
+Plan integral de cierre (28/11): [dependencias, condiciones y alcance](evaluation/closure/README.md). El núcleo vigente prevé 430 inferencias; todavía no se ha ejecutado como experimento final. Solo se dispone de sensor CPU/GPU/ANE, sin medición AC del equipo completo.

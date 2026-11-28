@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-28",
+  "target_date": "2026-12-07",
+  "source_document": "TFE_Echeverry_Torres_TFM_actualizado_v3.docx",
+  "source_document_sha256": "a865e6ae8f8117f8bbe5910d308656e3daef43c1a916e5729eb75a2245617eb4",
+  "core": {
+    "generators": 2,
+    "families": 5,
+    "P1_requests": 100,
+    "P1_inferences": 200,
+    "P2_requests": 25,
+    "P2_inferences": 50,
+    "P3_requests": 75,
+    "P3_inferences": 150,
+    "P3_op_requests": 10,
+    "P3_op_inferences": 30,
+    "planned_total_inferences": 430,
+    "final_experiment_executed": false
+  },
+  "blocks": [
+    {
+      "id": "C01",
+      "title": "Congelar modelos y política de generación",
+      "requirements": [
+        "OE3",
+        "OE4",
+        "CA-08",
+        "RF-03",
+        "RNF-03"
+      ],
+      "status": "pending_freeze",
+      "evidence": "Cinco candidatos comparados; generadores activos Llama 3.2 y Qwen 2.5. Gemma solo candidato; disponibilidad de su versión pendiente.",
+      "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
+      "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
+    },
+    {
+      "id": "C02",
+      "title": "Completar datos y referencias de P1",
+      "requirements": [
+        "OE2",
+        "OE5",
+        "RF-05",
+        "RP-05"
+      ],
+      "status": "pending_material",
+      "evidence": "Solo 25 casos exploratorios preparados; 69/75 respuestas históricas, con servicio Ollama de aquella captura sin versión registrada.",
+      "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
+      "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
+    },
+    {
+      "id": "C03",
+      "title": "Preparar y sellar P2 y P3",
+      "requirements": [
+        "OE5",
+        "OE6"
+      ],
+      "status": "pending_material",
+      "evidence": "25 solicitudes P2 y 75 P3 reservadas; enunciados y sellado aún pendientes.",
+      "deliverable": "Asignación por grupos semánticos antes de inferir; P3 sellado y fuera de los comandos de ajuste; submuestra P3-op fijada antes de resultados.",
+      "acceptance": "Fuentes, variantes y plantillas pertenecen a una sola partición; sin selección posterior de casos favorables."
+    },
+    {
+      "id": "C04",
+      "title": "Ejecutar caracterización y cerrar revisión de calidad",
+      "requirements": [
+        "OE2",
+        "RF-05"
+      ],
+      "status": "pending_capture_and_review",
+      "evidence": "Q de desarrollo son propuestas de IA; las fichas humanas originales siguen sin validar.",
+      "deliverable": "200 respuestas P1, comprobaciones objetivas y registro del diseño real de revisión de autores, ayuda IA y discrepancias.",
+      "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
+    },
+    {
+      "id": "C05",
+      "title": "Construir catálogo operativo y congelar normalización",
+      "requirements": [
+        "OE2",
+        "OE4",
+        "OE7",
+        "RF-05",
+        "RF-06",
+        "RF-08",
+        "RF-09",
+        "RF-04"
+      ],
+      "status": "pending_metrics_and_code",
+      "evidence": "Catálogo activo de demostración; calidad empírica, coste defendible y límites de normalización de P2 pendientes.",
+      "deliverable": "Catálogo versionado con n, fuente, incertidumbre y clase observada/estimada/desconocida; límites obtenidos de P2 y congelados antes de P3.",
+      "acceptance": "No números de demostración presentados como datos reales. Unidades/fronteras comparables, ausencia explícita y selección reproducible."
+    },
+    {
+      "id": "C06",
+      "title": "Cerrar coste y sostenibilidad con frontera defendible",
+      "requirements": [
+        "OE2",
+        "OE7",
+        "RF-06",
+        "RF-08",
+        "H1",
+        "H2"
+      ],
+      "status": "measurement_limit",
+      "evidence": "Sensor SoC operativo; usuario dispone solo de ese sensor, sin medidor AC. Precio y tarifa conocidos; vida útil y fracción asignada pendientes.",
+      "deliverable": "Energía CPU/GPU/ANE de ventanas experimentales con cobertura/incertidumbre, factores ambientales documentados y escenarios económicos explícitos.",
+      "acceptance": "No convertir SoC en enchufe ni imputar desconocidos a cero. H1/H2 solo se evalúan con evidencia compatible; no evaluables se justifican, no se declaran confirmadas. Elegir perfil antes de P3 según la alternativa ya prevista en memoria."
+    },
+    {
+      "id": "C07",
+      "title": "Corregir detector y validar privacidad por separado",
+      "requirements": [
+        "OE3",
+        "CA-01",
+        "RF-07",
+        "RP-01",
+        "RP-02",
+        "RP-06",
+        "H4",
+        "RP-03",
+        "RP-04"
+      ],
+      "status": "pending_independent_validation",
+      "evidence": "Política 864/864 en desarrollo; detector con 3 falsos negativos/20 sensibles y 4 falsos positivos/16 no sensibles; red integral pendiente.",
+      "deliverable": "Correcciones sobre desarrollo; batería independiente sellada, métricas del detector, pruebas de políticas y observación/contención de comunicaciones del cliente y Ollama.",
+      "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo."
+    },
+    {
+      "id": "C08",
+      "title": "Completar agente y fallos operativos",
+      "requirements": [
+        "OE3",
+        "OE4",
+        "CA-05",
+        "CA-08",
+        "RNF-02",
+        "CA-02",
+        "CA-03",
+        "CA-04",
+        "RF-02",
+        "RF-10",
+        "RF-11",
+        "RF-13",
+        "RT-01",
+        "RT-02"
+      ],
+      "status": "implemented_partial_validation",
+      "evidence": "Analizador local con herramientas y límites implementado; agentes de respuesta experimentales no activos. Recuperación probada con simulación.",
+      "deliverable": "Trazas reales de inspección, aclaración, selección, abstención y límites; campaña controlada de fallos locales y contrato de salidas.",
+      "acceptance": "Se distingue autonomía del analizador y servicios deterministas. No se atribuye al sistema una capacidad que solo existe como experimento."
+    },
+    {
+      "id": "C09",
+      "title": "Implementar comparación WSM B1 B2 y sensibilidad",
+      "requirements": [
+        "OE6",
+        "OE7",
+        "RF-14",
+        "RF-16",
+        "H1",
+        "H2",
+        "H3",
+        "CA-07",
+        "RNF-01",
+        "RNF-08"
+      ],
+      "status": "pending_evaluator",
+      "evidence": "Regla WSM y sobrecarga del decisor verificadas; falta comparación experimental con matriz final y perfiles válidos.",
+      "deliverable": "B1 usa orden por familia de P1; B2 menor coste estimado entre los mismos admisibles. Perfil y límites congelados; diferencias emparejadas y sensibilidad retrospectiva.",
+      "acceptance": "Mismas restricciones en las tres estrategias; fallos, abstenciones y cobertura incluidos; sin elegir comparador mirando P3. B2 sintético se identifica si falta coste defendible."
+    },
+    {
+      "id": "C10",
+      "title": "Ejecutar prueba final y submuestra operativa",
+      "requirements": [
+        "OE5",
+        "OE6",
+        "OE7"
+      ],
+      "status": "blocked_by_prerequisites_not_executed",
+      "evidence": "P3 y P3-op todavía no ejecutados.",
+      "deliverable": "150 respuestas de P3 y 30 inferencias P3-op del selector/B1/B2 sobre diez solicitudes elegidas antes de resultados.",
+      "acceptance": "Solo tras congelar catálogo, política, comparadores, perfil y materiales; sin reintentos selectivos ni cambios tras abrir resultados."
+    },
+    {
+      "id": "C11",
+      "title": "Verificar interfaz trazas cobertura y reproducción",
+      "requirements": [
+        "OE4",
+        "OE8",
+        "CA-06",
+        "RNF-04",
+        "RNF-05",
+        "RNF-06",
+        "RNF-07",
+        "RT-03",
+        "RT-04",
+        "RF-01",
+        "RF-12",
+        "RF-15"
+      ],
+      "status": "pending_systematic_review",
+      "evidence": "156 pruebas locales y CI correcta; integración local real; revisión de interfaz parcial, cobertura y fidelidad sistemática pendientes.",
+      "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
+      "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
+    },
+    {
+      "id": "C12",
+      "title": "Actualizar memoria completa y paquete final",
+      "requirements": [
+        "OE1",
+        "OE2",
+        "OE3",
+        "OE4",
+        "OE5",
+        "OE6",
+        "OE7",
+        "OE8",
+        "RF-17"
+      ],
+      "status": "pending_final_evidence",
+      "evidence": "Word v3 de 84 páginas con corte anterior; informes posteriores y código publicados, sin resultados finales de P3.",
+      "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
+      "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
+    }
+  ],
+  "scope_policy": "Close all mandatory commitments of the current Word. Do not silently remove scope or convert development pilots into final evidence.",
+  "extensions_as_word_declares": {
+    "Groq": "Implemented and explored; final participation fixed before P3, budget 0 and configured quotas preserved.",
+    "SUS": "Optional with real external participants; never fabricate scores.",
+    "AHP_TOPSIS": "Outside current mandatory core, retained explicitly as extensions.",
+    "advanced_multiagent_and_multimodality": "Future extensions; existing local analyst evaluated as actually implemented."
+  },
+  "human_conditions": [
+    "Only authors can perform personal review and confirm their contributions. AI proposals are assistance, not human votes.",
+    "If the actual evaluation design differs from the stated author-review design, declare it and resolve academic acceptance before claiming closure."
+  ],
+  "physical_condition": {
+    "whole_device_ac_meter_available": false,
+    "source": "User selected option 1: only Mac sensor.",
+    "known_energy_boundary": "CPU/GPU/ANE host estimate",
+    "whole_device_electricity_measured": false
+  },
+  "sequence": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "parallel_work": [
+    [
+      "C02",
+      "C07",
+      "C08",
+      "C11"
+    ],
+    [
+      "C04",
+      "C06"
+    ]
+  ],
+  "gates": {
+    "start_P1": "Models, output policy, references and rubric frozen; groups reviewed; P2/P3 prepared/sealed to avoid convenient selection.",
+    "start_P3": "P1/P2 completed; evaluation provenance accepted; catalogue, bounds, profile, B1/B2, hypotheses and materials frozen.",
+    "deliver": "Experimental results or explicit non-evaluability supported; software acceptance evidence and complete coherent memory checked."
+  }
+}
