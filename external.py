@@ -327,6 +327,11 @@ async def execute_provider(result, request, config, provider, ledger, *, capture
                 if capture_payload is not None:
                     capture_payload(data)
                 generation = adapter.parse(data, request.expected_format)
+                contract = getattr(request, 'output_contract', None)
+                if contract is not None:
+                    execution['output_contract_verification'] = 'structure_only'
+                    execution['semantic_validation'] = 'not_performed'
+                    validate_output({'done': True, 'done_reason': 'stop', 'response': generation.text}, 'json', contract)
         execution.update(status='completed', reason=None, model=generation.model,
                          done_reason=generation.finish_reason, input_tokens=generation.input_tokens,
                          output_tokens=generation.output_tokens)

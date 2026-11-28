@@ -12,6 +12,7 @@ from langgraph.graph import StateGraph, START, END
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from catalogue import CATALOGUE, CRITERIA, Catalogue, effective_weights
 from privacy import inspect_privacy
+from verification import OutputContract
 
 VERSION = CATALOGUE.version
 WEIGHTS = {
@@ -34,11 +35,14 @@ class RouteRequest(BaseModel):
     min_quality: float = Field(default=0, ge=0, le=1)
     output_tokens: int = Field(default=512, ge=32, le=2048)
     expected_format: Literal['text', 'json'] = 'text'
+    output_contract: OutputContract | None = None
     analysis_mode: Literal['declared', 'agent'] = 'declared'
     task_mode: Literal['declared', 'automatic'] = 'declared'
 
     @model_validator(mode='after')
     def compatible_analysis(self):
+        if self.output_contract is not None and self.expected_format != 'json':
+            raise ValueError('Output contracts require JSON format.')
         if self.task_mode == 'automatic' and self.analysis_mode != 'agent':
             raise ValueError('Automatic task detection requires the local agent.')
         return self
@@ -129,7 +133,9 @@ def decide(state):
                       'active_criteria': catalogue.active_criteria,
                       'status': 'selected' if winner else 'abstained', 'selected': winner,
                       'analysis': state['analysis'], 'weights': weights,
-                      'constraints': {k: v for k, v in req.items() if k != 'prompt'},
+                      'constraints': {**{k: v for k, v in req.items() if k not in ('prompt','output_contract')},
+                          **({'output_contract': {'provided': True, 'field_count': len(req['output_contract']['fields']),
+                                'verification_scope':'structure_only'}} if req.get('output_contract') else {})},
                       'candidates': candidates, 'bounds': bounds,
                       'trace': ['Analisis local', 'Evaluacion de restricciones', 'Normalizacion del catalogo',
                                 'Seleccion WSM' if winner else 'Abstencion: ningun candidato admisible'],

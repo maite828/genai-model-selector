@@ -251,3 +251,27 @@ No ejecuta modelos ni código generado, ni convierte propuestas IA en revisiones
 humanas. El corte público está en `evaluation/evidence/quality-progress.json`.
 La ficha de la memoria v3 está en `evaluation/evidence/thesis-v3.json`; el Word
 y los documentos privados de respaldo se conservan fuera del repositorio.
+
+### Contrato JSON opcional y verificación experimental (28/11/2026)
+
+La API acepta `output_contract` cuando `expected_format` es `json`. Ejemplo de fragmento de solicitud:
+
+```json
+{
+  "expected_format": "json",
+  "output_contract": {
+    "fields": {"resultado": "number", "estado": "string"},
+    "enums": {"estado": ["listo", "pendiente"]}
+  }
+}
+```
+
+Tipos disponibles: `integer`, `number`, `string`, `boolean` y `string_list`; entre 1 y 16 claves de hasta 40 caracteres, con nombres ASCII en minúsculas. Ollama recibe el esquema para restringir la generación. Los adaptadores remotos mantienen su modo JSON y comprueban el contrato al recibir la respuesta. Una salida que no cumple el contrato se rechaza: la política local conserva su recuperación acotada y las restricciones del selector; la remota mantiene un único intento. La traza guarda presencia, cantidad de campos y alcance estructural, sin nombres ni enumeraciones del contrato. No se han añadido controles nuevos a la interfaz.
+
+La validación acredita estructura, tipos, enumeraciones y límites técnicos; no acredita verdad del contenido ni calidad semántica. Omitir el contrato mantiene el modo anterior. La integración local completa se comprobó con una solicitud de literal JSON, separada de la evaluación de calidad.
+
+`verification.py` incluye calculadora acotada sin `eval`/`exec` y comprobación estática de funciones Python; esta última no ejecuta código ni comprueba su funcionamiento. `answer_agent.py` y `field_answer_agent.py` son agentes locales experimentales, fuera del flujo ordinario de la aplicación. El segundo calcula directamente los campos a partir de expresiones propuestas por el modelo. Ambos pueden fallar por interpretación o elección de fórmulas, aunque la operación calculada sea correcta.
+
+Se conservaron 32 condiciones y 64 llamadas locales de desarrollo, incluidos los fallos, más una generación de integración API. La respuesta directa y la generación con esquema obtuvieron 0/8 referencias completas correctas en estas variantes; el primer agente 1/8 y el seguimiento adaptativo 0/8. El esquema mejoró el cumplimiento estructural de 6/8 a 8/8. Esto no demuestra una mejora general de calidad. Los agentes no se activaron en el flujo ordinario. Evidencia resumida: `evaluation/evidence/verification-tools-development.json`.
+
+Pasaron 152 pruebas locales: 117 del núcleo, 22 de calibración, 9 de piloto y 4 del instrumental de desarrollo. Las respuestas y llamadas detalladas de los casos sintéticos permanecen en `data/improvement`, excluido de Git. No se enviaron llamadas remotas ni se modificaron fichas humanas o métricas de calidad del catálogo.

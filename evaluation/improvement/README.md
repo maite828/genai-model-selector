@@ -51,3 +51,16 @@ Verificaciones del instrumental (sin inferencia ni ejecución de código generad
 ```sh
 .venv/bin/python -m unittest discover -s evaluation/improvement -q
 ```
+
+## Calculadora y contratos de salida
+
+`tool_pilot.py` prepara cuatro variantes aritméticas públicas y compara JSON directo, esquema estricto y agente de cálculo con comprobantes: 24 condiciones previstas. `field_tools_pilot.py` es un seguimiento adaptativo que reutiliza las mismas variantes y liga los campos numéricos al resultado del evaluador; no es una validación independiente. Ambos conservan todas las solicitudes/respuestas de Ollama en archivos privados de casos públicos y una traza ordinaria solo con metadatos. Las referencias se utilizan después de generar, nunca como entrada de las herramientas.
+
+```sh
+.venv/bin/python evaluation/improvement/tool_pilot.py --execute
+.venv/bin/python evaluation/improvement/field_tools_pilot.py --baseline data/improvement/RUN --execute
+```
+
+Herramientas: `verification.calculate` interpreta una gramática numérica acotada, sin ejecución arbitraria; `OutputContract` conserva las claves/tipos permitidos por el solicitante; `check_python_contract` comprueba formato, sintaxis y firma sin ejecutar código. Los agentes nativos son experimentales; no se invocan en el flujo ordinario del prototipo. Solo se integró la validación estructural opcional de JSON en la API local/remota. Una expresión bien evaluada no acredita que la fórmula ni sus datos sean adecuados.
+
+Corte: 32 condiciones y 64 inferencias locales; contrato válido 6/8 en JSON simple, 8/8 con esquema, 2/8 con comprobantes y 5/8 con campos calculados. Coincidencia con referencias completas: 0/8, 0/8, 1/8 y 0/8, respectivamente. Se retienen fracasos y abstenciones. El seguimiento se diseñó tras observar el primer piloto; no se infiere superioridad general ni se incorporan estas métricas a la calidad del catálogo. Registro público: `evaluation/evidence/verification-tools-development.json`.

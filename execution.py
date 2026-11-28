@@ -4,6 +4,7 @@ import json
 import math
 import time
 from resources import generation_timings
+from verification import VerificationError
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
@@ -23,7 +24,9 @@ class InvalidOutput(ValueError):
     pass
 
 
-def validate_output(data, expected_format):
+def validate_output(data, expected_format, output_contract=None):
+    if output_contract is not None and expected_format != 'json':
+        raise InvalidOutput('json_contract_requires_json')
     if not isinstance(data, dict) or data.get('done') is not True:
         raise InvalidOutput('incomplete_response')
     if data.get('done_reason') != 'stop':
@@ -59,6 +62,10 @@ def validate_output(data, expected_format):
             finite(value)
         except ValueError:
             raise InvalidOutput('invalid_json_object') from None
+        if output_contract is not None:
+            try:output_contract.validate_answer(value)
+            except VerificationError:
+                raise InvalidOutput('output_contract_mismatch') from None
     return response
 
 
@@ -71,6 +78,10 @@ async def execute_local(result, request, bindings, endpoint, policy):
                  'energy_measured': False, 'energy_kwh': None, 'emissions_g': None,
                  'outcome_unknown': False}
     result['execution'] = execution
+    contract = getattr(request, 'output_contract', None)
+    if contract is not None:
+        execution['output_contract_verification'] = 'structure_only'
+        execution['semantic_validation'] = 'not_performed'
     if not initial:
         execution.update(status='blocked', reason='no_admissible_candidate')
         return None, 409
@@ -112,13 +123,13 @@ async def execute_local(result, request, bindings, endpoint, policy):
                                            'options': {'temperature': 0, 'num_ctx': 4096, 'seed': 42,
                                                        'num_predict': request.output_tokens}}
                                 if request.expected_format == 'json':
-                                    payload['format'] = 'json'
+                                    payload['format'] = contract.schema() if contract is not None else 'json'
                                 response = await client.post(endpoint+'/api/generate', json=payload)
                                 response.raise_for_status()
                                 data = response.json()
                                 current.update(done_reason=data.get('done_reason'),
                                     input_tokens=data.get('prompt_eval_count'), output_tokens=data.get('eval_count'))
-                                text = validate_output(data, request.expected_format)
+                                text = validate_output(data, request.expected_format, contract)
                                 current['provider_timings_ms'] = generation_timings(data)
                                 current.update(status='completed', model_digest=model.get('digest'))
                                 execution.update(status='completed', model=binding, model_digest=model.get('digest'),
