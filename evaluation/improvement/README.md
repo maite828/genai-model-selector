@@ -30,3 +30,24 @@ Antes de adoptar una política hay que ampliarla a casos de desarrollo diversos,
 La tabla de resultados mantiene cuatro resultados previstos por presupuesto, incluso si no se completa el borrador. Registra ambas etapas, entrada/salida de tokens, tiempos del proveedor y latencia total. Si no se completa la respuesta HTTP o su resultado es desconocido, detiene la ejecución. Conserva un resumen parcial también cuando se detiene. No mide energía ni transforma los tokens en euros. Una mejora en estos dos casos justifica ampliar desarrollo, pero no adoptar una política general ni abrir la prueba final.
 
 Resultado del diagnóstico del 28/11/2026: 512 tokens produjo 2/4 respuestas completamente correctas y dos borradores truncados; 1.024 produjo 3/4 correctas y un borrador truncado. Qwen terminó el segundo borrador con 540 tokens; Llama agotó también 1.024. Se registraron 13 llamadas en total. La suma de tokens de salida pasó de 1.829 a 2.404 y la suma de latencias de llamadas de 93,99 a 130,03 segundos. La carga/caché no permite atribuir causalmente esa diferencia de tiempo solo al presupuesto. Esta mejora parcial queda como candidata de desarrollo; no se integra aún en producción. Véase `evaluation/evidence/token-budget-development.json`.
+
+## Ampliación a las cinco familias
+
+`five_family.py` prepara diez variantes sintéticas de desarrollo (`five_family_cases.json`), dos de conocimiento, razonamiento, código, resumen y redacción. Compara respuesta directa con dos etapas (análisis de hasta 1.024 tokens y respuesta de hasta 512) en los dos modelos locales: 40 resultados previstos y hasta 60 llamadas. Alterna el orden de políticas dentro de cada pareja caso/modelo. En JSON se mantiene la decodificación restringida en ambas respuestas finales; en texto y código se conserva el formato solicitado, sin forzar JSON. La plantilla final para texto es una adaptación genérica de la candidata anterior, declarada en el plan.
+
+```sh
+.venv/bin/python evaluation/improvement/five_family.py --execute
+.venv/bin/python evaluation/improvement/five_family_checks.py data/improvement/RUN
+```
+
+El plan incorpora las referencias, seis pruebas por función, tres anclajes y dos comprobaciones de formato de cada caso antes de inferir. Las referencias no se envían al generador. Las respuestas de código solo se ejecutan en la imagen Docker local inmutable, sin red, sin montajes y con límites de recursos; el verificador no ejecuta código generado en el anfitrión. JSON correcto, ejecución completa, pruebas funcionales y fidelidad semántica se informan por separado. La evaluación de los textos se registra como asistencia de IA, sin atribuir revisión humana ni independencia.
+
+No son casos de prueba final ni dos revisiones humanas. Variantes relacionadas con los patrones de P1 y una única semilla sirven para diagnóstico de desarrollo. La comparación cambia toda la política de ejecución, no solo un límite de tokens. No demuestra superioridad general ni calibra por sí sola las métricas del catálogo. La energía y el coste eléctrico siguen sin medirse en este ensayo.
+
+Corte del 28/11: 40 condiciones intentadas, 59 llamadas y 39 respuestas finales; una candidata de razonamiento sin respuesta por análisis truncado. Coincidencias estrictas JSON: 1/8 directa y 2/8 candidata sobre las condiciones previstas. Pruebas de código: 20/24 en cada política; las cuatro variantes de `unique_in_order` solo eliminan duplicados consecutivos y fallan dos pruebas cada una. Las revisiones IA registran mejoras y regresiones de textos, sin atribución humana. Salida total: 1.250 frente a 4.814 tokens; suma de latencias 120,26 frente a 327,89 segundos, con carga/caché no controladas. Se mantiene la respuesta directa como configuración de producción; no se adopta de manera general la candidata. Evidencia: `evaluation/evidence/five-family-development.json`.
+
+Verificaciones del instrumental (sin inferencia ni ejecución de código generado):
+
+```sh
+.venv/bin/python -m unittest discover -s evaluation/improvement -q
+```

@@ -33,3 +33,5 @@ jobs:
         run: python -m unittest discover -s evaluation/calibration -q
       - name: Run pilot tooling checks
         run: python -m unittest discover -s evaluation/pilot -q
+      - name: Run development evaluation checks without inference
+        run: python -m unittest discover -s evaluation/improvement -q

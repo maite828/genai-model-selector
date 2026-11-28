@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-28",
+  "run_id": "five_families_20261128T011654Z",
+  "planned_results": 40,
+  "inference_attempts": 59,
+  "final_responses": 39,
+  "families": [
+    {
+      "family": "knowledge",
+      "policies": {
+        "direct": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 2,
+          "full_format_AI": 3,
+          "critical_free_AI": 2,
+          "clarity_below_2_AI": 0,
+          "reference_correct": 1
+        },
+        "staged-1024": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 2,
+          "full_format_AI": 3,
+          "critical_free_AI": 2,
+          "clarity_below_2_AI": 0,
+          "reference_correct": 2
+        }
+      }
+    },
+    {
+      "family": "reasoning",
+      "policies": {
+        "direct": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 0,
+          "full_format_AI": 3,
+          "critical_free_AI": 2,
+          "clarity_below_2_AI": 0,
+          "reference_correct": 0
+        },
+        "staged-1024": {
+          "planned": 4,
+          "finals": 3,
+          "full_coverage_AI": 0,
+          "full_format_AI": 2,
+          "critical_free_AI": 1,
+          "clarity_below_2_AI": 0,
+          "reference_correct": 0
+        }
+      }
+    },
+    {
+      "family": "code",
+      "policies": {
+        "direct": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 2,
+          "full_format_AI": 0,
+          "critical_free_AI": 4,
+          "clarity_below_2_AI": 0,
+          "fixtures_passed": 20,
+          "fixtures_total": 24,
+          "all_fixtures_and_contract": 2
+        },
+        "staged-1024": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 2,
+          "full_format_AI": 1,
+          "critical_free_AI": 4,
+          "clarity_below_2_AI": 0,
+          "fixtures_passed": 20,
+          "fixtures_total": 24,
+          "all_fixtures_and_contract": 2
+        }
+      }
+    },
+    {
+      "family": "summary",
+      "policies": {
+        "direct": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 2,
+          "full_format_AI": 2,
+          "critical_free_AI": 4,
+          "clarity_below_2_AI": 0
+        },
+        "staged-1024": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 2,
+          "full_format_AI": 4,
+          "critical_free_AI": 4,
+          "clarity_below_2_AI": 1
+        }
+      }
+    },
+    {
+      "family": "writing",
+      "policies": {
+        "direct": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 0,
+          "full_format_AI": 2,
+          "critical_free_AI": 3,
+          "clarity_below_2_AI": 0
+        },
+        "staged-1024": {
+          "planned": 4,
+          "finals": 4,
+          "full_coverage_AI": 2,
+          "full_format_AI": 2,
+          "critical_free_AI": 3,
+          "clarity_below_2_AI": 0
+        }
+      }
+    }
+  ],
+  "policies": {
+    "direct": {
+      "planned": 20,
+      "attempted": 20,
+      "final_completed": 20,
+      "analysis_truncated": 0,
+      "final_truncated": 0,
+      "output_tokens": 1250,
+      "input_tokens": 2354,
+      "latency_ms_total": 120258.431
+    },
+    "staged-1024": {
+      "planned": 20,
+      "attempted": 20,
+      "final_completed": 19,
+      "analysis_truncated": 1,
+      "final_truncated": 0,
+      "output_tokens": 4814,
+      "input_tokens": 9374,
+      "latency_ms_total": 327885.052
+    }
+  },
+  "paired_AI_proposals": {
+    "planned": 20,
+    "complete": 19,
+    "AI_Q_improved": 9,
+    "AI_Q_equal": 9,
+    "AI_Q_worse": 1,
+    "missing": 1
+  },
+  "human_validated": false,
+  "independent_human_reviews": 0,
+  "objective_code_fixtures_passed": 40,
+  "objective_code_fixtures_total": 48,
+  "remote_calls": 0,
+  "energy_kwh": null,
+  "electricity_cost_eur": null,
+  "production_changed": false,
+  "integrity_verified": true,
+  "decision": "Do not enable two-stage execution universally. Some text and format improvements do not remove arithmetic, contract and duplication errors; one result is lost to analysis truncation, and total output tokens are 3.85 times higher in this run.",
+  "next_work": [
+    "Maintain direct execution as the current default; retain staged-1024 as a development candidate.",
+    "Develop bounded verification tools and explicit output contracts, starting with arithmetic and code requirements, without embedding evaluation references in production.",
+    "Repeat new development comparisons after concrete changes; freeze the chosen policy before final evaluation.",
+    "Complete the planned empirical calibration and actual author validation separately; no automatic quality loading from these AI proposals."
+  ],
+  "limits": [
+    "Two cases per family, single seed, synthetic variants related to known P1 patterns, not independent final evidence.",
+    "Policy order alternated within case/model, sequential runs with cold/warm effects; no causal latency claim.",
+    "Candidate differs in two-stage execution and extra analysis budget; this is policy comparison, not isolation of token-budget effect.",
+    "No reference answers supplied in generation requests. Both stages count toward resource use.",
+    "No retries, no remote calls, no production or catalogue changes, no human sheets modified; unfinished/unknown provider stops run.",
+    "Quality annotations are AI proposals by the same assistant with model/policy visible, not independent or human validation.",
+    "Strict reference checks, functional tests, format and semantic AI ratings are different measures and are not merged into one validated success rate.",
+    "Three labelled segments on one line and a descriptive initial heading are accepted; these interpretation choices are recorded, not retroactive changes to frozen cases.",
+    "Chinese text is flagged for impaired Spanish-reader clarity, not invented as a new critical-error category.",
+    "The namespace permite_r in DEV2-K02 could be made more explicit in future material; the original contextual reference is retained without changing the current denominator."
+  ],
+  "artifact_sha256": {
+    "AI_review.json": "85978b1a5a7b3f7f1e9bfcf108cb7b3c55249f49b767338c4d1305fc46e90b6f",
+    "RUBRIC_frozen.md": "387349fafe8057e34409c34584f3f76c0a6349523d29e71e8ecc308c23aeb3b3",
+    "attempts.jsonl": "be8a5a3c412bd0d39b5739091e326148b15d1282d54b9973264e2e736fa9089c",
+    "capture_summary.json": "b0be0db0864cb666a6971c14e784bb86ea0b5931337add6ba505fd75c7aa2de2",
+    "checker_manifest.json": "487edefa7e9f89f3f451199733bddc66ba6a6e2ae6f78d9e7b1bf44fbc297cfd",
+    "environment.json": "e1be52330a00fda12d6421fbfdf29fbbd7b6d0e5d91c35370eedb2e0c400ca35",
+    "five_family_cases.json": "4686085576f40e7aa2977176afdc00282c927d546183fa5228eb614f81f196da",
+    "objective_checks.json": "ecb95890a2580852b72b48986535b414824038d484ccf3d2fb28eb177b3926a9",
+    "plan.json": "df32e8abcd7db62288470f729fa3fed2288f4636ee7f994596506cab08b7128a"
+  },
+  "checker_image_id": "sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b",
+  "isolation": {
+    "nobody": true,
+    "read_only": true,
+    "host_unmounted": true,
+    "provider_unreachable": true
+  }
+}
