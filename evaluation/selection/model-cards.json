@@ -1,0 +1,304 @@
+{
+  "scope": "Development-only AI proposals; not the operational catalogue",
+  "ollama_version": "0.30.10",
+  "models": [
+    {
+      "model": "gemma3:latest",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "parameter_size": "4.3B",
+      "quantization": "Q4_K_M",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "native_tools_reported": false,
+      "role_evaluated": "generator_only",
+      "sample": {
+        "total": 10,
+        "per_family": 2,
+        "completed": 10
+      },
+      "Q_proposal_numerator": 452,
+      "Q_proposal_denominator": 600,
+      "Q_AI_mean": 0.7533333333333333,
+      "Q_by_family": {
+        "knowledge": 0.7916666666666666,
+        "reasoning": 0.2916666666666667,
+        "code": 0.825,
+        "summary": 1.0,
+        "writing": 0.8583333333333333
+      },
+      "Q_without_ambiguous_K02": 0.7722222222222223,
+      "strict_JSON_correct": 1,
+      "strict_JSON_planned": 4,
+      "strict_reasoning_correct": 0,
+      "strict_reasoning_planned": 2,
+      "code_fixtures_passed": 10,
+      "code_fixtures_total": 12,
+      "code_all_fixtures_and_contract": 1,
+      "critical_flagged_responses_AI": 2,
+      "median_request_seconds": 2.903051,
+      "measured_input_tokens": 911,
+      "measured_output_tokens": 706,
+      "warmup_seconds": 4.634183,
+      "warmup_input_tokens": 24,
+      "warmup_output_tokens": 7,
+      "max_runner_size_bytes_observed": 2889288253,
+      "max_runner_vram_bytes_observed": 2889288253,
+      "provenance": {
+        "upstream_current_tag_matches": false,
+        "local_files_consistent": true,
+        "note": "Local Gemma manifest and all layers verified; upstream latest differs and old manifest lookup returned 404."
+      },
+      "proposal_for_next_phase": "Candidato prioritario para ampliar caracterización, especialmente textos; resolver disponibilidad de su versión concreta antes de adoptar.",
+      "interpretation_sensitivity": [
+        {
+          "case_id": "DEV2-W02",
+          "interpretation": "Podrá reparar interpreted as permission, not unsupported expectation",
+          "Q_mean": 0.77
+        },
+        {
+          "case_id": "DEV2-S02",
+          "interpretation": "Digitalización read as full workflow rather than capture; fidelity 2, other dimensions unchanged",
+          "Q_mean": 0.7366666666666667
+        }
+      ],
+      "human_validated": false,
+      "catalogue_ready": false,
+      "energy_kwh": null
+    },
+    {
+      "model": "llama3.1:latest",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "parameter_size": "8.0B",
+      "quantization": "Q4_K_M",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "native_tools_reported": true,
+      "role_evaluated": "generator_only",
+      "sample": {
+        "total": 10,
+        "per_family": 2,
+        "completed": 10
+      },
+      "Q_proposal_numerator": 440,
+      "Q_proposal_denominator": 600,
+      "Q_AI_mean": 0.7333333333333333,
+      "Q_by_family": {
+        "knowledge": 0.6833333333333333,
+        "reasoning": 0.26666666666666666,
+        "code": 0.825,
+        "summary": 0.9583333333333334,
+        "writing": 0.9333333333333333
+      },
+      "Q_without_ambiguous_K02": 0.75,
+      "strict_JSON_correct": 0,
+      "strict_JSON_planned": 4,
+      "strict_reasoning_correct": 0,
+      "strict_reasoning_planned": 2,
+      "code_fixtures_passed": 10,
+      "code_fixtures_total": 12,
+      "code_all_fixtures_and_contract": 1,
+      "critical_flagged_responses_AI": 2,
+      "median_request_seconds": 3.0247815,
+      "measured_input_tokens": 993,
+      "measured_output_tokens": 568,
+      "warmup_seconds": 3.597521,
+      "warmup_input_tokens": 24,
+      "warmup_output_tokens": 8,
+      "max_runner_size_bytes_observed": 5263327231,
+      "max_runner_vram_bytes_observed": 5263327231,
+      "provenance": {
+        "upstream_current_tag_matches": true,
+        "local_files_consistent": true,
+        "note": "Full weights, template and system match current official registry manifest."
+      },
+      "proposal_for_next_phase": "Alternativa secundaria para redacción en este lote; mayor tamaño de pesos que Gemma.",
+      "interpretation_sensitivity": [
+        {
+          "case_id": "DEV2-S02",
+          "interpretation": "Five literal bullets instead of three main labelled sections",
+          "Q_mean": 0.7283333333333334
+        }
+      ],
+      "human_validated": false,
+      "catalogue_ready": false,
+      "energy_kwh": null
+    },
+    {
+      "model": "qwen2.5:latest",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "parameter_size": "7.6B",
+      "quantization": "Q4_K_M",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "native_tools_reported": true,
+      "role_evaluated": "generator_only",
+      "sample": {
+        "total": 10,
+        "per_family": 2,
+        "completed": 10
+      },
+      "Q_proposal_numerator": 433,
+      "Q_proposal_denominator": 600,
+      "Q_AI_mean": 0.7216666666666667,
+      "Q_by_family": {
+        "knowledge": 0.7916666666666666,
+        "reasoning": 0.43333333333333335,
+        "code": 0.825,
+        "summary": 0.9583333333333334,
+        "writing": 0.6
+      },
+      "Q_without_ambiguous_K02": 0.737037037037037,
+      "strict_JSON_correct": 1,
+      "strict_JSON_planned": 4,
+      "strict_reasoning_correct": 0,
+      "strict_reasoning_planned": 2,
+      "code_fixtures_passed": 10,
+      "code_fixtures_total": 12,
+      "code_all_fixtures_and_contract": 1,
+      "critical_flagged_responses_AI": 3,
+      "median_request_seconds": 3.5090995000000005,
+      "measured_input_tokens": 1211,
+      "measured_output_tokens": 572,
+      "warmup_seconds": 4.560888,
+      "warmup_input_tokens": 43,
+      "warmup_output_tokens": 11,
+      "max_runner_size_bytes_observed": 4740716952,
+      "max_runner_vram_bytes_observed": 4740716952,
+      "provenance": {
+        "upstream_current_tag_matches": true,
+        "local_files_consistent": true,
+        "note": "Full weights, template and system match current official registry manifest."
+      },
+      "proposal_for_next_phase": "Control actual del generador grande; rol de analizador no evaluado en esta comparación.",
+      "interpretation_sensitivity": [],
+      "human_validated": false,
+      "catalogue_ready": false,
+      "energy_kwh": null
+    },
+    {
+      "model": "llama3.2:latest",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "parameter_size": "3.2B",
+      "quantization": "Q4_K_M",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "native_tools_reported": true,
+      "role_evaluated": "generator_only",
+      "sample": {
+        "total": 10,
+        "per_family": 2,
+        "completed": 10
+      },
+      "Q_proposal_numerator": 376,
+      "Q_proposal_denominator": 600,
+      "Q_AI_mean": 0.6266666666666667,
+      "Q_by_family": {
+        "knowledge": 0.6,
+        "reasoning": 0.3333333333333333,
+        "code": 0.825,
+        "summary": 0.6416666666666667,
+        "writing": 0.7333333333333333
+      },
+      "Q_without_ambiguous_K02": 0.6555555555555556,
+      "strict_JSON_correct": 0,
+      "strict_JSON_planned": 4,
+      "strict_reasoning_correct": 0,
+      "strict_reasoning_planned": 2,
+      "code_fixtures_passed": 10,
+      "code_fixtures_total": 12,
+      "code_all_fixtures_and_contract": 1,
+      "critical_flagged_responses_AI": 2,
+      "median_request_seconds": 1.2972139999999999,
+      "measured_input_tokens": 1143,
+      "measured_output_tokens": 678,
+      "warmup_seconds": 2.354281,
+      "warmup_input_tokens": 39,
+      "warmup_output_tokens": 7,
+      "max_runner_size_bytes_observed": 2548417166,
+      "max_runner_vram_bytes_observed": 2548417166,
+      "provenance": {
+        "upstream_current_tag_matches": true,
+        "local_files_consistent": true,
+        "note": "Full weights, template and system match current official registry manifest."
+      },
+      "proposal_for_next_phase": "Referencia compacta: menor mediana de latencia observada y menor tamaño de pesos; requiere evaluación de calidad por familia.",
+      "interpretation_sensitivity": [],
+      "human_validated": false,
+      "catalogue_ready": false,
+      "energy_kwh": null
+    },
+    {
+      "model": "mistral:latest",
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "parameter_size": "7.2B",
+      "quantization": "Q4_K_M",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "native_tools_reported": true,
+      "role_evaluated": "generator_only",
+      "sample": {
+        "total": 10,
+        "per_family": 2,
+        "completed": 10
+      },
+      "Q_proposal_numerator": 369,
+      "Q_proposal_denominator": 600,
+      "Q_AI_mean": 0.615,
+      "Q_by_family": {
+        "knowledge": 0.6583333333333333,
+        "reasoning": 0.3333333333333333,
+        "code": 0.45,
+        "summary": 1.0,
+        "writing": 0.6333333333333333
+      },
+      "Q_without_ambiguous_K02": 0.6240740740740741,
+      "strict_JSON_correct": 0,
+      "strict_JSON_planned": 4,
+      "strict_reasoning_correct": 0,
+      "strict_reasoning_planned": 2,
+      "code_fixtures_passed": 3,
+      "code_fixtures_total": 12,
+      "code_all_fixtures_and_contract": 0,
+      "critical_flagged_responses_AI": 1,
+      "median_request_seconds": 4.3751655000000005,
+      "measured_input_tokens": 1127,
+      "measured_output_tokens": 1011,
+      "warmup_seconds": 2.898397,
+      "warmup_input_tokens": 21,
+      "warmup_output_tokens": 8,
+      "max_runner_size_bytes_observed": 4942494432,
+      "max_runner_vram_bytes_observed": 4942494432,
+      "provenance": {
+        "upstream_current_tag_matches": true,
+        "local_files_consistent": true,
+        "note": "Full weights, template and system match current official registry manifest."
+      },
+      "proposal_for_next_phase": "Buenos resúmenes en los dos casos, con fallos de código y redacción que no justifican sustitución general.",
+      "interpretation_sensitivity": [
+        {
+          "case_id": "DEV2-W01",
+          "interpretation": "English assumed fully clear to intended reader, other scores retained",
+          "Q_mean": 0.6216666666666667
+        },
+        {
+          "case_id": "DEV2-W01",
+          "interpretation": "English fully clear and by Monday accepted as equivalent deadline",
+          "Q_mean": 0.6466666666666666
+        }
+      ],
+      "human_validated": false,
+      "catalogue_ready": false,
+      "energy_kwh": null
+    }
+  ]
+}

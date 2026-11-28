@@ -2,21 +2,24 @@
 
 --hash-weights reads installed blobs in bounded chunks; never changes models/settings.
 """
-import argparse,hashlib,json,shutil,subprocess,sys,time
+import argparse,hashlib,json,re,shutil,subprocess,sys,time
 from pathlib import Path
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 import httpx
 from evaluation.improvement.pilot import MODELS,write,sha,now
 
-def audit(out,hash_weights=False):
+def audit(out,hash_weights=False,models=None):
+    models=tuple(MODELS if models is None else models)
+    if not 1<=len(models)<=8 or len(set(models))!=len(models) or any(not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*:[a-zA-Z0-9._-]+",m) for m in models):
+        raise ValueError("invalid_model_selection")
     result={'created_at':now(),'source_sha256':sha(Path(__file__)),'hash_weights_requested':hash_weights,
       'models_or_configuration_changed':False,'inference_calls':0,'models':[]}
     with httpx.Client(timeout=20,trust_env=False,follow_redirects=False) as client:
         result['ollama_version']=client.get('http://127.0.0.1:11434/api/version').raise_for_status().json()['version']
         tags=client.get('http://127.0.0.1:11434/api/tags').raise_for_status().json()['models']
         result['initial_runners']=client.get('http://127.0.0.1:11434/api/ps').raise_for_status().json()
-        for name in MODELS:
+        for name in models:
             entry=next(m for m in tags if m['name']==name);family,_,tag=name.partition(':')
             show=client.post('http://127.0.0.1:11434/api/show',json={'model':name}).raise_for_status().json()
             if 'cloud' in name or any(x.get(k) for x in (entry,show) for k in ('remote_host','remote_model')):raise ValueError('local_model_required')
@@ -57,7 +60,7 @@ def audit(out,hash_weights=False):
     write(out/'inventory.json',result);return result
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--hash-weights',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--hash-weights',action='store_true');p.add_argument('--models',nargs='+');args=p.parse_args()
     out=ROOT/'data/audit'/datetime.now(timezone.utc).strftime('inventory_%Y%m%dT%H%M%SZ');out.mkdir(parents=True,exist_ok=False)
-    result=audit(out,args.hash_weights)
+    result=audit(out,args.hash_weights,args.models)
     print(json.dumps({'folder':str(out),'ollama_version':result['ollama_version'],'models':[{k:v for k,v in m.items() if k.endswith('matches') or k in ('name','weights_match')} for m in result['models']]},ensure_ascii=False))
