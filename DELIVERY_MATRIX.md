@@ -89,3 +89,6 @@ Plan integral de cierre (28/11): [dependencias, condiciones y alcance](evaluatio
 
 
 30/11 — Preparación de materiales P1: cien casos (veinte por familia), rúbrica adaptada, referencias y exportación sin soluciones en las solicitudes. Cinco comprobaciones del nuevo paquete superadas; sin inferencias ni valoraciones humanas. No cambia el estado pendiente de RF-05: faltan revisión, configuración fijada, captura y consolidación. P2/P3 siguen sin preparar/sellar. Véase evaluation/experiment/README.md.
+
+
+30/11 — P2/P3 redactadas (25/75), referencias preparadas y diez casos P3-op prefijados. Se publica únicamente el compromiso de integridad; materiales de prueba locales, excluidos de Git. Diez pruebas de materiales superadas; 120 fixtures de referencia contrastados sin modelos. Un error de referencia corregido antes de inferencia. Revisión semántica/humana, protocolo y configuración definitivos siguen pendientes. Véase evaluation/experiment/PARTITIONS.md. No se acredita todavía RF-14 ni evaluación final.

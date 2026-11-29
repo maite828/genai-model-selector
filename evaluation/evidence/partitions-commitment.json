@@ -1,0 +1,42 @@
+{
+  "version": "partitions-commitment-v1",
+  "created_at": "2026-11-29T23:38:10.599133+00:00",
+  "counts": {
+    "P1": 100,
+    "P2": 25,
+    "P3": 75
+  },
+  "families_per_split": {
+    "P1": 20,
+    "P2": 5,
+    "P3": 15
+  },
+  "exact_normalized_prompt_or_group_duplicates": 0,
+  "file_sha256": {
+    "p1.cases.json": "8d1399789aff1fa5743c3fa81db11d87efb3c5ec78068d2f90b59b6e103306a1",
+    "p2.cases.json": "e52f7191997a2844a21140cb2d81536c3171823e80f4bf749786588d578479fc",
+    "p3-op.plan.json": "3b7c7dfef1cf63f1c4e8d762f57c9c9be4ba37a52e93a4bc1a446dd767dd927e",
+    "p3.cases.json": "9e876369a683ca654d46ebae914b413765edb1904822fd393692cd9529f5b8a5",
+    "requests.P2.only.jsonl": "6a88c303874ca21b78bcea37e5d69962b3bf98c528dc7ca2e201e2486e0cf09c"
+  },
+  "P3_op_count": 10,
+  "P3_op_inferences": 30,
+  "P3_op_selection": "first two IDs per family; deterministic, before outputs, not random",
+  "material_snapshot_committed": true,
+  "formal_experiment_ready": false,
+  "semantic_independence_validated": false,
+  "human_review_completed": false,
+  "model_configuration_frozen": false,
+  "P3_released_to_runner": false,
+  "model_calls": 0,
+  "claims": "Hashes detect later changes; not encryption, access control, proof of human review or final protocol approval.",
+  "date_local": "2026-11-30",
+  "active_material_version": "draft-v3",
+  "superseded_drafts_retained": 2,
+  "code_reference_fixtures_checked": 120,
+  "code_reference_fixtures_passed": 120,
+  "reference_errors_corrected_before_inference": 1,
+  "semantic_tasks_replaced_before_inference": 3,
+  "procedure_tests_passed": 5,
+  "human_approval": false
+}

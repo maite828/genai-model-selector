@@ -54,8 +54,8 @@
         "OE5",
         "OE6"
       ],
-      "status": "pending_material",
-      "evidence": "25 solicitudes P2 y 75 P3 reservadas; enunciados y sellado aún pendientes.",
+      "status": "draft_materials_hash_committed_pending_review_and_final_freeze",
+      "evidence": "30/11: 25 casos P2 y 75 P3 redactados y equilibrados; copia local v3 con hashes publicados y submuestra P3-op fijada sin resultados. Sin duplicados exactos normalizados. Revisión semántica y humana completas y congelación definitiva pendientes; sin inferencias.",
       "deliverable": "Asignación por grupos semánticos antes de inferir; P3 sellado y fuera de los comandos de ajuste; submuestra P3-op fijada antes de resultados.",
       "acceptance": "Fuentes, variantes y plantillas pertenecen a una sola partición; sin selección posterior de casos favorables."
     },

@@ -291,3 +291,7 @@ Protocolo: `evaluation/selection/README.md`; fichas: `evaluation/selection/model
 ### Materiales de P1 ampliados el 30/11/2026
 
 [Paquete de caracterización](evaluation/experiment/README.md): cien casos, veinte por familia, con referencias, rúbrica y fixtures; veinticinco conservan exposición exploratoria y setenta y cinco son nuevos. Exportación local separa solicitudes y soluciones, mantiene las hojas de revisión vacías y rechaza P2/P3. Cinco comprobaciones nuevas superadas, incluidas referencias de los noventa fixtures nuevos. No se ejecutaron modelos ni se modificaron fichas previas. P2/P3, revisión semántica, configuración y congelación siguen pendientes; no es todavía el experimento formal.
+
+### Particiones P2/P3 preparadas el 30/11/2026
+
+[Custodia y procedimiento](evaluation/experiment/PARTITIONS.md): 25 solicitudes P2 y 75 P3 redactadas, con referencias y diez identificadores P3-op fijados antes de resultados. Los materiales completos quedan locales fuera de Git; solo se publica [el compromiso de integridad](evaluation/evidence/partitions-commitment.json). Se corrigieron tres tareas próximas a desarrollo y una referencia de código antes de inferir. Las 120 referencias de código superaron comprobación separada. Diez pruebas del instrumental de materiales pasaron; no son resultados de modelos. Se actualiza así la preparación pendiente descrita en las notas históricas: faltan revisión semántica/humana y configuración congelada. La copia por hashes no es todavía el protocolo definitivo ni prueba de independencia.
