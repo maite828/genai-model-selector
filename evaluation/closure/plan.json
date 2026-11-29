@@ -28,8 +28,8 @@
         "RF-03",
         "RNF-03"
       ],
-      "status": "pending_freeze",
-      "evidence": "Cinco candidatos comparados; generadores activos Llama 3.2 y Qwen 2.5. Gemma solo candidato; disponibilidad de su versión pendiente.",
+      "status": "technical_pin_ready_formal_review_and_capture_pending",
+      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v1 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; cierre del protocolo y capturador pendientes.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },

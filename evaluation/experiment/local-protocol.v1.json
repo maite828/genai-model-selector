@@ -1,0 +1,82 @@
+{
+  "version": "local-characterization-pin-v1",
+  "date_local": "2026-11-30",
+  "status": "technical_pin_not_formal_protocol_approval",
+  "endpoint": "http://127.0.0.1:11434",
+  "ollama_version": "0.30.10",
+  "remote_enabled": false,
+  "allowed_splits": [
+    "P1"
+  ],
+  "generators": [
+    {
+      "slot": "A",
+      "name": "llama3.2:latest",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "quantization": "Q4_K_M",
+      "template_sha256": "966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396",
+      "system_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parameters_sha256": "2801e61a8848e505a6e20beeaea63cca1600200f6720e5f916ba7d6da5c3ba39"
+    },
+    {
+      "slot": "B",
+      "name": "qwen2.5:latest",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantization": "Q4_K_M",
+      "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+      "system_sha256": "66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+      "parameters_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "generation": {
+    "api": "/api/generate",
+    "stream": false,
+    "keep_alive": "5m",
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 512,
+      "temperature": 0,
+      "seed": 42
+    },
+    "json_mode": "only_cases_with_expected_json",
+    "custom_system_prompt": null,
+    "attempt_timeout_seconds": 120,
+    "max_attempts_per_assignment": 1,
+    "additional_warmup_inferences": 0
+  },
+  "order": {
+    "cases": "lexicographic_case_id",
+    "models": "A_B_on_even_case_index_B_A_on_odd",
+    "claim": "balanced first position, not thermal control or randomization"
+  },
+  "analyst": {
+    "role": "analysis_only_not_P1_generator_call",
+    "model": "qwen2.5:latest",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "max_steps": 5,
+    "max_tool_calls": 8,
+    "timeout_seconds": 120,
+    "output_tokens": 256,
+    "task_mode": "declared",
+    "source_sha256": "a1e5eb99f28f9b9fba674e856ca0557595d3380ffbcda2e863abb0d526dc784d",
+    "status": "reference_policy_not_full_operational_experiment_freeze"
+  },
+  "material_sha256": {
+    "p1.cases.json": "8d1399789aff1fa5743c3fa81db11d87efb3c5ec78068d2f90b59b6e103306a1",
+    "RUBRIC.md": "54244829af13f5280e79404ae82aa4f2f357f15d643beac54a360a3a0551cb48",
+    "partitions-commitment.json": "52a6a7625dbd3c3732bdac9b4f2a8a12e9db0448dd92ec98990a6e7e599e4bb0"
+  },
+  "environment_observed": {
+    "memory_bytes": 17179869184,
+    "macos": "26.6.2",
+    "machine_architecture": "arm64",
+    "python": "3.14.5"
+  },
+  "limitations": [
+    "Pin fixes requested options, not identical generated text or kernel scheduling.",
+    "No weight download, model replacement, or application configuration change.",
+    "Characterization is one attempt without fallback; application recovery remains a separate policy.",
+    "No forced warmup; load timing must be reported, not treated as pure inference.",
+    "Known installed models are retained; Gemma not substituted on development scores."
+  ]
+}
