@@ -49,14 +49,14 @@ def validate(data, excluded_prompts=()):
 
 
 def excluded_prompts():
-    paths=[ROOT/'evaluation/pilot/cases.json', ROOT/'evaluation/improvement/five_family_cases.json']
+    paths=[HERE/'sources/pilot-exclusions.json', HERE/'sources/development-exclusions.json']
     return [c['prompt'] for p in paths for c in json.loads(p.read_text())['cases']]
 
 
 def prepare(destination):
     data=json.loads((HERE/'p1.cases.json').read_text())
     cases=validate(data,excluded_prompts())
-    if sha(ROOT/'evaluation/calibration/cases.json') != data['source_seed_sha256']:
+    if sha(HERE/'sources/p1-seed.json') != data['source_seed_sha256']:
         raise ValueError('Historical seed has changed.')
     destination=Path(destination)
     # No overwrite of any earlier materials or reviews.

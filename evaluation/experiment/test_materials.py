@@ -46,7 +46,7 @@ class DraftBoundaryTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):m.prepare(out)
 
     def test_historical_seed_content_is_preserved_with_exposure_declared(self):
-        seed=json.loads((HERE.parent/'calibration/cases.json').read_text())['cases']
+        seed=json.loads((HERE/'sources/p1-seed.json').read_text())['cases']
         current={c['id']:c for c in self.data['cases']}
         for original in seed:
             actual=current[original['id']]

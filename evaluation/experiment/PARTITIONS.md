@@ -18,7 +18,7 @@ Se fijan los dos primeros identificadores por familia de P3: diez casos, tres es
 
 ## Barreras de uso
 
-`partitions.py` comprueba los materiales, crea una copia nueva y registra hashes. Rechaza sobrescribir una copia anterior. La exportación de solicitudes solo admite P2 y separa las referencias del prompt. No existe aquí una orden para liberar o ejecutar P3. Los ejecutores exploratorios siguen fijados a sus conjuntos originales; no ampliar su validador para introducir P3 por esa ruta.
+`partitions.py` comprueba los materiales, crea una copia nueva y registra hashes. Rechaza sobrescribir una copia anterior. La exportación de solicitudes solo admite P2 y separa las referencias del prompt. No existe aquí una orden para liberar o ejecutar P3. Los ejecutores exploratorios se retiraron del árbol actual y se conservan en el historial. No reutilizarlos para introducir P3 por una ruta de desarrollo.
 
 Los hashes permiten detectar cambios: no son cifrado ni impiden que alguien lea los archivos locales. La separación y el procedimiento evitan su uso accidental por estas herramientas; no sustituyen controles del sistema operativo.
 

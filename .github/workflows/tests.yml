@@ -29,13 +29,5 @@ jobs:
         run: npm run build
       - name: Run mocked application checks
         run: python -m unittest -q
-      - name: Run calibration checks with simulated transport
-        run: python -m unittest discover -s evaluation/calibration -q
-      - name: Run pilot tooling checks
-        run: python -m unittest discover -s evaluation/pilot -q
-      - name: Run development evaluation checks without inference
-        run: python -m unittest discover -s evaluation/improvement -q
-      - name: Run model comparison checks without inference
-        run: python -m unittest discover -s evaluation/selection -q
       - name: Validate draft experiment materials without inference
         run: python -m unittest discover -s evaluation/experiment -q

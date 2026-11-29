@@ -58,8 +58,8 @@ def snapshot(source, destination):
     p1=HERE/'p1.cases.json';paths={'P1':p1,'P2':source/'p2.cases.json','P3':source/'p3.cases.json'}
     ds={k:json.loads(p.read_text()) for k,p in paths.items()}
     excluded=[]
-    for name in ('pilot/cases.json','improvement/five_family_cases.json'):
-        excluded.extend(c['prompt'] for c in json.loads((HERE.parent/name).read_text())['cases'])
+    for name in ('pilot-exclusions.json','development-exclusions.json'):
+        excluded.extend(c['prompt'] for c in json.loads((HERE/'sources'/name).read_text())['cases'])
     counts=validate(ds,excluded)
     if destination.exists():raise FileExistsError('Never overwrite an existing commitment.')
     destination.mkdir(parents=True)

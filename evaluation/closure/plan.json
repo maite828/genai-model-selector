@@ -144,7 +144,7 @@
         "RT-02"
       ],
       "status": "implemented_partial_validation",
-      "evidence": "Analizador local con herramientas y límites implementado; agentes de respuesta experimentales no activos. Recuperación probada con simulación.",
+      "evidence": "Analizador local con herramientas y límites implementado; agentes de respuesta exploratorios retirados del árbol actual y conservados en el historial. Recuperación probada con simulación.",
       "deliverable": "Trazas reales de inspección, aclaración, selección, abstención y límites; campaña controlada de fallos locales y contrato de salidas.",
       "acceptance": "Se distingue autonomía del analizador y servicios deterministas. No se atribuye al sistema una capacidad que solo existe como experimento."
     },
@@ -199,7 +199,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "156 pruebas locales y CI correcta; integración local real; revisión de interfaz parcial, cobertura y fidelidad sistemática pendientes.",
+      "evidence": "123 pruebas vigentes tras limpieza: 106 aplicación y 17 materiales; interfaz compilada. CI del nuevo commit pendiente de comprobar. Integración local histórica acreditada; cobertura, reproducción y revisión sistemática pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
