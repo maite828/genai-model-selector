@@ -37,3 +37,5 @@ jobs:
         run: python -m unittest discover -s evaluation/improvement -q
       - name: Run model comparison checks without inference
         run: python -m unittest discover -s evaluation/selection -q
+      - name: Validate draft experiment materials without inference
+        run: python -m unittest discover -s evaluation/experiment -q

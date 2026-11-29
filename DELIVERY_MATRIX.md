@@ -86,3 +86,6 @@ Comparación de candidatos del 28/11: 50 respuestas completas y cinco calentamie
 
 
 Plan integral de cierre (28/11): [dependencias, condiciones y alcance](evaluation/closure/README.md). El núcleo vigente prevé 430 inferencias; todavía no se ha ejecutado como experimento final. Solo se dispone de sensor CPU/GPU/ANE, sin medición AC del equipo completo.
+
+
+30/11 — Preparación de materiales P1: cien casos (veinte por familia), rúbrica adaptada, referencias y exportación sin soluciones en las solicitudes. Cinco comprobaciones del nuevo paquete superadas; sin inferencias ni valoraciones humanas. No cambia el estado pendiente de RF-05: faltan revisión, configuración fijada, captura y consolidación. P2/P3 siguen sin preparar/sellar. Véase evaluation/experiment/README.md.

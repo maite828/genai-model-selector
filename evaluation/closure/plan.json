@@ -42,8 +42,8 @@
         "RF-05",
         "RP-05"
       ],
-      "status": "pending_material",
-      "evidence": "Solo 25 casos exploratorios preparados; 69/75 respuestas históricas, con servicio Ollama de aquella captura sin versión registrada.",
+      "status": "material_draft_ready_pending_review",
+      "evidence": "30/11: cien casos P1 redactados, veinte por familia; 25 históricos con exposición declarada y 75 nuevos. Referencias, rúbrica y exportación comprobadas; revisión humana y semántica pendientes. Ninguna inferencia de esta versión.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },
@@ -270,5 +270,6 @@
     "start_P1": "Models, output policy, references and rubric frozen; groups reviewed; P2/P3 prepared/sealed to avoid convenient selection.",
     "start_P3": "P1/P2 completed; evaluation provenance accepted; catalogue, bounds, profile, B1/B2, hypotheses and materials frozen.",
     "deliver": "Experimental results or explicit non-evaluability supported; software acceptance evidence and complete coherent memory checked."
-  }
+  },
+  "last_updated": "2026-11-30"
 }

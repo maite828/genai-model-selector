@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "status": "draft_not_frozen",
+  "source_sha256": {
+    "p1.cases.json": "8d1399789aff1fa5743c3fa81db11d87efb3c5ec78068d2f90b59b6e103306a1",
+    "RUBRIC.md": "54244829af13f5280e79404ae82aa4f2f357f15d643beac54a360a3a0551cb48",
+    "README.md": "c661dae1bbd479615a7fdd3ed0c807c1eb7b1208a47053c1734fe6820a164cf1",
+    "materials.py": "5b29ecb6e09eb8c6995214ea199ed00fd733150340dc32fa6c64af49700bf310"
+  },
+  "case_count": 100,
+  "previously_exposed_cases": 25,
+  "new_cases": 75,
+  "families": {
+    "knowledge": 20,
+    "reasoning": 20,
+    "code": 20,
+    "summary": 20,
+    "writing": 20
+  },
+  "code_functions": 20,
+  "predeclared_code_fixtures": 121,
+  "cases_with_JSON_reference": 21,
+  "new_material_tests_passed": 5,
+  "new_code_expected_outputs_independently_tabulated": 90,
+  "tabulation_provenance": "AI-assisted preparation; not human review or generated-code execution",
+  "model_calls": 0,
+  "human_ratings_completed": 0,
+  "P2_P3_prepared": false,
+  "semantic_independence_validated": false,
+  "limitations": [
+    "Not a frozen formal experiment.",
+    "Historical P1 seed exposure declared; no final test reuse.",
+    "Knowledge family is grounded contextual knowledge, not open-domain factual knowledge.",
+    "New contracts not yet integrated with isolated generated-code checker.",
+    "No Word update performed; text prepared in README."
+  ]
+}
