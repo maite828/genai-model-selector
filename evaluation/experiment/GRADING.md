@@ -62,6 +62,14 @@ La variante de referencia previa consiguió 9/9 en C, 3/3 errores centrales y 3/
 
 Se congelan otros doce controles nuevos con el mismo umbral estricto de nueve casos ordinarios y tres referencias no utilizables. No se reutilizan los anteriores como validación. Si se superan, la pasada uniforme utiliza ocho lotes de hasta quince respuestas, sin repeticiones. Esta validación y P1 requieren nueve llamadas; junto con las cuatro anteriores, se conserva el máximo inicial de trece y las cuotas compartidas. La dependencia del contexto de lote, el reducido conjunto sintético y el diseño iterativo continúan como limitaciones explícitas.
 
+## Corrección del lector y evidencia derivada
+
+El último lote devolvió los estados esperados en los doce controles. El lector lo rechazó porque exigía tres anclajes también a referencias no utilizables; el modelo había dejado esos anclajes vacíos. Además, omitió explicaciones repetitivas aunque los estados de anclajes y formato ya identificaban las dimensiones reducidas.
+
+`grading_normalize.py` corrige esa restricción: una referencia no utilizable recibe Q **y dimensiones numéricas desconocidas**, sin fabricar tres anclajes ausentes ni ceros. Con referencia utilizable se siguen exigiendo tres estados de anclaje y dos de formato. La evidencia reducida de cobertura/instrucciones puede derivarse del estado explícito y del texto exacto del anclaje o comprobación publicados. Claridad reducida sigue requiriendo explicación propia y las citas falsas continúan impidiendo asignar Q. La respuesta original y las categorías del modelo no se modifican.
+
+Se reanaliza **la misma respuesta bruta de los doce controles**, con hashes y el código corregido. No se presenta como una nueva validación independiente ni se repite la llamada. La corrección del lector se hizo después de ver ese formato y se declara como tal. El umbral de contenido permanece: nueve casos ordinarios elegibles, 9/9 en C/Cob/I, tres errores centrales y tres abstenciones. Solo al superarlo se abren las ocho llamadas P1, dentro de los trece intentos inicialmente disponibles. Todos los fallos y versiones del instrumento se conservan como desarrollo; P2/P3 no se han abierto.
+
 ## Agregación y uso
 
 Se publican previstos, intentados, valorados, ausentes y motivos por modelo/familia y exposición previa. Q_IA conserva los pesos 0,50/0,25/0,15/0,10. Las proporciones de errores críticos usan su denominador explícito; un Q alto no los anula. Los intervalos descriptivos por grupos declarados usan 5000 remuestras y semilla 4204. No cubren sesgo del juez, dudas excluidas, dependencia no detectada ni generalización fuera de este P1 sintético.
