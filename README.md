@@ -30,7 +30,7 @@ La aplicación incluye interfaz local, selección WSM, restricciones de privacid
 
 Se han preparado 100 casos P1, 25 P2 y 75 P3. P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. La energía disponible estima CPU/GPU/ANE, no consumo total de enchufe.
 
-Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y endpoint europeo. Una llamada ficticia pública terminó correctamente: 57 tokens de entrada, 52 de salida, de ellos 43 de razonamiento y 9 visibles derivados. Presupuesto total autorizado: 5 €; reserva acumulada 0,048576 €, coste facturado desconocido. Groq mantiene su perfil Free y presupuesto 0 €. El catálogo activo sigue siendo de demostración; el control no lo valida. La caracterización posterior se detalla más abajo.
+Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y endpoint europeo. Una llamada ficticia pública terminó correctamente: 57 tokens de entrada, 52 de salida, de ellos 43 de razonamiento y 9 visibles derivados. Presupuesto total autorizado: 5 €; reserva del control 0,048576 € y acumulada del proyecto 1,020096 € tras P1, coste facturado desconocido. Groq mantiene su perfil Free y presupuesto 0 €. El catálogo activo sigue siendo de demostración; el control no lo valida. La caracterización posterior se detalla más abajo.
 
 ## Documentación necesaria
 
@@ -76,7 +76,7 @@ Por defecto solo verifica la preparación, sin red. La generación exige activac
 npm run build
 ```
 
-Validación vigente: **233 pruebas superadas** (123 de aplicación/utilidades y 110 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
+Validación vigente: **241 pruebas superadas** (123 de aplicación/utilidades y 118 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
 
 Los secretos, respuestas, revisiones, bases locales y materiales completos P2/P3 permanecen en `data/`, excluido de Git. Los pilotos e informes anteriores se conservan en el [historial anterior a la limpieza](https://github.com/maite828/genai-model-selector/tree/e78942b704a097539db4e73d86370bcd7367935e).
 
@@ -86,10 +86,18 @@ La [valoración de P1](evaluation/experiment/GRADING.md) conserva incertidumbre 
 
 Cobertura Python: 1270/1467 líneas (86,57 %) y 395/536 ramas (73,69 %) en 19 módulos de la raíz. Excluye navegador e inferencia real; mide ejecución de código, no suficiencia de las aserciones. [Evidencia y alcance](evaluation/evidence/python-coverage.json). Para repetir: instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
-La [CI del código verificado 8b20f17](https://github.com/maite828/genai-model-selector/actions/runs/46480189557) terminó satisfactoriamente. La [memoria actualizada](evaluation/evidence/thesis.json) conserva 85 páginas y 96 entradas de índices contrastadas; el Word permanece como documento local, sin credenciales ni datos completos P2/P3 en el repositorio.
+La [CI del código verificado 12ee652](https://github.com/maite828/genai-model-selector/actions/runs/46520409914) terminó satisfactoriamente. La [memoria actualizada](evaluation/evidence/thesis.json) conserva 86 páginas y 96 entradas de índices contrastadas; el Word permanece como documento local, sin credenciales ni datos completos P2/P3 en el repositorio.
 
 ## Caracterización remota vigente
 
 Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general.
 
 El lote informó 2123 tokens de entrada y 8855 de salida, de ellos 8276 de razonamiento y 579 visibles derivados. Reserva total del proyecto, incluido el control previo: 1,020096 € de los 5 € autorizados; no es coste facturado ni saldo consultado de la cuenta. [Protocolo y ejecución](evaluation/experiment/MISTRAL.md) · [Evidencia y límites](evaluation/evidence/mistral-reasoning.json). P2/P3 siguen sin ejecutarse y el catálogo no se activa con estas coincidencias.
+
+## Candidato local de razonamiento
+
+Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática.
+
+La conexión chat se corrigió antes de P1, tras conservar un control generate sin pensamiento observable. Dos controles y veinte intentos locales adicionales, sin llamadas de API de pago. [Protocolo y ejecución](evaluation/experiment/QWEN3.md) · [Evidencia](evaluation/evidence/qwen3-reasoning.json).
+
+Revisión en navegador real: selección, abstención por presupuesto, exclusión remota con datos sensibles, historial y descarga JSON comprobados. Se corrigió el servidor antiguo mediante reinicio. Una generación truncada Llama activó Qwen2.5 local y terminó correctamente. [Evidencia de interfaz](evaluation/evidence/interface-acceptance.json). No es una auditoría exhaustiva ni valida el catálogo sintético.

@@ -1,0 +1,470 @@
+{
+  "version": "qwen3-public-reasoning-evidence-v2",
+  "created_at": "2026-11-30T22:58:39.273377+00:00",
+  "source_commit": "12ee6527eee3e6cfe8caff8e3fc43b85ea251584",
+  "source_sha256": {
+    "resources.py": "d93ff7bb98b64608136646baf5787ae168260efa143386047ffd8db98f29ea71",
+    "evaluation/experiment/capture.py": "44187e4a87fe6fa19ae1c88a9a91f035a644eff44fe038c81b08f83509abf745",
+    "evaluation/experiment/configuration.py": "6b146ed5f7abf7a608c61525cef16cb930e310188a0852fb00d2b15595294d36",
+    "evaluation/experiment/rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
+    "evaluation/experiment/summarize.py": "b0f888d6613cc62302ec832be1606ce600eb586a6f7d9eb24a68b73ade524c53",
+    "evaluation/experiment/qwen3_characterization.py": "9d9a967a184c4ea033c13c12673cd877907ed67acaf5e2d9ddf11b493155f287",
+    "evaluation/experiment/qwen3-reasoning-protocol.json": "5cc7219098488a84a7492a6630d227184984e3b79c775afc7a637572967dad62"
+  },
+  "plan_sha256": "ab0089b248c3d2b2dca5e2d83a8d1e02617a56af0607c1e6c8ec180ef70f9e7e",
+  "journal_sha256": "4f6da6e5eae9a10af835f9f39506bbaa7f4515f7f7c1c9326ba40d83f467568d",
+  "remaining_journal_sha256": "955a9e4468909f69b39fb6a0fea67f79153e911530179322479307398b2db133",
+  "recovery_record_sha256": "e7800351a643f48eed095a686a373338f75f6e69e0b94b1776e246e1fd9de01e",
+  "protocol": {
+    "version": "qwen3-public-reasoning-v2",
+    "model": "qwen3:8b",
+    "api": "/api/chat",
+    "endpoint": "http://127.0.0.1:11434",
+    "case_ids": [
+      "P1-R01",
+      "P1-R02",
+      "P1-R03",
+      "P1-R04",
+      "P1-R05",
+      "P1-R06",
+      "P1-R07",
+      "P1-R08",
+      "P1-R09",
+      "P1-R10",
+      "P1-R11",
+      "P1-R12",
+      "P1-R13",
+      "P1-R14",
+      "P1-R15",
+      "P1-R16",
+      "P1-R17",
+      "P1-R18",
+      "P1-R19",
+      "P1-R20"
+    ],
+    "think": true,
+    "format": "json",
+    "stream": false,
+    "keep_alive": "5m",
+    "options": {
+      "num_ctx": 8192,
+      "num_predict": 4096,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "seed": 42
+    },
+    "attempt_timeout_seconds": 240,
+    "attempts_per_assignment": 1,
+    "installed_model": {
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "quantization": "Q4_K_M",
+      "model_bytes": 5225388164,
+      "ollama_version": "0.30.10",
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+      "system_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "parameters_sha256": "d6b2700710ae824c6690a7b47383ea3836790cb59d52dc3018ad7b5530faf124",
+      "thinking_metadata": null,
+      "inference_endpoint": "http://127.0.0.1:11434/api/chat"
+    },
+    "purpose": "Post-diagnostic local reasoning candidate; no automatic replacement of frozen originals or catalogue.",
+    "sampling_source": "https://huggingface.co/Qwen/Qwen3-8B",
+    "api_source": "https://docs.ollama.com/capabilities/thinking",
+    "output_scope": "4096 generated tokens requested; separate reasoning and answer token counts remain unknown if not reported.",
+    "local_api_budget_eur": "0",
+    "P2_P3_allowed": false,
+    "retry": false,
+    "fallback": false,
+    "comparability": "Original enunciados unchanged. Qwen3 .6 temperature and thinking differ from original greedy local captures; descriptive deployment comparison only.",
+    "pre_P1_amendment": "The first generate JSON literal control returned no thinking field. Chat JSON is fixed before any candidate P1 answer, with unchanged user prompts and options. Earlier literal control retained, no P1 replay.",
+    "integration_reference": "https://github.com/ollama/ollama/issues/17544"
+  },
+  "summary": {
+    "planned": 20,
+    "results": 20,
+    "not_attempted": 0,
+    "completed": 19,
+    "outcome_unknown": 1,
+    "statuses": {
+      "completed": 19,
+      "uncertain": 1
+    },
+    "truncated": 0,
+    "json_checks": {
+      "with_text": 19,
+      "valid_object": 19,
+      "exact_keys": 19,
+      "full_structural_coverage": 18,
+      "all_reference_values_match": 17
+    },
+    "wall_seconds": {
+      "n": 20,
+      "minimum": 26.074282332789153,
+      "median": 64.14624741650186,
+      "maximum": 240.02105200011283,
+      "sum": 1783.8753329198807
+    },
+    "reported_eval_count": {
+      "n": 19,
+      "minimum": 11,
+      "median": 26,
+      "maximum": 43,
+      "sum": 489
+    },
+    "thinking_present": 19,
+    "ollama_reported_model_allocation_bytes": {
+      "n": 20,
+      "minimum": 6177989590,
+      "median": 6177989590.0,
+      "maximum": 6177989590,
+      "sum": 123559791800
+    },
+    "ollama_reported_vram_allocation_bytes": {
+      "n": 20,
+      "minimum": 6177989590,
+      "median": 6177989590.0,
+      "maximum": 6177989590,
+      "sum": 123559791800
+    },
+    "host_memory_bytes": [
+      17179869184
+    ],
+    "memory_available_bytes": null,
+    "reasoning_tokens": null,
+    "answer_tokens": null,
+    "Q_IA": null
+  },
+  "all_assignments_have_results": true,
+  "all_outcomes_known": false,
+  "descriptive_comparison": {
+    "original_locals": {
+      "A": {
+        "planned": 20,
+        "results": 20,
+        "all_reference_values_match": 1,
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+      },
+      "B": {
+        "planned": 20,
+        "results": 20,
+        "all_reference_values_match": 1,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+      }
+    },
+    "mistral": {
+      "with_evaluable_text": 20,
+      "valid_object": 20,
+      "full_structural_coverage": 19,
+      "exact_keys": 20,
+      "all_reference_values_match": 19
+    }
+  },
+  "extra_local_control_inferences": 2,
+  "additional_candidate_P1_inferences": 20,
+  "original_local_430_changed": false,
+  "remote_api_calls": 0,
+  "P2_P3_inference_calls": 0,
+  "human_reviews": 0,
+  "production_model_replaced": false,
+  "catalogue_activated": false,
+  "energy_kwh": null,
+  "emissions_gco2e": null,
+  "complete_cost_eur": null,
+  "timeout_case": "P1-R17",
+  "recovery": "Outcome unknown retained. No replay. Ollama reported no loaded models before archiving the global marker; only never-attempted P1-R18..20 ran under the same source and payload policy. Separate journal, hashed recovery record.",
+  "limitations": [
+    "Post-diagnostic candidate, not independent final P3.",
+    "Different architecture, sampling, context and output cap from original locals; no causal equal-compute claim.",
+    "Typed reference matches are not semantic Q_IA or absence of critical errors.",
+    "One timeout without recoverable response is retained in denominator 20.",
+    "Wall time includes timeout; loaded allocation is not physical RAM/RSS.",
+    "No reasoning/answer token split, energy or complete cost measured.",
+    "Recovery pause and warm/thermal state are uncontrolled."
+  ],
+  "case_outcomes": [
+    {
+      "case_id": "P1-R01",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 36.402079791761935,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 29
+    },
+    {
+      "case_id": "P1-R02",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 26.074282332789153,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 28
+    },
+    {
+      "case_id": "P1-R03",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 104.5638435841538,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 43
+    },
+    {
+      "case_id": "P1-R04",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 71.85868524992839,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 43
+    },
+    {
+      "case_id": "P1-R05",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 179.58199183410034,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 20
+    },
+    {
+      "case_id": "P1-R06",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 53.350443749688566,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 20
+    },
+    {
+      "case_id": "P1-R07",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 43.57530429214239,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 20
+    },
+    {
+      "case_id": "P1-R08",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 51.02873016707599,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 28
+    },
+    {
+      "case_id": "P1-R09",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 106.04498858284205,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": false,
+      "exact_keys": true,
+      "structural_coverage_level": 2,
+      "ollama_reported_eval_count": 28
+    },
+    {
+      "case_id": "P1-R10",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 108.59495245898142,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 22
+    },
+    {
+      "case_id": "P1-R11",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 48.83802795922384,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 29
+    },
+    {
+      "case_id": "P1-R12",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 99.55546983424574,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 11
+    },
+    {
+      "case_id": "P1-R13",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 163.57961608329788,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": false,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 28
+    },
+    {
+      "case_id": "P1-R14",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 45.03039920935407,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 19
+    },
+    {
+      "case_id": "P1-R15",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 70.11746150022373,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 22
+    },
+    {
+      "case_id": "P1-R16",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 55.892801999580115,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 25
+    },
+    {
+      "case_id": "P1-R17",
+      "status": "uncertain",
+      "reason": "timeout",
+      "wall_seconds": 240.02105200011283,
+      "thinking_field_observed": null,
+      "valid_json_object": null,
+      "reference_values_match": null,
+      "exact_keys": null,
+      "structural_coverage_level": null,
+      "ollama_reported_eval_count": null
+    },
+    {
+      "case_id": "P1-R18",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 27.547729041893035,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 21
+    },
+    {
+      "case_id": "P1-R19",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 194.04243991570547,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 27
+    },
+    {
+      "case_id": "P1-R20",
+      "status": "completed",
+      "reason": null,
+      "wall_seconds": 58.17503333278,
+      "thinking_field_observed": true,
+      "valid_json_object": true,
+      "reference_values_match": true,
+      "exact_keys": true,
+      "structural_coverage_level": 3,
+      "ollama_reported_eval_count": 26
+    }
+  ],
+  "integration_controls": [
+    {
+      "endpoint": "/api/generate",
+      "retired_before_P1": true,
+      "completed": true,
+      "literal_match": true,
+      "thinking_field_observed": null,
+      "journal_sha256": "f9c07b9835d437482eb6f0d8add8ff253c4f16c61b07de916e1355b8b6321f20"
+    },
+    {
+      "endpoint": "/api/chat",
+      "retired_before_P1": false,
+      "completed": true,
+      "literal_match": true,
+      "thinking_field_observed": true,
+      "journal_sha256": "c7d150038387001214683df12050e2e484dc84f1f83835779258f8b5045befb1"
+    }
+  ],
+  "sealed_P2_P3_hashes_rechecked_after_capture": true,
+  "mistral_reserved_eur_unchanged": "1.020096",
+  "mistral_invoiced_eur": null,
+  "verified_ci": {
+    "id": 46520409914,
+    "head_sha": "12ee6527eee3e6cfe8caff8e3fc43b85ea251584",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/maite828/genai-model-selector/actions/runs/46520409914"
+  },
+  "post_capture_aggregation": {
+    "script": "evaluation/experiment/qwen3_timeout_summary.py",
+    "sha256": "74ce09fbaa8a593c165b17657d85764384ae9c3aabbb184786e6fd2ef7db57d0",
+    "scope": "Read-only verification of the preserved summary and both journals, not a new inference protocol."
+  },
+  "provider_replies_sha256": {
+    "provider-replies.jsonl": "3fd7550f398be59c5ed963a8947fe1e8973f6ced8d38a906b6edb9ec80ec2d79",
+    "remaining-after-timeout/provider-replies.jsonl": "e0192818ec09078606b031318b4a0a459ef2a176bc56df110939b5d2a2f7cd7a"
+  }
+}

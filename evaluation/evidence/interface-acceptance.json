@@ -1,0 +1,64 @@
+{
+  "version": "browser-acceptance-20261201-v1",
+  "source_commit": "12ee6527eee3e6cfe8caff8e3fc43b85ea251584",
+  "method": "Actual in-app browser, local server, observed screen and exported JSON. Real Ollama generation.",
+  "fixed_issue": "Old running backend rejected current form fields; restarted current run_groq.py and reloaded page. No application source changes required.",
+  "checks": {
+    "selection_and_comparison": "passed",
+    "zero_budget_abstention": "passed",
+    "sensitive_data_remote_control_disabled": "passed",
+    "remote_candidate_excluded_for_sensitive": "passed",
+    "history_selection_and_abstention": "passed",
+    "JSON_download": "passed",
+    "catalogue_screen": "passed",
+    "methodology_screen": "passed",
+    "local_generation_with_fallback": "passed"
+  },
+  "generation": {
+    "status": "completed",
+    "attempts": [
+      {
+        "candidate_id": "local-small",
+        "model": "llama3.2:latest",
+        "retry": 0,
+        "status": "invalid",
+        "done_reason": "length",
+        "input_tokens": 45,
+        "output_tokens": 512,
+        "reason": "truncated_response",
+        "latency_ms": 15201.659
+      },
+      {
+        "candidate_id": "local-large",
+        "model": "qwen2.5:latest",
+        "retry": 0,
+        "status": "completed",
+        "done_reason": "stop",
+        "input_tokens": 49,
+        "output_tokens": 304,
+        "provider_timings_ms": {
+          "total_duration_ms": 22255.88775,
+          "load_duration_ms": 3369.246292,
+          "prompt_eval_duration_ms": 324.389,
+          "eval_duration_ms": 18546.476
+        },
+        "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "latency_ms": 22280.276
+      }
+    ],
+    "model": "qwen2.5:latest",
+    "fallback_used": true,
+    "latency_ms": 37512.28,
+    "energy_measured": false,
+    "outcome_unknown": false
+  },
+  "screenshot_sha256": "439da9032f01e0372d44c00f1425f1b929ebe945aa3e8d45b24b8477b179672c",
+  "catalogue_mode": "demonstration",
+  "new_remote_model_calls": 0,
+  "limitations": [
+    "Manual browser smoke check, not exhaustive browser or independent privacy validation.",
+    "No automatic agent-mode or remote inference execution in this UI check.",
+    "Initial Llama output truncated at 512, then eligible Qwen2.5 fallback completed.",
+    "Catalogue remains synthetic; successful UI execution does not validate scientific claims."
+  ]
+}
