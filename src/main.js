@@ -236,6 +236,12 @@ $('direct-model').addEventListener('change',()=>{
 });
 $('direct-privacy').addEventListener('change',updateDirect);
 $('direct-remote').addEventListener('change',updateDirect);
+$('direct-form').addEventListener('input',()=>{
+  if(busy)return;
+  directRecord=null;$('direct-export').disabled=true;
+  $('direct-response').hidden=true;$('direct-response').textContent='';$('direct-error').hidden=true;
+  $('direct-progress').textContent='Solicitud modificada. Sin ejecutar.';
+});
 $('direct-export').addEventListener('click',()=>directRecord && download(directRecord));
 $('direct-form').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
