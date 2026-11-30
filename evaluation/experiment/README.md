@@ -27,7 +27,7 @@ La captura formal P1 se completó con 200 resultados conservados; su estado y l�
 
 El procedimiento vigente está en METHOD.md. No se exigen dos revisiones personales. Se comprueban estructura, referencias, grupos declarados, hashes y controles del juez mediante `method.py`; el recibo técnico no inventa aprobación humana o académica. La captura P1 utiliza el modelo y opciones fijados y conserva fallos. Las respuestas no reciben notas hasta que se evalúan con evidencia; las interpretativas se denominan Q_IA.
 
-El código generado requiere ejecución aislada pendiente de implementar en el flujo actual. La agrupación semántica asistida y la calibración pequeña del juez no validan independencia, dificultad equivalente ni preferencias humanas. El experimento mantiene todos esos límites explícitos.
+El código generado P1 ya se ha probado con `code_checks.py` en aislamiento: 106/121 fixtures Llama y 120/121 Qwen, sin reparar respuestas. La agrupación semántica asistida y la calibración pequeña del juez no validan independencia, dificultad equivalente ni preferencias humanas. El experimento mantiene todos esos límites explícitos.
 
 ## Resumir la captura sin asignar calidad
 
@@ -45,4 +45,6 @@ La memoria instalada, el RSS del capturador y la RAM disponible son observacione
 
 Texto preparado para incorporar al capítulo de evaluación:
 
-> Se capturaron las doscientas asignaciones de cien solicitudes P1 y se declararon las particiones P2/P3, todavía sin inferir. La evaluación adopta comprobaciones objetivas y asistencia de IA en lugar de dos revisiones personales. La rúbrica y las referencias se identifican por hash; no se atribuyen a los estudiantes puntuaciones de la IA ni se afirma consenso humano. El código generado requiere pruebas aisladas y la calidad interpretativa se denomina Q_IA, con controles y límites declarados.
+> Se capturaron las doscientas asignaciones de cien solicitudes P1 y se declararon las particiones P2/P3, todavía sin inferir. La evaluación adopta comprobaciones objetivas y asistencia de IA en lugar de dos revisiones personales. La rúbrica y las referencias se identifican por hash; no se atribuyen a los estudiantes puntuaciones de la IA ni se afirma consenso humano. El código generado se comprobó con los fixtures originales en aislamiento; la calidad interpretativa se denomina Q_IA, con controles y límites declarados.
+
+La implementación posterior al protocolo de captura, los diagnósticos locales no superados y el contraste Groq están en [CORRECTIONS.md](CORRECTIONS.md). El ensayo no cambia los materiales ni la política operativa del lote original.

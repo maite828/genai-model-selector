@@ -2,9 +2,9 @@
   "date_local": "2026-11-30",
   "timezone": "Europe/Madrid",
   "document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "document_sha256": "35e0aa024454cee19ffe3d51e70b22270a12c750b4691e90bef789186efa9749",
-  "retained_source_sha256": "40a2d5b4cb5d9bcd51f2d248311fea65883d9bbfee2112a2cc24146b3c8470aa",
-  "code_cut": "a03c39aca2b3951807d27b58082ab0dbee9b37f7",
+  "document_sha256": "21b5233e3852d02d907c6fe1921e96fa8e11e27b17e49edd0a2631729c9b2392",
+  "retained_source_sha256": "35e0aa024454cee19ffe3d51e70b22270a12c750b4691e90bef789186efa9749",
+  "code_cut": "5c2a5ac8a537b5518a723ab87908ccdd960b55df",
   "pages": 84,
   "index_entries": 96,
   "tables": 25,
@@ -14,10 +14,10 @@
   "fields_and_bookmarks_preserved": true,
   "document_uploaded_to_repository": false,
   "test_counts": {
-    "application": 106,
-    "experiment": 46
+    "application_and_utilities": 114,
+    "experiment": 52
   },
-  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46343727249",
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46431454406",
   "evaluation_method": "objective-ai-v1",
   "human_reviews": 0,
   "academic_approval_claimed": false,
@@ -37,6 +37,7 @@
       4,
       5,
       6,
+      7,
       8,
       9,
       10,
@@ -45,6 +46,7 @@
       13,
       14,
       15,
+      16,
       17,
       18,
       19,
@@ -66,9 +68,16 @@
       35,
       36,
       37,
+      38,
+      39,
+      40,
+      41,
+      42,
       43,
+      44,
       45,
       46,
+      47,
       49,
       50,
       51,
@@ -77,7 +86,6 @@
       54,
       56,
       57,
-      58,
       59,
       60,
       61,
@@ -86,8 +94,10 @@
       64,
       65,
       66,
+      67,
       68,
       69,
+      70,
       71,
       75,
       76,
@@ -102,19 +112,9 @@
     "changed_pages_inspected": [
       2,
       3,
-      7,
-      16,
-      38,
-      39,
-      40,
-      41,
-      42,
-      44,
-      47,
       48,
       55,
-      67,
-      70,
+      58,
       72,
       73,
       74,
@@ -123,18 +123,37 @@
     "indices_verified_against_render": 96
   },
   "scope": [
-    "Captured all 200 local P1 assignments without selective retries",
-    "Added capture duration resource scope and literal JSON reference checks",
-    "Retained unfavourable JSON diagnostic: 2/21 full reference matches per generator",
-    "Preserved UNIR structure styles historical evidence and current limitations"
+    "Evaluated forty original P1 code functions in an isolated pinned container",
+    "Recorded original fixtures without repairing responses: 106/121 and 120/121",
+    "Recorded failed local reasoning diagnostics and six matched synthetic Groq controls",
+    "Preserved 200 P1 results core 430 plan and pending independent final comparison"
   ],
   "remaining": [
-    "Functional isolated grading and interpretative Q_IA for P1",
-    "Diagnose poor reasoning and evaluate interventions separately from the retained baseline",
-    "Build empirical catalogue and freeze P2 bounds and P3 comparison",
+    "Interpretative Q_IA and full code-contract checks",
+    "Empirical catalogue and fixed P2 normalization/profile/comparators",
+    "Prospective remote public-reasoning characterization before any extension to P3",
     "Independent privacy and whole-host network assessment",
-    "Defensible environmental and complete cost boundary",
-    "Discuss objective/AI methodological change with thesis director"
+    "Defensible energy and complete cost boundary",
+    "Director assessment of the disclosed evaluation-method change"
   ],
-  "capture_code_cut": "47be6fef3b05d25f1adecb6a85bc72545ef99807"
+  "capture_code_cut": "47be6fef3b05d25f1adecb6a85bc72545ef99807",
+  "code_fixture_results": {
+    "A": {
+      "pass": 106,
+      "total": 121,
+      "functions_all_passed": 16,
+      "functions_total": 20
+    },
+    "B": {
+      "pass": 120,
+      "total": 121,
+      "functions_all_passed": 19,
+      "functions_total": 20
+    }
+  },
+  "additional_development_generations": {
+    "local": 74,
+    "remote": 6
+  },
+  "production_policy_changed": false
 }

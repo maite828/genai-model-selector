@@ -1,0 +1,101 @@
+{
+  "date_local": "2026-11-30",
+  "baseline_P1_journal_sha256": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+  "baseline_preserved": true,
+  "formal_P1_results": 200,
+  "new_formal_P1_P2_P3_inferences": 0,
+  "production_policy_changed": false,
+  "development_local_generations": 74,
+  "development_remote_attempts": 6,
+  "human_reviews": 0,
+  "Q_IA": null,
+  "scope": "Development diagnostics, not final model comparison. Six synthetic remote controls are too small for a general quality claim.",
+  "json_policies": {
+    "version": "json-diagnostic-result-v1",
+    "created_at": "2026-11-30T13:33:53.637917+00:00",
+    "inferences": 52,
+    "plan_sha256": "7f4ecf0ed878c444dbd331b56eed4dd4ab0ec720e1835f112a00e9f1773a6f29",
+    "journal_sha256": "dbd81ce729a8112d690c0c1e679acb07b4e76dd043fe22430e4ec07121529cc1",
+    "control_reference_matches": {
+      "raw": 0,
+      "typed": 0,
+      "self_check": 3
+    },
+    "control_assignments_per_policy": 12,
+    "development_reference_matches": {
+      "typed": 0,
+      "self_check": 3
+    },
+    "development_assignments_per_policy": 8,
+    "provisional_candidate": null,
+    "production_policy_changed": false,
+    "baseline_unchanged": true,
+    "human_reviews": 0,
+    "formal_P1_P2_P3_inferences": 0
+  },
+  "calculator": {
+    "created_at": "2026-11-30T13:39:18.693582+00:00",
+    "inferences": 22,
+    "plan_sha256": "b1d46592847dc7b88243c252c3bc6a6b8c7e099a7e603af5457276d1e3c1fe25",
+    "journal_sha256": "f578c27cee31007b37e3f84850510fd908666750d1482e8c2a07c7d88941c663",
+    "reused_control_matches": 5,
+    "reused_control_total": 10,
+    "new_control_matches": 4,
+    "new_control_total": 12,
+    "new_control_by_generator": {
+      "A": 0,
+      "B": 4
+    },
+    "provisional_threshold_passed": false,
+    "production_policy_changed": false,
+    "semantic_validity_verified": false,
+    "human_reviews": 0,
+    "baseline_unchanged": true,
+    "formal_P1_P2_P3_calls": 0
+  },
+  "remote": {
+    "created_at": "2026-11-30T13:44:22.024277+00:00",
+    "planned_controls": 6,
+    "results": 6,
+    "successful": 6,
+    "full_reference_matches": 6,
+    "api_attempts": 6,
+    "plan_sha256": "082c06c4c2cfde1e3baa8ecfb083b7206bfd9b3082dba6ff07876176af760287",
+    "journal_sha256": "6f897aca4c163e0ea9065f5dc7134abfecc8e0ea99dc23a05fc9a134c9d3a816",
+    "model": "openai/gpt-oss-120b",
+    "quota_changed": false,
+    "free_confirmation_refreshed": false,
+    "api_mode": "free_only",
+    "authorized_budget_eur": 0,
+    "catalogue_updated": false,
+    "formal_P1_P2_P3_calls": 0,
+    "human_reviews": 0,
+    "independent_holdout": false
+  },
+  "prospective_remote_reasoning_characterization": {
+    "P1": 20,
+    "P2": 5,
+    "P3": 15,
+    "additional_inferences": 40,
+    "executed": false,
+    "core_still_430": true,
+    "total_if_extension_adopted": 470,
+    "privacy": "Public synthetic only; no relaxation of internal/sensitive constraints.",
+    "gate": "P1/P2 grading and protocol/catalogue/profile frozen before P3; existing Free quotas and confirmation validity must allow each attempt."
+  },
+  "clarifications": [
+    {
+      "case": "P1-R09",
+      "issue": "Turn identifier should be explicitly typed as text."
+    },
+    {
+      "case": "P1-R13",
+      "issue": "Explicit decimal probabilities in [0,1], not percentages."
+    },
+    {
+      "case": "P1-R17",
+      "issue": "Explicit weekday text and HH:MM text instead of generic numerical-quantities instruction."
+    }
+  ],
+  "frozen_materials_changed": false
+}

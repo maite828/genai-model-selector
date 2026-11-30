@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-11-30T13:33:28.025286+00:00",
+  "split": "P1",
+  "plan_sha256": "e07f75ebf775dc09c4749993798d1fc020db44682213c72f1a3c5d887aecbb4d",
+  "journal_sha256": "b942c6ba953ce6f7c6e66f05c5fe0b9152c17bb7afe45ad5e65444ba399c2669",
+  "summary": {
+    "A": {
+      "responses": 20,
+      "functions_executed": 20,
+      "all_original_fixtures_passed": 16,
+      "fixtures_passed": 106,
+      "fixtures_declared": 121
+    },
+    "B": {
+      "responses": 20,
+      "functions_executed": 20,
+      "all_original_fixtures_passed": 19,
+      "fixtures_passed": 120,
+      "fixtures_declared": 121
+    }
+  },
+  "new_inferences": 0,
+  "human_ratings": 0,
+  "Q_IA": null,
+  "limitations": [
+    "Passing fixtures is not proof of the complete function contract.",
+    "Container failure or unsupported code is recorded; do not confuse it with observed wrong returned values.",
+    "Original numeric and nonmutation fixtures are preserved; model answers are never repaired."
+  ],
+  "image_id": "sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b",
+  "runner_sha256": "2ff412d076f6cb0f2a5483f9ca54e2022bbd65806c93a0226f32c0ebab9b2381",
+  "driver_sha256": "31203575009237b570b9f1ab31954d446ed58af755738b7ee9a4f9c9f9a9cdbb",
+  "source_P1_journal_sha256": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+  "executed_code_unchanged": true,
+  "isolation_controls_observed": {
+    "correct_function_passed": true,
+    "mutation_detected": true,
+    "import_rejected": true,
+    "infinite_loop_stopped": true,
+    "control_executions": 4,
+    "scope": "Observed container controls; separate from P1 fixtures."
+  }
+}

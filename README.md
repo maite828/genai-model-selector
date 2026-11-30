@@ -61,7 +61,7 @@ Se han preparado 100 casos P1, 25 P2 y 75 P3. La [rúbrica vigente v3](evaluatio
 .venv/bin/python evaluation/experiment/capture.py data/experiment/p1_prepared
 ```
 
-La captura P1 vigente tiene **200 resultados locales**, con estados y límites en [su resumen de evidencia](evaluation/evidence/p1-capture.json). Las pruebas funcionales de código y la evaluación Q_IA están pendientes; el catálogo sigue sintético.
+La captura P1 vigente tiene **200 resultados locales**, con estados y límites en [su resumen de evidencia](evaluation/evidence/p1-capture.json). Las pruebas originales de código están ejecutadas (16/20 funciones Llama y 19/20 Qwen superan todos sus fixtures); Q_IA permanece pendiente y el catálogo sigue sintético.
 
 Por defecto solo verifica la preparación, sin red. La generación exige activación explícita y un registro técnico de evidencias del método objetivo/IA. La [guía de configuración](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente) describe captura, controles y reanudación. Las respuestas quedan en `data/`, fuera de Git; P3 no se ejecuta por esta ruta.
 
@@ -73,6 +73,8 @@ Por defecto solo verifica la preparación, sin red. La generación exige activac
 npm run build
 ```
 
-Validación vigente: **152 pruebas superadas** (106 de aplicación y 46 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
+Validación vigente: **166 pruebas superadas** (114 de aplicación/utilidades y 52 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
 
 Los secretos, respuestas, revisiones, bases locales y materiales completos P2/P3 permanecen en `data/`, excluido de Git. Los pilotos e informes anteriores se conservan en el [historial anterior a la limpieza](https://github.com/maite828/genai-model-selector/tree/e78942b704a097539db4e73d86370bcd7367935e).
+
+Las [correcciones y diagnósticos de calidad](evaluation/experiment/CORRECTIONS.md) registran también los ensayos que no superaron sus umbrales. Los seis controles Groq son exploratorios; no habilitan automáticamente una política ni un catálogo empírico.

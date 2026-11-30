@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `35e0aa024454cee19ffe3d51e70b22270a12c750b4691e90bef789186efa9749`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
+Fuente vigente: TFM actualizado, SHA-256 `21b5233e3852d02d907c6fe1921e96fa8e11e27b17e49edd0a2631729c9b2392`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -17,7 +17,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-02 | Analizar localmente sensibilidad por reglas y estimar longitud; conservar tarea declarada. — Núcleo — OE3, OE4 | Implementado; detector imperfecto | privacy.py; test_privacy.py; evaluación de desarrollo: 3 FN/20 sensibles |
 | RF-03 | Clasificación avanzada y reclasificación con incertidumbre. — Ampliación — OE3 | Agente local implementado; validación independiente pendiente | agent.py; test_agent.py; evaluation/verify_agent.py |
 | RF-04 | Consultar catálogo versionado y declarar origen sintético o empírico. — Núcleo — OE2, OE4 | Implementado | catalogue.py; test_catalogue.py |
-| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo pendiente — OE2 | Carga implementada; calidad empírica sin consolidar | catalogue.py; P1 con 100 enunciados; 200 resultados P1; evaluación funcional y Q_IA pendientes |
+| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo pendiente — OE2 | Carga implementada; calidad empírica sin consolidar | catalogue.py; P1 con 100 enunciados; 200 resultados P1; pruebas de código ejecutadas; Q_IA pendiente |
 | RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad integrada en ejecución; supuestos privados de tarifa y compra registrados; energía AC y amortización pendientes | resources.py; costing.py; test_resources.py; test_costing.py |
 | RF-07 | Excluir destinos prohibidos antes de ordenar; registrar motivos. — Núcleo — OE3 | Política probada; detector y red integral pendientes | privacy.py; router.py; test_external.py |
 | RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Sensor SoC operativo contrastado; cobertura aceptada en ambos bloques; energía AC y emisiones pendientes | energy.py; evaluation/evidence/energy-sustained.json; AC y emisiones desconocidas como null |
@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 152 pruebas vigentes superadas; cobertura pendiente | 106 aplicación + 46 materiales; CI del corte a03c39a satisfactoria |
+| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 166 pruebas vigentes superadas; cobertura pendiente | 114 aplicación/utilidades + 52 materiales/evaluación; CI del corte 5c2a5ac satisfactoria |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Revisión parcial; SUS opcional pendiente | Interfaz de aclaración comprobada |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -67,3 +67,5 @@ Método vigente: [objetivo e IA](../evaluation/experiment/METHOD.md). Control de
 Captura P1 vigente (30/11): 200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Evaluación funcional y Q_IA pendientes. Se publican recuentos, tiempos, alcance de memoria y hashes en [p1-capture.json](../evaluation/evidence/p1-capture.json); los originales permanecen fuera de Git. Sin medición energética asociada a este lote, energía, emisiones y coste completo quedan desconocidos.
 
 Diagnóstico del lote: 42/42 objetos JSON válidos, pero solo 4/42 coinciden en todos los valores de referencia (2/21 por generador). La inspección puntual confirma desacuerdos numéricos; no se atribuyen todos a diferencias de redacción ni se usan como Q global. Los resultados se conservan y cualquier intervención se evaluará por separado.
+
+Correcciones posteriores: código P1 probado en aislamiento (Llama 106/121 fixtures, 16/20 funciones completas; Qwen 120/121, 19/20). Los diagnósticos locales de razonamiento no alcanzaron sus umbrales. Groq coincide en seis controles sintéticos, sin validación independiente ni cambio del catálogo. Véanse [code-checks.json](../evaluation/evidence/code-checks.json), [reasoning-corrections.json](../evaluation/evidence/reasoning-corrections.json) y [CORRECTIONS.md](../evaluation/experiment/CORRECTIONS.md).
