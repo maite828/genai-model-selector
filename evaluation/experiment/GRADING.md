@@ -44,6 +44,16 @@ Antes de P1 se congelan **once controles nuevos**, separados de los anteriores: 
 
 Solo al superarlo se aplica una pasada uniforme a los 120 originales, en diez lotes de doce. La validación y esa pasada requieren once llamadas adicionales; junto con las dos anteriores, se conserva el máximo inicial de trece y no se elevan cuotas. No se cambian referencias, respuestas, pesos ni particiones finales. Se declara la revisión posterior del evaluador y se conservan todos los ensayos fallidos.
 
+## Comprobación previa de la referencia
+
+La extracción factual anterior obtuvo 10/10 en C, cobertura e instrucciones, y detectó los tres errores centrales. Falló la única referencia contradictoria: coincidencia parcial con una fuente se confundió con posibilidad de puntuar. El control no se supera y tampoco se abre P1 con esa versión.
+
+`reference_judge.py` clasifica primero la referencia como utilizable, contradictoria o ausente. La aplicación deriva la incertidumbre de ese estado antes de valorar la respuesta; coincidir con una de dos fuentes incompatibles no produce Q. Las evidencias de dimensiones reducidas siguen siendo obligatorias; las dimensiones máximas no requieren texto repetitivo. Las citas y el formato objetivo mantienen sus verificaciones.
+
+Se congela otro conjunto nuevo de doce controles: nueve ordinarios de tres escenarios (fiel/contradictorio/incompleto), dos referencias incompatibles de igual prioridad y una referencia ausente. Se exige 9/9 en C/Cob/I, nueve notas elegibles, claridad en [2,3] en las nueve, tres errores centrales detectados y tres abstenciones de referencia. Estos controles no son los utilizados para diseñar el cambio. Si se superan, la pasada uniforme P1 usa nueve lotes de hasta catorce; validación y P1 requieren diez llamadas. Sumadas a las tres anteriores, se conserva el máximo inicial de trece, dentro de las cuotas sin modificar. Si el proveedor devuelve truncamiento, error o formato inválido se conserva el fallo y se detiene el proceso sin repetir el lote.
+
+Todo este desarrollo del instrumento es posterior a la captura. No altera las respuestas ni abre resultados P2/P3. La sucesión de controles nuevos es comprobación técnica de un evaluador diseñado con asistencia de IA; no constituye validación externa o humana ni un experimento confirmatorio sobre jueces.
+
 ## Agregación y uso
 
 Se publican previstos, intentados, valorados, ausentes y motivos por modelo/familia y exposición previa. Q_IA conserva los pesos 0,50/0,25/0,15/0,10. Las proporciones de errores críticos usan su denominador explícito; un Q alto no los anula. Los intervalos descriptivos por grupos declarados usan 5000 remuestras y semilla 4204. No cubren sesgo del juez, dudas excluidas, dependencia no detectada ni generalización fuera de este P1 sintético.
