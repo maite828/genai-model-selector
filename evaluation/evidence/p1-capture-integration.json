@@ -1,0 +1,75 @@
+{
+  "version": "p1-capture-integration-v1",
+  "date_local": "2026-11-30",
+  "purpose": "Fixed literal integration control, not quality evaluation",
+  "real_local_inference_calls": 2,
+  "remote_calls": 0,
+  "P1_P2_P3_cases_used": 0,
+  "formal_P1_assignments_executed": 0,
+  "human_scores_created": 0,
+  "counts_toward_430": false,
+  "controls_passed": 2,
+  "capture_sha256_at_execution": "be4243590d5d51f916d90cb3d6ff0de2e0efe65995c579c0d9117e0dd4faaa68",
+  "protocol_sha256": "996e6710239baf344f423baf7392aaf50c2aa31a788388039365d38add798089",
+  "journal_sha256": "366717a0591836425a57e6455454bb69708a99fc7166877a5518207bb247f6df",
+  "execution_environment": {
+    "python": "3.14.5",
+    "packages": {
+      "httpx": "0.28.1",
+      "pydantic": "2.13.5",
+      "langgraph": "1.2.12"
+    },
+    "commit": "a61f93f4d7f636c156ce4de53c0de4445661616f",
+    "tracked_changes_present": false,
+    "capture_sha256": "be4243590d5d51f916d90cb3d6ff0de2e0efe65995c579c0d9117e0dd4faaa68",
+    "configuration_sha256": "996e6710239baf344f423baf7392aaf50c2aa31a788388039365d38add798089"
+  },
+  "local_material_and_capture_tests_passed": 29,
+  "new_capture_tests_passed": 12,
+  "review_gate": "requires real author declarations bound to hashes; authenticity is not independently verified",
+  "limitations": [
+    "Two literal controls do not characterize model quality.",
+    "No formal P1 run or P3 opening.",
+    "Host resource snapshots exclude Ollama process RSS; no energy, emissions or full cost measured.",
+    "Client cancellation does not prove physical cancellation in Ollama.",
+    "Manual recovery required after uncertainty; no automatic replay."
+  ],
+  "controls": [
+    {
+      "slot": "A",
+      "status": "completed",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "ollama_version": "0.30.10",
+      "wall_seconds": 2.5715842498466372,
+      "provider_metrics": {
+        "total_duration": 2565995292,
+        "load_duration": 2234071709,
+        "prompt_eval_duration": 155090000,
+        "eval_duration": 171194000,
+        "prompt_eval_count": 47,
+        "eval_count": 7
+      },
+      "protocol_integrity_ok": true,
+      "host_memory_total_bytes": 17179869184,
+      "literal_reference_match": true
+    },
+    {
+      "slot": "B",
+      "status": "completed",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "ollama_version": "0.30.10",
+      "wall_seconds": 4.163288292009383,
+      "provider_metrics": {
+        "total_duration": 4135092875,
+        "load_duration": 3467619958,
+        "prompt_eval_duration": 339842000,
+        "eval_duration": 314672000,
+        "prompt_eval_count": 51,
+        "eval_count": 7
+      },
+      "protocol_integrity_ok": true,
+      "host_memory_total_bytes": 17179869184,
+      "literal_reference_match": true
+    }
+  ]
+}

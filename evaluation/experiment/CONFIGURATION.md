@@ -20,7 +20,7 @@ Fijación técnica del 30/11/2026. Archivo: `local-protocol.v1.json`. No sustitu
 
 Los digests y hashes de plantillas observados coinciden con la inspección actual; no se han vuelto a descargar ni sustituido pesos. La integridad completa de pesos se auditó previamente, no se vuelve a afirmar como una lectura completa nueva. No se seleccionó Gemma por sus puntuaciones de desarrollo. Las opciones se eligieron antes de respuestas formales de P1/P2/P3 y mantienen la política usada en desarrollo.
 
-El límite de 120 segundos pertenece a la captura directa de caracterización. La aplicación mantiene su recuperación independiente: 90 segundos por intento y 180 de pared, con sus restricciones. No se ha modificado esa política. El capturador formal deberá aplicar el límite completo, registrar intención antes de enviar, conservar resultados inválidos/truncados y detenerse ante un intento interrumpido de resultado desconocido; este incremento no implementa todavía ese capturador.
+El límite de 120 segundos pertenece a la captura directa de caracterización. La aplicación mantiene su recuperación independiente: 90 segundos por intento y 180 de pared, con sus restricciones. No se ha modificado esa política. El capturador formal deberá aplicar el límite completo, registrar intención antes de enviar, conservar resultados inválidos/truncados y detenerse ante un intento interrumpido de resultado desconocido; el capturador actual está en `capture.py` y aplica estas condiciones.
 
 Las 200 asignaciones son entradas preparadas, no llamadas realizadas. El orden equilibra qué modelo va primero (50 casos cada uno); no es aleatorización ni controla temperatura, carga o efectos de mantener ambos modelos residentes. Los tiempos de carga no se presentarán como tiempo puro de inferencia. Una semilla y temperatura fijas no garantizan texto idéntico entre plataformas o versiones.
 
@@ -37,10 +37,45 @@ Se identifica como referencia el analizador local Qwen 2.5 con política de cinc
 
 La primera orden solo consulta metadatos locales (version/tags/show). La segunda exige una carpeta nueva; la copia indicada ya existe tras este incremento y no debe sobrescribirse. No hay opción `--execute`. Se comprueba la configuración, los hashes de material/rúbrica y la concordancia de los compromisos local y público. Se leen bytes de P2/P3 para verificar sus hashes, sin cargar sus casos ni exportar sus enunciados.
 
-Se exportan una copia de P1, rúbrica, configuración, observación de metadatos, manifiesto y 200 solicitudes. Las soluciones solo están en el material de referencia, nunca añadidas al payload de generación. El manifiesto mantiene `formal_execution_allowed=false` y pendientes explícitos: revisión real de materiales/rúbrica, revisión semántica, cierre del protocolo y conexión del capturador formal. No se infiere aprobación de autores ni de director.
+Se exportan una copia de P1, rúbrica, configuración, observación de metadatos, manifiesto y 200 solicitudes. Las soluciones solo están en el material de referencia, nunca añadidas al payload de generación. El manifiesto mantiene `formal_execution_allowed=false` y pendientes explícitos: revisión real de materiales/rúbrica, revisión semántica, cierre del protocolo. No se infiere aprobación de autores ni de director.
 
 ## Nota preparada para la memoria
 
-> Se fijó una configuración técnica de caracterización para dos generadores locales, identificando sus digests, cuantización, versión de Ollama y huellas de plantilla, sistema y parámetros. Se mantuvo un contexto solicitado de 4096 tokens y una salida máxima de 512, con temperatura cero y semilla 42. Se prepararon doscientas asignaciones P1 con orden alternado de los generadores y sin referencias de solución en las solicitudes. Esta preparación no constituye ejecución experimental: permanecen pendientes la revisión real de los materiales, el cierre del protocolo y la conexión del capturador. Las verificaciones actuales consultan únicamente metadatos y no acreditan por sí solas privacidad integral, igualdad térmica ni determinismo del texto generado.
+> Se fijó una configuración técnica de caracterización para dos generadores locales, identificando sus digests, cuantización, versión de Ollama y huellas de plantilla, sistema y parámetros. Se mantuvo un contexto solicitado de 4096 tokens y una salida máxima de 512, con temperatura cero y semilla 42. Se prepararon doscientas asignaciones P1 con orden alternado de los generadores y sin referencias de solución en las solicitudes. Esta preparación no constituye ejecución experimental: permanecen pendientes la revisión real de los materiales, el cierre del protocolo antes de la captura formal. Las verificaciones actuales consultan únicamente metadatos y no acreditan por sí solas privacidad integral, igualdad térmica ni determinismo del texto generado.
 
 El Word vigente no se ha modificado en este incremento.
+
+
+## Capturador P1 vigente
+
+`capture.py` conecta la preparación con Ollama. El modo predeterminado solo comprueba archivos y muestra las asignaciones pendientes, sin red:
+
+```sh
+.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_capture_prepared_v1
+```
+
+Para probar la integración con un literal público fijo se usa una carpeta nueva:
+
+```sh
+.venv/bin/python evaluation/experiment/capture.py data/experiment/control_nuevo --smoke
+```
+
+Esta segunda orden sí genera dos respuestas locales. No usa solicitudes P1/P2/P3 ni suma resultados al núcleo de 430. Ya se ejecutó una vez con ambos modelos y ambas referencias coincidieron. No hace falta repetirla como evaluación de calidad.
+
+La captura formal requiere `--execute`, la copia local de particiones y un registro de revisión real:
+
+```sh
+.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_capture_prepared_v1 --execute --snapshot data/experiment/commitment_v3 --review-record data/experiment/material-review.json --limit 200
+```
+
+El registro `material-review.json` todavía no existe: no se genera una aprobación automática. Su versión es `material-review-record-v1`; debe vincular los hashes de materiales/rúbrica/compromiso y configuración, identificar las declaraciones reales de Maite y Arturo con fecha, los 200 casos revisados, la revisión semántica entre particiones y las incidencias materiales resueltas. El programa comprueba estructura y vinculación de esas declaraciones, no autentica por sí mismo quién revisó. Una propuesta de IA no se convierte en una revisión personal. Estas revisiones son de los materiales, distintas de la puntuación posterior de respuestas.
+
+La ejecución formal conserva un recibo inicial con revisión, commit, hash de código y versiones de bibliotecas. Cada intento escribe primero una intención sincronizada a disco y después un resultado con texto, finalización, motivos, tokens, tiempos y observaciones de recursos. Las observaciones de memoria del capturador excluyen el proceso externo Ollama y no miden energía. Calidad humana, energía, emisiones y coste completo no medidos quedan desconocidos.
+
+Los errores de formato y truncamientos se conservan; no se reintentan para mejorar la nota. Se verifican versión, digest, plantilla y origen local antes y después de cada generación. Hay un límite total de 120 segundos sobre la petición, incluida carga y recepción. No equivale a cancelar físicamente una inferencia remota al proceso Python.
+
+Un resultado incierto, una interrupción o un cambio de metadatos deja una marca local que bloquea nuevas capturas, incluso en otra carpeta, hasta una recuperación manual documentada. No borrar esa marca para repetir intentos. La reanudación normal solo procesa asignaciones todavía no intentadas y exige los mismos materiales, código y registro de revisión. Los manifiestos de preparación anteriores se conservan intactos; sus pendientes describen el software de aquel momento, no borran la implementación posterior.
+
+El capturador es síncrono, para Terminal en macOS/Linux (usa señales POSIX y bloqueo de archivos); no se integra como tarea de un hilo web ni se afirma portabilidad a Windows. No ejecuta código generado, no puntúa respuestas y no ofrece una ruta de ejecución para P2/P3.
+
+Nota adicional para la memoria: se implementó el capturador de caracterización P1 con registro de intención y resultado, comprobación de metadatos antes/después y reanudación sin repetición selectiva. La integración real se comprobó con dos controles literales públicos, uno por generador, ambos correctos. Esos controles se contabilizan aparte y no sustituyen ninguna de las 200 respuestas formales previstas. Las declaraciones reales de revisión de materiales y el cierre del protocolo siguen pendientes.

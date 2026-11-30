@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 123 pruebas vigentes superadas tras limpieza; cobertura pendiente | 106 aplicación + 17 materiales; CI del nuevo commit por comprobar |
+| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 135 pruebas vigentes superadas; cobertura pendiente | 106 aplicación + 29 materiales; CI del nuevo commit por comprobar |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Revisión parcial; SUS opcional pendiente | Interfaz de aclaración comprobada |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -52,7 +52,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 
 ## Cierre vigente
 
-Materiales: P1 100, P2 25 y P3 75. Configuración técnica de los dos generadores fijada; 200 asignaciones P1 preparadas, sin captura formal. P2/P3 completos permanecen en `data/` fuera de Git. Revisión real, grupos semánticos, capturador, catálogo empírico, normalización P2, comparadores y evaluación final pendientes. El núcleo sigue en 430 inferencias previstas.
+Materiales: P1 100, P2 25 y P3 75. Configuración técnica de los dos generadores fijada; 200 asignaciones P1 preparadas, sin captura formal. P2/P3 completos permanecen en `data/` fuera de Git. Capturador P1 implementado y probado con dos controles locales; revisión real, grupos semánticos, captura formal, catálogo empírico, normalización P2, comparadores y evaluación final pendientes. El núcleo sigue en 430 inferencias previstas.
 
 [Plan detallado](../evaluation/closure/plan.json) · [Configuración P1](../evaluation/experiment/CONFIGURATION.md) · [Custodia P2/P3](../evaluation/experiment/PARTITIONS.md).
 

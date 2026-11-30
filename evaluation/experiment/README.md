@@ -21,7 +21,7 @@ Desde la raíz del repositorio:
 
 La segunda orden requiere un directorio inexistente. Exporta solicitudes separadas de referencias, manifiesto con hashes, revisión de materiales y dos hojas de puntuación vacías. Las hojas tienen dos huecos de generador por caso, no son paquetes ciegos de respuestas. Los paquetes anonimizados se crearán después de capturar, con identificadores aleatorios y orden distinto por revisor.
 
-La captura formal todavía está pendiente. Los ejecutores exploratorios se retiraron del árbol actual y se conservan en el historial; este material no debe introducirse en ellos para forzar una captura. La configuración vigente y las 200 asignaciones previstas se describen en [CONFIGURATION.md](CONFIGURATION.md).
+La captura formal todavía está pendiente; el capturador P1 ya existe en `capture.py` y se ha probado con controles locales independientes de las particiones. Los ejecutores exploratorios se retiraron del árbol actual y se conservan en el historial; este material no debe introducirse en ellos para forzar una captura. La configuración vigente y las 200 asignaciones previstas se describen en [CONFIGURATION.md](CONFIGURATION.md).
 
 ## Condiciones anteriores a la captura formal
 

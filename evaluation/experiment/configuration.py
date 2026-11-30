@@ -102,7 +102,7 @@ def prepare(destination, *, config_path=CONFIG, snapshot=None, observation=None)
     for p in (Path(config_path),cases_path,rubric_path):(destination/p.name).write_bytes(p.read_bytes())
     requests=destination/'P1_assignments_NOT_EXECUTED.jsonl'
     requests.write_text(''.join(json.dumps(row,ensure_ascii=False)+'\n' for row in rows))
-    blockers=['actual_material_and_rubric_review_pending','semantic_group_review_pending','formal_protocol_not_approved','formal_capture_runner_pending']
+    blockers=['actual_material_and_rubric_review_pending','semantic_group_review_pending','formal_protocol_not_approved']
     if observation is None:blockers.append('live_model_metadata_not_checked')
     else:
         if observation.get('inference_calls')!=0 or observation.get('ollama_version')!=protocol['ollama_version']:
