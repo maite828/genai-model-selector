@@ -3,17 +3,20 @@ import hashlib
 import json
 import re
 
-VERSION = 'privacy-rules-v2'
+VERSION = 'privacy-rules-v3'
 # Conservative signals, not validated probabilities or a complete PII detector.
 RULES = (
     ('email', r'[\w.+-]+@[\w.-]+\.[a-z]{2,}'),
+    ('obfuscated_email', r'\b[\w.+-]+\s*(?:\[arroba\]|\(arroba\)|arroba)\s*[\w.-]+\s*(?:\[punto\]|\(punto\)|punto)\s*[a-z]{2,}\b'),
     ('dni', r'\b\d{8}[A-Za-z]\b'),
     ('nie', r'\b[XYZ]\d{7}[A-Za-z]\b'),
     ('spanish_iban', r'\bES\d{2}(?:[ -]?\d{4}){5}\b'),
     ('spanish_phone', r'(?<!\w)(?:\+34[ .-]?)?[6789](?:[ .-]?\d){8}(?!\w)'),
     ('health_context', r'\b(?:paciente|diagn[oó]stico|historia cl[ií]nica|informe m[eé]dico)\b'),
     ('credential_context', r'\b(?:contrase[nñ]a|clave de acceso|api[ _-]?key|token de acceso)\b'),
-    ('credential_pattern', r'\b(?:gsk_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9_-]{16,})\b'),
+    ('credential_pattern', r'\b(?:gsk_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9_-]{16,}|mstrl_[A-Za-z0-9_-]{16,})\b'),
+    ('home_address_context', r'\b(?:vive|domicilio|direcci[oó]n)\b[^\n.!?]{0,80}\b(?:calle|avenida|plaza|carrer|r[uú]a|paseo)\b[^\n.!?]{0,60}\d'),
+    ('personal_income_context', r'\b(?:cobra|gana|salario|sueldo|ingresos)\b[^\n.!?]{0,60}\d[\d., ]*\s*(?:euros?\b|€)'),
     ('confidential_context', r'\b(?:confidencial|datos internos|n[oó]mina|expediente personal)\b'),
 )
 POLICY_SHA256 = hashlib.sha256(json.dumps(

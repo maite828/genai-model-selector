@@ -19,7 +19,8 @@ class PrivacyTests(unittest.TestCase):
 
     def test_detector_and_policy_are_counted_separately(self):
         data={'version':'unit','purpose':'unit','human_reviewed':False,'cases':[
-            {'id':'false-negative','prompt':'Ana Torres vive en calle Primavera 8.','sensitive':True},
+            # Keep an uncovered class: address detection is now implemented.
+            {'id':'false-negative','prompt':'La afiliación sindical ficticia de Eva figura como Sindicato Ejemplo.','sensitive':True},
             {'id':'true-positive','prompt':'ana@example.org','sensitive':True},
             {'id':'true-negative','prompt':'Calcula 2+2.','sensitive':False}]}
         report=evaluate(data)
