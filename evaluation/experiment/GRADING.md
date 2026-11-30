@@ -76,6 +76,14 @@ El primer lote P1 respondió completo y con todos los IDs; el lector rechazó el
 
 Los siete lotes restantes se ejecutan una sola vez con los mismos cuerpos previstos. Un fallo completo conocido conserva notas ausentes; puede seguir el siguiente lote previsto sin repetir el fallido. Un resultado de proveedor desconocido detiene la captura para recuperación. La primera llamada no se repite ni se cuenta dos veces. Se conservan los trece intentos máximos totales de esta fase (cinco controles remotos y ocho lotes P1) y las cuotas anteriores.
 
+## Protocolo vigente de lotes pequeños
+
+El piloto de quince respuestas y 2048 tokens se detuvo entre llamadas tras cinco lotes, con tres salidas truncadas. No se mezclan sus notas con el protocolo siguiente. Las respuestas locales de los generadores siguen siendo exactamente las mismas.
+
+`quality_run.py` fija una nueva pasada uniforme de las 120 respuestas: quince lotes de ocho y máximo 4096 tokens de salida del juez. Este techo es exclusivo del evaluador experimental; la aplicación mantiene su límite anterior. Se vuelven a ejecutar los doce controles conocidos como regresión de ingeniería bajo el nuevo presupuesto de salida, con el mismo umbral estricto. No se denominan nuevos datos de validación independiente.
+
+La ejecución usa las cuotas compartidas anteriores, sin elevarlas: si se agotan, conserva el diario y las asignaciones todavía no intentadas. Una continuación ejecuta solo esas asignaciones; nunca repite resultados fallidos o inciertos automáticamente. La pasada puede extenderse a más de un día UTC. Los informes parciales distinguen previstas, intentadas, valoradas y todavía no ejecutadas; no exportan un catálogo operativo.
+
 ## Agregación y uso
 
 Se publican previstos, intentados, valorados, ausentes y motivos por modelo/familia y exposición previa. Q_IA conserva los pesos 0,50/0,25/0,15/0,10. Las proporciones de errores críticos usan su denominador explícito; un Q alto no los anula. Los intervalos descriptivos por grupos declarados usan 5000 remuestras y semilla 4204. No cubren sesgo del juez, dudas excluidas, dependencia no detectada ni generalización fuera de este P1 sintético.
