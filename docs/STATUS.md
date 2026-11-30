@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `21b5233e3852d02d907c6fe1921e96fa8e11e27b17e49edd0a2631729c9b2392`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
+Fuente vigente: TFM actualizado, SHA-256 `af60d25724b7eeca862da579756cadd9296b77d491b720466b9044df5b6994cf`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 166 pruebas vigentes superadas; cobertura pendiente | 114 aplicación/utilidades + 52 materiales/evaluación; CI del corte 5c2a5ac satisfactoria |
+| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 224 pruebas superadas; cobertura Python 86,57 % líneas y 73,69 % ramas | 123 aplicación/utilidades + 101 materiales/evaluación; [CI del corte 8b121ce satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46473959269) |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Revisión parcial; SUS opcional pendiente | Interfaz de aclaración comprobada |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -52,7 +52,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 
 ## Cierre vigente
 
-Materiales: P1 100, P2 25 y P3 75. Configuración técnica de los dos generadores fijada; 200 asignaciones P1 capturadas; calidad funcional e interpretativa pendientes. P2/P3 completos permanecen en `data/` fuera de Git. Capturador P1 implementado y probado con dos controles locales; evaluación objetiva/asistida completa, validación de grupos provisionales, catálogo empírico, normalización P2, comparadores y evaluación final pendientes. El núcleo sigue en 430 inferencias previstas.
+Materiales: P1 100, P2 25 y P3 75. Configuración técnica de los dos generadores fijada; 200 asignaciones P1 capturadas; consolidación de calidad pendiente. P2/P3 completos permanecen en `data/` fuera de Git. Capturador P1 implementado y probado con dos controles locales; evaluación objetiva/asistida completa, validación de grupos provisionales, catálogo empírico, normalización P2, comparadores y evaluación final pendientes. El núcleo sigue en 430 inferencias previstas.
 
 [Plan detallado](../evaluation/closure/plan.json) · [Configuración P1](../evaluation/experiment/CONFIGURATION.md) · [Custodia P2/P3](../evaluation/experiment/PARTITIONS.md).
 
@@ -64,8 +64,16 @@ Revisión técnica de materiales (30/11): rúbrica común v3, seis sustituciones
 
 Método vigente: [objetivo e IA](../evaluation/experiment/METHOD.md). Control del juez local: 18 salidas válidas, 12/12 clases correctas y 5/6 repeticiones estables, con el fallo conservado. No equivale a validación humana. El registro técnico permite preparar la captura sin suplantar a los autores.
 
-Captura P1 vigente (30/11): 200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Evaluación funcional y Q_IA pendientes. Se publican recuentos, tiempos, alcance de memoria y hashes en [p1-capture.json](../evaluation/evidence/p1-capture.json); los originales permanecen fuera de Git. Sin medición energética asociada a este lote, energía, emisiones y coste completo quedan desconocidos.
+Captura P1 vigente (30/11): 200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Pruebas de código ejecutadas; consolidación de Q_IA pendiente. Se publican recuentos, tiempos, alcance de memoria y hashes en [p1-capture.json](../evaluation/evidence/p1-capture.json); los originales permanecen fuera de Git. Sin medición energética asociada a este lote, energía, emisiones y coste completo quedan desconocidos.
 
 Diagnóstico del lote: 42/42 objetos JSON válidos, pero solo 4/42 coinciden en todos los valores de referencia (2/21 por generador). La inspección puntual confirma desacuerdos numéricos; no se atribuyen todos a diferencias de redacción ni se usan como Q global. Los resultados se conservan y cualquier intervención se evaluará por separado.
 
 Correcciones posteriores: código P1 probado en aislamiento (Llama 106/121 fixtures, 16/20 funciones completas; Qwen 120/121, 19/20). Los diagnósticos locales de razonamiento no alcanzaron sus umbrales. Groq coincide en seis controles sintéticos, sin validación independiente ni cambio del catálogo. Véanse [code-checks.json](../evaluation/evidence/code-checks.json), [reasoning-corrections.json](../evaluation/evidence/reasoning-corrections.json) y [CORRECTIONS.md](../evaluation/experiment/CORRECTIONS.md).
+
+## Evidencia del 30 de noviembre
+
+P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente.
+
+Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y endpoint europeo. Una llamada ficticia pública terminó correctamente: 57 tokens de entrada, 52 de salida, de ellos 43 de razonamiento y 9 visibles derivados. Presupuesto total autorizado: 5 €; reserva acumulada 0,048576 €, coste facturado desconocido. Groq mantiene su perfil Free y presupuesto 0 €. El catálogo activo sigue siendo de demostración; esta prueba no lo valida.
+
+[Calidad y fallos conservados](../evaluation/evidence/p1-quality-development.json) · [Contratos](../evaluation/evidence/code-contract-audit.json) · [Cobertura](../evaluation/evidence/python-coverage.json) · [Mistral](../evaluation/evidence/mistral-connection.json).

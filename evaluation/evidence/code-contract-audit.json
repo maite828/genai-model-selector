@@ -1,0 +1,29 @@
+{
+  "version": "p1-code-assisted-contract-audit-v1",
+  "created_at": "2026-11-30T14:31:40.444427+00:00",
+  "plan_sha256": "909078f22ed2ea72e486886f1509768c0c57eea2a9f7eba382dbd4e0f5642e3f",
+  "packet_sha256": "6163ec749cd15747b51c9706390ed4d621e12101fc111215fd1190b0a2a75cab",
+  "annotation_source_sha256": "d26402a27388d80521e5dfbdda351a265a3a6b1ba1b20260593f09166fd38fd4",
+  "rows_inspected": 40,
+  "assessor": "Codex assistant in this conversation; model revision and sampling parameters not observable",
+  "blindness_claimed": false,
+  "assessments": {
+    "no_additional_issue_identified": 33,
+    "violated": 6,
+    "uncertain": 1
+  },
+  "additional_contract_violations_beyond_fixture_pass": 1,
+  "without_markdown": 0,
+  "human_reviews": 0,
+  "new_inferences": 0,
+  "new_model_code_executions": 0,
+  "Q_IA": null,
+  "limits": [
+    "AI inspection is not a proof of the full input domain or independent validation.",
+    "Six observed contract violations, including one alias issue beyond pass/fail fixtures.",
+    "One floating-point concern remains uncertain; no extra fixture was counted.",
+    "Original fixture denominator and results are unchanged.",
+    "This is a contract component only; complete four-axis code Q_IA is still pending."
+  ],
+  "inference_count_scope": "No additional generator or local-judge API calls for this inspection; interactive Codex assistance is disclosed separately and not quantified as local API calls."
+}

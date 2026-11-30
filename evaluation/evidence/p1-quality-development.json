@@ -1,0 +1,172 @@
+{
+  "version": "p1-quality-development-v1",
+  "date": "2026-11-30",
+  "initial_local_pass": {
+    "planned": 120,
+    "attempted": 120,
+    "rated": 51,
+    "unrated": 69,
+    "source_sha256": "3df7f5d407d46eed4a8aa339ba85a62bc4d65684d453083b7cdc286df58fe872",
+    "issues": {
+      "judge_uncertain": 59,
+      "missing_axis_evidence_c": 4,
+      "missing_axis_evidence_i": 2,
+      "judge_disagrees_with_word_limit": 7,
+      "missing_axis_evidence_cl": 1
+    },
+    "used_for_operational_quality": false
+  },
+  "development_controls": {
+    "local_v2": {
+      "result": {
+        "total": 21,
+        "ordinary": 18,
+        "eligible_ordinary": 16,
+        "correctness_exact": 0,
+        "coverage_exact": 12,
+        "instructions_exact": 9,
+        "clarity_in_range": 18,
+        "central_error_controls_detected": 0,
+        "ambiguous_controls_abstained": 0,
+        "passed": false,
+        "plan_sha256": "0dc673aa9eb637fd9f22a63cc884883541ccec81451fcf10e7f3c42cfe07beae",
+        "journal_sha256": "0eb2bdc48933156239370636089bc099a80b9c4f02804ca3c88f27f93002e0eb"
+      },
+      "source_sha256": "272f4335555c7dfe57877f40bfc7bf857752dc372765b4b022b1bbb80d2864ac"
+    },
+    "groq_axes": {
+      "result": {
+        "total": 21,
+        "ordinary": 18,
+        "eligible_ordinary": 17,
+        "correctness_exact": 14,
+        "coverage_exact": 18,
+        "instructions_exact": 16,
+        "clarity_in_range": 18,
+        "central_error_controls_detected": 3,
+        "ambiguous_controls_abstained": 3,
+        "passed": false,
+        "journal_sha256": "892571a70f03622c5559f5c9d9c4c5cf50ff7b131e3e3113741f8c6457ef6341"
+      },
+      "source_sha256": "c99f87a57afe5ff36836c7a26aea0d27cb29e588104841f162456d607c9a454d"
+    },
+    "factual": {
+      "result": {
+        "total": 11,
+        "ordinary": 10,
+        "eligible_ordinary": 10,
+        "c_exact": 10,
+        "cov_exact": 10,
+        "i_exact": 10,
+        "clarity_in_range": 10,
+        "central_error_controls_detected": 3,
+        "ambiguous_controls_abstained": 0,
+        "passed": false
+      },
+      "source_sha256": "07bd7374fccc42a012866e0922368592e380abae7915367df2afeda73abe4aa5"
+    },
+    "reference": {
+      "result": {
+        "total": 12,
+        "ordinary": 9,
+        "eligible_ordinary": 9,
+        "c_exact": 9,
+        "cov_exact": 3,
+        "i_exact": 8,
+        "clarity_in_range": 9,
+        "central_error_controls_detected": 3,
+        "unusable_references_abstained": 3,
+        "passed": false
+      },
+      "source_sha256": "e6e0b1151607ed18759b6d359fc49aeacb439ca8f6fc24f92bbe35bde6951d7b"
+    },
+    "anchored_reanalysis": {
+      "result": {
+        "total": 12,
+        "ordinary": 9,
+        "eligible_ordinary": 9,
+        "c_exact": 9,
+        "cov_exact": 9,
+        "i_exact": 9,
+        "clarity_in_range": 9,
+        "central_error_controls_detected": 3,
+        "unusable_references_abstained": 3,
+        "passed": true,
+        "reanalysis_not_new_model_calls": true,
+        "raw_categories_changed": false
+      },
+      "source_sha256": "409bfb4beca0dee5453d9fbc68a9a9ecd36edc3043685766150fda56d7770367"
+    },
+    "small_batch_regression": {
+      "result": {
+        "passed": false,
+        "status": "not_assessable_parser_exception",
+        "planned_controls": 12,
+        "assessed_controls": 0,
+        "axis_matches": null,
+        "human_reviews": 0,
+        "response_body_unavailable": true,
+        "replayed": false
+      },
+      "source_sha256": "2a1791b9b08f7203871c64cbaab3b69b2c5ebf3f12f706786e131783711cf0ca"
+    }
+  },
+  "remote_pilot": {
+    "planned_rows": 120,
+    "attempted_rows": 75,
+    "rated_rows": 29,
+    "unrated_attempted_rows": 46,
+    "not_attempted_rows": 45,
+    "api_calls": 5,
+    "truncated_batches": 3,
+    "provider_results": [
+      {
+        "http_status": 200,
+        "reason": null,
+        "rated": 14
+      },
+      {
+        "http_status": 502,
+        "reason": "truncated_response",
+        "rated": 0
+      },
+      {
+        "http_status": 502,
+        "reason": "truncated_response",
+        "rated": 0
+      },
+      {
+        "http_status": 502,
+        "reason": "truncated_response",
+        "rated": 0
+      },
+      {
+        "http_status": 200,
+        "reason": null,
+        "rated": 15
+      }
+    ],
+    "journal_sha256": "c4153994b87e12c3ac1bb3896f6136712f5769f722f9246e7354f7f819994770",
+    "stopped_between_calls": true,
+    "promoted_to_catalogue": false
+  },
+  "new_remote_quality_calls": 11,
+  "call_scope": "Five control calls, five pilot P1 grading batches and one lost regression control. Not generator characterization. Excludes prior controls and the Mistral connection call.",
+  "lost_control": {
+    "body_unavailable": true,
+    "scores": null,
+    "replayed": false,
+    "P1_calls_in_that_pass": 0
+  },
+  "consolidated_Q_IA": null,
+  "candidate_exported": false,
+  "catalogue_activated": false,
+  "human_reviews": 0,
+  "P2_P3_inference_calls": 0,
+  "limitations": [
+    "Iterative instrument development after capture, not confirmatory validation.",
+    "Parser corrections after seeing output and reanalysis of the same controls are disclosed.",
+    "Partial grades from different protocols are not pooled.",
+    "Coverage and selection biases prevent promotion of partial quality means."
+  ]
+}

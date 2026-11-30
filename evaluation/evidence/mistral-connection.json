@@ -1,0 +1,42 @@
+{
+  "version": "mistral-integration-control-v1",
+  "finished_at": "2026-11-30T17:28:01.620169+00:00",
+  "source_commit": "8b121ce874028f86896a3865fff7fad0ef41c505",
+  "source_sha256": {
+    "external.py": "968f2730548081f5aee1443fcc2ddb0363435e7292c0b497111333d925310773",
+    "mistral_adapter.py": "c3efc73a3a41f360a2bad21d581359437c0ad53cd4bd45ea5a6e516b129d9ec3",
+    "mistral_setup.py": "67b655fe79e436ae8368443aed8ecaa431b34b62ede214b2411c47aa42a6ffc5",
+    "router.py": "c800ec48b38e08950d645aeb0359d148496ee267eb6fa6d194ca90e260a10cd1"
+  },
+  "plan_sha256": "3e003cfdb3aaec661157cec2f6229d1c3c933243424029e7f9ad3691ac47d218",
+  "result_sha256": "e489dc8bf3315f11d2309e2ff726f3e82c8b516c9066412b923ba5a7842ba8f1",
+  "http_status": 200,
+  "model": "mistral-large-4-0",
+  "endpoint_host": "api.eu.mistral.ai",
+  "reasoning_effort": "low",
+  "max_tokens": 4096,
+  "literal_control_matches": true,
+  "model_identity_matches": true,
+  "input_tokens": 57,
+  "completion_tokens": 52,
+  "reasoning_tokens": 43,
+  "answer_tokens": 9,
+  "answer_tokens_basis": "completion_minus_reasoning",
+  "token_breakdown_source": "completion_tokens_details.reasoning_tokens",
+  "latency_ms": 1027.804,
+  "api_attempts": 1,
+  "project_budget_eur": "5",
+  "reserved_eur": "0.048576",
+  "actual_invoiced_eur": null,
+  "energy_kwh": null,
+  "emissions_gco2e": null,
+  "human_reviews": 0,
+  "P1_P2_P3_calls": 0,
+  "limitations": [
+    "Fixed public fictional integration control, not quality characterization or an independent privacy audit.",
+    "Reservation ceilings are not observed vendor prices or invoiced cost.",
+    "EU endpoint request is distinct from retention, control-plane location and end-to-end sovereignty.",
+    "No environmental factor transferred from Large 2 or Le Chat to Large 4.",
+    "No provider thinking text or credentials published."
+  ]
+}

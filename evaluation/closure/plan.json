@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "21b5233e3852d02d907c6fe1921e96fa8e11e27b17e49edd0a2631729c9b2392",
+  "source_document_sha256": "af60d25724b7eeca862da579756cadd9296b77d491b720466b9044df5b6994cf",
   "core": {
     "generators": 2,
     "families": 5,
@@ -67,8 +67,8 @@
         "OE2",
         "RF-05"
       ],
-      "status": "P1_code_fixtures_evaluated_interpretative_quality_pending",
-      "evidence": "200 P1 originales conservadas; 40 funciones ejecutadas en aislamiento. Llama 106/121 fixtures y 16/20 funciones completas; Qwen 120/121 y 19/20. Q_IA y contrato completo pendientes. Dos diagnósticos locales fallan su umbral; Groq coincide en 6/6 controles sintéticos. No se habilita el catálogo.",
+      "status": "P1_partial_quality_not_consolidated",
+      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -85,8 +85,8 @@
         "RF-09",
         "RF-04"
       ],
-      "status": "pending_metrics_and_code",
-      "evidence": "Catálogo activo de demostración; calidad empírica, coste defendible y límites de normalización de P2 pendientes.",
+      "status": "blocked_by_quality_and_cost_prerequisites",
+      "evidence": "No se promueven notas parciales. Catálogo activo de demostración; calidad, coste defendible y normalización P2 pendientes.",
       "deliverable": "Catálogo versionado con n, fuente, incertidumbre y clase observada/estimada/desconocida; límites obtenidos de P2 y congelados antes de P3.",
       "acceptance": "No números de demostración presentados como datos reales. Unidades/fronteras comparables, ausencia explícita y selección reproducible."
     },
@@ -200,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "166 pruebas locales: 114 aplicación/utilidades y 52 materiales/evaluación. Aparte: cuarenta funciones generadas en Docker y 80 inferencias diagnósticas (74 locales, seis remotas). Cobertura y auditoría integral pendientes.",
+      "evidence": "224 pruebas: 123 aplicación/utilidades y 101 materiales/evaluación. Cobertura 1270/1467 líneas y 395/536 ramas en 19 módulos. Aparte: cuarenta funciones en Docker, auditoría asistida de contratos y controles de modelos. Auditoría integral de privacidad e interfaz pendiente.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria actualizada con pruebas de código y diagnósticos, incluidos los negativos. Extensión de cuarenta llamadas Groq propuesta, no ejecutada ni incorporada al núcleo de 430.",
+      "evidence": "Memoria de 85 páginas actualizada y revisada visualmente, con 96 entradas de índices contrastadas. Incluye contratos, controles de calidad fallidos, cobertura y conexión Mistral; conserva estilos oficiales. Código 8b121ce con CI satisfactoria. Calidad consolidada y comparación final pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -282,5 +282,15 @@
     "total_if_adopted": 470,
     "executed": false,
     "current_core_changed": false
+  },
+  "mistral_extension": {
+    "budget_eur": "5",
+    "configuration": {
+      "model": "mistral-large-4-0",
+      "reasoning_effort": "low",
+      "max_tokens": 4096
+    },
+    "status": "one_public_connection_control_completed_no_formal_characterization",
+    "evidence": "evaluation/evidence/mistral-connection.json"
   }
 }

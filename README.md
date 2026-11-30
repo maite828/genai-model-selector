@@ -24,11 +24,13 @@ Para explorar solo selección e interfaz, sin generar respuestas:
 
 ## Estado actual
 
-La aplicación incluye interfaz local, selección WSM, restricciones de privacidad, abstención, ejecución Ollama, recuperación acotada e historial de trazas sin prompt ni respuesta. El analizador agéntico opcional utiliza herramientas locales y puede pedir aclaraciones; las restricciones se aplican en código. Hay un adaptador externo genérico y configuración opcional para Groq Free.
+La aplicación incluye interfaz local, selección WSM, restricciones de privacidad, abstención, ejecución Ollama, recuperación acotada e historial de trazas sin prompt ni respuesta. El analizador agéntico opcional utiliza herramientas locales y puede pedir aclaraciones; las restricciones se aplican en código. Hay un adaptador externo genérico y perfiles opcionales para Groq Free y Mistral de pago con presupuesto acotado.
 
 **El catálogo predeterminado es de demostración:** sus métricas sintéticas no son resultados empíricos. La evaluación formal del TFM sigue pendiente. El detector de sensibilidad tiene errores conocidos y la inspección completa de comunicaciones todavía no está cerrada.
 
-Se han preparado 100 casos P1, 25 P2 y 75 P3. La [rúbrica vigente v3](evaluation/experiment/RUBRIC.md) corrige la cobertura de JSON; la revisión técnica sustituyó seis casos y registró 194 grupos propuestos, sin validación humana independiente. Los dos generadores locales tienen una configuración técnica identificada por hashes y existen 200 asignaciones P1 preparadas, sin inferencias formales. El capturador P1 ya está implementado y probado con dos controles locales; se adopta evaluación objetiva y asistida por IA en lugar de dos revisiones personales. Faltan captura formal, evaluación de respuestas, catálogo empírico y comparación WSM/B1/B2. La energía disponible es una estimación CPU/GPU/ANE, no consumo total de enchufe. Presupuesto autorizado de API: 0 €.
+Se han preparado 100 casos P1, 25 P2 y 75 P3. P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. La energía disponible estima CPU/GPU/ANE, no consumo total de enchufe.
+
+Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y endpoint europeo. Una llamada ficticia pública terminó correctamente: 57 tokens de entrada, 52 de salida, de ellos 43 de razonamiento y 9 visibles derivados. Presupuesto total autorizado: 5 €; reserva acumulada 0,048576 €, coste facturado desconocido. Groq mantiene su perfil Free y presupuesto 0 €. El catálogo activo sigue siendo de demostración; esta prueba no lo valida.
 
 ## Documentación necesaria
 
@@ -39,6 +41,7 @@ Se han preparado 100 casos P1, 25 P2 y 75 P3. La [rúbrica vigente v3](evaluatio
 - [Custodia de P2/P3](evaluation/experiment/PARTITIONS.md).
 - [Energía y costes](evaluation/energy/README.md).
 - [Conexión externa y Groq](docs/EXTERNAL.md).
+- [Mistral, tokens y presupuesto](docs/MISTRAL.md).
 
 ## Estructura
 
@@ -61,7 +64,7 @@ Se han preparado 100 casos P1, 25 P2 y 75 P3. La [rúbrica vigente v3](evaluatio
 .venv/bin/python evaluation/experiment/capture.py data/experiment/p1_prepared
 ```
 
-La captura P1 vigente tiene **200 resultados locales**, con estados y límites en [su resumen de evidencia](evaluation/evidence/p1-capture.json). Las pruebas originales de código están ejecutadas (16/20 funciones Llama y 19/20 Qwen superan todos sus fixtures); Q_IA permanece pendiente y el catálogo sigue sintético.
+La captura P1 vigente tiene **200 resultados locales**, con estados y límites en [su resumen de evidencia](evaluation/evidence/p1-capture.json). Las pruebas originales de código están ejecutadas (16/20 funciones Llama y 19/20 Qwen superan todos sus fixtures); la consolidación de Q_IA permanece pendiente y el catálogo sigue siendo de demostración.
 
 Por defecto solo verifica la preparación, sin red. La generación exige activación explícita y un registro técnico de evidencias del método objetivo/IA. La [guía de configuración](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente) describe captura, controles y reanudación. Las respuestas quedan en `data/`, fuera de Git; P3 no se ejecuta por esta ruta.
 
@@ -73,8 +76,14 @@ Por defecto solo verifica la preparación, sin red. La generación exige activac
 npm run build
 ```
 
-Validación vigente: **166 pruebas superadas** (114 de aplicación/utilidades y 52 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
+Validación vigente: **224 pruebas superadas** (123 de aplicación/utilidades y 101 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
 
 Los secretos, respuestas, revisiones, bases locales y materiales completos P2/P3 permanecen en `data/`, excluido de Git. Los pilotos e informes anteriores se conservan en el [historial anterior a la limpieza](https://github.com/maite828/genai-model-selector/tree/e78942b704a097539db4e73d86370bcd7367935e).
 
 Las [correcciones y diagnósticos de calidad](evaluation/experiment/CORRECTIONS.md) registran también los ensayos que no superaron sus umbrales. Los seis controles Groq son exploratorios; no habilitan automáticamente una política ni un catálogo empírico.
+
+La [valoración de P1](evaluation/experiment/GRADING.md) conserva incertidumbre y fallos del instrumento. Evidencias: [desarrollo de calidad](evaluation/evidence/p1-quality-development.json), [contratos de código](evaluation/evidence/code-contract-audit.json) y [conexión Mistral](evaluation/evidence/mistral-connection.json).
+
+Cobertura Python: 1270/1467 líneas (86,57 %) y 395/536 ramas (73,69 %) en 19 módulos de la raíz. Excluye navegador e inferencia real; mide ejecución de código, no suficiencia de las aserciones. [Evidencia y alcance](evaluation/evidence/python-coverage.json). Para repetir: instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
+
+La [CI del código verificado 8b121ce](https://github.com/maite828/genai-model-selector/actions/runs/46473959269) terminó satisfactoriamente. La [memoria actualizada](evaluation/evidence/thesis.json) conserva 85 páginas y 96 entradas de índices contrastadas; el Word permanece como documento local, sin credenciales ni datos completos P2/P3 en el repositorio.

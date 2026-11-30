@@ -33,3 +33,7 @@ La prueba usa un único mensaje público ficticio y contabiliza una reserva del 
 ## Evidencia ambiental
 
 El [ACV publicado por Mistral el 22/07/2025](https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/) describe Mistral Large 2 y un escenario de inferencia de Le Chat. Es bibliografía pertinente para discutir límites y transparencia; sus cifras no se trasladan a Large 4, al endpoint europeo o a cada 1000 tokens de este experimento. La [documentación técnica Large 4 v2](https://legal.mistral.ai/documents/Mistral%20Large%204%20-%20Technical%20Documentation%20For%20Downstream%20Providers%20-%20V.2-2.pdf) identifica proveedor y versión, pero no ofrece aquí un factor ambiental medido por solicitud. Emisiones, agua y energía de nuestras llamadas permanecen desconocidas salvo evidencia específica y comparable.
+
+## Resultado verificado en este equipo
+
+El control del 30/11/2026 terminó con HTTP 200, modelo `mistral-large-4-0` y el JSON literal esperado desde `api.eu.mistral.ai`. Informó 57 tokens de entrada y 52 de salida, con 43 de razonamiento y 9 visibles derivados por diferencia. Se consumió un intento y una reserva acumulada de 0,048576 € del límite total de 5 €; el coste facturado permanece desconocido. [Evidencia pública sin credenciales ni razonamiento](../evaluation/evidence/mistral-connection.json). La caracterización formal del modelo sigue pendiente.
