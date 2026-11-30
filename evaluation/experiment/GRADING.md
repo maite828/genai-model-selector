@@ -54,6 +54,14 @@ Se congela otro conjunto nuevo de doce controles: nueve ordinarios de tres escen
 
 Todo este desarrollo del instrumento es posterior a la captura. No altera las respuestas ni abre resultados P2/P3. La sucesión de controles nuevos es comprobación técnica de un evaluador diseñado con asistencia de IA; no constituye validación externa o humana ni un experimento confirmatorio sobre jueces.
 
+## Estados explícitos de anclajes y comprobaciones
+
+La variante de referencia previa consiguió 9/9 en C, 3/3 errores centrales y 3/3 abstenciones, pero solo 3/9 en cobertura y 8/9 en instrucciones. No puntuó P1. El diagnóstico mostró que mencionar datos se confundía con entregarlos correctos.
+
+`anchored_judge.py` pide tres estados explícitos —correcto, ausente o incorrecto—, y dos estados de formato —cumple o incumple—. Solo «correcto» cuenta como anclaje cubierto. Una clasificación incorrecta sin evidencia factual citada impide asignar Q. Referencia, citas, hechos de formato, pesos y respuestas originales se conservan.
+
+Se congelan otros doce controles nuevos con el mismo umbral estricto de nueve casos ordinarios y tres referencias no utilizables. No se reutilizan los anteriores como validación. Si se superan, la pasada uniforme utiliza ocho lotes de hasta quince respuestas, sin repeticiones. Esta validación y P1 requieren nueve llamadas; junto con las cuatro anteriores, se conserva el máximo inicial de trece y las cuotas compartidas. La dependencia del contexto de lote, el reducido conjunto sintético y el diseño iterativo continúan como limitaciones explícitas.
+
 ## Agregación y uso
 
 Se publican previstos, intentados, valorados, ausentes y motivos por modelo/familia y exposición previa. Q_IA conserva los pesos 0,50/0,25/0,15/0,10. Las proporciones de errores críticos usan su denominador explícito; un Q alto no los anula. Los intervalos descriptivos por grupos declarados usan 5000 remuestras y semilla 4204. No cubren sesgo del juez, dudas excluidas, dependencia no detectada ni generalización fuera de este P1 sintético.
