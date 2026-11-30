@@ -43,7 +43,7 @@
         "RP-05"
       ],
       "status": "material_draft_ready_pending_review",
-      "evidence": "30/11: cien casos P1 redactados, veinte por familia; 25 históricos con exposición declarada y 75 nuevos. Referencias, rúbrica y exportación comprobadas; revisión humana y semántica pendientes. Ninguna inferencia de esta versión.",
+      "evidence": "Cien casos P1 preparados, veinte por familia; 25 históricos expuestos y 75 nuevos. Revisión técnica asistida con rúbrica v2 y casos P2/P3 revisados. Cuarenta referencias de razonamiento coinciden con cálculos/enumeraciones separados. Dos fichas de revisión por bloques preparadas para autores; ninguna revisión personal acreditada. Captura formal sin ejecutar.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },

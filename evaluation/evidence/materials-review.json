@@ -43,5 +43,24 @@
     "P3 code mechanisms may be more complex than P1; no matched-difficulty or IID claim.",
     "No response scoring, consensus, hypothesis confirmation or final capture."
   ],
-  "local_instrument_tests_passed": 35
+  "local_instrument_tests_passed": 35,
+  "assisted_author_preparation": {
+    "proposed_review_blocks": {
+      "Maite": "Data, references and evaluation method",
+      "Arturo": "Software, capture and traceability"
+    },
+    "is_official_group_contribution_assignment": false,
+    "performed_by": "AI assistant",
+    "independent_human_reviews": 0,
+    "reasoning_references_checked_against_separate_calculations": 40,
+    "reasoning_reference_matches": 40,
+    "capture_guard_checks_passed": 4,
+    "new_model_inference_calls": 0,
+    "prepared_P1_files_unchanged": true,
+    "arithmetic_check_private_sha256": "2ef3c6f60aabed3d8343994c5bfb0b0f4ebe502f95030cbf3faf3540635bebb6",
+    "capture_guard_private_sha256": "17514d69b6261c4d947d25d6719f5d3672c258da70a150fd4a9cce0bcc4c9b7b",
+    "formal_review_record_created": false,
+    "arithmetic_script_private_sha256": "d1c112b795ee171654386bf57214a4e81c2166cd6f9918bcd2c5dea89e970776",
+    "capture_guard_script_private_sha256": "40c6bb94a388899394da6a41cdf315d874173aea0970e6f0f794c2d58a428077"
+  }
 }
