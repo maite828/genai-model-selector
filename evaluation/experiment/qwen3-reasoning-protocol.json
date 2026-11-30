@@ -1,7 +1,7 @@
 {
-  "version": "qwen3-public-reasoning-v1",
+  "version": "qwen3-public-reasoning-v2",
   "model": "qwen3:8b",
-  "api": "/api/generate",
+  "api": "/api/chat",
   "endpoint": "http://127.0.0.1:11434",
   "case_ids": [
     "P1-R01",
@@ -55,7 +55,7 @@
     "system_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "parameters_sha256": "d6b2700710ae824c6690a7b47383ea3836790cb59d52dc3018ad7b5530faf124",
     "thinking_metadata": null,
-    "inference_endpoint": "http://127.0.0.1:11434/api/generate"
+    "inference_endpoint": "http://127.0.0.1:11434/api/chat"
   },
   "purpose": "Post-diagnostic local reasoning candidate; no automatic replacement of frozen originals or catalogue.",
   "sampling_source": "https://huggingface.co/Qwen/Qwen3-8B",
@@ -65,5 +65,7 @@
   "P2_P3_allowed": false,
   "retry": false,
   "fallback": false,
-  "comparability": "Original enunciados unchanged. Qwen3 .6 temperature and thinking differ from original greedy local captures; descriptive deployment comparison only."
+  "comparability": "Original enunciados unchanged. Qwen3 .6 temperature and thinking differ from original greedy local captures; descriptive deployment comparison only.",
+  "pre_P1_amendment": "The first generate JSON literal control returned no thinking field. Chat JSON is fixed before any candidate P1 answer, with unchanged user prompts and options. Earlier literal control retained, no P1 replay.",
+  "integration_reference": "https://github.com/ollama/ollama/issues/17544"
 }

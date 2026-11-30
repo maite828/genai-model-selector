@@ -42,12 +42,12 @@ def metadata(transport=None):
     return {'model':MODEL,'digest':digest,'quantization':'Q4_K_M','model_bytes':model['size'],
             'ollama_version':service,'capabilities':show['capabilities'],
             **{name+'_sha256':hashlib.sha256(show.get(name,'').encode()).hexdigest() for name in ('template','system','parameters')},
-            'thinking_metadata':show.get('thinking'),'inference_endpoint':BASE+'/api/generate'}
+            'thinking_metadata':show.get('thinking'),'inference_endpoint':BASE+'/api/chat'}
 
 
 def pin():
     p=json.loads(PIN.read_text())
-    expected={'version':'qwen3-public-reasoning-v1','model':MODEL,'api':'/api/generate','endpoint':BASE,
+    expected={'version':'qwen3-public-reasoning-v2','model':MODEL,'api':'/api/chat','endpoint':BASE,
               'case_ids':CASE_IDS,'think':True,'format':'json','stream':False,'keep_alive':'5m',
               'options':OPTIONS,'attempt_timeout_seconds':240,'attempts_per_assignment':1}
     if any(p.get(k)!=v for k,v in expected.items()):raise ValueError('Unsupported local candidate protocol.')
@@ -61,7 +61,7 @@ def observe(expected,transport=None):
 
 
 def payload(prompt):
-    return {'model':MODEL,'prompt':prompt,'think':True,'format':'json','stream':False,
+    return {'model':MODEL,'messages':[{'role':'user','content':prompt}],'think':True,'format':'json','stream':False,
             'keep_alive':'5m','options':dict(OPTIONS)}
 
 
@@ -93,14 +93,14 @@ def prepare(folder,snapshot,transport=None):
           'original_p1_sha256':cfg.sha(PREPARED/'p1.cases.json'),
           'original_local_journal_sha256':cfg.sha(PREPARED/'capture-journal.jsonl'),
           'mistral_result_sha256':cfg.sha(ROOT/'data/mistral/p1-reasoning/result.json'),
-          'planned_candidate_inferences':20,'control_inferences':1,'original_local_430_changed':False,
+          'planned_candidate_inferences':20,'control_inferences':2,'original_local_430_changed':False,
           'human_reviews':0,'P2_P3_inference_calls':0,'remote_api_calls':0,'resources_before':resources(),
           'prior_exposure':'All twenty prompts and original local/Mistral outputs already inspected. This is post-diagnostic candidate characterization, not independent final P3.',
-          'warm_state':'One separate literal integration control precedes P1. No forced unload or identical thermal state; load time retained.',
+          'warm_state':'Two separate literal controls precede P1: retired generate JSON and current chat JSON. No forced unload or identical thermal state; load time retained.',
           'failure_policy':'One attempt per case; persist decoded reply before scoring. Preserve invalid/truncated output; unknown outcome or metadata drift stops without replay.',
           'token_scope':'eval_count is retained as reported by Ollama. A separate reasoning/answer token count is unknown unless explicitly reported; text length is not tokenization.',
           'catalogue_activated':False,'energy_kwh':None,'emissions_gco2e':None,'complete_cost_eur':None}
-    capture.write_new(folder/'plan.json',plan);return {'planned':20,'control':1,'model':MODEL,'digest':observed['digest']}
+    capture.write_new(folder/'plan.json',plan);return {'planned':20,'control':2,'model':MODEL,'digest':observed['digest']}
 
 
 def load(folder):
@@ -124,6 +124,10 @@ def omit_thinking(data):
     if isinstance(safe,dict) and 'thinking' in safe:
         safe['thinking_present']=isinstance(safe['thinking'],str) and bool(safe['thinking'])
         safe['thinking']=None;safe['thinking_omitted']=True
+    if isinstance(safe,dict) and isinstance(safe.get('message'),dict) and 'thinking' in safe['message']:
+        value=safe['message'].pop('thinking')
+        safe['message']['thinking_present']=isinstance(value,str) and bool(value)
+        safe['message']['thinking_omitted']=True
     return safe
 
 
@@ -141,7 +145,7 @@ def generate(row,protocol,folder,transport=None):
     try:
         with capture.wall_timeout(protocol['attempt_timeout_seconds']):
             with httpx.Client(base_url=BASE,timeout=protocol['attempt_timeout_seconds'],trust_env=False,follow_redirects=False,transport=transport) as c:
-                response=c.post('/api/generate',json=row['payload']);http_status=response.status_code
+                response=c.post('/api/chat',json=row['payload']);http_status=response.status_code
                 if http_status!=200:reason='http_error'
                 else:
                     raw=omit_thinking(response.json())
@@ -152,7 +156,8 @@ def generate(row,protocol,folder,transport=None):
     elapsed=time.perf_counter()-started
     identity=isinstance(raw,dict) and raw.get('model')==MODEL
     terminal=bool(identity and raw.get('done') is True and raw.get('done_reason') in ('stop','length'))
-    text=raw.get('response') if isinstance(raw,dict) and isinstance(raw.get('response'),str) else None
+    message=raw.get('message') if isinstance(raw,dict) else None
+    text=message.get('content') if isinstance(message,dict) and isinstance(message.get('content'),str) and not message.get('tool_calls') else None
     check=summarize.reference_check(text,row['expected']) if text and identity else None
     completed=bool(terminal and raw['done_reason']=='stop' and check and check['json_object_valid'])
     if reason is None:reason=None if completed else 'truncated' if terminal and raw['done_reason']=='length' else 'invalid_json_or_empty' if terminal else 'invalid_provider_envelope'
@@ -162,7 +167,7 @@ def generate(row,protocol,folder,transport=None):
             'done_reason':raw.get('done_reason') if isinstance(raw,dict) else None,
             'outcome_unknown':not terminal,'protocol_integrity_ok':bool(identity),'wall_seconds':elapsed,
             'provider_metrics':metrics,'reference_check':check,'resources_before':before,'resources_after':resources(),
-            'ollama_loaded_after':ollama_status(transport),'thinking_present':raw.get('thinking_present') if isinstance(raw,dict) else None,
+            'ollama_loaded_after':ollama_status(transport),'thinking_present':message.get('thinking_present') if isinstance(message,dict) else None,
             'reasoning_tokens':None,'answer_tokens':None,'Q_IA':None,'energy_kwh':None,'complete_cost_eur':None}
 
 
@@ -228,13 +233,13 @@ def report(folder):
             'protocol':p,'summary':summary,'all_assignments_have_results':len(results)==20 and not todo,
             'descriptive_comparison':{'original_locals':original['local_descriptive_comparison'],
                 'mistral':original['summary']['json_checks'],'mistral_result_sha256':plan['mistral_result_sha256']},
-            'extra_local_control_inferences':1,'additional_candidate_P1_inferences':len(results),
+            'extra_local_control_inferences':2,'additional_candidate_P1_inferences':len(results),
             'original_local_430_changed':False,'remote_api_calls':0,'P2_P3_inference_calls':0,'human_reviews':0,
             'production_model_replaced':False,'catalogue_activated':False,'energy_kwh':None,'emissions_gco2e':None,'complete_cost_eur':None,
             'limitations':['Candidate selected after inspecting original local and Mistral results; not independent final P3.',
               'Architecture, sampling, context and thinking policy differ from originals; output cap 4096 versus original local 512.',
               'Typed JSON reference matches are not semantic equivalence, complete Q_IA or absence of critical errors.',
-              'One control preceded capture; warm state, host load and thermal conditions are not controlled.',
+              'Two literal controls preceded capture, including retired generate JSON; warm state, host load and thermal conditions are not controlled.',
               'Loaded allocation reported by Ollama is not measured physical residency/RSS or available Mac memory.',
               'Ollama reasoning/answer token split is not reported here and is not inferred from text length.',
               'No energy sensor attached; no claim of zero local cost or measured emissions.']}
