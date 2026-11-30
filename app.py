@@ -18,6 +18,8 @@ from external import load_external, readiness, execute_external, test_free_conne
 from agent import AgentPolicy, agent_route
 from resources import snapshot
 from costing import attach_local_accounting
+from connections import connection_profiles
+from direct import DirectRequest, available_models, execute_direct
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv('TFM_DB_PATH', ROOT / 'data' / 'decisions.sqlite'))
@@ -73,6 +75,7 @@ def config():
             'execution_policy': EXECUTION_POLICY.model_dump(),
             'bindings': LOCAL_BINDINGS,
             'external': readiness(EXTERNAL, CATALOGUE),
+            'connection_profiles': connection_profiles(EXTERNAL, CATALOGUE),
             'remote_execution': any(p['ready'] for p in readiness(EXTERNAL, CATALOGUE)['providers']),
             'api_budget_eur': float(EXTERNAL.budget_eur),
             'agent': {'model': AGENT_POLICY.model, 'local_only': True, 'max_steps': AGENT_POLICY.max_steps}}
@@ -88,6 +91,19 @@ def health():
         return {'ollama': True, 'models': models}
     except (httpx.HTTPError, ValueError, KeyError):
         return {'ollama': False, 'models': []}
+
+
+@app.get('/api/direct/models')
+async def direct_models():
+    return await available_models(EXTERNAL)
+
+
+@app.post('/api/direct/execute')
+async def direct_execution(body: DirectRequest):
+    record, response, status = await execute_direct(body, REMOTE_LEDGER)
+    save(record)
+    return JSONResponse({'decision': record, 'response': response,
+                         'detail': 'Prueba directa; consulta el motivo si no se ha completado.'}, status_code=status)
 
 
 async def prepare_decision(request):

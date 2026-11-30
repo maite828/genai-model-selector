@@ -6,6 +6,7 @@
     <div class="project-label">ESPACIO DE TRABAJO</div>
     <nav aria-label="Navegación principal">
       <button class="nav active" data-view="workspace" title="Selección"><i data-lucide="sliders-horizontal"></i>Selección<span>01</span></button>
+      <button class="nav" data-view="direct" title="Ejecución directa"><i data-lucide="play"></i>Ejecución directa</button>
       <button class="nav" data-view="catalog" title="Catálogo"><i data-lucide="database"></i>Catálogo<span>03</span></button>
       <button class="nav" data-view="history" title="Decisiones"><i data-lucide="history"></i>Decisiones</button>
       <button class="nav" data-view="method" title="Metodología"><i data-lucide="git-branch"></i>Metodología</button>
@@ -18,6 +19,7 @@
       <div class="page-title"><div><p class="eyebrow">SISTEMA MULTICRITERIO</p><h1 id="view-title">Selección de modelos</h1></div><span class="version">WSM <span>·</span> v0.3</span></div>
       <div class="notice"><i data-lucide="flask-conical"></i><span><span id="catalog-state">Catálogo de demostración</span><strong id="catalog-evidence">Calidad, coste y emisiones sintéticos. Sin calibración experimental.</strong></span></div>
       <section id="workspace" class="view">
+        <section class="providers-overview" aria-labelledby="providers-heading"><div class="section-heading"><h2 id="providers-heading">Proveedores y modelos</h2><button id="show-connections" class="secondary" type="button">Ver conexiones</button></div><div id="provider-summary" class="provider-summary" aria-live="polite">Cargando configuración…</div></section>
         <div class="workspace-grid">
           <form id="request-form" class="request-panel">
             <div class="section-heading"><h2>Nueva solicitud</h2><select id="example" aria-label="Cargar un caso de ejemplo"><option value="">Casos de ejemplo</option><option value="summary" selected>Resumen público</option><option value="private">Documento sensible</option><option value="code">Código Python</option><option value="abstain">Presupuesto cero</option></select></div>
@@ -36,6 +38,20 @@
           <section class="decision-panel" aria-labelledby="decision-title"><div class="section-heading"><h2 id="decision-title">Decisión</h2><span id="decision-status" class="badge neutral">Pendiente</span></div><div id="decision" aria-live="polite"><div class="empty-decision"><i data-lucide="git-pull-request-arrow"></i><h3>Sin decisión</h3><span class="muted" id="empty-summary">3 candidatos · 4 perfiles · WSM</span></div></div><div id="execution" hidden><button class="secondary" id="execute-btn" type="button"><i data-lucide="play"></i>Ejecutar en Ollama</button><p id="execution-note" class="small muted"></p><pre id="response" hidden></pre></div><div id="error" role="alert" hidden></div></section>
         </div>
         <section class="comparison"><div class="section-heading"><h2>Comparación de candidatos</h2><button id="export" class="icon-button" title="Descargar la decisión en JSON" aria-label="Descargar la decisión en JSON" disabled><i data-lucide="download"></i></button></div><div class="table-scroll"><table><thead><tr><th>Modelo</th><th>Ubicación</th><th>Calidad ref.</th><th>Coste estimado</th><th>Emisiones estimadas</th><th>Puntuación WSM</th></tr></thead><tbody id="comparison-body"></tbody></table></div></section>
+      </section>
+      <section id="direct" class="view" hidden>
+        <div class="section-heading"><h2>Probar un modelo concreto</h2><button id="refresh-direct" class="secondary" type="button">Actualizar modelos</button></div>
+        <p class="direct-intro">Elige un modelo local instalado, Groq o Mistral. Esta prueba manual no aplica WSM ni evalúa la calidad del selector. No ejecuta varios modelos a la vez.</p>
+        <form id="direct-form" class="direct-grid"><div>
+          <label for="direct-model">Proveedor y modelo</label><select id="direct-model" required><option value="">Cargando modelos…</option></select><p id="direct-status" class="field-note" aria-live="polite"></p>
+          <label for="direct-prompt">Solicitud</label><textarea id="direct-prompt" required maxlength="20000">Devuelve únicamente el objeto JSON {"estado":"LISTO"}.</textarea>
+          <label for="direct-privacy">Clasificación de los datos</label><select id="direct-privacy"><option value="internal">Uso interno</option><option value="public">Públicos</option><option value="sensitive">Sensibles</option></select>
+          <label class="toggle-row" for="direct-remote"><span>Autorizar envío de esta solicitud pública al proveedor remoto</span><input id="direct-remote" type="checkbox" disabled></label>
+          <div class="two-col limits"><div><label for="direct-format">Formato</label><select id="direct-format"><option value="json">Objeto JSON</option><option value="text">Texto</option></select></div><div><label for="direct-tokens">Salida máxima (tokens)</label><input id="direct-tokens" type="number" min="32" max="4096" value="4096" required></div></div>
+          <label for="direct-budget" class="range-label">Reserva máxima de esta solicitud (€)</label><input id="direct-budget" type="number" min="0" max="5" step="0.001" value="0.05" required>
+          <p class="direct-intro">Groq usa la cuota gratuita. Mistral comparte el tope de 5 € del proyecto y las reservas ya registradas. El coste local y la energía no se conocen en esta prueba.</p>
+          <button id="direct-run" class="primary" type="submit" disabled>Ejecutar modelo elegido</button>
+        </div><section aria-live="polite"><h2>Resultado de la prueba</h2><p id="direct-progress" class="direct-intro">Sin ejecutar.</p><div id="direct-error" role="alert" hidden></div><pre id="direct-response" hidden></pre><button id="direct-export" class="secondary" type="button" disabled>Descargar traza JSON</button></section></form>
       </section>
       <section id="catalog" class="view" hidden><div class="section-heading"><h2>Catálogo versionado</h2><span class="small muted" id="catalog-version"></span></div><div id="catalog-list"></div><div class="section-heading spaced"><h2>Conexión local</h2><button id="refresh-health" class="icon-button" title="Comprobar Ollama" aria-label="Comprobar Ollama"><i data-lucide="refresh-cw"></i></button></div><div id="health" class="health-status" aria-live="polite">Comprobación pendiente</div><div class="section-heading spaced"><h2>Conexión externa</h2></div><div id="external-status" class="health-status">Comprobación pendiente</div><button id="test-external-btn" class="secondary" type="button" hidden disabled>Probar conexión gratuita de Groq</button><p class="small muted">La prueba usa una solicitud pública fija. No envía el contenido del formulario ni mide calidad.</p><pre id="external-test-result" aria-live="polite"></pre></section>
       <section id="history" class="view" hidden><div class="section-heading"><h2>Registro de decisiones</h2><button class="secondary danger" id="clear-history"><i data-lucide="trash-2"></i>Borrar historial</button></div><div id="history-list"></div></section>
