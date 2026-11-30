@@ -1,0 +1,256 @@
+{
+  "version": "mistral-public-reasoning-evidence-v1",
+  "created_at": "2026-11-30T18:06:17.146904+00:00",
+  "source_commit": "8b20f176303cc4ca5c12c8252a11b51b27762dbb",
+  "plan_sha256": "2f1bf36527d6750260063160fab76ebfc548937f44b341af3ef107835cc46ea1",
+  "journal_sha256": "46e97326d262c28f0ce048503c4ee96918d547c86c173c4ec59421f7bade730b",
+  "provider_replies_sha256": "185f85d94e80b3386455ec02a4040c3d680f8ab89f16438e78260077727a34bc",
+  "source_sha256": {
+    "external.py": "968f2730548081f5aee1443fcc2ddb0363435e7292c0b497111333d925310773",
+    "mistral_adapter.py": "c3efc73a3a41f360a2bad21d581359437c0ad53cd4bd45ea5a6e516b129d9ec3",
+    "mistral_setup.py": "67b655fe79e436ae8368443aed8ecaa431b34b62ede214b2411c47aa42a6ffc5",
+    "router.py": "c800ec48b38e08950d645aeb0359d148496ee267eb6fa6d194ca90e260a10cd1",
+    "privacy.py": "9c7fc2323db65315705c8244147e8330237d147fb6414f104cdf21dfc80b4cca",
+    "evaluation/experiment/capture.py": "44187e4a87fe6fa19ae1c88a9a91f035a644eff44fe038c81b08f83509abf745",
+    "evaluation/experiment/configuration.py": "6b146ed5f7abf7a608c61525cef16cb930e310188a0852fb00d2b15595294d36",
+    "evaluation/experiment/rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
+    "evaluation/experiment/summarize.py": "b0f888d6613cc62302ec832be1606ce600eb586a6f7d9eb24a68b73ade524c53",
+    "evaluation/experiment/mistral_characterization.py": "4b30e570e6e5114f46f9bd1ead8bb929ad9d78c0d808faada8611fd3f05ea281",
+    "evaluation/experiment/mistral-reasoning-protocol.json": "c1034a1acf2358be890c25d2dea1bc5b087f85083853cf52727d2adceaef2a60"
+  },
+  "original_local_p1_journal_sha256": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+  "model": "mistral-large-4-0",
+  "endpoint_host": "api.eu.mistral.ai",
+  "reasoning_effort": "low",
+  "max_tokens": 4096,
+  "summary": {
+    "planned": 20,
+    "recorded_results": 20,
+    "not_attempted_or_unresolved": 0,
+    "api_attempts": 20,
+    "completed": 20,
+    "statuses": {
+      "completed": 20
+    },
+    "truncated": 0,
+    "unknown_outcomes": 0,
+    "json_checks": {
+      "with_evaluable_text": 20,
+      "valid_object": 20,
+      "full_structural_coverage": 19,
+      "exact_keys": 20,
+      "all_reference_values_match": 19
+    },
+    "latency_ms": {
+      "n": 20,
+      "minimum": 2135.402,
+      "median": 4477.699500000001,
+      "maximum": 23367.225,
+      "sum": 122511.447
+    },
+    "tokens": {
+      "input": {
+        "n": 20,
+        "minimum": 92,
+        "median": 104.5,
+        "maximum": 122,
+        "sum": 2123
+      },
+      "completion": {
+        "n": 20,
+        "minimum": 149,
+        "median": 298.0,
+        "maximum": 2094,
+        "sum": 8855
+      },
+      "breakdown_reported_count": 20,
+      "reasoning": {
+        "n": 20,
+        "minimum": 119,
+        "median": 270.5,
+        "maximum": 2072,
+        "sum": 8276
+      },
+      "answer_derived": {
+        "n": 20,
+        "minimum": 12,
+        "median": 27.0,
+        "maximum": 48,
+        "sum": 579
+      }
+    },
+    "Q_IA": null
+  },
+  "all_assignments_have_results": true,
+  "local_descriptive_comparison": {
+    "A": {
+      "planned": 20,
+      "results": 20,
+      "all_reference_values_match": 1,
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    "B": {
+      "planned": 20,
+      "results": 20,
+      "all_reference_values_match": 1,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+  },
+  "prior_exposure": {
+    "true": {
+      "planned": 5,
+      "recorded_results": 5,
+      "not_attempted_or_unresolved": 0,
+      "api_attempts": 5,
+      "completed": 5,
+      "statuses": {
+        "completed": 5
+      },
+      "truncated": 0,
+      "unknown_outcomes": 0,
+      "json_checks": {
+        "with_evaluable_text": 5,
+        "valid_object": 5,
+        "full_structural_coverage": 5,
+        "exact_keys": 5,
+        "all_reference_values_match": 5
+      },
+      "latency_ms": {
+        "n": 5,
+        "minimum": 3847.035,
+        "median": 5465.634,
+        "maximum": 16216.744,
+        "sum": 37251.702000000005
+      },
+      "tokens": {
+        "input": {
+          "n": 5,
+          "minimum": 92,
+          "median": 118,
+          "maximum": 122,
+          "sum": 568
+        },
+        "completion": {
+          "n": 5,
+          "minimum": 223,
+          "median": 329,
+          "maximum": 564,
+          "sum": 1867
+        },
+        "breakdown_reported_count": 5,
+        "reasoning": {
+          "n": 5,
+          "minimum": 190,
+          "median": 284,
+          "maximum": 516,
+          "sum": 1689
+        },
+        "answer_derived": {
+          "n": 5,
+          "minimum": 25,
+          "median": 33,
+          "maximum": 48,
+          "sum": 178
+        }
+      },
+      "Q_IA": null
+    },
+    "false": {
+      "planned": 15,
+      "recorded_results": 15,
+      "not_attempted_or_unresolved": 0,
+      "api_attempts": 15,
+      "completed": 15,
+      "statuses": {
+        "completed": 15
+      },
+      "truncated": 0,
+      "unknown_outcomes": 0,
+      "json_checks": {
+        "with_evaluable_text": 15,
+        "valid_object": 15,
+        "full_structural_coverage": 14,
+        "exact_keys": 15,
+        "all_reference_values_match": 14
+      },
+      "latency_ms": {
+        "n": 15,
+        "minimum": 2135.402,
+        "median": 3178.175,
+        "maximum": 23367.225,
+        "sum": 85259.745
+      },
+      "tokens": {
+        "input": {
+          "n": 15,
+          "minimum": 97,
+          "median": 103,
+          "maximum": 113,
+          "sum": 1555
+        },
+        "completion": {
+          "n": 15,
+          "minimum": 149,
+          "median": 284,
+          "maximum": 2094,
+          "sum": 6988
+        },
+        "breakdown_reported_count": 15,
+        "reasoning": {
+          "n": 15,
+          "minimum": 119,
+          "median": 257,
+          "maximum": 2072,
+          "sum": 6587
+        },
+        "answer_derived": {
+          "n": 15,
+          "minimum": 12,
+          "median": 27,
+          "maximum": 38,
+          "sum": 401
+        }
+      },
+      "Q_IA": null
+    }
+  },
+  "api_budget": {
+    "project_limit_eur": "5",
+    "period": "tfm-mistral-project",
+    "reserved_before_batch_eur": "0.048576",
+    "max_batch_reservation_eur": "0.971520",
+    "reserved_project_total_eur": "1.020096",
+    "actual_invoiced_eur": null,
+    "reservation_is_not_cost": true
+  },
+  "energy_kwh": null,
+  "emissions_gco2e": null,
+  "Q_IA": null,
+  "human_reviews": 0,
+  "P2_P3_inference_calls": 0,
+  "catalogue_activated": false,
+  "core_local_430_unchanged": true,
+  "limitations": [
+    "Descriptive contrast with the original local P1 answers. Remote output limit 4096 includes reasoning; local limit was 512. Different provider, time and computation budgets preclude a controlled superiority or speed claim.",
+    "Twenty synthetic reasoning cases, five previously exposed during local development; not general quality or final P3.",
+    "P1 extension chosen after inspecting local failures. No new generator-specific prompt repair or selective retries.",
+    "Reference matching is objective typed equality, not semantic equivalence, a full rubric score or human validation.",
+    "No environmental measurements, invoice evidence or remote weight digest. Provider alias/version can change.",
+    "Ordinary remote execution still requires an empirical catalogue binding; this does not activate a routing policy."
+  ],
+  "posthoc_format_observation": {
+    "version": "posthoc-mistral-time-representation-v1",
+    "case_id": "P1-R17",
+    "observed_type": "number",
+    "reference_type": "string",
+    "original_prompt_unchanged": true,
+    "reference_unchanged": true,
+    "observation": "Decimal hour and clock string are different representations. The original prompt did not specify the representation and generically requested numbers for quantities. This is an ambiguous contract rather than evidence establishing an arithmetic error.",
+    "aggregate_matches_retained": "19/20",
+    "Q_IA": null,
+    "new_api_calls": 0,
+    "not_a_regrading": true,
+    "prespecified_case_match": false,
+    "prespecified_grade_changed": false
+  }
+}

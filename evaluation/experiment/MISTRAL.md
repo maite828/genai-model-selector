@@ -28,3 +28,9 @@ Se usa el comparador tipado JSON existente: tolerancia numérica absoluta 1e-9, 
 Los veinte resultados se contrastan descriptivamente con las respuestas locales P1 originales y sus hashes. Se informa por separado la exposición previa de los casos. Las notas del juez remoto de respuestas abiertas pertenecen a otro proceso; no se mezclan con esta captura ni se usa Mistral para puntuar sus propias respuestas.
 
 Este incremento añade veinte llamadas de generación y deja intactas las 430 del núcleo local. La eventual extensión P2 de cinco y P3 de quince sigue sin ejecutarse y necesita planes propios antes de abrirla. El catálogo de demostración no se sustituye automáticamente. Energía, emisiones y coste facturado permanecen desconocidos. La conexión europea no acredita por sí sola retención o soberanía integral; véase [integración y fuentes oficiales](../../docs/MISTRAL.md).
+
+## Resultado observado
+
+Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general.
+
+Los veinte casos producen objetos válidos y claves exactas; diecinueve alcanzan cobertura estructural completa. Hay desglose de tokens en 20/20: 8276 de razonamiento y 579 visibles derivados, que suman 8855 de salida. No se inspecciona ni publica el pensamiento. La mediana observada de pared remota es 4,478 s; no se compara causalmente con los tiempos locales. La reserva acumulada es 1,020096 €, sin evidencia de factura. [Resumen reproducible](../evidence/mistral-reasoning.json).

@@ -36,4 +36,6 @@ El [ACV publicado por Mistral el 22/07/2025](https://mistral.ai/news/our-contrib
 
 ## Resultado verificado en este equipo
 
-El control del 30/11/2026 terminó con HTTP 200, modelo `mistral-large-4-0` y el JSON literal esperado desde `api.eu.mistral.ai`. Informó 57 tokens de entrada y 52 de salida, con 43 de razonamiento y 9 visibles derivados por diferencia. Se consumió un intento y una reserva acumulada de 0,048576 € del límite total de 5 €; el coste facturado permanece desconocido. [Evidencia pública sin credenciales ni razonamiento](../evaluation/evidence/mistral-connection.json). La caracterización formal del modelo sigue pendiente.
+El control del 30/11/2026 terminó con HTTP 200, modelo `mistral-large-4-0` y el JSON literal esperado desde `api.eu.mistral.ai`. Informó 57 tokens de entrada y 52 de salida, con 43 de razonamiento y 9 visibles derivados por diferencia. Se consumió un intento y una reserva acumulada de 0,048576 € del límite total de 5 €; el coste facturado permanece desconocido. [Evidencia pública sin credenciales ni razonamiento](../evaluation/evidence/mistral-connection.json). La caracterización posterior de veinte casos P1 de razonamiento está documentada en [MISTRAL.md](../evaluation/experiment/MISTRAL.md); la calidad general y P2/P3 siguen pendientes.
+
+El presupuesto reservado acumulado tras esa caracterización es **1,020096 €**; el importe del control anterior es histórico, no el saldo actual. Las emisiones de estas veinte llamadas permanecen desconocidas.

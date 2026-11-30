@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `af60d25724b7eeca862da579756cadd9296b77d491b720466b9044df5b6994cf`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
+Fuente vigente: TFM actualizado, SHA-256 `88b68e30fbc6d3481953044c2a20b4ed935fafaf6aa589233bb3047469e4e337`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 224 pruebas superadas; cobertura Python 86,57 % líneas y 73,69 % ramas | 123 aplicación/utilidades + 101 materiales/evaluación; [CI del corte 8b121ce satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46473959269) |
+| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 233 pruebas superadas; cobertura Python 86,57 % líneas y 73,69 % ramas | 123 aplicación/utilidades + 110 materiales/evaluación; [CI histórica del corte 8b121ce satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46473959269) |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Revisión parcial; SUS opcional pendiente | Interfaz de aclaración comprobada |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -77,3 +77,9 @@ P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaro
 Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y endpoint europeo. Una llamada ficticia pública terminó correctamente: 57 tokens de entrada, 52 de salida, de ellos 43 de razonamiento y 9 visibles derivados. Presupuesto total autorizado: 5 €; reserva acumulada 0,048576 €, coste facturado desconocido. Groq mantiene su perfil Free y presupuesto 0 €. El catálogo activo sigue siendo de demostración; esta prueba no lo valida.
 
 [Calidad y fallos conservados](../evaluation/evidence/p1-quality-development.json) · [Contratos](../evaluation/evidence/code-contract-audit.json) · [Cobertura](../evaluation/evidence/python-coverage.json) · [Mistral](../evaluation/evidence/mistral-connection.json).
+
+## Caracterización Mistral
+
+Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general.
+
+Reserva acumulada 1,020096 € de 5 €, con factura, energía y emisiones desconocidas. [Veinte resultados y procedencia](../evaluation/evidence/mistral-reasoning.json). La CI del capturador [8b20f17](https://github.com/maite828/genai-model-selector/actions/runs/46480189557) superó 233 pruebas. Las métricas empíricas completas de calidad y coste siguen pendientes antes de construir el catálogo.

@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "af60d25724b7eeca862da579756cadd9296b77d491b720466b9044df5b6994cf",
+  "source_document_sha256": "88b68e30fbc6d3481953044c2a20b4ed935fafaf6aa589233bb3047469e4e337",
   "core": {
     "generators": 2,
     "families": 5,
@@ -68,7 +68,7 @@
         "RF-05"
       ],
       "status": "P1_partial_quality_not_consolidated",
-      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente.",
+      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -200,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "224 pruebas: 123 aplicación/utilidades y 101 materiales/evaluación. Cobertura 1270/1467 líneas y 395/536 ramas en 19 módulos. Aparte: cuarenta funciones en Docker, auditoría asistida de contratos y controles de modelos. Auditoría integral de privacidad e interfaz pendiente.",
+      "evidence": "233 pruebas: 123 aplicación/utilidades y 110 materiales/evaluación. Última cobertura de módulos de la raíz medida en 8b121ce; fuentes sin cambios. Cobertura 1270/1467 líneas y 395/536 ramas en 19 módulos. Aparte: cuarenta funciones en Docker, auditoría asistida de contratos y controles de modelos. Auditoría integral de privacidad e interfaz pendiente.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 85 páginas actualizada y revisada visualmente, con 96 entradas de índices contrastadas. Incluye contratos, controles de calidad fallidos, cobertura y conexión Mistral; conserva estilos oficiales. Código 8b121ce con CI satisfactoria. Calidad consolidada y comparación final pendientes.",
+      "evidence": "Memoria de 85 páginas actualizada con veinte respuestas Mistral, 19/20 coincidencias tipadas y la ambigüedad horaria conservada; contraste local 1/20 por generador con distintos límites de salida. Trece páginas modificadas revisadas visualmente y 96 entradas de índices contrastadas. Código 8b20f17 con CI y 233 pruebas satisfactorias. Calidad consolidada, coste y comparación final pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -290,7 +290,16 @@
       "reasoning_effort": "low",
       "max_tokens": 4096
     },
-    "status": "one_public_connection_control_completed_no_formal_characterization",
-    "evidence": "evaluation/evidence/mistral-connection.json"
+    "status": "P1_public_reasoning_20_captured_remaining_quality_and_P2_P3_pending",
+    "evidence": "evaluation/evidence/mistral-reasoning.json",
+    "P1_inferences": 20,
+    "P2_P3_inferences": 0
+  },
+  "additional_P1_remote_generator_calls": 20,
+  "possible_extension_40_calls": {
+    "P1_done": 20,
+    "P2_not_executed": 5,
+    "P3_not_executed": 15,
+    "core_local_430_unchanged": true
   }
 }
