@@ -74,7 +74,7 @@ def prepare(destination):
         for c in cases:
             w.writerow(dict(case_id=c['id'],family=c['task'],semantic_group=c['semantic_group'],previous_development_exposure=c['provenance']['previous_development_exposure'],estado='pending_actual_review'))
     # Placeholders represent two as-yet-unfrozen generator slots, not response IDs or blind packets.
-    for author in ('Maite','Arturo'):
+    for author in ('IA',):
         with (destination/f'revision_{author}_VACIA.csv').open('w',encoding='utf-8-sig',newline='') as f:
             fields=['case_id','generator_slot','estado','correccion_0_3','cobertura_0_3','instrucciones_0_3','claridad_0_3','error_critico','evidencia']
             w=csv.DictWriter(f,fieldnames=fields);w.writeheader()

@@ -29,7 +29,7 @@
         "RNF-03"
       ],
       "status": "technical_pin_ready_formal_review_and_capture_pending",
-      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v2 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; capturador P1 implementado; rúbrica v2 y hashes de materiales actualizados; cierre del protocolo y revisiones reales pendientes.",
+      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v2 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; capturador P1 implementado; rúbrica v2 y hashes de materiales actualizados; cierre del protocolo y evaluación objetiva/IA declarada; sin validación humana independiente.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -43,7 +43,7 @@
         "RP-05"
       ],
       "status": "material_draft_ready_pending_review",
-      "evidence": "Cien casos P1 preparados, veinte por familia; 25 históricos expuestos y 75 nuevos. Revisión técnica asistida con rúbrica v2 y casos P2/P3 revisados. Cuarenta referencias de razonamiento coinciden con cálculos/enumeraciones separados. Dos fichas de revisión por bloques preparadas para autores; ninguna revisión personal acreditada. Captura formal sin ejecutar.",
+      "evidence": "Cien casos P1 preparados, veinte por familia; 25 históricos expuestos y 75 nuevos. Revisión técnica asistida con rúbrica v2 y casos P2/P3 revisados. Cuarenta referencias de razonamiento coinciden con cálculos/enumeraciones separados. Dos fichas de revisión por bloques preparadas para autores; revisiones personales sustituidas por el método objetivo/IA. Captura formal sin ejecutar.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },
@@ -66,8 +66,8 @@
         "OE2",
         "RF-05"
       ],
-      "status": "pending_capture_and_review",
-      "evidence": "Capturador P1 implementado con intención/resultado, control de versiones, recursos y recuperación conservadora. Dos controles literales locales completados, fuera de las particiones. Captura formal 0/200; revisiones reales pendientes. Las Q de desarrollo siguen identificadas como propuestas IA.",
+      "status": "capture_ready_objective_ai_method_response_evaluation_pending",
+      "evidence": "Método objetivo/IA declarado antes de P1. Registro técnico validado, sin exigir firmas de revisores personales. Juez local: 18 controles, 12/12 clases y 5/6 estabilidad; limitaciones explícitas. Captura formal 0/200; ejecutor aislado y calidad final pendientes.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas y registro del diseño real de revisión de autores, ayuda IA y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -199,7 +199,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "141 pruebas locales vigentes (106 aplicación y 35 materiales). Capturador probado con dos controles Ollama, sin P1/P2/P3. CI de este incremento pendiente; cobertura, reproducción y revisión sistemática siguen pendientes.",
+      "evidence": "147 pruebas locales vigentes (106 aplicación y 41 materiales). Capturador probado con dos controles Ollama, sin P1/P2/P3. CI de este incremento pendiente; cobertura, reproducción y revisión sistemática siguen pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -218,7 +218,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Word v3 de 84 páginas con corte anterior; informes posteriores y código publicados, sin resultados finales de P3.",
+      "evidence": "Memoria en actualización para sustituir la doble revisión personal por método objetivo/IA, conservar cero validaciones humanas y señalar aceptación académica no afirmada.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -231,8 +231,8 @@
     "advanced_multiagent_and_multimodality": "Future extensions; existing local analyst evaluated as actually implemented."
   },
   "human_conditions": [
-    "Only authors can perform personal review and confirm their contributions. AI proposals are assistance, not human votes.",
-    "If the actual evaluation design differs from the stated author-review design, declare it and resolve academic acceptance before claiming closure."
+    "No personal reviewer scores or signatures are fabricated. The adopted objective/AI design records zero human validation and does not claim academic acceptance.",
+    "Student authors retain responsibility for truthful contributions and the submitted thesis; this is distinct from acting as human response judges."
   ],
   "physical_condition": {
     "whole_device_ac_meter_available": false,

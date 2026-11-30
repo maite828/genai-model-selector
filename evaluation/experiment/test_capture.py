@@ -30,7 +30,7 @@ class CaptureChecks(unittest.TestCase):
         result=m.generate(self.row,self.protocol,self.transport())
         self.assertEqual(result['status'],'completed');self.assertFalse(result['outcome_unknown'])
         self.assertEqual(result['provider_metrics']['eval_count'],4)
-        self.assertIsNone(result['energy_joules']);self.assertIsNone(result['human_Q'])
+        self.assertIsNone(result['energy_joules']);self.assertIsNone(result['Q_IA'])
         self.assertIn('excludes',result['resources_before']['scope'])
 
     def test_invalid_and_truncated_text_is_not_discarded(self):
@@ -74,12 +74,11 @@ class CaptureChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 with m.capture_lock():self.fail('Must not enter capture')
 
-    def test_review_gate_rejects_missing_or_AI_review(self):
-        with self.assertRaises(ValueError):m.require_review(None,self.protocol)
+    def test_method_gate_rejects_missing_or_old_human_review_records(self):
+        with self.assertRaises(ValueError):m.require_method_record(None,self.protocol)
         with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)/'review.json'
-            p.write_text(json.dumps({'version':'material-review-record-v1','material_sha256':{**self.protocol['material_sha256'],'local-protocol.json':m.cfg.sha(m.cfg.CONFIG)},'reviews':[]}))
-            with self.assertRaises(ValueError):m.require_review(p,self.protocol)
+            p=Path(tmp)/'obsolete.json';p.write_text(json.dumps({'version':'material-review-record-v1','reviews':[]}))
+            with self.assertRaises(ValueError):m.require_method_record(p,self.protocol)
 
     def test_run_rows_commits_result_and_resumes_only_pending_assignments(self):
         with tempfile.TemporaryDirectory() as tmp,patch.object(m,'ROOT',Path(tmp)),patch.object(m.cfg,'observe',return_value={'ollama_version':self.protocol['ollama_version']}):
@@ -99,20 +98,20 @@ class CaptureChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 with m.capture_lock():self.fail('Must not continue')
 
-    def test_formal_path_checks_actual_review_declarations_and_resumes_without_replay(self):
-        # Synthetic declarations exist only in this temporary unit-test fixture.
+    def test_formal_path_records_technical_method_and_resumes_without_replay(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);folder=root/'prepared';folder.mkdir();(folder/'manifest.json').write_text('{}')
-            ids=[f'{split}-{prefix}{i:02}' for split,n in [('P1',20),('P2',5),('P3',15)] for prefix in 'KRCSW' for i in range(1,n+1)]
-            reviews=[{'reviewer':name,'provenance':'actual_author_declaration','rubric_reviewed':True,'cross_split_semantic_reviewed':True,'reviewed_case_ids':ids,'evidence_note':'Synthetic test, not an actual personal review.','reviewed_at':'2026-01-01T00:00:00+00:00'} for name in ('Maite','Arturo')]
-            record=root/'fixture-review.json';record.write_text(json.dumps({'version':'material-review-record-v1','reviews':reviews,'material_sha256':{**self.protocol['material_sha256'],'local-protocol.json':m.cfg.sha(m.cfg.CONFIG)},'unresolved_material_issues':[]}))
-            with patch.object(m,'ROOT',root),patch.object(m,'load_prepared',return_value=(self.protocol,[self.row],{})),patch.object(m,'verify_partition_copy') as verify,patch.object(m.cfg,'observe',return_value={'ollama_version':self.protocol['ollama_version']}),patch.object(m,'environment',return_value={'capture_sha256':m.cfg.sha(m.__file__)}):
-                result=m.capture(folder,execute=True,review_record=record,snapshot=root/'snapshot',transport=self.transport())
-                self.assertEqual(result['new_attempts'],1);verify.assert_called_once()
-                result=m.capture(folder,execute=True,review_record=record,snapshot=root/'snapshot',transport=self.transport())
+            record=root/'method-fixture.json';record.write_text('{}')
+            technical={'file_sha256':m.cfg.sha(record),'provenance':'objective_checks_and_disclosed_AI_review','human_scores_created':0,'method_id':'objective-ai-v1'}
+            with patch.object(m,'ROOT',root),patch.object(m,'load_prepared',return_value=(self.protocol,[self.row],{})),patch.object(m,'require_method_record',return_value=technical),patch.object(m,'verify_partition_copy') as verify,patch.object(m.cfg,'observe',return_value={'ollama_version':self.protocol['ollama_version']}),patch.object(m,'environment',return_value={'capture_sha256':m.cfg.sha(m.__file__)}):
+                preflight=m.capture(folder,method_record=record,snapshot=root/'snapshot',transport=self.transport())
+                self.assertTrue(preflight['formal_execution_allowed']);self.assertEqual(preflight['network_calls'],0)
+                result=m.capture(folder,execute=True,method_record=record,snapshot=root/'snapshot',transport=self.transport())
+                self.assertEqual(result['new_attempts'],1);verify.assert_called()
+                result=m.capture(folder,execute=True,method_record=record,snapshot=root/'snapshot',transport=self.transport())
                 self.assertEqual(result['new_attempts'],0)
                 self.assertEqual(len(m.read_lines(folder/'capture-journal.jsonl')),2)
-                self.assertEqual(json.loads((folder/'capture-start.json').read_text())['review_provenance'],'author_declarations_not_independently_authenticated')
+                self.assertEqual(json.loads((folder/'capture-start.json').read_text())['evaluation_provenance'],'objective_checks_and_disclosed_AI_review')
 
     def test_unsupported_preparation_and_p3_assignments_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

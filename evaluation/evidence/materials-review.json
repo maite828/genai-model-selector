@@ -13,7 +13,7 @@
   "code_fixture_count": 241,
   "case_replacements": 6,
   "changes_scope": "Two P2 and four P3 source/mechanism replacements before any formal inference; P1 prompts and code fixtures unchanged.",
-  "rubric_version": "v2",
+  "rubric_version": "v3",
   "cluster_check": {
     "case_count": 200,
     "cluster_count": 194,
@@ -26,41 +26,51 @@
   "human_reviews_completed": 0,
   "formal_experiment_ready": false,
   "file_sha256": {
-    "RUBRIC.md": "5287a1052c436ca3515b452c11cf03091139dbc56944f5e4fb3e5330210e74a5",
-    "local-protocol.json": "7adba773fcf34bbdb2be5501f9ea65afc99acf84683f0067d5cc86c88319b571",
-    "partitions-commitment.json": "14f434dd60c5da52ed2a363d4c7c02ddb578fe61f3a2dbbcb753fc81b0061c35",
+    "RUBRIC.md": "a0cb63daab9af55f90ad8c4df55544287af09c3894a9c28fe623aaa9853ae473",
+    "local-protocol.json": "d4d8778c6859eb9e7a8d9410342754d301f5495bfd59d8f2dbc6fdcdeb5302fe",
+    "partitions-commitment.json": "354ea191aa1325a36b0c9856f64bb803e81c3bd8e345113c4b223342e8798ec3",
     "technical-review.private.json": "9e4a3b60b4a6f018b054af863ac16bb27fe0c0ecf4f3a6394239451f505edd14",
     "semantic-clusters.private.json": "499c123db2dd398dcde0e41e9e31bfa9bf8dfe09dbb1336bf55ad468521ea44e",
-    "p1.cases.json": "59f98db802452ab7431343e33567b51016fa11879f6f617407d57cd346d02858"
+    "p1.cases.json": "009b2922b677f36a9b8c017b3c9153f5c39df283dd31ccf27b290e0543af3c86"
   },
   "source_sha256": {
     "rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
     "partitions.py": "b8e5bf8f3685ae7019cbe6598403143017d9bc632ec2c41b4351e1fe69741bba"
   },
   "limitations": [
-    "Semantic independence remains provisional; no human validation.",
-    "P1 has previous development exposure, explicitly retained.",
-    "P3 code mechanisms may be more complex than P1; no matched-difficulty or IID claim.",
-    "No response scoring, consensus, hypothesis confirmation or final capture."
+    "No independent human validation; no human consensus or approval claimed.",
+    "Semantic groups remain provisional, with developer/authoring bias.",
+    "P3 code may be more complex than P1; no IID or difficulty-matching claim.",
+    "Judge controls are small and synthetic; 5/6 stability includes one observed style-related failure.",
+    "Code functional evaluation and final response quality remain pending."
   ],
-  "local_instrument_tests_passed": 35,
-  "assisted_author_preparation": {
-    "proposed_review_blocks": {
-      "Maite": "Data, references and evaluation method",
-      "Arturo": "Software, capture and traceability"
-    },
-    "is_official_group_contribution_assignment": false,
-    "performed_by": "AI assistant",
-    "independent_human_reviews": 0,
-    "reasoning_references_checked_against_separate_calculations": 40,
+  "local_instrument_tests_passed": 41,
+  "evaluation_design": {
+    "method_id": "objective-ai-v1",
+    "personal_reviews_required": false,
+    "human_reviews_performed": 0,
+    "human_agreement_claimed": false,
+    "academic_approval_claimed": false,
     "reasoning_reference_matches": 40,
-    "capture_guard_checks_passed": 4,
-    "new_model_inference_calls": 0,
-    "prepared_P1_files_unchanged": true,
-    "arithmetic_check_private_sha256": "2ef3c6f60aabed3d8343994c5bfb0b0f4ebe502f95030cbf3faf3540635bebb6",
-    "capture_guard_private_sha256": "17514d69b6261c4d947d25d6719f5d3672c258da70a150fd4a9cce0bcc4c9b7b",
-    "formal_review_record_created": false,
-    "arithmetic_script_private_sha256": "d1c112b795ee171654386bf57214a4e81c2166cd6f9918bcd2c5dea89e970776",
-    "capture_guard_script_private_sha256": "40c6bb94a388899394da6a41cdf315d874173aea0970e6f0f794c2d58a428077"
+    "judge_control_result": {
+      "passed": true,
+      "valid_schema": 18,
+      "total": 18,
+      "base_label_matches": 12,
+      "base_total": 12,
+      "good_controls_accepted": 6,
+      "good_total": 6,
+      "bad_controls_rejected": 6,
+      "bad_total": 6,
+      "style_stable": 5,
+      "style_total": 6,
+      "scope": "Small synthetic correctness/critical-error control only; not human agreement, psychometric validity or general quality calibration."
+    },
+    "judge_plan_sha256": "98cf0ca4aa4ef83dae914275b8428f1356a55c9ddb329df76b866910b181d711",
+    "judge_journal_sha256": "3617dc970caca4b85ad4d452ac3157382324132bc2fa5fb52beb04311b0c4e3a",
+    "judge_source_sha256": "1154da86a7ffde2ed0beae9e254e71d78b4205f51fd77524097ee2b8ea56ed7b",
+    "method_sha256": "cedbe9c6d263825e52cb1c9f382b3b518af8d666ad528103befa5ec32b4cdddc",
+    "new_local_control_generations": 18,
+    "P1_P2_P3_used_for_judge_controls": 0
   }
 }

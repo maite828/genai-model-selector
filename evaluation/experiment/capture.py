@@ -70,26 +70,9 @@ def load_prepared(folder):
     return protocol,rows,manifest
 
 
-def require_review(path,protocol):
-    if path is None:raise ValueError('Actual material review record required for formal capture.')
-    record=json.loads(Path(path).read_text())
-    if record.get('version')!='material-review-record-v1':raise ValueError('Unsupported material review record.')
-    expected={**protocol['material_sha256'],'local-protocol.json':cfg.sha(cfg.CONFIG)}
-    if record.get('material_sha256')!=expected:raise ValueError('Review refers to different materials or configuration.')
-    reviews=record.get('reviews',[])
-    if len(reviews)!=2 or {r.get('reviewer') for r in reviews}!={'Maite','Arturo'}:
-        raise ValueError('Both authors must declare their actual material review.')
-    ids={f'{split}-{prefix}{i:02}' for split,n in [('P1',20),('P2',5),('P3',15)] for prefix in 'KRCSW' for i in range(1,n+1)}
-    for r in reviews:
-        if r.get('provenance')!='actual_author_declaration' or r.get('rubric_reviewed') is not True or r.get('cross_split_semantic_reviewed') is not True:
-            raise ValueError('AI proposals do not constitute author review.')
-        reviewed=r.get('reviewed_case_ids',[])
-        if len(reviewed)!=200 or set(reviewed)!=ids:raise ValueError('Material review is incomplete.')
-        if not isinstance(r.get('evidence_note'),str) or not r['evidence_note'].strip():raise ValueError('Review evidence note required.')
-        stamp=datetime.fromisoformat(r['reviewed_at'])
-        if stamp.tzinfo is None or stamp>datetime.now(timezone.utc):raise ValueError('Review date must be actual, dated and not in the future.')
-    if record.get('unresolved_material_issues')!=[]:raise ValueError('Unresolved material issues remain.')
-    return {'file_sha256':cfg.sha(path),'provenance':'author_declarations_not_independently_authenticated','human_scores_created':0}
+def require_method_record(path,protocol):
+    from evaluation.experiment.method import verify_record
+    return verify_record(path,protocol,root=ROOT)
 
 
 def verify_partition_copy(path,protocol):
@@ -171,7 +154,7 @@ def generate(row,protocol,transport=None):
             'reason':reason,'response':text,'done':done,'done_reason':finish,'http_status':status,
             'wall_seconds':elapsed,'request_started_at':started_at,'request_finished_at':finished_at,
             'resources_before':resources_before,'resources_after':resources_after,
-            'energy_joules':None,'emissions_gco2e':None,'complete_cost_eur':None,'human_Q':None,'provider_metrics':{k:raw.get(k) if raw else None for k in METRICS},
+            'energy_joules':None,'emissions_gco2e':None,'complete_cost_eur':None,'Q_IA':None,'provider_metrics':{k:raw.get(k) if raw else None for k in METRICS},
             'reported_model':raw.get('model') if raw else None,'outcome_unknown':unknown,
             'truncated':finish=='length','format_valid':bool(format_ok),'protocol_integrity_ok':integrity_ok}
 
@@ -217,22 +200,27 @@ def run_rows(folder,protocol,rows,*,transport=None):
     return completed
 
 
-def capture(folder,*,execute=False,limit=200,review_record=None,snapshot=None,transport=None):
+def capture(folder,*,execute=False,limit=200,method_record=None,snapshot=None,transport=None):
     if not 1<=limit<=200:raise ValueError('Limit must be 1..200.')
     folder=Path(folder);protocol,rows,manifest=load_prepared(folder)
     todo=pending(rows,read_lines(folder/'capture-journal.jsonl'))
-    if not execute:return {'state':'dry_run','pending':len(todo),'planned_limit':limit,'network_calls':0,'formal_execution_allowed':False}
-    review=require_review(review_record,protocol);verify_partition_copy(snapshot,protocol)
+    if not execute:
+        allowed=False
+        if method_record is not None:
+            require_method_record(method_record,protocol);verify_partition_copy(snapshot,protocol);allowed=True
+        return {'state':'dry_run','pending':len(todo),'planned_limit':limit,'network_calls':0,'formal_execution_allowed':allowed,'human_reviews_required':False}
+
+    review=require_method_record(method_record,protocol);verify_partition_copy(snapshot,protocol)
     with capture_lock():
         todo=pending(rows,read_lines(folder/'capture-journal.jsonl'))
         receipt=folder/'capture-start.json'
         if receipt.exists():
             original=json.loads(receipt.read_text())
-            if original['review_record_sha256']!=review['file_sha256'] or original['prepared_manifest_sha256']!=cfg.sha(folder/'manifest.json') or original['environment']['capture_sha256']!=cfg.sha(__file__):
+            if original['method_record_sha256']!=review['file_sha256'] or original['prepared_manifest_sha256']!=cfg.sha(folder/'manifest.json') or original['environment']['capture_sha256']!=cfg.sha(__file__):
                 raise ValueError('Capture inputs or review record changed.')
         else:
             write_new(receipt,{'created_at':now(),'purpose':'formal_P1_characterization','prepared_manifest_sha256':cfg.sha(folder/'manifest.json'),
-                              'review_record_sha256':review['file_sha256'],'review_provenance':review['provenance'],'environment':environment()})
+                              'method_record_sha256':review['file_sha256'],'evaluation_provenance':review['provenance'],'environment':environment()})
         n=run_rows(folder,protocol,todo[:limit],transport=transport)
     return {'state':'capture_attempted','new_attempts':n,'journal':str(folder/'capture-journal.jsonl'),'human_scores_created':0}
 
@@ -263,6 +251,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder',type=Path)
     mode=parser.add_mutually_exclusive_group();mode.add_argument('--execute',action='store_true');mode.add_argument('--smoke',action='store_true')
-    parser.add_argument('--limit',type=int,default=200);parser.add_argument('--review-record',type=Path);parser.add_argument('--snapshot',type=Path)
+    parser.add_argument('--limit',type=int,default=200);parser.add_argument('--method-record',type=Path);parser.add_argument('--snapshot',type=Path)
     args=parser.parse_args()
-    print(json.dumps(smoke(args.folder) if args.smoke else capture(args.folder,execute=args.execute,limit=args.limit,review_record=args.review_record,snapshot=args.snapshot),ensure_ascii=False,indent=2))
+    print(json.dumps(smoke(args.folder) if args.smoke else capture(args.folder,execute=args.execute,limit=args.limit,method_record=args.method_record,snapshot=args.snapshot),ensure_ascii=False,indent=2))

@@ -1,7 +1,7 @@
 {
-  "version": "local-characterization-pin-v2",
+  "version": "local-characterization-pin-v3",
   "date_local": "2026-11-30",
-  "status": "technical_pin_not_formal_protocol_approval",
+  "status": "declared_objective_ai_design_no_academic_approval_claim",
   "endpoint": "http://127.0.0.1:11434",
   "ollama_version": "0.30.10",
   "remote_enabled": false,
@@ -62,9 +62,9 @@
     "status": "reference_policy_not_full_operational_experiment_freeze"
   },
   "material_sha256": {
-    "p1.cases.json": "59f98db802452ab7431343e33567b51016fa11879f6f617407d57cd346d02858",
-    "RUBRIC.md": "5287a1052c436ca3515b452c11cf03091139dbc56944f5e4fb3e5330210e74a5",
-    "partitions-commitment.json": "14f434dd60c5da52ed2a363d4c7c02ddb578fe61f3a2dbbcb753fc81b0061c35"
+    "p1.cases.json": "009b2922b677f36a9b8c017b3c9153f5c39df283dd31ccf27b290e0543af3c86",
+    "RUBRIC.md": "a0cb63daab9af55f90ad8c4df55544287af09c3894a9c28fe623aaa9853ae473",
+    "partitions-commitment.json": "354ea191aa1325a36b0c9856f64bb803e81c3bd8e345113c4b223342e8798ec3"
   },
   "environment_observed": {
     "memory_bytes": 17179869184,
@@ -78,5 +78,6 @@
     "Characterization is one attempt without fallback; application recovery remains a separate policy.",
     "No forced warmup; load timing must be reported, not treated as pure inference.",
     "Known installed models are retained; Gemma not substituted on development scores."
-  ]
+  ],
+  "evaluation_method": "objective-ai-v1"
 }

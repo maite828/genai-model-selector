@@ -36,7 +36,7 @@ class DraftBoundaryTests(unittest.TestCase):
             self.assertEqual(len(requests),100)
             allowed={'case_id','prompt','task','privacy','allow_remote','expected_format','output_tokens'}
             self.assertTrue(all(set(r)==allowed for r in requests))
-            for author in ('Maite','Arturo'):
+            for author in ('IA',):
                 with (out/f'revision_{author}_VACIA.csv').open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
                 self.assertEqual(len(rows),200)
                 self.assertTrue(all(r['estado']=='not_executed' and r['correccion_0_3']=='' and r['evidencia']=='' for r in rows))

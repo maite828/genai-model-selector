@@ -1,7 +1,7 @@
-# Rúbrica común de P1/P2/P3, borrador v2
+# Rúbrica común de P1/P2/P3, versión v3
 
 Instrumento propuesto para las 200 solicitudes de P1/P2/P3, preparado con asistencia de IA.
-Pendiente de revision por Luz Maite y Arturo. No es una escala validada.
+Evaluación objetiva y asistida por IA según METHOD.md. No es una escala validada frente a personas.
 Antes de capturar respuestas, revisar los anclajes y congelar la version.
 Una modificacion posterior exige nueva version y no debe mejorar solo la nota de
 un modelo. No asignar notas a filas que aun no tienen respuesta.
@@ -75,25 +75,16 @@ no cambiar retroactivamente el denominador de las pruebas originales.
   criticos y Q de respuestas evaluadas con denominadores explicitos.
 - Q efectiva con fallos como cero solo puede ser secundaria, declarada y con
   identico tratamiento por modelo. No borrar fallos ni sustituir intentos por exitos.
-- Ningun juez LLM cuenta como uno de los dos revisores humanos. Una ayuda de IA
-  posterior se identifica aparte y nunca rellena silenciosamente sus fichas.
+- El juez LLM se identifica como IA; sus notas nunca se presentan como votos o revisiones personales de los autores.
 
-## Dos revisiones independientes
+## Procedencia de las valoraciones
 
-Para P1, cada integrante recibirá las mismas 200 respuestas locales previstas con identificadores
-aleatorios y orden distinto, sin modelo, tiempos ni notas de la otra persona.
-Las plantillas actuales estan vacias: no son paquetes de respuestas capturadas.
-El estilo puede sugerir el origen; el cegamiento no es perfecto.
+El procedimiento vigente sustituye la doble revisión personal por pruebas objetivas y evaluación asistida. Las propuestas se denominan Q_IA y conservan evidencia, juez, versión, parámetros y contexto de evaluación. Una segunda pasada de la misma IA no es otro evaluador independiente. No se calculan consenso ni acuerdo entre Maite y Arturo. Véase METHOD.md.
 
-Conservar ambas valoraciones originales. Revisar discrepancias en errores
-criticos, diferencias de dos niveles o mas en una dimension, o |Q_M-Q_A| > 0.15.
-Una media no es consenso. Registrar adjudicacion y motivo aparte; sin acuerdo,
-marcar no resuelto. Informar pares completos y acuerdo descriptivo por dimension.
-Veinte solicitudes por familia siguen siendo una muestra limitada; informar n, dispersión, fallos y alcance sin afirmar superioridad general.
-
-
-Esta rúbrica se aplica también a P2/P3, informando los tamaños y fallos reales de cada fase. Las hojas preparatorias contienen huecos A/B y no son aún paquetes ciegos de respuestas; los modelos están identificados en la configuración vigente. La integración de las nuevas funciones con el comprobador aislado está pendiente. Las referencias se revisan antes de capturar; cualquier análisis posterior mantiene versión y denominador originales.
+La corrección verificable de JSON y código se informa por separado. El código no recibe corrección funcional de un juez de lenguaje: requiere ejecución aislada. Las respuestas sin evaluación suficiente permanecen sin nota. La calibración limitada del juez no demuestra validez psicométrica de las cuatro dimensiones ni equivalencia con personas. Veinte casos por familia no justifican superioridad general.
 
 ## Cambio respecto al borrador v1
 
-La cobertura de JSON se corrige antes de cualquier captura formal: los pasos no solicitados ya no son requisitos ocultos. Los pesos Q y la política de generación no cambian. No se recalculan puntuaciones históricas como si fueran revisiones actuales. Las dimensiones pueden compartir aspectos del contrato; no se afirma independencia psicométrica ni validación de la escala. Las revisiones humanas y semánticas siguen pendientes.
+La cobertura de JSON se corrige antes de cualquier captura formal: los pasos no solicitados ya no son requisitos ocultos. Los pesos Q y la política de generación no cambian. No se recalculan puntuaciones históricas como si fueran revisiones actuales. Las dimensiones pueden compartir aspectos del contrato; no se afirma independencia psicométrica ni validación de la escala. La independencia semántica continúa sin validación humana; el método no promete revisiones personales.
+
+Cambio de método v3: los pesos y contratos se conservan, pero las valoraciones interpretativas se identifican como Q_IA. La sustitución de evaluadores se declara antes de la captura formal; no se atribuyen a los autores notas generadas por IA.

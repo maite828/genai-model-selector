@@ -19,7 +19,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def load_protocol(path=CONFIG):
     protocol=json.loads(Path(path).read_text())
     # This version is a concrete pin, not a permissive provider config.
-    if protocol.get('version')!='local-characterization-pin-v2' or protocol.get('endpoint')!=BASE_URL:
+    if protocol.get('version')!='local-characterization-pin-v3' or protocol.get('endpoint')!=BASE_URL:
         raise ValueError('Unsupported protocol or non-loopback endpoint.')
     if protocol['allowed_splits']!=['P1'] or protocol['remote_enabled'] is not False:
         raise ValueError('This preparation supports local P1 only.')
@@ -102,7 +102,7 @@ def prepare(destination, *, config_path=CONFIG, snapshot=None, observation=None)
     for p in (Path(config_path),cases_path,rubric_path):(destination/p.name).write_bytes(p.read_bytes())
     requests=destination/'P1_assignments_NOT_EXECUTED.jsonl'
     requests.write_text(''.join(json.dumps(row,ensure_ascii=False)+'\n' for row in rows))
-    blockers=['actual_material_and_rubric_review_pending','semantic_group_review_pending','formal_protocol_not_approved']
+    blockers=['technical_method_evidence_record_required']
     if observation is None:blockers.append('live_model_metadata_not_checked')
     else:
         if observation.get('inference_calls')!=0 or observation.get('ollama_version')!=protocol['ollama_version']:
@@ -110,7 +110,7 @@ def prepare(destination, *, config_path=CONFIG, snapshot=None, observation=None)
         (destination/'metadata-observation.json').write_text(json.dumps(observation,ensure_ascii=False,indent=2)+'\n')
     manifest={'version':'p1-capture-preparation-v2','created_at':datetime.now(timezone.utc).isoformat(),'config_sha256':sha(config_path),
               'assignment_count':len(rows),'case_count':100,'formal_execution_allowed':False,'blockers':blockers,'inference_calls':0,
-              'generation_policy_technically_pinned':True,'human_review_completed':False,'P3_loaded_as_cases':False,
+              'generation_policy_technically_pinned':True,'human_review_completed':False,'human_reviews_required':False,'P3_loaded_as_cases':False,
               'P3_content_bytes_hashed_only':True,'script_sha256':sha(__file__),
               'artifact_sha256':{p.name:sha(p) for p in sorted(destination.iterdir()) if p.is_file()}}
     (destination/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

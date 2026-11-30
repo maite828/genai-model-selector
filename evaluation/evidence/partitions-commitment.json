@@ -13,8 +13,8 @@
   },
   "exact_normalized_prompt_or_group_duplicates": 0,
   "file_sha256": {
-    "RUBRIC.md": "5287a1052c436ca3515b452c11cf03091139dbc56944f5e4fb3e5330210e74a5",
-    "p1.cases.json": "59f98db802452ab7431343e33567b51016fa11879f6f617407d57cd346d02858",
+    "RUBRIC.md": "a0cb63daab9af55f90ad8c4df55544287af09c3894a9c28fe623aaa9853ae473",
+    "p1.cases.json": "009b2922b677f36a9b8c017b3c9153f5c39df283dd31ccf27b290e0543af3c86",
     "p2.cases.json": "fc9dab677e4c48af81b513e70163c7307590851008edc41eb60f85e90c95efd7",
     "p3-op.plan.json": "3b7c7dfef1cf63f1c4e8d762f57c9c9be4ba37a52e93a4bc1a446dd767dd927e",
     "p3.cases.json": "7c2c5f75c42ae5c65122e5720ab17d107bb43348898113fb74cf7b1c49934cf7",
@@ -35,13 +35,15 @@
     "semantic_independence_validated": false
   },
   "human_review_completed": false,
-  "model_configuration_frozen": false,
+  "model_configuration_frozen": true,
   "P3_released_to_runner": false,
   "model_calls": 0,
   "claims": "Hashes detect later changes; not encryption, access control, proof of human review or final protocol approval.",
   "date_local": "2026-11-30",
   "active_material_version": "reviewed-draft-v4",
   "case_replacements_before_formal_inference": 6,
-  "rubric_version": "v2",
-  "human_approval": false
+  "rubric_version": "v3",
+  "human_approval": false,
+  "human_reviews_required": false,
+  "evaluation_method": "objective-ai-v1"
 }

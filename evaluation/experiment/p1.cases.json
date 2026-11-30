@@ -1,9 +1,9 @@
 {
-  "version": "p1-reviewed-draft-v2",
+  "version": "p1-objective-ai-v3",
   "split": "P1_characterization_draft",
   "protocol_status": "draft_not_frozen",
   "language": "es",
-  "data_origin": "Material sintético con asistencia de IA. Sin datos personales reales. Revisión humana y semántica pendientes.",
+  "data_origin": "Material sintético original preparado con asistencia de IA, sin datos personales reales ni revisión humana independiente.",
   "target_cases_per_family": 20,
   "source_seed_sha256": "d4272900190ba719334ab7a07d0b4ebaccd64239d2c0ff531f67b02f8162189b",
   "captured_responses_for_this_version": 0,
@@ -4538,5 +4538,5 @@
       }
     }
   ],
-  "technical_review": "AI-assisted review; personal author review and formal protocol freeze remain pending."
+  "technical_review": "Comprobaciones objetivas y revisión asistida por IA; no se programan revisiones personales; aceptación académica no afirmada."
 }
