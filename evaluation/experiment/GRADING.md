@@ -20,6 +20,18 @@ Si el instrumento no supera esos controles, se bloquea la segunda valoración de
 
 La inspección detecta un incumplimiento de identidad de lista que no reducía el recuento original de fixtures, conserva los fallos ya observados y deja una duda sobre enteros grandes y coma flotante. No ejecuta código de los modelos ni añade fixtures al denominador original. Este componente no asigna la nota completa de cuatro dimensiones del código.
 
+## Alternativa externa tras los controles locales no superados
+
+La revisión local obtuvo 0/18 coincidencias exactas en corrección, 12/18 en cobertura y 9/18 en instrucciones; no detectó ninguno de los tres errores centrales ni se abstuvo en las tres referencias contradictorias. Por ello no volvió a puntuar P1. El resultado y su diario se conservan: no se invierte la escala ni se ajusta la nota para hacerla pasar.
+
+`groq_judge.py` prepara un flujo experimental separado para material **público y sintético** de P1. Usa GPT-OSS-120B mediante la cuenta Groq Free ya confirmada, con temperatura 0, razonamiento low, máximo 2048 tokens de salida y JSON compacto por lote. No modifica el `allow_remote=false` original de las solicitudes de generación ni el catálogo del selector. El plan declara este uso externo del evaluador, posterior al fallo local; no se presenta como un procedimiento fijado antes de capturar P1.
+
+El presupuesto sigue en 0 €, con la misma caducidad de confirmación Free, el mismo contador y límites de 20 intentos/día y 100 totales. Se comprueba capacidad para trece llamadas antes de comenzar. Un intervalo propio de 62 segundos es más conservador que el mínimo compartido de 30. La configuración operativa no se modifica; los techos experimentales de entrada/salida quedan en el plan. La disponibilidad Free y los límites de tokens dependen de la cuenta y del proveedor: [límites oficiales de Groq](https://console.groq.com/docs/rate-limits).
+
+Primero se aplican los mismos 21 controles y umbrales en dos lotes (once y diez). Solo tras superarlos se puntúan las 120 respuestas, en once lotes, con el orden ciego original y una pasada uniforme. Los IDs se contrastan como conjuntos, sin emparejarlos por posición; duplicados, ausencias, truncamientos y fallos bloquean el proceso sin reintento selectivo. Una nota incierta sigue siendo desconocida. Se conservan respuestas del proveedor, usos de tokens y correspondencia local privada.
+
+El juez remoto no evalúa respuestas suyas como generador en este P1. Adoptarlo después como modelo generador requeriría un evaluador que no se puntuara a sí mismo. La calibración sigue siendo pequeña y sintética; la evaluación por lotes puede tener efectos de posición, y el alias remoto no ofrece un digest local de pesos. No se afirma equivalencia con personas ni superioridad de modelos.
+
 ## Agregación y uso
 
 Se publican previstos, intentados, valorados, ausentes y motivos por modelo/familia y exposición previa. Q_IA conserva los pesos 0,50/0,25/0,15/0,10. Las proporciones de errores críticos usan su denominador explícito; un Q alto no los anula. Los intervalos descriptivos por grupos declarados usan 5000 remuestras y semilla 4204. No cubren sesgo del juez, dudas excluidas, dependencia no detectada ni generalización fuera de este P1 sintético.
