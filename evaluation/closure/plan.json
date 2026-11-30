@@ -1,8 +1,8 @@
 {
   "date": "2026-11-28",
   "target_date": "2026-12-07",
-  "source_document": "TFE_Echeverry_Torres_TFM_actualizado_v3.docx",
-  "source_document_sha256": "a865e6ae8f8117f8bbe5910d308656e3daef43c1a916e5729eb75a2245617eb4",
+  "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
+  "source_document_sha256": "40a2d5b4cb5d9bcd51f2d248311fea65883d9bbfee2112a2cc24146b3c8470aa",
   "core": {
     "generators": 2,
     "families": 5,
@@ -28,8 +28,8 @@
         "RF-03",
         "RNF-03"
       ],
-      "status": "technical_pin_ready_formal_review_and_capture_pending",
-      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v2 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; capturador P1 implementado; rúbrica v2 y hashes de materiales actualizados; cierre del protocolo y evaluación objetiva/IA declarada; sin validación humana independiente.",
+      "status": "technical_pin_and_method_record_ready_capture_pending",
+      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v3 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; capturador P1 implementado; rúbrica v3 y hashes de materiales actualizados; cierre del protocolo y evaluación objetiva/IA declarada; sin validación humana independiente.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -42,8 +42,8 @@
         "RF-05",
         "RP-05"
       ],
-      "status": "material_draft_ready_pending_review",
-      "evidence": "Cien casos P1 preparados, veinte por familia; 25 históricos expuestos y 75 nuevos. Revisión técnica asistida con rúbrica v2 y casos P2/P3 revisados. Cuarenta referencias de razonamiento coinciden con cálculos/enumeraciones separados. Dos fichas de revisión por bloques preparadas para autores; revisiones personales sustituidas por el método objetivo/IA. Captura formal sin ejecutar.",
+      "status": "objective_reference_checks_ready_capture_pending",
+      "evidence": "Cien casos P1 preparados, veinte por familia; 25 históricos expuestos y 75 nuevos. Revisión técnica asistida con rúbrica v3 y casos P2/P3 revisados. Cuarenta referencias de razonamiento coinciden con cálculos/enumeraciones separados. Revisiones personales sustituidas por el método objetivo/IA. Captura formal sin ejecutar.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },
@@ -55,7 +55,7 @@
         "OE6"
       ],
       "status": "draft_materials_hash_committed_pending_review_and_final_freeze",
-      "evidence": "30/11: 25 casos P2 y 75 P3 redactados; seis sustituidos en la revisión técnica por proximidad a otros mecanismos. Copia vigente current registrada por hashes, con rúbrica v2 y 194 grupos propuestos para 200 solicitudes. Submuestra operativa conserva sus diez IDs. Separación declarada comprobada, sin validación semántica humana ni inferencias formales.",
+      "evidence": "30/11: 25 casos P2 y 75 P3 redactados; seis sustituidos en la revisión técnica por proximidad a otros mecanismos. Copia vigente current registrada por hashes, con rúbrica v3 y 194 grupos propuestos para 200 solicitudes. Submuestra operativa conserva sus diez IDs. Separación declarada comprobada, sin validación semántica humana ni inferencias formales.",
       "deliverable": "Asignación por grupos semánticos antes de inferir; P3 sellado y fuera de los comandos de ajuste; submuestra P3-op fijada antes de resultados.",
       "acceptance": "Fuentes, variantes y plantillas pertenecen a una sola partición; sin selección posterior de casos favorables."
     },
@@ -68,7 +68,7 @@
       ],
       "status": "capture_ready_objective_ai_method_response_evaluation_pending",
       "evidence": "Método objetivo/IA declarado antes de P1. Registro técnico validado, sin exigir firmas de revisores personales. Juez local: 18 controles, 12/12 clases y 5/6 estabilidad; limitaciones explícitas. Captura formal 0/200; ejecutor aislado y calidad final pendientes.",
-      "deliverable": "200 respuestas P1, comprobaciones objetivas y registro del diseño real de revisión de autores, ayuda IA y discrepancias.",
+      "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
     {
@@ -199,7 +199,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "147 pruebas locales vigentes (106 aplicación y 41 materiales). Capturador probado con dos controles Ollama, sin P1/P2/P3. CI de este incremento pendiente; cobertura, reproducción y revisión sistemática siguen pendientes.",
+      "evidence": "147 pruebas locales vigentes (106 aplicación y 41 materiales). Capturador probado con dos controles Ollama, sin P1/P2/P3. CI del corte c3998df satisfactoria; cobertura, reproducción y revisión sistemática siguen pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -218,7 +218,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria en actualización para sustituir la doble revisión personal por método objetivo/IA, conservar cero validaciones humanas y señalar aceptación académica no afirmada.",
+      "evidence": "Memoria actualizada y comprobada visualmente: método objetivo/IA sustituye la doble revisión personal; cero validaciones humanas, límites del juez y aceptación académica no afirmada. Se conservan estilos UNIR, 84 páginas y 96 entradas de índices.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
