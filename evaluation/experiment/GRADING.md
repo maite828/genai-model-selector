@@ -91,3 +91,11 @@ Se publican previstos, intentados, valorados, ausentes y motivos por modelo/fami
 El catálogo exportado es un **candidato para revisión**. Incluye tamaños efectivos de muestra y fuente de las estimaciones. Calidad no valorada, coste y emisiones siguen desconocidos. El candidato no reemplaza el catálogo activo de demostración ni permite una comparación final hasta cerrar costes, calidad restante, normalización y protocolo P2/P3.
 
 Las versiones y diarios anteriores se conservan porque permiten auditar la revisión del instrumento. No son alternativas activas del catálogo ni versiones acumuladas del documento de entrega.
+
+## Incidencia del control de regresión y conservación de respuestas
+
+El primer control del protocolo de ocho respuestas falló por una excepción del lector al recibir una referencia ausente sin tres anclajes. La respuesta del proveedor no se había persistido antes de esa excepción y no se puede recuperar. Se conserva el intento consumido y un registro de recuperación que declara expresamente la pérdida; no se le atribuyen puntuaciones ni se repite. No se ejecutó ninguna respuesta P1 con esta pasada.
+
+El lector comprueba ahora la presencia material de los tres anclajes antes de aceptar la valoración, aunque el modelo declare la referencia utilizable. Una referencia ausente produce dimensiones y Q desconocidas, con procedencia determinista declarada. El capturador persiste la respuesta del proveedor antes de puntuarla. Estas correcciones cuentan con pruebas de regresión, pero no convierten el control perdido en superado ni consolidan las notas parciales anteriores.
+
+La incorporación posterior de Mistral amplía a 4096 el máximo configurable de salida de la aplicación. Los límites de los protocolos ya congelados no se modifican; el núcleo local P1 conserva 512 tokens. Los planes anteriores mantienen sus hashes y su código archivado.

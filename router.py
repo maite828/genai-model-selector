@@ -33,7 +33,7 @@ class RouteRequest(BaseModel):
     allow_remote: bool = False
     max_cost: float = Field(default=.02, ge=0, le=10)
     min_quality: float = Field(default=0, ge=0, le=1)
-    output_tokens: int = Field(default=512, ge=32, le=2048)
+    output_tokens: int = Field(default=512, ge=32, le=4096)
     expected_format: Literal['text', 'json'] = 'text'
     output_contract: OutputContract | None = None
     analysis_mode: Literal['declared', 'agent'] = 'declared'

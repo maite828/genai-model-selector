@@ -1,0 +1,27 @@
+{
+  "enabled": false,
+  "mode": "paid",
+  "budget_eur": "0",
+  "budget_period": "tfm-mistral-project",
+  "catalogue_sha256": null,
+  "timeout_seconds": 120,
+  "providers": [{
+    "id": "mistral-paid",
+    "candidate_id": "remote",
+    "protocol": "mistral_chat",
+    "endpoint": "https://api.eu.mistral.ai/v1/chat/completions",
+    "model": "mistral-large-4-0",
+    "key_env": "MISTRAL_API_KEY",
+    "auth": "bearer",
+    "output_parameter": "max_tokens",
+    "json_mode": true,
+    "temperature": 0,
+    "reasoning_effort": "low",
+    "input_token_ceiling": 12000,
+    "output_token_ceiling": 4096,
+    "input_eur_per_million": "2",
+    "output_eur_per_million": "6",
+    "pricing_kind": "reservation_ceiling",
+    "pricing_reference": "Conservative EUR reservation ceilings, NOT observed vendor prices or invoiced cost. Official model/pricing pages checked 2026-11-30: https://docs.mistral.ai/models/mistral-large-4-0 ; https://docs.mistral.ai/inference/pricing ; regional surcharge must be included. Actual EUR cost remains unknown without billing evidence."
+  }]
+}

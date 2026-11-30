@@ -61,6 +61,12 @@ def parse_batch(text,rows):
         try:v=Rating.model_validate(raw)
         except ValueError:
             result[key]=unrated(raw,'invalid_record_schema');continue
+        if not isinstance(points,list) or len(points)!=3:
+            a=unrated(raw,'reference_missing_or_malformed')
+            a['verdict']={'uncertain':True,'critical_error':None,'reference_state':'missing',
+                          'reference_reason':'No hay tres anclajes de referencia utilizables',
+                          'reference_state_source':'deterministic_material_validation'}
+            result[key]=a;continue
         if v.r!='ok':
             a=unrated(raw,'reference_unusable')
             a['verdict']={'uncertain':True,'critical_error':None,'reference_state':v.r,

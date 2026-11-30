@@ -32,7 +32,7 @@ class Provider(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True, allow_inf_nan=False)
     id: str = Field(pattern=r'^[a-zA-Z0-9_-]+$')
     candidate_id: str = Field(min_length=1)
-    protocol: Literal['chat_completions'] = 'chat_completions'
+    protocol: Literal['chat_completions', 'mistral_chat'] = 'chat_completions'
     endpoint: str
     model: str = Field(min_length=1)
     key_env: str = Field(pattern=r'^[A-Z][A-Z0-9_]*$')
@@ -43,13 +43,16 @@ class Provider(BaseModel):
     reasoning_effort: Literal['low', 'medium', 'high'] | None = None
     include_reasoning: bool | None = None
     input_token_ceiling: int = Field(ge=1024, le=2000000)
-    output_token_ceiling: int = Field(ge=32, le=2048)
+    output_token_ceiling: int = Field(ge=32, le=4096)
     input_eur_per_million: Decimal | None = Field(default=None, ge=0)
     output_eur_per_million: Decimal | None = Field(default=None, ge=0)
     pricing_reference: str | None = None
+    pricing_kind: Literal['published_rate','reservation_ceiling'] = 'published_rate'
 
     @model_validator(mode='after')
     def safe_endpoint(self):
+        if self.protocol=='mistral_chat' and (self.output_parameter!='max_tokens' or self.include_reasoning is not None):
+            raise ValueError('Mistral chat requires max_tokens and does not use include_reasoning.')
         url = urlsplit(self.endpoint)
         if (url.scheme != 'https' or not url.hostname or url.username or url.password
                 or url.fragment or not url.path or url.hostname == 'localhost'
@@ -154,6 +157,12 @@ class Generation:
     finish_reason: str
     input_tokens: int | None
     output_tokens: int | None
+    reasoning_tokens: int | None = None
+    answer_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    token_breakdown_source: str | None = None
+    answer_tokens_basis: str | None = None
+    provider_response_id: str | None = None
 
 
 class Adapter(Protocol):
@@ -192,10 +201,14 @@ class ChatCompletions:
         model = data.get('model')
         if not isinstance(model, str) or not model:
             raise InvalidOutput('missing_model_identity')
-        return Generation(text, model, choice['finish_reason'], *counts)
+        response_id=data.get('id')
+        if response_id is not None and (not isinstance(response_id,str) or not response_id):
+            raise InvalidOutput('invalid_response_identity')
+        return Generation(text, model, choice['finish_reason'], *counts,provider_response_id=response_id)
 
 
-ADAPTERS: dict[str, Adapter] = {'chat_completions': ChatCompletions()}
+from mistral_adapter import MistralChatCompletions
+ADAPTERS: dict[str, Adapter] = {'chat_completions': ChatCompletions(), 'mistral_chat': MistralChatCompletions()}
 
 
 def reserve(path, period, decision_id, amount_micro_eur, limit_micro_eur):
@@ -334,7 +347,11 @@ async def execute_provider(result, request, config, provider, ledger, *, capture
                     validate_output({'done': True, 'done_reason': 'stop', 'response': generation.text}, 'json', contract)
         execution.update(status='completed', reason=None, model=generation.model,
                          done_reason=generation.finish_reason, input_tokens=generation.input_tokens,
-                         output_tokens=generation.output_tokens)
+                         output_tokens=generation.output_tokens,reasoning_tokens=generation.reasoning_tokens,
+                         answer_tokens=generation.answer_tokens,cached_input_tokens=generation.cached_input_tokens,
+                         token_breakdown_source=generation.token_breakdown_source,answer_tokens_basis=generation.answer_tokens_basis,
+                         endpoint_host=urlsplit(provider.endpoint).hostname,reasoning_effort=provider.reasoning_effort,
+                         pricing_kind=provider.pricing_kind,provider_response_id=generation.provider_response_id)
         attempt['status'] = 'completed'
         result['trace'].append('Ejecucion externa explicita: un intento, sin cambio de proveedor')
         return generation.text, 200

@@ -33,5 +33,11 @@ class RecordIsolationTests(unittest.TestCase):
         v.update(r='ok',anchors=['correcto']*3,checks=['cumple']*2,cl=2)
         self.assertIsNone(g.parse_batch(json.dumps({'rows':[v]}),[row])[row['id']]['Q_IA'])
 
+    def test_missing_material_reference_is_unknown_even_if_model_incorrectly_calls_it_usable(self):
+        row=self.rows()[0];row['packet']['reference']['expected_points']=[];v=self.rating(row)
+        out=g.parse_batch(json.dumps({'rows':[v]}),[row])[row['id']]
+        self.assertIsNone(out['Q_IA']);self.assertIsNone(out['scores'])
+        self.assertEqual(out['verdict']['reference_state_source'],'deterministic_material_validation')
+
 
 if __name__=='__main__':unittest.main()

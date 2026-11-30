@@ -1,0 +1,35 @@
+# Mistral Large 4 como alternativa remota
+
+Configuración autorizada para el proyecto el 30/11/2026: `mistral-large-4-0`, `reasoning_effort=low`, `max_tokens=4096` y presupuesto total **5 €**. La plantilla pública [mistral.example.json](../config/mistral.example.json) está desactivada y con presupuesto cero; la configuración autorizada y la clave solo se guardan en `data/`, fuera de Git.
+
+El [modelo](https://docs.mistral.ai/models/mistral-large-4-0) y el nivel [low](https://docs.mistral.ai/inference/conversations/reasoning) están documentados por Mistral. `low` sigue generando razonamiento; el límite de salida se comparte entre este y la respuesta final. La integración usa HTTP con las dependencias existentes, sin añadir un SDK.
+
+## Región y privacidad
+
+Se configura `https://api.eu.mistral.ai/v1/chat/completions`. Antes de inferir se consulta `/v1/models` en ese mismo endpoint para comprobar la disponibilidad del identificador; no se cambia al endpoint global automáticamente. El hostname, el modelo y el identificador de respuesta se conservan en la traza.
+
+La [inferencia regional](https://docs.mistral.ai/inference/regional-inference) delimita el procesamiento solicitado. La documentación describe infraestructura EU/EFTA y aclara que región de inferencia, plano de control y retención son cuestiones diferentes. La nacionalidad del proveedor no acredita por sí sola localización o confidencialidad. Los datos internos y sensibles siguen limitados a modelos locales según la política del prototipo.
+
+## Tokens y respuesta
+
+`mistral_adapter.py` extrae solo los bloques `text` y excluye `thinking` del texto devuelto. Conserva `completion_tokens` como total de salida y, cuando vienen informados, los tokens de razonamiento de `completion_tokens_details.reasoning_tokens` o `usage.reasoning_tokens`. Los tokens visibles se derivan como total menos razonamiento, siguiendo el [ejemplo oficial](https://docs.mistral.ai/resources/cookbooks/mistral-reasoning). No se suman otra vez al total. Si el desglose falta, permanece desconocido; no se sustituye por cero ni se cuenta texto para simular una medición del proveedor.
+
+Los contadores deben ser enteros no negativos, el razonamiento no puede superar el total y dos campos equivalentes no pueden discrepar. No se exponen los textos de razonamiento en la respuesta del prototipo ni en la evidencia pública. La captura técnica puede omitir esos bloques, dejando constancia y conservando sus contadores.
+
+## Presupuesto y ejecución
+
+`mistral_setup.py configure` prepara la configuración privada con el tope autorizado, sin reiniciar el periodo `tfm-mistral-project`. El contador persiste en SQLite. Se reserva un máximo conservador antes de cada intento; no se devuelve dinero reservado ante un resultado incierto. Los techos de reserva de 2/6 €/millón de tokens son márgenes de ingeniería, **no tarifas observadas de Mistral ni coste facturado**. Los precios publicados, el recargo regional y la moneda se deben contrastar para cualquier estimación de factura. El coste facturado permanece desconocido sin evidencia de cuenta.
+
+La [tarificación oficial](https://docs.mistral.ai/inference/pricing) distingue entrada, entrada en caché y salida, y muestra un recargo por inferencia regional. El presupuesto de Groq Free y su contador no se modifican. Son perfiles de conexión separados; el modelo externo activo se elige mediante su configuración, sin mezclar el modo Free y el de pago.
+
+```sh
+.venv/bin/python mistral_setup.py configure
+.venv/bin/python mistral_setup.py models
+.venv/bin/python mistral_setup.py smoke --output data/mistral/connection-control
+```
+
+La prueba usa un único mensaje público ficticio y contabiliza una reserva del presupuesto. Verifica conectividad, identidad de modelo, formato y tokenización informada; no sustituye caracterización de calidad ni P1/P2/P3. Para ejecutar la aplicación con ese perfil: `.venv/bin/python run_mistral.py`. La selección remota ordinaria sigue exigiendo catálogo empírico vinculado.
+
+## Evidencia ambiental
+
+El [ACV publicado por Mistral el 22/07/2025](https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/) describe Mistral Large 2 y un escenario de inferencia de Le Chat. Es bibliografía pertinente para discutir límites y transparencia; sus cifras no se trasladan a Large 4, al endpoint europeo o a cada 1000 tokens de este experimento. La [documentación técnica Large 4 v2](https://legal.mistral.ai/documents/Mistral%20Large%204%20-%20Technical%20Documentation%20For%20Downstream%20Providers%20-%20V.2-2.pdf) identifica proveedor y versión, pero no ofrece aquí un factor ambiental medido por solicitud. Emisiones, agua y energía de nuestras llamadas permanecen desconocidas salvo evidencia específica y comparable.

@@ -108,6 +108,8 @@ async def run(folder,phase):
             capture.append(journal,{'event':'started','blind_id':key,'created_at':capture.now()});raw=[]
             answer,status=await base.execute_provider(decision,request,config,provider,ROOT/'data/remote_budget.sqlite',capture_payload=raw.append)
             execution=decision['execution'];unknown=execution.get('outcome_unknown',False)
+            capture.append(folder/'provider-replies.jsonl',{'blind_id':key,'received_at':capture.now(),
+                'status':status,'execution':execution,'raw':raw,'response':answer})
             result={'status':status,'execution':execution,'raw':raw,'response':answer,'assessments':{},
                     'outcome_unknown':unknown,'integrity_ok':not unknown,'ids':[r['id'] for r in chunk]}
             if status==200:
@@ -139,7 +141,7 @@ def report(folder):
         if e['event']=='result':assessments.update(e['result']['assessments'])
     mapping=json.loads((folder/'mapping.json').read_text());rows=quality_rows(mapping,assessments)
     summary={'version':plan['version'],'created_at':capture.now(),'split':'P1','completed':not pending,
-      'plan_sha256':cfg.sha(folder/'plan.json'),'journal_sha256':cfg.sha(folder/'p1-journal.jsonl'),
+      'plan_sha256':cfg.sha(folder/'plan.json'),'journal_sha256':cfg.sha(folder/'p1-journal.jsonl') if (folder/'p1-journal.jsonl').exists() else None,
       'grading_code_commit':plan['source_commit'],'judge_model':plan['provider']['model'],
       'summary':old.aggregate(rows),'control_summary':control_result(folder),
       'models':{s:{t:old.aggregate([r for r in rows if r['generator_slot']==s and r['task']==t]) for t in old.FAMILIES} for s in ('A','B')},

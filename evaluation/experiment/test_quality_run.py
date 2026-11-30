@@ -10,7 +10,7 @@ class SmallQualityProtocolTests(unittest.TestCase):
         provider={'id':'groq-free','candidate_id':'remote','endpoint':'https://api.groq.com/openai/v1/chat/completions',
             'model':'openai/gpt-oss-120b','key_env':'GROQ_API_KEY','input_token_ceiling':24000,'output_token_ceiling':4096}
         self.assertEqual(g.JudgeProvider.model_validate(provider).output_token_ceiling,4096)
-        with self.assertRaises(ValueError):g.base.Provider.model_validate(provider)
+        with self.assertRaises(ValueError):g.base.Provider.model_validate({**provider,'output_token_ceiling':4097})
         self.assertEqual(g.JudgeRequest(prompt='test').output_tokens,4096)
         with self.assertRaises(ValueError):g.JudgeRequest(prompt='test',max_cost=1)
         with self.assertRaises(ValueError):g.JudgeRequest(prompt='test',privacy='internal')
