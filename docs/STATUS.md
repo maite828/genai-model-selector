@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `cf151b3c918751d66339af43cd2ed45092a7204b65b4030a63aaaa072adcc661`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
+Fuente vigente: TFM actualizado, SHA-256 `f32204610be1ec770bf1f9db203c8d438b8ae86fce5d5512573ef4c80a223268`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 251 pruebas superadas; cobertura Python 86,57 % líneas y 73,69 % ramas | 127 aplicación/utilidades + 124 materiales/evaluación; [CI b8da457 satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46535186605) |
+| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 262 pruebas superadas; cobertura Python 86,24 % líneas y 73,17 % ramas | 138 aplicación/utilidades + 124 materiales/evaluación; [CI 4a1aba2 satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46538970854) |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Flujos principales comprobados en navegador; revisión exhaustiva y SUS pendientes | Selección, abstención, generación local con recuperación, privacidad, historial y descarga JSON: [evidencia](../evaluation/evidence/interface-acceptance.json) |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -88,7 +88,7 @@ Reserva tras aquel lote 1,020096 € de 5 €, con factura, energía y emisiones
 
 Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática.
 
-[Evidencia y controles separados](../evaluation/evidence/qwen3-reasoning.json) · [Protocolo](../evaluation/experiment/QWEN3.md). Veinte intentos adicionales, dos controles; núcleo original de 430 intacto. CI b8da457 satisfactoria con 251 pruebas; calidad consolidada, catálogo empírico, costes y P2/P3 siguen pendientes.
+[Evidencia y controles separados](../evaluation/evidence/qwen3-reasoning.json) · [Protocolo](../evaluation/experiment/QWEN3.md). Veinte intentos adicionales, dos controles; núcleo original de 430 intacto. CI 4a1aba2 satisfactoria con 262 pruebas; calidad consolidada, catálogo empírico, costes y P2/P3 siguen pendientes.
 
 Revisión en navegador real: selección, abstención por presupuesto, exclusión remota con datos sensibles, historial y descarga JSON comprobados. Se corrigió el servidor antiguo mediante reinicio. Una generación truncada Llama activó Qwen2.5 local y terminó correctamente. [Evidencia de interfaz](../evaluation/evidence/interface-acceptance.json). No es una auditoría exhaustiva ni valida el catálogo sintético.
 
@@ -96,4 +96,12 @@ Revisión en navegador real: selección, abstención por presupuesto, exclusión
 
 La política v3 detecta domicilio, ingresos, correo ofuscado y claves Mistral. En los 36 casos conocidos: 20 TP, 4 FP, 12 TN, 0 FN; se conservan los resultados v2. Es regresión de desarrollo, no validación independiente. La afiliación sindical sin otra señal sigue sin cubrirse. Se verificó el bloqueo de un ingreso ficticio desde la interfaz, con etiqueta pública y permiso remoto. [Evidencia](../evaluation/evidence/privacy-development-v3.json).
 
-El control de Mistral como evaluador falló: tres llamadas, dos truncadas, cuatro de nueve controles ordinarios elegibles y cero respuestas P1 puntuadas. No se repite selectivamente ni se mezclan notas. Reserva acumulada 1,165824 € de 5 €, factura desconocida. [Control y límites](../evaluation/evidence/mistral-quality-controls.json). Calidad consolidada, catálogo, coste defendible y P2/P3 siguen pendientes.
+El control de Mistral como evaluador falló: tres llamadas, dos truncadas, cuatro de nueve controles ordinarios elegibles y cero respuestas P1 puntuadas. No se repite selectivamente ni se mezclan notas. Reserva tras esos controles 1,165824 € de 5 €, factura desconocida. [Control y límites](../evaluation/evidence/mistral-quality-controls.json). Calidad consolidada, catálogo, coste defendible y P2/P3 siguen pendientes.
+
+## Ejecución directa de los ocho modelos
+
+En la interfaz, abrir **Ejecución directa**, elegir proveedor y modelo, escribir la solicitud y pulsar **Ejecutar modelo elegido**. Para remotos, marcar datos **Públicos** y autorizar el envío. El servidor aplica además las reglas locales de privacidad.
+
+Disponibles en este equipo: Qwen3 8B, Gemma3, Llama3.2, Mistral local, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. La lista local se obtiene de Ollama. Los perfiles remotos privados se leen por proveedor, sin cambiar el perfil WSM. No se descargan modelos ni se reinician cuotas o presupuestos.
+
+Ocho controles literales completados: seis locales por API y dos remotos desde el navegador. Un ejemplo ficticio de ingresos fue bloqueado antes del envío remoto. Historial y descarga conservan metadatos; editar el formulario retira el resultado anterior. Son pruebas de integración ajenas a P1/P2/P3 y no acreditan calidad ni activan el catálogo empírico. Reserva Mistral actual: **1,214400 € de 5 €**, factura desconocida. Groq mantiene presupuesto 0 €. [Evidencia](../evaluation/evidence/direct-execution.json).

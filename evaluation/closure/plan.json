@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "cf151b3c918751d66339af43cd2ed45092a7204b65b4030a63aaaa072adcc661",
+  "source_document_sha256": "f32204610be1ec770bf1f9db203c8d438b8ae86fce5d5512573ef4c80a223268",
   "core": {
     "generators": 2,
     "families": 5,
@@ -68,7 +68,7 @@
         "RF-05"
       ],
       "status": "P1_partial_quality_not_consolidated",
-      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general. Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática. Control Mistral posterior: tres llamadas, dos truncadas; umbral fallido, cero valoraciones P1. Reserva de proyecto 1,165824 €; no se habilita el juez.",
+      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general. Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática. Control Mistral posterior: tres llamadas, dos truncadas; umbral fallido, cero valoraciones P1. Reserva tras ese control 1,165824 €; no se habilita el juez.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -200,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "251 pruebas superadas: 127 aplicación/utilidades y 124 evaluación. Cobertura actual b8da457: 1270/1467 líneas y 395/536 ramas en 19 módulos. Revisión manual en navegador y recuperación real local comprobadas; auditoría exhaustiva y red integral pendientes.",
+      "evidence": "262 pruebas superadas: 138 aplicación/utilidades y 124 evaluación. Cobertura 4a1aba2: 1385/1606 líneas y 420/574 ramas en 21 módulos. Ocho controles directos completados, seis locales por API y dos remotos desde navegador; bloqueo previo de un ejemplo sensible y descarga de metadatos verificados. No es validación de calidad ni auditoría integral de red.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 86 páginas, 96 entradas verificadas y estilos UNIR conservados; páginas modificadas inspeccionadas. Incluye Mistral 19/20, Qwen3 17/20 con timeout, revisión real de interfaz, regresión conocida de privacidad v3 y control fallido del evaluador Mistral. Código b8da457 con CI satisfactoria, 251 pruebas y cobertura Python medida. Calidad consolidada, costes, privacidad independiente y comparación final pendientes.",
+      "evidence": "Memoria de 86 páginas, 96 entradas verificadas y estilos UNIR conservados; siete páginas modificadas inspeccionadas y 79 idénticas a una revisión previa. Código 4a1aba2 con CI satisfactoria, 262 pruebas y cobertura medida. Documenta el modo manual de ocho destinos sin activación empírica ni cambios al núcleo experimental. Calidad consolidada, costes, privacidad independiente y comparación final pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -325,5 +325,12 @@
     "remote_model_inferences": 0,
     "original_430_changed": false,
     "catalogue_activated": false
+  },
+  "direct_execution": {
+    "evidence": "evaluation/evidence/direct-execution.json",
+    "controls_completed": 8,
+    "additional_to_core": true,
+    "quality_evidence": false,
+    "mistral_reserved_eur": "1.214400"
   }
 }

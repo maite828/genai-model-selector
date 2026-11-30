@@ -1,0 +1,130 @@
+{
+  "date_local": "2026-12-01",
+  "timezone": "Europe/Madrid",
+  "execution_source_commit": "3f792556fe4de0ea74534ead01663bb304f4056c",
+  "final_ui_source_commit": "4a1aba22206e9c7c384e2c5d76b883ded137ac8b",
+  "purpose": "Literal integration control outside P1/P2/P3; not quality evidence or model comparison",
+  "direct_manual_mode": true,
+  "wsm_catalogue_unchanged": true,
+  "prompt": "Devuelve únicamente el objeto JSON {\"estado\":\"LISTO\"}.",
+  "one_attempt_per_model": true,
+  "automatic_retries": 0,
+  "local_controls": [
+    {
+      "model": "llama3.2:latest",
+      "http_status": 200,
+      "literal_match": true,
+      "latency_ms": 2384.132,
+      "record_id": "7e6dcd1f-8354-4ddb-aadc-53737b3a0a2c",
+      "private_result_sha256": "37d601a89a418ef127a0b126b9abd79a1729f806b006cf80596e210485b39496",
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    {
+      "model": "qwen3:8b",
+      "http_status": 200,
+      "literal_match": true,
+      "latency_ms": 4802.446,
+      "record_id": "8a0c6ba9-bb9c-4abf-a784-d56caa7f97b1",
+      "private_result_sha256": "478cf5d48b083868de760d88d2631f5b21112995bd299f12312a0bbbaa900583",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    {
+      "model": "mistral:latest",
+      "http_status": 200,
+      "literal_match": true,
+      "latency_ms": 3635.138,
+      "record_id": "f5b27d82-fb05-47b2-8569-701548ef375b",
+      "private_result_sha256": "d05ccae03022047ea93f750b445d07afe142dff22d32247f84f363f6731cab1d",
+      "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+    },
+    {
+      "model": "llama3.1:latest",
+      "http_status": 200,
+      "literal_match": true,
+      "latency_ms": 3516.818,
+      "record_id": "c4c91603-1a50-4c78-bd5e-1cbfa4e00687",
+      "private_result_sha256": "c306c5951b9684a0f7bd762d06a88ebdf5faa42621679dab5512e1dc58adb9b7",
+      "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    },
+    {
+      "model": "gemma3:latest",
+      "http_status": 200,
+      "literal_match": true,
+      "latency_ms": 3884.781,
+      "record_id": "165d0bff-3125-4963-b717-744e9d08e3bd",
+      "private_result_sha256": "33561ff49e989ef0761e2d4cf885077d8de957434a6ce623354f43478f0956b9",
+      "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a"
+    },
+    {
+      "model": "qwen2.5:latest",
+      "http_status": 200,
+      "literal_match": true,
+      "latency_ms": 3540.321,
+      "record_id": "0c13221b-a370-41e0-974f-d29435a1fff0",
+      "private_result_sha256": "038516d4aa7f2c78069751c132ed068364a10a938369e01db37aae061c00d98f",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+  ],
+  "remote_browser_controls": [
+    {
+      "provider_id": "groq-free",
+      "model": "openai/gpt-oss-120b",
+      "status": "completed",
+      "latency_ms": 217.925,
+      "reserved_eur": 0.0,
+      "input_tokens": 108,
+      "output_tokens": 37,
+      "reasoning_tokens": null,
+      "answer_tokens": null,
+      "record_id": "d0c0c396-ad0a-4400-b132-2fa552734fcf",
+      "browser_literal_match": true
+    },
+    {
+      "provider_id": "mistral-paid",
+      "model": "mistral-large-4-0",
+      "status": "completed",
+      "latency_ms": 1111.678,
+      "reserved_eur": 0.048576,
+      "input_tokens": 49,
+      "output_tokens": 72,
+      "reasoning_tokens": 63,
+      "answer_tokens": 9,
+      "record_id": "3af62f33-478c-4eb3-b008-136216c9bf0b",
+      "browser_literal_match": true
+    }
+  ],
+  "local_control_count": 6,
+  "remote_control_count": 2,
+  "completed_controls": 8,
+  "privacy_browser_followup": {
+    "destination": "Mistral",
+    "source_commit": "4a1aba22206e9c7c384e2c5d76b883ded137ac8b",
+    "public_declaration": true,
+    "remote_opt_in": true,
+    "synthetic_income_signal": true,
+    "status": "blocked",
+    "reason": "privacy_or_selection_blocked",
+    "generator_attempts": 0,
+    "record_id": "f8228ff7-3b4f-4cf7-b228-1d70cd040dec"
+  },
+  "downloaded_trace_omits_prompt_and_response": true,
+  "editing_request_clears_previous_result": true,
+  "mistral_reserved_before_eur": "1.165824",
+  "mistral_reserved_after_eur": "1.214400",
+  "mistral_authorized_project_limit_eur": "5",
+  "actual_invoiced_eur": null,
+  "groq_budget_eur": "0",
+  "private_history_sha256": "019a061206659b517ae5b35e00fc1ebd8fab275dae6c1a9e96e0254a48774dc4",
+  "private_plan_sha256": "d07dd85fdbfb8ee8654e38354678268b6af906b222c6cc719f5006c6de58d42d",
+  "screenshots": {
+    "direct-mistral-response.jpg": "5aaaeff3ab4a7064c6b20717b2b090fd8334c312e5e891538842ef8be62a0f44",
+    "direct-groq-response.jpg": "8afda5f0b28fea2d619a7b2717e09e1995a59a225016d7d190fc32fac26bc729"
+  },
+  "limitations": [
+    "Six local controls use HTTP API; two remote controls use browser UI.",
+    "A fixed literal object checks integration only, not semantic quality, benchmark accuracy or general reliability.",
+    "Manual mode deliberately performs no WSM scoring; automatic remote selection still requires a bound empirical catalogue.",
+    "No energy measurements or full local cost in these controls.",
+    "Privacy rules remain heuristic and incomplete; this block is not independent validation or whole-machine network audit."
+  ]
+}

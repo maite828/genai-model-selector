@@ -48,6 +48,7 @@ Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y 
 | Ubicación | Contenido |
 | --- | --- |
 | `app.py`, `router.py`, `agent.py` | API, selección y analizador local |
+| `direct.py`, `connections.py` | Ejecución directa e inventario de proveedores |
 | `execution.py`, `external.py`, `privacy.py` | Ejecución y controles |
 | `catalogue.py`, `resources.py`, `costing.py`, `energy.py`, `verification.py` | Catálogo, métricas y validación de salidas |
 | `src/`, `index.html` | Interfaz |
@@ -76,7 +77,7 @@ Por defecto solo verifica la preparación, sin red. La generación exige activac
 npm run build
 ```
 
-Validación vigente: **251 pruebas superadas** (127 de aplicación/utilidades y 124 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
+Validación vigente: **262 pruebas superadas** (138 de aplicación/utilidades y 124 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
 
 Los secretos, respuestas, revisiones, bases locales y materiales completos P2/P3 permanecen en `data/`, excluido de Git. Los pilotos e informes anteriores se conservan en el [historial anterior a la limpieza](https://github.com/maite828/genai-model-selector/tree/e78942b704a097539db4e73d86370bcd7367935e).
 
@@ -84,9 +85,9 @@ Las [correcciones y diagnósticos de calidad](evaluation/experiment/CORRECTIONS.
 
 La [valoración de P1](evaluation/experiment/GRADING.md) conserva incertidumbre y fallos del instrumento. Evidencias: [desarrollo de calidad](evaluation/evidence/p1-quality-development.json), [contratos de código](evaluation/evidence/code-contract-audit.json) y [conexión Mistral](evaluation/evidence/mistral-connection.json).
 
-Cobertura Python: 1270/1467 líneas (86,57 %) y 395/536 ramas (73,69 %) en 19 módulos de la raíz. Excluye navegador e inferencia real; mide ejecución de código, no suficiencia de las aserciones. [Evidencia y alcance](evaluation/evidence/python-coverage.json). Para repetir: instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
+Cobertura Python: 1385/1606 líneas (86,24 %) y 420/574 ramas (73,17 %) en 21 módulos de la raíz. Excluye navegador e inferencia real; mide ejecución de código, no suficiencia de las aserciones. [Evidencia y alcance](evaluation/evidence/python-coverage.json). Para repetir: instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
-La [CI del código verificado b8da457](https://github.com/maite828/genai-model-selector/actions/runs/46535186605) terminó satisfactoriamente. La [memoria actualizada](evaluation/evidence/thesis.json) conserva 86 páginas y 96 entradas de índices contrastadas; el Word permanece como documento local, sin credenciales ni datos completos P2/P3 en el repositorio.
+La [CI del código verificado 4a1aba2](https://github.com/maite828/genai-model-selector/actions/runs/46538970854) terminó satisfactoriamente. La [memoria actualizada](evaluation/evidence/thesis.json) conserva 86 páginas y 96 entradas de índices contrastadas; el Word permanece como documento local, sin credenciales ni datos completos P2/P3 en el repositorio.
 
 ## Caracterización remota vigente
 
@@ -106,4 +107,12 @@ Revisión en navegador real: selección, abstención por presupuesto, exclusión
 
 La política v3 detecta domicilio, ingresos, correo ofuscado y claves Mistral. En los 36 casos conocidos: 20 TP, 4 FP, 12 TN, 0 FN; se conservan los resultados v2. Es regresión de desarrollo, no validación independiente. La afiliación sindical sin otra señal sigue sin cubrirse. Se verificó el bloqueo de un ingreso ficticio desde la interfaz, con etiqueta pública y permiso remoto. [Evidencia](evaluation/evidence/privacy-development-v3.json).
 
-El control de Mistral como evaluador falló: tres llamadas, dos truncadas, cuatro de nueve controles ordinarios elegibles y cero respuestas P1 puntuadas. No se repite selectivamente ni se mezclan notas. Reserva acumulada 1,165824 € de 5 €, factura desconocida. [Control y límites](evaluation/evidence/mistral-quality-controls.json). Calidad consolidada, catálogo, coste defendible y P2/P3 siguen pendientes.
+El control de Mistral como evaluador falló: tres llamadas, dos truncadas, cuatro de nueve controles ordinarios elegibles y cero respuestas P1 puntuadas. No se repite selectivamente ni se mezclan notas. Reserva tras esos controles 1,165824 € de 5 €, factura desconocida. [Control y límites](evaluation/evidence/mistral-quality-controls.json). Calidad consolidada, catálogo, coste defendible y P2/P3 siguen pendientes.
+
+## Ejecución directa de los ocho modelos
+
+En la interfaz, abrir **Ejecución directa**, elegir proveedor y modelo, escribir la solicitud y pulsar **Ejecutar modelo elegido**. Para remotos, marcar datos **Públicos** y autorizar el envío. El servidor aplica además las reglas locales de privacidad.
+
+Disponibles en este equipo: Qwen3 8B, Gemma3, Llama3.2, Mistral local, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. La lista local se obtiene de Ollama. Los perfiles remotos privados se leen por proveedor, sin cambiar el perfil WSM. No se descargan modelos ni se reinician cuotas o presupuestos.
+
+Ocho controles literales completados: seis locales por API y dos remotos desde el navegador. Un ejemplo ficticio de ingresos fue bloqueado antes del envío remoto. Historial y descarga conservan metadatos; editar el formulario retira el resultado anterior. Son pruebas de integración ajenas a P1/P2/P3 y no acreditan calidad ni activan el catálogo empírico. Reserva Mistral actual: **1,214400 € de 5 €**, factura desconocida. Groq mantiene presupuesto 0 €. [Evidencia](evaluation/evidence/direct-execution.json).
