@@ -1,6 +1,6 @@
-# P1 completo: materiales de caracterización, borrador
+# P1 de caracterización y captura local
 
-Preparado el 30/11/2026 con asistencia de IA. Contiene **100 solicitudes, veinte por familia**, con tres anclajes de cobertura, errores críticos y comprobaciones de formato por caso. No hay respuestas nuevas, valoraciones personales ni modelos congelados.
+Preparado el 30/11/2026 con asistencia de IA. Contiene **100 solicitudes, veinte por familia**, con tres anclajes de cobertura, errores críticos y comprobaciones de formato por caso. La captura local actual tiene 200 resultados, separados de sus controles y de los antecedentes exploratorios. Los generadores están fijados por configuración; no hay valoraciones personales.
 
 ## Procedencia y alcance
 
@@ -21,7 +21,7 @@ Desde la raíz del repositorio:
 
 La segunda orden requiere un directorio inexistente. Exporta solicitudes separadas de referencias, manifiesto con hashes, revisión de materiales y una hoja de puntuación IA vacía. Las hojas tienen dos huecos de generador por caso, no son paquetes ciegos de respuestas. Los paquetes anonimizados se crearán después de capturar, con identificadores sin nombres de modelo para la evaluación por IA.
 
-La captura formal todavía está pendiente; el capturador P1 ya existe en `capture.py` y se ha probado con controles locales independientes de las particiones. Los ejecutores exploratorios se retiraron del árbol actual y se conservan en el historial; este material no debe introducirse en ellos para forzar una captura. La configuración vigente y las 200 asignaciones previstas se describen en [CONFIGURATION.md](CONFIGURATION.md).
+La captura formal P1 se completó con 200 resultados conservados; su estado y límites están en `evaluation/evidence/p1-capture.json`. El capturador P1 existe en `capture.py` y sus controles locales se contabilizan aparte. Los ejecutores exploratorios se retiraron del árbol actual y se conservan en el historial; este material no debe introducirse en ellos para forzar una captura. La configuración vigente y las 200 asignaciones previstas se describen en [CONFIGURATION.md](CONFIGURATION.md).
 
 ## Condiciones para la captura
 
@@ -45,4 +45,4 @@ La memoria instalada, el RSS del capturador y la RAM disponible son observacione
 
 Texto preparado para incorporar al capítulo de evaluación:
 
-> Se prepararon cien solicitudes P1 y se declararon las particiones P2/P3. La evaluación adopta comprobaciones objetivas y asistencia de IA en lugar de dos revisiones personales. La rúbrica y las referencias se identifican por hash; no se atribuyen a los estudiantes puntuaciones de la IA ni se afirma consenso humano. El código generado requiere pruebas aisladas y la calidad interpretativa se denomina Q_IA, con controles y límites declarados.
+> Se capturaron las doscientas asignaciones de cien solicitudes P1 y se declararon las particiones P2/P3, todavía sin inferir. La evaluación adopta comprobaciones objetivas y asistencia de IA en lugar de dos revisiones personales. La rúbrica y las referencias se identifican por hash; no se atribuyen a los estudiantes puntuaciones de la IA ni se afirma consenso humano. El código generado requiere pruebas aisladas y la calidad interpretativa se denomina Q_IA, con controles y límites declarados.

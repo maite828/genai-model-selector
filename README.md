@@ -61,6 +61,8 @@ Se han preparado 100 casos P1, 25 P2 y 75 P3. La [rúbrica vigente v3](evaluatio
 .venv/bin/python evaluation/experiment/capture.py data/experiment/p1_prepared
 ```
 
+La captura P1 vigente tiene **200 resultados locales**, con estados y límites en [su resumen de evidencia](evaluation/evidence/p1-capture.json). Las pruebas funcionales de código y la evaluación Q_IA están pendientes; el catálogo sigue sintético.
+
 Por defecto solo verifica la preparación, sin red. La generación exige activación explícita y un registro técnico de evidencias del método objetivo/IA. La [guía de configuración](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente) describe captura, controles y reanudación. Las respuestas quedan en `data/`, fuera de Git; P3 no se ejecuta por esta ruta.
 
 ## Comprobar

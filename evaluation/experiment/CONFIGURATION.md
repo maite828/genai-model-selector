@@ -22,7 +22,7 @@ Los digests y hashes de plantillas observados coinciden con la inspección actua
 
 El límite de 120 segundos pertenece a la captura directa de caracterización. La aplicación mantiene su recuperación independiente: 90 segundos por intento y 180 de pared, con sus restricciones. No se ha modificado esa política. El capturador formal deberá aplicar el límite completo, registrar intención antes de enviar, conservar resultados inválidos/truncados y detenerse ante un intento interrumpido de resultado desconocido; el capturador actual está en `capture.py` y aplica estas condiciones.
 
-Las 200 asignaciones son entradas preparadas, no llamadas realizadas. El orden equilibra qué modelo va primero (50 casos cada uno); no es aleatorización ni controla temperatura, carga o efectos de mantener ambos modelos residentes. Los tiempos de carga no se presentarán como tiempo puro de inferencia. Una semilla y temperatura fijas no garantizan texto idéntico entre plataformas o versiones.
+La preparación original contenía 200 entradas. El lote actual ya registra 200 intentos con sus resultados; el resumen `evaluation/evidence/p1-capture.json` distingue finalización, invalidez y truncamiento. El orden equilibra qué modelo va primero (50 casos cada uno); no es aleatorización ni controla temperatura, carga o efectos de mantener ambos modelos residentes. Los tiempos de carga no se presentarán como tiempo puro de inferencia. Una semilla y temperatura fijas no garantizan texto idéntico entre plataformas o versiones.
 
 ## Analizador y alcance operativo
 
@@ -89,6 +89,6 @@ Nota adicional para la memoria: se implementó el capturador de caracterización
 
 ## Revisión de materiales incorporada
 
-La rúbrica v2 corrige la cobertura de los objetos JSON: cuenta campos entregados, sin exigir pasos intermedios fuera del formato solicitado. Se comprobaron los 41 objetos de referencia para asegurar que una salida conforme puede alcanzar cobertura completa; esto no comprueba su veracidad matemática ni asigna Q humana. Se sustituyeron seis casos próximos por fuente o mecanismo en P2/P3, sin consultar respuestas ni cambiar los parámetros de generación. El registro de 194 grupos propuestos cubre las 200 solicitudes y documenta relaciones dentro de P1; no acredita independencia semántica validada ni dificultad comparable.
+La rúbrica v3 conserva la corrección de la cobertura de los objetos JSON: cuenta campos entregados, sin exigir pasos intermedios fuera del formato solicitado. Se comprobaron los 41 objetos de referencia para asegurar que una salida conforme puede alcanzar cobertura completa; esto no comprueba su veracidad matemática ni asigna Q humana. Se sustituyeron seis casos próximos por fuente o mecanismo en P2/P3, sin consultar respuestas ni cambiar los parámetros de generación. El registro de 194 grupos propuestos cubre las 200 solicitudes y documenta relaciones dentro de P1; no acredita independencia semántica validada ni dificultad comparable.
 
 Las preparaciones anteriores sin ejecuciones se retiraron de la carpeta activa. Solo se usan `data/experiment/current` y `data/experiment/p1_prepared`; el capturador rechaza la configuración antigua. Los dos controles locales publicados pertenecen al código/configuración anterior y se conservan como evidencia histórica de integración, no como una nueva prueba de los materiales revisados.

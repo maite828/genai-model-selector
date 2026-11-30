@@ -1,0 +1,856 @@
+{
+  "version": "p1-capture-summary-v1",
+  "created_at": "2026-11-30T11:53:10.035983+00:00",
+  "split": "P1",
+  "capture_commit": "47be6fef3b05d25f1adecb6a85bc72545ef99807",
+  "source_sha256": {
+    "journal": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+    "capture_start": "f58746782bdf4047ce5fd6298554ff6219229eeb2e0bf6ef79779d88eae5a94c",
+    "prepared_manifest": "78b1c84693bcce8e5877773610c86f7acaee254296934d8d2a6446c15b69985e",
+    "summary_code": "b0f888d6613cc62302ec832be1606ce600eb586a6f7d9eb24a68b73ade524c53"
+  },
+  "method_record_sha256": "a8c791114486fd414d433ac7f576fce3ae2a4d1b16316d753951b01e38489340",
+  "summary": {
+    "planned": 200,
+    "results": 200,
+    "not_attempted_or_unresolved": 0,
+    "statuses": {
+      "completed": 200
+    },
+    "reasons": {},
+    "with_text": 200,
+    "truncated": 0,
+    "unknown_outcomes": 0,
+    "integrity_failures": 0,
+    "wall_seconds": {
+      "n": 200,
+      "minimum": 0.9590842081233859,
+      "median": 5.519644104875624,
+      "maximum": 80.04598062485456,
+      "sum": 1550.8405581335537
+    },
+    "provider_load_seconds": {
+      "n": 200,
+      "minimum": 0.094733708,
+      "median": 1.7109901459999999,
+      "maximum": 34.262037583,
+      "sum": 331.992543295
+    },
+    "json_reference_checks": {
+      "with_text_and_integrity": 42,
+      "valid_object": 42,
+      "all_reference_values_match": 4,
+      "exact_keys": 42,
+      "full_structural_coverage": 38
+    },
+    "memory": {
+      "installed_bytes_observed": [
+        17179869184
+      ],
+      "capture_process_peak_rss_bytes": {
+        "n": 400,
+        "minimum": 49594368,
+        "median": 50348032.0,
+        "maximum": 50348032
+      },
+      "available_bytes": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+    }
+  },
+  "unresolved_started_assignments": [],
+  "all_assignments_have_results": true,
+  "models": {
+    "A": {
+      "name": "llama3.2:latest",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "planned": 100,
+      "results": 100,
+      "not_attempted_or_unresolved": 0,
+      "statuses": {
+        "completed": 100
+      },
+      "reasons": {},
+      "with_text": 100,
+      "truncated": 0,
+      "unknown_outcomes": 0,
+      "integrity_failures": 0,
+      "wall_seconds": {
+        "n": 100,
+        "minimum": 0.9590842081233859,
+        "median": 3.8134384588338435,
+        "maximum": 19.330418665893376,
+        "sum": 480.2156874667853
+      },
+      "provider_load_seconds": {
+        "n": 100,
+        "minimum": 0.116363958,
+        "median": 1.573238167,
+        "maximum": 3.232464833,
+        "sum": 117.20533433599999
+      },
+      "json_reference_checks": {
+        "with_text_and_integrity": 21,
+        "valid_object": 21,
+        "all_reference_values_match": 2,
+        "exact_keys": 21,
+        "full_structural_coverage": 18
+      },
+      "memory": {
+        "installed_bytes_observed": [
+          17179869184
+        ],
+        "capture_process_peak_rss_bytes": {
+          "n": 200,
+          "minimum": 49594368,
+          "median": 50348032.0,
+          "maximum": 50348032
+        },
+        "available_bytes": {
+          "n": 0,
+          "minimum": null,
+          "median": null,
+          "maximum": null
+        },
+        "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+      }
+    },
+    "B": {
+      "name": "qwen2.5:latest",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "planned": 100,
+      "results": 100,
+      "not_attempted_or_unresolved": 0,
+      "statuses": {
+        "completed": 100
+      },
+      "reasons": {},
+      "with_text": 100,
+      "truncated": 0,
+      "unknown_outcomes": 0,
+      "integrity_failures": 0,
+      "wall_seconds": {
+        "n": 100,
+        "minimum": 1.6211919160559773,
+        "median": 7.378957541892305,
+        "maximum": 80.04598062485456,
+        "sum": 1070.6248706667684
+      },
+      "provider_load_seconds": {
+        "n": 100,
+        "minimum": 0.094733708,
+        "median": 2.4232210834999997,
+        "maximum": 34.262037583,
+        "sum": 214.787208959
+      },
+      "json_reference_checks": {
+        "with_text_and_integrity": 21,
+        "valid_object": 21,
+        "all_reference_values_match": 2,
+        "exact_keys": 21,
+        "full_structural_coverage": 20
+      },
+      "memory": {
+        "installed_bytes_observed": [
+          17179869184
+        ],
+        "capture_process_peak_rss_bytes": {
+          "n": 200,
+          "minimum": 50348032,
+          "median": 50348032.0,
+          "maximum": 50348032
+        },
+        "available_bytes": {
+          "n": 0,
+          "minimum": null,
+          "median": null,
+          "maximum": null
+        },
+        "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+      }
+    }
+  },
+  "families": {
+    "code": {
+      "A": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 0.9590842081233859,
+          "median": 2.9360666249413043,
+          "maximum": 4.115518208127469,
+          "sum": 52.072044456377625
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.117497625,
+          "median": 1.7155930415,
+          "maximum": 2.6730185,
+          "sum": 23.404985873
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 0,
+          "valid_object": 0,
+          "all_reference_values_match": 0,
+          "exact_keys": 0,
+          "full_structural_coverage": 0
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 49594368,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      },
+      "B": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 1.6211919160559773,
+          "median": 4.9101537289097905,
+          "maximum": 7.9962382088415325,
+          "sum": 94.82134433183819
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.101186875,
+          "median": 1.4449840834999998,
+          "maximum": 3.943993917,
+          "sum": 32.338828628
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 0,
+          "valid_object": 0,
+          "all_reference_values_match": 0,
+          "exact_keys": 0,
+          "full_structural_coverage": 0
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      }
+    },
+    "knowledge": {
+      "A": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 1.4853980829939246,
+          "median": 5.825156145496294,
+          "maximum": 19.330418665893376,
+          "sum": 158.08023287542164
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.118683459,
+          "median": 1.1946995835,
+          "maximum": 2.559359292,
+          "sum": 23.376471582
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 1,
+          "valid_object": 1,
+          "all_reference_values_match": 1,
+          "exact_keys": 1,
+          "full_structural_coverage": 1
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      },
+      "B": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 8.32797516696155,
+          "median": 22.281369500095025,
+          "maximum": 35.648657500278205,
+          "sum": 425.7192432493903
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.10495225,
+          "median": 1.8229395835000002,
+          "maximum": 4.910252458,
+          "sum": 40.032786667
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 1,
+          "valid_object": 1,
+          "all_reference_values_match": 1,
+          "exact_keys": 1,
+          "full_structural_coverage": 1
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      }
+    },
+    "reasoning": {
+      "A": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 1.4011600418016315,
+          "median": 2.7681924162898213,
+          "maximum": 4.0939464583061635,
+          "sum": 53.15698595903814
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.120436,
+          "median": 1.116732438,
+          "maximum": 3.081178417,
+          "sum": 24.475336961
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 20,
+          "valid_object": 20,
+          "all_reference_values_match": 1,
+          "exact_keys": 20,
+          "full_structural_coverage": 17
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      },
+      "B": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 2.2692184168845415,
+          "median": 5.859468375099823,
+          "maximum": 9.384402457624674,
+          "sum": 119.9394225012511
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.098412542,
+          "median": 1.7660128335,
+          "maximum": 5.010447916,
+          "sum": 38.277263581
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 20,
+          "valid_object": 20,
+          "all_reference_values_match": 1,
+          "exact_keys": 20,
+          "full_structural_coverage": 19
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      }
+    },
+    "summary": {
+      "A": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 2.2935035419650376,
+          "median": 4.2333969585597515,
+          "maximum": 12.831552000250667,
+          "sum": 109.13589133694768
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.117337542,
+          "median": 1.159567458,
+          "maximum": 3.232464833,
+          "sum": 24.123474126
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 0,
+          "valid_object": 0,
+          "all_reference_values_match": 0,
+          "exact_keys": 0,
+          "full_structural_coverage": 0
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      },
+      "B": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 4.048568124882877,
+          "median": 7.766308832913637,
+          "maximum": 80.04598062485456,
+          "sum": 269.41335783340037
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.094733708,
+          "median": 2.9905504164999996,
+          "maximum": 34.262037583,
+          "sum": 72.56616854
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 0,
+          "valid_object": 0,
+          "all_reference_values_match": 0,
+          "exact_keys": 0,
+          "full_structural_coverage": 0
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      }
+    },
+    "writing": {
+      "A": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 3.1981004578992724,
+          "median": 5.481859771767631,
+          "maximum": 9.498120959382504,
+          "sum": 107.77053283900023
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.116363958,
+          "median": 0.829437438,
+          "maximum": 2.546156208,
+          "sum": 21.825065794
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 0,
+          "valid_object": 0,
+          "all_reference_values_match": 0,
+          "exact_keys": 0,
+          "full_structural_coverage": 0
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      },
+      "B": {
+        "planned": 20,
+        "results": 20,
+        "not_attempted_or_unresolved": 0,
+        "statuses": {
+          "completed": 20
+        },
+        "reasons": {},
+        "with_text": 20,
+        "truncated": 0,
+        "unknown_outcomes": 0,
+        "integrity_failures": 0,
+        "wall_seconds": {
+          "n": 20,
+          "minimum": 5.199563041329384,
+          "median": 7.569430146133527,
+          "maximum": 14.967100583016872,
+          "sum": 160.73150275088847
+        },
+        "provider_load_seconds": {
+          "n": 20,
+          "minimum": 0.095096583,
+          "median": 1.177388792,
+          "maximum": 3.535774958,
+          "sum": 31.572161543
+        },
+        "json_reference_checks": {
+          "with_text_and_integrity": 0,
+          "valid_object": 0,
+          "all_reference_values_match": 0,
+          "exact_keys": 0,
+          "full_structural_coverage": 0
+        },
+        "memory": {
+          "installed_bytes_observed": [
+            17179869184
+          ],
+          "capture_process_peak_rss_bytes": {
+            "n": 40,
+            "minimum": 50348032,
+            "median": 50348032.0,
+            "maximum": 50348032
+          },
+          "available_bytes": {
+            "n": 0,
+            "minimum": null,
+            "median": null,
+            "maximum": null
+          },
+          "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+        }
+      }
+    }
+  },
+  "previous_exposure": {
+    "true": {
+      "planned": 50,
+      "results": 50,
+      "not_attempted_or_unresolved": 0,
+      "statuses": {
+        "completed": 50
+      },
+      "reasons": {},
+      "with_text": 50,
+      "truncated": 0,
+      "unknown_outcomes": 0,
+      "integrity_failures": 0,
+      "wall_seconds": {
+        "n": 50,
+        "minimum": 1.3014337080530822,
+        "median": 6.8596111461520195,
+        "maximum": 32.51324987504631,
+        "sum": 445.6353749204427
+      },
+      "provider_load_seconds": {
+        "n": 50,
+        "minimum": 0.098656,
+        "median": 1.7140026455,
+        "maximum": 5.276597208,
+        "sum": 80.161016877
+      },
+      "json_reference_checks": {
+        "with_text_and_integrity": 12,
+        "valid_object": 12,
+        "all_reference_values_match": 3,
+        "exact_keys": 12,
+        "full_structural_coverage": 12
+      },
+      "memory": {
+        "installed_bytes_observed": [
+          17179869184
+        ],
+        "capture_process_peak_rss_bytes": {
+          "n": 100,
+          "minimum": 49594368,
+          "median": 50348032.0,
+          "maximum": 50348032
+        },
+        "available_bytes": {
+          "n": 0,
+          "minimum": null,
+          "median": null,
+          "maximum": null
+        },
+        "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+      }
+    },
+    "false": {
+      "planned": 150,
+      "results": 150,
+      "not_attempted_or_unresolved": 0,
+      "statuses": {
+        "completed": 150
+      },
+      "reasons": {},
+      "with_text": 150,
+      "truncated": 0,
+      "unknown_outcomes": 0,
+      "integrity_failures": 0,
+      "wall_seconds": {
+        "n": 150,
+        "minimum": 0.9590842081233859,
+        "median": 5.395632166648284,
+        "maximum": 80.04598062485456,
+        "sum": 1105.205183213111
+      },
+      "provider_load_seconds": {
+        "n": 150,
+        "minimum": 0.094733708,
+        "median": 1.574828563,
+        "maximum": 34.262037583,
+        "sum": 251.831526418
+      },
+      "json_reference_checks": {
+        "with_text_and_integrity": 30,
+        "valid_object": 30,
+        "all_reference_values_match": 1,
+        "exact_keys": 30,
+        "full_structural_coverage": 26
+      },
+      "memory": {
+        "installed_bytes_observed": [
+          17179869184
+        ],
+        "capture_process_peak_rss_bytes": {
+          "n": 300,
+          "minimum": 50348032,
+          "median": 50348032.0,
+          "maximum": 50348032
+        },
+        "available_bytes": {
+          "n": 0,
+          "minimum": null,
+          "median": null,
+          "maximum": null
+        },
+        "scope": "Capture process RSS excludes Ollama; Darwin available RAM is not inferred from vm_stat."
+      }
+    }
+  },
+  "energy_joules": null,
+  "emissions_gco2e": null,
+  "complete_cost_eur": null,
+  "Q_IA": null,
+  "human_reviews": 0,
+  "P2_P3_inference_calls": 0,
+  "limitations": [
+    "Completion and reference matching do not establish answer quality or absence of critical errors.",
+    "Code functional evaluation and interpretative Q_IA are pending; capture does not change the catalogue.",
+    "Literal strings are reference matches only; equivalent wording is not automatically marked incorrect.",
+    "Timing includes model loading and host activity; no thermal-control or paired-speed-superiority claim.",
+    "No energy sensor was attached to this batch. Unknown energy and costs remain null.",
+    "Small synthetic P1 includes exposed development cases; it is not the independent final P3 test."
+  ],
+  "analysis_plan_sha256": "0e3d5efc439ce2fd37d015fffa4807ca21573a278e535f450d25d98d97e5c615",
+  "software_verification": {
+    "application_tests": 106,
+    "experiment_tests": 46,
+    "ci_code_cut": "a03c39aca2b3951807d27b58082ab0dbee9b37f7",
+    "ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46343727249",
+    "ci_conclusion": "success"
+  },
+  "diagnostic": {
+    "full_reference_matches": 4,
+    "json_response_count": 42,
+    "by_generator": {
+      "A": {
+        "matches": 2,
+        "total": 21
+      },
+      "B": {
+        "matches": 2,
+        "total": 21
+      }
+    },
+    "post_capture_spot_inspection": "Numerical disagreements observed, not only different strings. Full interpretation and scoring remain pending.",
+    "selective_retries": 0,
+    "generating_policy_changed_after_results": false,
+    "catalogue_updated": false
+  },
+  "public_export_note": "Aggregate memory extrema/medians describe repeated snapshots; sums of memory samples are omitted because they are not a physical memory total. Private analysis remains unchanged."
+}

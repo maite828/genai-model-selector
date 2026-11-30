@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "40a2d5b4cb5d9bcd51f2d248311fea65883d9bbfee2112a2cc24146b3c8470aa",
+  "source_document_sha256": "35e0aa024454cee19ffe3d51e70b22270a12c750b4691e90bef789186efa9749",
   "core": {
     "generators": 2,
     "families": 5,
@@ -15,7 +15,8 @@
     "P3_op_requests": 10,
     "P3_op_inferences": 30,
     "planned_total_inferences": 430,
-    "final_experiment_executed": false
+    "final_experiment_executed": false,
+    "P1_captured_results": 200
   },
   "blocks": [
     {
@@ -28,8 +29,8 @@
         "RF-03",
         "RNF-03"
       ],
-      "status": "technical_pin_and_method_record_ready_capture_pending",
-      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v3 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; capturador P1 implementado; rúbrica v3 y hashes de materiales actualizados; cierre del protocolo y evaluación objetiva/IA declarada; sin validación humana independiente.",
+      "status": "local_P1_capture_complete_operational_analyst_validation_pending",
+      "evidence": "200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Evaluación funcional y Q_IA pendientes. Configuración v3 y digests verificados antes/después de cada llamada.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -42,8 +43,8 @@
         "RF-05",
         "RP-05"
       ],
-      "status": "objective_reference_checks_ready_capture_pending",
-      "evidence": "Cien casos P1 preparados, veinte por familia; 25 históricos expuestos y 75 nuevos. Revisión técnica asistida con rúbrica v3 y casos P2/P3 revisados. Cuarenta referencias de razonamiento coinciden con cálculos/enumeraciones separados. Revisiones personales sustituidas por el método objetivo/IA. Captura formal sin ejecutar.",
+      "status": "references_checked_and_P1_captured_grading_pending",
+      "evidence": "200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Evaluación funcional y Q_IA pendientes. Cuarenta referencias de razonamiento contrastadas en los materiales.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },
@@ -66,8 +67,8 @@
         "OE2",
         "RF-05"
       ],
-      "status": "capture_ready_objective_ai_method_response_evaluation_pending",
-      "evidence": "Método objetivo/IA declarado antes de P1. Registro técnico validado, sin exigir firmas de revisores personales. Juez local: 18 controles, 12/12 clases y 5/6 estabilidad; limitaciones explícitas. Captura formal 0/200; ejecutor aislado y calidad final pendientes.",
+      "status": "P1_capture_complete_response_evaluation_pending",
+      "evidence": "200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Evaluación funcional y Q_IA pendientes. Los JSON tienen comprobaciones de cobertura y coincidencia literal, sin notas globales. Diagnóstico: solo 4/42 coincidencias completas JSON; inspección puntual detecta errores numéricos. No habilita por sí solo el catálogo.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -199,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "147 pruebas locales vigentes (106 aplicación y 41 materiales). Capturador probado con dos controles Ollama, sin P1/P2/P3. CI del corte c3998df satisfactoria; cobertura, reproducción y revisión sistemática siguen pendientes.",
+      "evidence": "152 pruebas vigentes (106 aplicación y 46 materiales/evaluación), con CI satisfactoria en a03c39a. Captura P1 real separada de las pruebas simuladas; cobertura, reproducción y revisión sistemática siguen pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -218,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria actualizada y comprobada visualmente: método objetivo/IA sustituye la doble revisión personal; cero validaciones humanas, límites del juez y aceptación académica no afirmada. Se conservan estilos UNIR, 84 páginas y 96 entradas de índices.",
+      "evidence": "Memoria actualizada con la captura P1 y sus límites; revisión de estilos UNIR, paginación e índices registrada en thesis.json. Evaluación completa y resultados finales pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }

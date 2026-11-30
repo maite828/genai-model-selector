@@ -1,6 +1,6 @@
 # P2/P3: materiales vigentes y custodia
 
-Estado del 30/11/2026: 25 casos P2 y 75 P3, equilibrados por cinco familias. Con P1 hay 200 solicitudes. La revisión técnica fue asistida por IA; no hay nuevas respuestas de modelos ni revisiones personales de los autores.
+Estado del 30/11/2026: 25 casos P2 y 75 P3, equilibrados por cinco familias. Con P1 hay 200 solicitudes. La revisión técnica fue asistida por IA; se capturaron las 200 asignaciones locales P1, sin inferir P2/P3 ni atribuir revisiones personales a los autores.
 
 ## Copia vigente
 
