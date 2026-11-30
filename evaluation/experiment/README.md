@@ -29,6 +29,18 @@ El procedimiento vigente está en METHOD.md. No se exigen dos revisiones persona
 
 El código generado requiere ejecución aislada pendiente de implementar en el flujo actual. La agrupación semántica asistida y la calibración pequeña del juez no validan independencia, dificultad equivalente ni preferencias humanas. El experimento mantiene todos esos límites explícitos.
 
+## Resumir la captura sin asignar calidad
+
+Al terminar el proceso, el resumen de lectura puede generarse en una carpeta nueva:
+
+```sh
+.venv/bin/python evaluation/experiment/summarize.py data/experiment/p1_prepared --output data/experiment/p1_analysis
+```
+
+Comprueba el manifiesto y el diario, rechaza intentos duplicados y conserva resultados inciertos o inválidos. Separa asignaciones previstas, resultados, finalización técnica, texto, truncamientos, tiempos de pared y carga. Informa por generador, familia y exposición previa. Los valores JSON se comparan con tolerancia numérica absoluta 1e-9, sin tolerancia relativa, y tipos estrictos; una cadena distinta no se etiqueta automáticamente como error semántico. Completitud estructural y coincidencia con la referencia son métricas separadas, sin Q_IA.
+
+La memoria instalada, el RSS del capturador y la RAM disponible son observaciones diferentes: el RSS excluye Ollama y en macOS no se deduce memoria disponible de vm_stat. La energía y el coste sin medición permanecen desconocidos. Las comprobaciones por asignación quedan fuera de Git; solo se publica un resumen agregado con hashes. No ejecuta código generado ni cambia el catálogo.
+
 ## Memoria
 
 Texto preparado para incorporar al capítulo de evaluación:
