@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "503ead8dc4366fa1e09b53dea352df1d484d59f3ef781082986a4bdeb25e7b67",
+  "source_document_sha256": "cf151b3c918751d66339af43cd2ed45092a7204b65b4030a63aaaa072adcc661",
   "core": {
     "generators": 2,
     "families": 5,
@@ -68,7 +68,7 @@
         "RF-05"
       ],
       "status": "P1_partial_quality_not_consolidated",
-      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general. Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática.",
+      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general. Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática. Control Mistral posterior: tres llamadas, dos truncadas; umbral fallido, cero valoraciones P1. Reserva de proyecto 1,165824 €; no se habilita el juez.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -121,7 +121,7 @@
         "RP-04"
       ],
       "status": "pending_independent_validation",
-      "evidence": "Política 864/864 en desarrollo; detector con 3 falsos negativos/20 sensibles y 4 falsos positivos/16 no sensibles; red integral pendiente.",
+      "evidence": "Política v3 corrige tres omisiones conocidas: desarrollo 20 TP, 4 FP, 12 TN, 0 FN y 864/864 combinaciones. No es validación independiente; persisten clases no cubiertas. Bloqueo de ingresos verificado en navegador. Red global pendiente.",
       "deliverable": "Correcciones sobre desarrollo; batería independiente sellada, métricas del detector, pruebas de políticas y observación/contención de comunicaciones del cliente y Ollama.",
       "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo."
     },
@@ -200,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "241 pruebas: 123 aplicación/utilidades y 118 materiales/evaluación. Última cobertura de módulos de la raíz medida en 8b121ce; fuentes sin cambios. Cobertura 1270/1467 líneas y 395/536 ramas en 19 módulos. Aparte: cuarenta funciones en Docker, auditoría asistida de contratos y controles de modelos. Auditoría integral de privacidad e interfaz pendiente. Navegador real: selección, abstención, datos sensibles, historial y exportación comprobados; generación local con truncamiento Llama y alternativa Qwen completada en 37,512 s. Reinicio corrigió un servidor antiguo; ver interface-acceptance.json. No es auditoría exhaustiva.",
+      "evidence": "251 pruebas superadas: 127 aplicación/utilidades y 124 evaluación. Cobertura actual b8da457: 1270/1467 líneas y 395/536 ramas en 19 módulos. Revisión manual en navegador y recuperación real local comprobadas; auditoría exhaustiva y red integral pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 86 páginas, 96 entradas verificadas, estilos UNIR conservados y páginas modificadas inspeccionadas. Incluye Mistral 19/20 y Qwen3 17/20, timeout y límites explícitos; código 12ee652 con CI satisfactoria y 241 pruebas. Calidad consolidada, costes, privacidad independiente y comparación final pendientes.",
+      "evidence": "Memoria de 86 páginas, 96 entradas verificadas y estilos UNIR conservados; páginas modificadas inspeccionadas. Incluye Mistral 19/20, Qwen3 17/20 con timeout, revisión real de interfaz, regresión conocida de privacidad v3 y control fallido del evaluador Mistral. Código b8da457 con CI satisfactoria, 251 pruebas y cobertura Python medida. Calidad consolidada, costes, privacidad independiente y comparación final pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -272,7 +272,7 @@
     "start_P3": "P1/P2 completed; evaluation provenance accepted; catalogue, bounds, profile, B1/B2, hypotheses and materials frozen.",
     "deliver": "Experimental results or explicit non-evaluability supported; software acceptance evidence and complete coherent memory checked."
   },
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-01",
   "prospective_extension": {
     "reasoning_only_remote": true,
     "additional_P1": 20,

@@ -60,5 +60,11 @@
     "No automatic agent-mode or remote inference execution in this UI check.",
     "Initial Llama output truncated at 512, then eligible Qwen2.5 fallback completed.",
     "Catalogue remains synthetic; successful UI execution does not validate scientific claims."
-  ]
+  ],
+  "privacy_v3_followup": {
+    "source_commit": "b8da4574c5b4ceaa20dd74c6cbfa646b139c823d",
+    "case": "Synthetic personal income, declared public with remote opt-in true",
+    "result": "Visible local-sensitive-signal explanation and remote candidate excluded; no generator invoked.",
+    "server_restarted_and_page_reloaded": true
+  }
 }
