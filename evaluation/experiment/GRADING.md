@@ -32,6 +32,18 @@ Primero se aplican los mismos 21 controles y umbrales en dos lotes (once y diez)
 
 El juez remoto no evalúa respuestas suyas como generador en este P1. Adoptarlo después como modelo generador requeriría un evaluador que no se puntuara a sí mismo. La calibración sigue siendo pequeña y sintética; la evaluación por lotes puede tener efectos de posición, y el alias remoto no ofrece un digest local de pesos. No se afirma equivalencia con personas ni superioridad de modelos.
 
+## Extracción factual y cálculo de la rúbrica
+
+La primera alternativa Groq logró 18/18 en cobertura, detectó las tres contradicciones y se abstuvo en las tres referencias ambiguas, pero alcanzó 14/18 en corrección y 16/18 en instrucciones. Penalizó omisiones como errores factuales. No superó el umbral y no puntuó P1. Sus dos llamadas se conservan en el contador compartido.
+
+`factual_judge.py` utiliza esos 21 controles como desarrollo del instrumento. Extrae hasta dos afirmaciones falsas con cita literal de la respuesta, gravedad y contraste con referencia. Una omisión no es una afirmación: sin errores extraídos, C=3; con error menor/relevante/central, C=2/1/0. Una cita que no existe en la respuesta impide asignar Q. Esta comprobación acredita atribución, no verdad: el contraste sigue siendo interpretativo de IA.
+
+Cobertura sigue contando anclajes completos y correctos; JSON mantiene su regla estructural. Instrucciones se calcula con dos comprobaciones, dando prioridad a recuentos de palabras y formatos inequívocos verificables. Toda discrepancia entre los bits del juez y un hecho de formato calculado se registra. No se reescribe la respuesta. Claridad mantiene su valoración ordinal de IA y los pesos de Q no cambian.
+
+Antes de P1 se congelan **once controles nuevos**, separados de los anteriores: tres escenarios nuevos de conocimiento, resumen y FAQ, con respuestas fieles, contradicciones y omisiones; una repetición y una referencia irresoluble. El umbral exige los diez casos ordinarios elegibles, 10/10 coincidencias en cada dimensión C/Cob/I, claridad en [2,3] en los diez, 3/3 errores centrales y abstención en el único ambiguo. Si falla cualquier criterio, P1 queda bloqueado. Este conjunto es pequeño y construido con asistencia de IA; no es validación humana ni externa.
+
+Solo al superarlo se aplica una pasada uniforme a los 120 originales, en diez lotes de doce. La validación y esa pasada requieren once llamadas adicionales; junto con las dos anteriores, se conserva el máximo inicial de trece y no se elevan cuotas. No se cambian referencias, respuestas, pesos ni particiones finales. Se declara la revisión posterior del evaluador y se conservan todos los ensayos fallidos.
+
 ## Agregación y uso
 
 Se publican previstos, intentados, valorados, ausentes y motivos por modelo/familia y exposición previa. Q_IA conserva los pesos 0,50/0,25/0,15/0,10. Las proporciones de errores críticos usan su denominador explícito; un Q alto no los anula. Los intervalos descriptivos por grupos declarados usan 5000 remuestras y semilla 4204. No cubren sesgo del juez, dudas excluidas, dependencia no detectada ni generalización fuera de este P1 sintético.
