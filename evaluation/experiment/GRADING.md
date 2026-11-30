@@ -1,0 +1,29 @@
+# Valoración de P1 y comprobaciones previas
+
+Las respuestas originales de P1, la rúbrica v3 y sus pesos no se modifican. Los archivos privados de trabajo están bajo `data/experiment/`, excluidos de Git. No se puntúan solicitudes P2/P3 ni se reparan respuestas para elevar su nota.
+
+## Respuestas abiertas
+
+`grade_open.py` prepara 120 paquetes de conocimiento, resumen y redacción. Los identificadores aleatorios y la correspondencia privada separan la entrada del juez de los nombres y métricas de los generadores. El orden se fija con semilla 4203. Cada paquete conserva el hash de la respuesta original y los anclajes de referencia publicados. El juez recibe datos ficticios, no los nombres de Maite o Arturo como evaluadores.
+
+La primera versión conserva Gemma 3, su digest y las opciones de los controles previos: contexto 4096, salida máxima 512, temperatura 0 y semilla 42. Exige dictamen completo, esquema válido, contexto suficiente, ausencia de incertidumbre, evidencia para dimensiones reducidas y coherencia con el límite de palabras y la cobertura JSON. Las notas no elegibles permanecen `null`, con el dictamen original y el motivo. No hay reintentos selectivos. El diario, el marcador persistente y el bloqueo global impiden repetir un intento de resultado desconocido.
+
+Durante la primera valoración se observó una frecuencia elevada de incertidumbre. `grade_open_v2.py` define una revisión del instrumento, identificada como cambio posterior a la captura. Separa la evidencia de cada dimensión y obtiene cobertura e instrucciones a partir de tres anclajes y dos comprobaciones. El preprocesamiento cuenta palabras, identifica la comprobación explícita correspondiente y verifica estructura JSON cuando procede. Conserva literalmente enunciado y respuesta; no corrige contenido, valores ni formato.
+
+La revisión exige **21 controles sintéticos nuevos antes de volver a valorar P1**: tres escenarios, seis variantes por escenario (fiel, contradicción, omisión, formato, repetición y paráfrasis) y tres referencias contradictorias para comprobar abstención. Las etiquetas no se envían al juez. El umbral fijado antes de ejecutar exige al menos 17/18 casos ordinarios elegibles, 17/18 coincidencias en cada dimensión de corrección, cobertura e instrucciones, claridad dentro del intervalo previsto en 17/18, los tres errores centrales detectados y al menos dos abstenciones ante referencias ambiguas. La claridad solo se contrasta en un intervalo amplio: no se afirma validación de su escala ordinal.
+
+Si el instrumento no supera esos controles, se bloquea la segunda valoración de P1. Si los supera, se aplica una única pasada nueva a **las 120 respuestas**, con el mismo orden, y se conserva íntegra la primera versión. No se eligen filas para mejorar un modelo ni se sustituye su respuesta. Esta revisión del evaluador no cambia la política de generación. Su origen posterior a la primera valoración debe figurar en la memoria; tampoco prueba equivalencia con personas.
+
+## Código
+
+`code_checks.py` ejecutó los cuarenta originales únicamente en el contenedor restringido. Los 121 fixtures por generador y sus resultados no cambian. `contract_audit.py` conserva una inspección adicional de contratos realizada por el asistente Codex: no es revisión humana, independiente ni ciega, y declara exposición previa a resultados agregados y algunos fallos. Verifica respuestas, contratos y fixtures frente a sus fuentes, además de los hashes.
+
+La inspección detecta un incumplimiento de identidad de lista que no reducía el recuento original de fixtures, conserva los fallos ya observados y deja una duda sobre enteros grandes y coma flotante. No ejecuta código de los modelos ni añade fixtures al denominador original. Este componente no asigna la nota completa de cuatro dimensiones del código.
+
+## Agregación y uso
+
+Se publican previstos, intentados, valorados, ausentes y motivos por modelo/familia y exposición previa. Q_IA conserva los pesos 0,50/0,25/0,15/0,10. Las proporciones de errores críticos usan su denominador explícito; un Q alto no los anula. Los intervalos descriptivos por grupos declarados usan 5000 remuestras y semilla 4204. No cubren sesgo del juez, dudas excluidas, dependencia no detectada ni generalización fuera de este P1 sintético.
+
+El catálogo exportado es un **candidato para revisión**. Incluye tamaños efectivos de muestra y fuente de las estimaciones. Calidad no valorada, coste y emisiones siguen desconocidos. El candidato no reemplaza el catálogo activo de demostración ni permite una comparación final hasta cerrar costes, calidad restante, normalización y protocolo P2/P3.
+
+Las versiones y diarios anteriores se conservan porque permiten auditar la revisión del instrumento. No son alternativas activas del catálogo ni versiones acumuladas del documento de entrega.
