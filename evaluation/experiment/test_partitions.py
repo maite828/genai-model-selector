@@ -48,6 +48,21 @@ class PartitionBoundaryTests(unittest.TestCase):
         self.assertEqual(len(set(ids)),10)
         self.assertEqual({i[-2:] for i in ids},{'01','02'})
 
+    def test_cluster_registry_rejects_cross_split_variants_not_just_exact_prompts(self):
+        d=dataset();registry={'cases':[{'case_id':c['id'],'partition':split,'cluster_id':c['id']} for split,v in d.items() for c in v['cases']]}
+        self.assertEqual(m.validate_clusters(d,registry)['cluster_count'],200)
+        registry['cases'][-1]['cluster_id']=registry['cases'][0]['cluster_id']
+        with self.assertRaises(ValueError):m.validate_clusters(d,registry)
+        registry['cases'].pop()
+        with self.assertRaises(ValueError):m.validate_clusters(d,registry)
+
+    def test_variants_within_same_partition_are_explicitly_not_independent_cases(self):
+        d=dataset();registry={'cases':[{'case_id':c['id'],'partition':split,'cluster_id':c['id']} for split,v in d.items() for c in v['cases']]}
+        registry['cases'][1]['cluster_id']=registry['cases'][0]['cluster_id']
+        r=m.validate_clusters(d,registry)
+        self.assertEqual(r['cluster_count'],199)
+        self.assertFalse(r['semantic_independence_validated'])
+
     def test_snapshot_tampering_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);(p/'p3.cases.json').write_text('original')

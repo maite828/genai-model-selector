@@ -84,7 +84,7 @@ class ConfigurationChecks(unittest.TestCase):
             public=evidence/'partitions-commitment.json';public.write_text(json.dumps(commitment))
             config=copy.deepcopy(self.protocol)
             config['material_sha256']={'p1.cases.json':m.sha(here/'p1.cases.json'),'RUBRIC.md':m.sha(here/'RUBRIC.md'),'partitions-commitment.json':m.sha(public)}
-            config_path=Path(tmp)/'local-protocol.v1.json';config_path.write_text(json.dumps(config))
+            config_path=Path(tmp)/'local-protocol.json';config_path.write_text(json.dumps(config))
             out=Path(tmp)/'prepared'
             with patch.object(m,'ROOT',root),patch.object(m,'HERE',here),patch('socket.socket') as network:
                 record=m.prepare(out,config_path=config_path,snapshot=snapshot)

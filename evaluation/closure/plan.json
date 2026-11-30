@@ -29,7 +29,7 @@
         "RNF-03"
       ],
       "status": "technical_pin_ready_formal_review_and_capture_pending",
-      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v1 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; capturador P1 implementado; cierre del protocolo y revisiones pendientes.",
+      "evidence": "30/11: dos generadores conservados (Llama 3.2 y Qwen 2.5), digests y metadatos verificados con Ollama 0.30.10. Configuración v2 fija contexto 4096, salida 512, temperatura 0 y semilla 42. Política de referencia del analizador registrada, aún sin validación operativa completa. Preparadas 200 asignaciones P1 sin inferir; capturador P1 implementado; rúbrica v2 y hashes de materiales actualizados; cierre del protocolo y revisiones reales pendientes.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -55,7 +55,7 @@
         "OE6"
       ],
       "status": "draft_materials_hash_committed_pending_review_and_final_freeze",
-      "evidence": "30/11: 25 casos P2 y 75 P3 redactados y equilibrados; copia local v3 con hashes publicados y submuestra P3-op fijada sin resultados. Sin duplicados exactos normalizados. Revisión semántica y humana completas y congelación definitiva pendientes; sin inferencias.",
+      "evidence": "30/11: 25 casos P2 y 75 P3 redactados; seis sustituidos en la revisión técnica por proximidad a otros mecanismos. Copia vigente current registrada por hashes, con rúbrica v2 y 194 grupos propuestos para 200 solicitudes. Submuestra operativa conserva sus diez IDs. Separación declarada comprobada, sin validación semántica humana ni inferencias formales.",
       "deliverable": "Asignación por grupos semánticos antes de inferir; P3 sellado y fuera de los comandos de ajuste; submuestra P3-op fijada antes de resultados.",
       "acceptance": "Fuentes, variantes y plantillas pertenecen a una sola partición; sin selección posterior de casos favorables."
     },
@@ -199,7 +199,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "135 pruebas locales vigentes (106 aplicación y 29 materiales). Capturador probado con dos controles Ollama, sin P1/P2/P3. CI de este incremento pendiente; cobertura, reproducción y revisión sistemática siguen pendientes.",
+      "evidence": "141 pruebas locales vigentes (106 aplicación y 35 materiales). Capturador probado con dos controles Ollama, sin P1/P2/P3. CI de este incremento pendiente; cobertura, reproducción y revisión sistemática siguen pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },

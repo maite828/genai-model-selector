@@ -78,7 +78,7 @@ class CaptureChecks(unittest.TestCase):
         with self.assertRaises(ValueError):m.require_review(None,self.protocol)
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'review.json'
-            p.write_text(json.dumps({'version':'material-review-record-v1','material_sha256':{**self.protocol['material_sha256'],'local-protocol.v1.json':m.cfg.sha(m.cfg.CONFIG)},'reviews':[]}))
+            p.write_text(json.dumps({'version':'material-review-record-v1','material_sha256':{**self.protocol['material_sha256'],'local-protocol.json':m.cfg.sha(m.cfg.CONFIG)},'reviews':[]}))
             with self.assertRaises(ValueError):m.require_review(p,self.protocol)
 
     def test_run_rows_commits_result_and_resumes_only_pending_assignments(self):
@@ -105,7 +105,7 @@ class CaptureChecks(unittest.TestCase):
             root=Path(tmp);folder=root/'prepared';folder.mkdir();(folder/'manifest.json').write_text('{}')
             ids=[f'{split}-{prefix}{i:02}' for split,n in [('P1',20),('P2',5),('P3',15)] for prefix in 'KRCSW' for i in range(1,n+1)]
             reviews=[{'reviewer':name,'provenance':'actual_author_declaration','rubric_reviewed':True,'cross_split_semantic_reviewed':True,'reviewed_case_ids':ids,'evidence_note':'Synthetic test, not an actual personal review.','reviewed_at':'2026-01-01T00:00:00+00:00'} for name in ('Maite','Arturo')]
-            record=root/'fixture-review.json';record.write_text(json.dumps({'version':'material-review-record-v1','reviews':reviews,'material_sha256':{**self.protocol['material_sha256'],'local-protocol.v1.json':m.cfg.sha(m.cfg.CONFIG)},'unresolved_material_issues':[]}))
+            record=root/'fixture-review.json';record.write_text(json.dumps({'version':'material-review-record-v1','reviews':reviews,'material_sha256':{**self.protocol['material_sha256'],'local-protocol.json':m.cfg.sha(m.cfg.CONFIG)},'unresolved_material_issues':[]}))
             with patch.object(m,'ROOT',root),patch.object(m,'load_prepared',return_value=(self.protocol,[self.row],{})),patch.object(m,'verify_partition_copy') as verify,patch.object(m.cfg,'observe',return_value={'ollama_version':self.protocol['ollama_version']}),patch.object(m,'environment',return_value={'capture_sha256':m.cfg.sha(m.__file__)}):
                 result=m.capture(folder,execute=True,review_record=record,snapshot=root/'snapshot',transport=self.transport())
                 self.assertEqual(result['new_attempts'],1);verify.assert_called_once()

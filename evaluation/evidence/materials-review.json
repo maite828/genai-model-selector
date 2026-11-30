@@ -1,0 +1,47 @@
+{
+  "version": "materials-review-v1",
+  "date_local": "2026-11-30",
+  "provenance": "AI-assisted technical review; same assistant involved in authoring; not an independent human review",
+  "case_counts": {
+    "P1": 100,
+    "P2": 25,
+    "P3": 75
+  },
+  "automated_structure_cases_checked": 200,
+  "json_references_with_attainable_full_coverage": 41,
+  "coverage_check_scope": "Reference-output structural attainability only, not mathematical truth or human Q.",
+  "code_fixture_count": 241,
+  "case_replacements": 6,
+  "changes_scope": "Two P2 and four P3 source/mechanism replacements before any formal inference; P1 prompts and code fixtures unchanged.",
+  "rubric_version": "v2",
+  "cluster_check": {
+    "case_count": 200,
+    "cluster_count": 194,
+    "cross_partition_declared_cluster_conflicts": 0,
+    "semantic_independence_validated": false
+  },
+  "generation_parameters_changed": false,
+  "P3_operational_ID_selection_changed": false,
+  "real_model_generations_this_increment": 0,
+  "human_reviews_completed": 0,
+  "formal_experiment_ready": false,
+  "file_sha256": {
+    "RUBRIC.md": "5287a1052c436ca3515b452c11cf03091139dbc56944f5e4fb3e5330210e74a5",
+    "local-protocol.json": "7adba773fcf34bbdb2be5501f9ea65afc99acf84683f0067d5cc86c88319b571",
+    "partitions-commitment.json": "14f434dd60c5da52ed2a363d4c7c02ddb578fe61f3a2dbbcb753fc81b0061c35",
+    "technical-review.private.json": "9e4a3b60b4a6f018b054af863ac16bb27fe0c0ecf4f3a6394239451f505edd14",
+    "semantic-clusters.private.json": "499c123db2dd398dcde0e41e9e31bfa9bf8dfe09dbb1336bf55ad468521ea44e",
+    "p1.cases.json": "59f98db802452ab7431343e33567b51016fa11879f6f617407d57cd346d02858"
+  },
+  "source_sha256": {
+    "rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
+    "partitions.py": "b8e5bf8f3685ae7019cbe6598403143017d9bc632ec2c41b4351e1fe69741bba"
+  },
+  "limitations": [
+    "Semantic independence remains provisional; no human validation.",
+    "P1 has previous development exposure, explicitly retained.",
+    "P3 code mechanisms may be more complex than P1; no matched-difficulty or IID claim.",
+    "No response scoring, consensus, hypothesis confirmation or final capture."
+  ],
+  "local_instrument_tests_passed": 35
+}

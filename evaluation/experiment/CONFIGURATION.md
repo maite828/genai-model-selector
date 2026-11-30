@@ -1,6 +1,6 @@
 # Configuración técnica de la caracterización local
 
-Fijación técnica del 30/11/2026. Archivo: `local-protocol.v1.json`. No sustituye la revisión de materiales ni congela por sí sola todo el experimento.
+Configuración vigente v2, revisada el 30/11/2026. Archivo: `local-protocol.json`. No sustituye la revisión de materiales ni congela por sí sola todo el experimento.
 
 ## Parámetros fijados
 
@@ -32,7 +32,7 @@ Se identifica como referencia el analizador local Qwen 2.5 con política de cinc
 
 ```sh
 .venv/bin/python evaluation/experiment/configuration.py --observe
-.venv/bin/python evaluation/experiment/configuration.py --observe --prepare data/experiment/p1_capture_prepared_v1 --snapshot data/experiment/commitment_v3
+.venv/bin/python evaluation/experiment/configuration.py --observe --prepare data/experiment/p1_prepared --snapshot data/experiment/current
 ```
 
 La primera orden solo consulta metadatos locales (version/tags/show). La segunda exige una carpeta nueva; la copia indicada ya existe tras este incremento y no debe sobrescribirse. No hay opción `--execute`. Se comprueba la configuración, los hashes de material/rúbrica y la concordancia de los compromisos local y público. Se leen bytes de P2/P3 para verificar sus hashes, sin cargar sus casos ni exportar sus enunciados.
@@ -51,7 +51,7 @@ El Word vigente no se ha modificado en este incremento.
 `capture.py` conecta la preparación con Ollama. El modo predeterminado solo comprueba archivos y muestra las asignaciones pendientes, sin red:
 
 ```sh
-.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_capture_prepared_v1
+.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_prepared
 ```
 
 Para probar la integración con un literal público fijo se usa una carpeta nueva:
@@ -65,10 +65,10 @@ Esta segunda orden sí genera dos respuestas locales. No usa solicitudes P1/P2/P
 La captura formal requiere `--execute`, la copia local de particiones y un registro de revisión real:
 
 ```sh
-.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_capture_prepared_v1 --execute --snapshot data/experiment/commitment_v3 --review-record data/experiment/material-review.json --limit 200
+.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_prepared --execute --snapshot data/experiment/current --review-record data/experiment/material-review.json --limit 200
 ```
 
-El registro `material-review.json` todavía no existe: no se genera una aprobación automática. Su versión es `material-review-record-v1`; debe vincular los hashes de materiales/rúbrica/compromiso y configuración, identificar las declaraciones reales de Maite y Arturo con fecha, los 200 casos revisados, la revisión semántica entre particiones y las incidencias materiales resueltas. El programa comprueba estructura y vinculación de esas declaraciones, no autentica por sí mismo quién revisó. Una propuesta de IA no se convierte en una revisión personal. Estas revisiones son de los materiales, distintas de la puntuación posterior de respuestas.
+El registro `material-review.json` de declaraciones humanas todavía no existe: no se genera una aprobación automática. Su versión es `material-review-record-v1`; debe vincular los hashes de materiales/rúbrica/compromiso y configuración, identificar las declaraciones reales de Maite y Arturo con fecha, los 200 casos revisados, la revisión semántica entre particiones y las incidencias materiales resueltas. El programa comprueba estructura y vinculación de esas declaraciones, no autentica por sí mismo quién revisó. Una propuesta de IA no se convierte en una revisión personal. Estas revisiones son de los materiales, distintas de la puntuación posterior de respuestas.
 
 La ejecución formal conserva un recibo inicial con revisión, commit, hash de código y versiones de bibliotecas. Cada intento escribe primero una intención sincronizada a disco y después un resultado con texto, finalización, motivos, tokens, tiempos y observaciones de recursos. Las observaciones de memoria del capturador excluyen el proceso externo Ollama y no miden energía. Calidad humana, energía, emisiones y coste completo no medidos quedan desconocidos.
 
@@ -79,3 +79,9 @@ Un resultado incierto, una interrupción o un cambio de metadatos deja una marca
 El capturador es síncrono, para Terminal en macOS/Linux (usa señales POSIX y bloqueo de archivos); no se integra como tarea de un hilo web ni se afirma portabilidad a Windows. No ejecuta código generado, no puntúa respuestas y no ofrece una ruta de ejecución para P2/P3.
 
 Nota adicional para la memoria: se implementó el capturador de caracterización P1 con registro de intención y resultado, comprobación de metadatos antes/después y reanudación sin repetición selectiva. La integración real se comprobó con dos controles literales públicos, uno por generador, ambos correctos. Esos controles se contabilizan aparte y no sustituyen ninguna de las 200 respuestas formales previstas. Las declaraciones reales de revisión de materiales y el cierre del protocolo siguen pendientes.
+
+## Revisión de materiales incorporada
+
+La rúbrica v2 corrige la cobertura de los objetos JSON: cuenta campos entregados, sin exigir pasos intermedios fuera del formato solicitado. Se comprobaron los 41 objetos de referencia para asegurar que una salida conforme puede alcanzar cobertura completa; esto no comprueba su veracidad matemática ni asigna Q humana. Se sustituyeron seis casos próximos por fuente o mecanismo en P2/P3, sin consultar respuestas ni cambiar los parámetros de generación. El registro de 194 grupos propuestos cubre las 200 solicitudes y documenta relaciones dentro de P1; no acredita independencia semántica validada ni dificultad comparable.
+
+Las preparaciones anteriores sin ejecuciones se retiraron de la carpeta activa. Solo se usan `data/experiment/current` y `data/experiment/p1_prepared`; el capturador rechaza la configuración antigua. Los dos controles locales publicados pertenecen al código/configuración anterior y se conservan como evidencia histórica de integración, no como una nueva prueba de los materiales revisados.

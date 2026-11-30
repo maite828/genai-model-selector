@@ -1,5 +1,5 @@
 {
-  "version": "local-characterization-pin-v1",
+  "version": "local-characterization-pin-v2",
   "date_local": "2026-11-30",
   "status": "technical_pin_not_formal_protocol_approval",
   "endpoint": "http://127.0.0.1:11434",
@@ -62,9 +62,9 @@
     "status": "reference_policy_not_full_operational_experiment_freeze"
   },
   "material_sha256": {
-    "p1.cases.json": "8d1399789aff1fa5743c3fa81db11d87efb3c5ec78068d2f90b59b6e103306a1",
-    "RUBRIC.md": "54244829af13f5280e79404ae82aa4f2f357f15d643beac54a360a3a0551cb48",
-    "partitions-commitment.json": "52a6a7625dbd3c3732bdac9b4f2a8a12e9db0448dd92ec98990a6e7e599e4bb0"
+    "p1.cases.json": "59f98db802452ab7431343e33567b51016fa11879f6f617407d57cd346d02858",
+    "RUBRIC.md": "5287a1052c436ca3515b452c11cf03091139dbc56944f5e4fb3e5330210e74a5",
+    "partitions-commitment.json": "14f434dd60c5da52ed2a363d4c7c02ddb578fe61f3a2dbbcb753fc81b0061c35"
   },
   "environment_observed": {
     "memory_bytes": 17179869184,

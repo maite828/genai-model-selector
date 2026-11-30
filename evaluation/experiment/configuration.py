@@ -10,7 +10,7 @@ import httpx
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 BASE_URL='http://127.0.0.1:11434'
-CONFIG=HERE/'local-protocol.v1.json'
+CONFIG=HERE/'local-protocol.json'
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -19,7 +19,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def load_protocol(path=CONFIG):
     protocol=json.loads(Path(path).read_text())
     # This version is a concrete pin, not a permissive provider config.
-    if protocol.get('version')!='local-characterization-pin-v1' or protocol.get('endpoint')!=BASE_URL:
+    if protocol.get('version')!='local-characterization-pin-v2' or protocol.get('endpoint')!=BASE_URL:
         raise ValueError('Unsupported protocol or non-loopback endpoint.')
     if protocol['allowed_splits']!=['P1'] or protocol['remote_enabled'] is not False:
         raise ValueError('This preparation supports local P1 only.')
@@ -108,7 +108,7 @@ def prepare(destination, *, config_path=CONFIG, snapshot=None, observation=None)
         if observation.get('inference_calls')!=0 or observation.get('ollama_version')!=protocol['ollama_version']:
             raise ValueError('Invalid metadata observation.')
         (destination/'metadata-observation.json').write_text(json.dumps(observation,ensure_ascii=False,indent=2)+'\n')
-    manifest={'version':'p1-capture-preparation-v1','created_at':datetime.now(timezone.utc).isoformat(),'config_sha256':sha(config_path),
+    manifest={'version':'p1-capture-preparation-v2','created_at':datetime.now(timezone.utc).isoformat(),'config_sha256':sha(config_path),
               'assignment_count':len(rows),'case_count':100,'formal_execution_allowed':False,'blockers':blockers,'inference_calls':0,
               'generation_policy_technically_pinned':True,'human_review_completed':False,'P3_loaded_as_cases':False,
               'P3_content_bytes_hashed_only':True,'script_sha256':sha(__file__),

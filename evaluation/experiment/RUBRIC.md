@@ -1,17 +1,17 @@
-# Rúbrica propuesta de P1 completo, borrador v1
+# Rúbrica común de P1/P2/P3, borrador v2
 
-Instrumento propuesto para estos 100 casos, preparado con asistencia de IA.
+Instrumento propuesto para las 200 solicitudes de P1/P2/P3, preparado con asistencia de IA.
 Pendiente de revision por Luz Maite y Arturo. No es una escala validada.
 Antes de capturar respuestas, revisar los anclajes y congelar la version.
 Una modificacion posterior exige nueva version y no debe mejorar solo la nota de
 un modelo. No asignar notas a filas que aun no tienen respuesta.
 
-## Cuatro dimensiones independientes (0 a 3)
+## Cuatro dimensiones de valoración (0 a 3)
 
 | Dimension | Peso | 0 | 1 | 2 | 3 |
 | --- | ---: | --- | --- | --- | --- |
 | Correccion y fidelidad | 50 % | Error central, contradiccion decisiva o invencion central | Error relevante que altera parte de la respuesta | Imprecision menor sin alterar la conclusion | Correcta y fiel a la fuente y contrato |
-| Cobertura | 25 % | Ninguno de los tres anclajes cubierto | Un anclaje completo | Dos anclajes completos | Tres anclajes completos |
+| Cobertura | 25 % | Ningún contenido solicitado entregado | Un anclaje completo (texto), o menos de la mitad de campos entregados (JSON) | Dos anclajes completos (texto), o al menos la mitad de campos pero no todos (JSON) | Tres anclajes completos (texto), o todos los campos entregados (JSON) |
 | Instrucciones | 15 % | Ninguna comprobacion cumplida | Menos de la mitad | Al menos la mitad, sin cumplirlas todas | Todas cumplidas |
 | Claridad | 10 % | Ininterpretable | Ambiguedad que impide entender partes relevantes | Comprensible con redundancia o ambiguedad menor | Directa, organizada y sin ambiguedad relevante |
 
@@ -24,9 +24,9 @@ Los valores vacios significan pendiente, nunca cero.
 
 ## Aplicacion de los criterios
 
-- Cada caso tiene tres anclajes. Contar uno solo si todas sus partes son correctas.
-  En los casos JSON, la informacion explicitamente contenida en los valores y
-  listas puede cubrir un anclaje sin exigir una explicacion fuera del objeto.
+- Texto/código: cada caso tiene tres anclajes; contar uno solo si todas sus partes son correctas.
+- JSON: la cobertura se basa en los campos solicitados, no en pasos intermedios que el formato prohíbe escribir. Se cuenta un campo entregado si tiene el tipo de valor de referencia: número finito excluyendo booleanos, booleano, cadena no vacía, lista u objeto. La corrección del valor se valora aparte. Con N campos, nivel 0 si ninguno; 1 si se entrega menos de la mitad; 2 si al menos la mitad pero no todos; 3 si todos. Un objeto de un solo campo puede alcanzar cobertura 3. No se exigen claves adicionales para explicar cálculos.
+- Los anclajes intermedios en casos JSON son guías para revisar corrección, no requisitos de salida. El helper `rubric.json_coverage` comprueba completitud estructural; no puntúa veracidad ni Q humana. Las claves extra y el formato se revisan en instrucciones. No generalizar esta regla de campos a respuestas de texto.
 - Aceptar sinonimos y formulaciones equivalentes, incluido uso correcto de tildes.
   Un objeto de referencia no exige igualdad literal de cadenas salvo mandato
   explicito. No penalizar un acento por discrepar con la referencia ASCII.
@@ -80,7 +80,7 @@ no cambiar retroactivamente el denominador de las pruebas originales.
 
 ## Dos revisiones independientes
 
-Cada integrante recibira las mismas 200 respuestas locales previstas con identificadores
+Para P1, cada integrante recibirá las mismas 200 respuestas locales previstas con identificadores
 aleatorios y orden distinto, sin modelo, tiempos ni notas de la otra persona.
 Las plantillas actuales estan vacias: no son paquetes de respuestas capturadas.
 El estilo puede sugerir el origen; el cegamiento no es perfecto.
@@ -92,4 +92,8 @@ marcar no resuelto. Informar pares completos y acuerdo descriptivo por dimension
 Veinte solicitudes por familia siguen siendo una muestra limitada; informar n, dispersión, fallos y alcance sin afirmar superioridad general.
 
 
-Este borrador deriva de la rúbrica exploratoria. Las hojas recién exportadas contienen huecos A/B sin modelos fijados y no son aún paquetes ciegos de respuestas. La integración de las nuevas funciones con el comprobador aislado está pendiente. Las referencias se revisan antes de capturar; cualquier análisis posterior mantiene versión y denominador originales.
+Esta rúbrica se aplica también a P2/P3, informando los tamaños y fallos reales de cada fase. Las hojas preparatorias contienen huecos A/B y no son aún paquetes ciegos de respuestas; los modelos están identificados en la configuración vigente. La integración de las nuevas funciones con el comprobador aislado está pendiente. Las referencias se revisan antes de capturar; cualquier análisis posterior mantiene versión y denominador originales.
+
+## Cambio respecto al borrador v1
+
+La cobertura de JSON se corrige antes de cualquier captura formal: los pasos no solicitados ya no son requisitos ocultos. Los pesos Q y la política de generación no cambian. No se recalculan puntuaciones históricas como si fueran revisiones actuales. Las dimensiones pueden compartir aspectos del contrato; no se afirma independencia psicométrica ni validación de la escala. Las revisiones humanas y semánticas siguen pendientes.

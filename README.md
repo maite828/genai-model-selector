@@ -28,7 +28,7 @@ La aplicación incluye interfaz local, selección WSM, restricciones de privacid
 
 **El catálogo predeterminado es de demostración:** sus métricas sintéticas no son resultados empíricos. La evaluación formal del TFM sigue pendiente. El detector de sensibilidad tiene errores conocidos y la inspección completa de comunicaciones todavía no está cerrada.
 
-Se han preparado 100 casos P1, 25 P2 y 75 P3. Los dos generadores locales tienen una configuración técnica identificada por hashes y existen 200 asignaciones P1 preparadas, sin inferencias formales. El capturador P1 ya está implementado y probado con dos controles locales; faltan revisión real de materiales, cierre del protocolo, captura formal, catálogo empírico y comparación WSM/B1/B2. La energía disponible es una estimación CPU/GPU/ANE, no consumo total de enchufe. Presupuesto autorizado de API: 0 €.
+Se han preparado 100 casos P1, 25 P2 y 75 P3. La [rúbrica vigente v2](evaluation/experiment/RUBRIC.md) corrige la cobertura de JSON; la revisión técnica sustituyó seis casos y registró 194 grupos propuestos, todavía sin validación humana. Los dos generadores locales tienen una configuración técnica identificada por hashes y existen 200 asignaciones P1 preparadas, sin inferencias formales. El capturador P1 ya está implementado y probado con dos controles locales; faltan revisión real de materiales, cierre del protocolo, captura formal, catálogo empírico y comparación WSM/B1/B2. La energía disponible es una estimación CPU/GPU/ANE, no consumo total de enchufe. Presupuesto autorizado de API: 0 €.
 
 ## Documentación necesaria
 
@@ -57,7 +57,7 @@ Se han preparado 100 casos P1, 25 P2 y 75 P3. Los dos generadores locales tienen
 ## Captura de P1
 
 ```sh
-.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_capture_prepared_v1
+.venv/bin/python evaluation/experiment/capture.py data/experiment/p1_prepared
 ```
 
 Por defecto solo verifica la preparación, sin red. La generación exige activación explícita y un registro de revisión real de materiales. La [guía de configuración](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente) describe captura, controles y reanudación. Las respuestas quedan en `data/`, fuera de Git; P3 no se ejecuta por esta ruta.
@@ -70,6 +70,6 @@ Por defecto solo verifica la preparación, sin red. La generación exige activac
 npm run build
 ```
 
-Validación tras la limpieza: **135 pruebas superadas** (106 de aplicación y 29 de materiales) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
+Validación tras la limpieza: **141 pruebas superadas** (106 de aplicación y 35 de materiales) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
 
 Los secretos, respuestas, revisiones, bases locales y materiales completos P2/P3 permanecen en `data/`, excluido de Git. Los pilotos e informes anteriores se conservan en el [historial anterior a la limpieza](https://github.com/maite828/genai-model-selector/tree/e78942b704a097539db4e73d86370bcd7367935e).

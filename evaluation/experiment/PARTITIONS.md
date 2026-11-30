@@ -1,33 +1,29 @@
-# P2 y P3: custodia del borrador experimental
+# P2/P3: materiales vigentes y custodia
 
-Preparación del 30/11/2026, asistida por IA. Se han redactado 25 casos P2 y 75 P3, cinco y quince por familia respectivamente. Con P1 existen 200 enunciados. No se han ejecutado modelos ni completado valoraciones humanas.
+Estado del 30/11/2026: 25 casos P2 y 75 P3, equilibrados por cinco familias. Con P1 hay 200 solicitudes. La revisión técnica fue asistida por IA; no hay nuevas respuestas de modelos ni revisiones personales de los autores.
 
-## Copia local y compromiso de integridad
+## Copia vigente
 
-Los materiales completos están en `data/experiment/commitment_v3`, excluido de Git. El archivo público `evaluation/evidence/partitions-commitment.json` registra las huellas de los archivos y la submuestra operativa, no los enunciados ni soluciones de prueba. No deben añadirse los archivos de P3 a Git antes de la prueba final. Para reproducir posteriormente el experimento se deberá entregar este material y comprobar sus hashes; el repositorio público por sí solo aún no contiene todo lo necesario.
+`data/experiment/current` contiene los tres conjuntos, rúbrica v2, registro de grupos, plan P3-op y compromiso de integridad. Está excluido de Git. El archivo público `evaluation/evidence/partitions-commitment.json` publica hashes y recuentos, sin los enunciados ni soluciones de P3. Para reproducir posteriormente el experimento se debe entregar la copia local y verificar sus hashes; el repositorio público aún no contiene todo el material.
 
-La versión v1 se conserva. Una revisión semántica asistida sustituyó tres tareas próximas a material anterior en v2; una comprobación separada de código detectó y corrigió una referencia polinómica en v3, antes de cualquier inferencia. Las versiones anteriores no son las vigentes. Los registros de cambios y comprobaciones se conservan localmente.
+La revisión sustituyó dos casos de P2 y cuatro de P3 próximos a otros por fuente/mecanismo. Se hizo antes de respuestas formales y sin modificar parámetros de generación. El detalle queda en el registro local y el resumen público en `evaluation/evidence/materials-review.json`. Las versiones sustituidas se retiraron de la carpeta activa y quedan recuperables en el historial/copia de respaldo.
 
-Se comprobó ausencia de duplicados normalizados de enunciado, identificador y grupo declarado entre las tres particiones y frente a los prompts de desarrollo. Esto **no demuestra independencia semántica**: las fuentes, variantes y mecanismos deben revisarse realmente. Una etiqueta distinta no convierte una variante en un caso independiente. Los casos de código de P3 incluyen mecanismos distintos de los de P1; puede existir cambio de distribución y no se afirmará equivalencia de dificultad sin evidencia.
+## Grupos y límites de la revisión
 
-Los veinte contratos de código de P2/P3 tienen 120 fixtures. Sus resultados se contrastaron con implementaciones de referencia separadas, escritas con asistencia de IA. Esa comprobación no ejecuta código de modelos, no es revisión humana ni acredita que los fixtures cubran todo el contrato. El ejecutor aislado todavía debe adaptarse a los nuevos contratos.
+El registro provisional cubre los 200 casos con 194 grupos. Agrupa explícitamente relaciones dentro de P1, por ejemplo compresión/expansión y variantes de coordinación. No se trasladan esos grupos declarados entre particiones. `partitions.validate_clusters` rechaza grupos que crucen particiones, IDs duplicados o casos sin asignar.
 
-## Submuestra operativa fijada sin resultados
+Esto comprueba la coherencia del registro, no descubre todas las relaciones posibles ni valida independencia semántica. La revisión humana y de fuentes/mecanismos sigue pendiente. Compartir género, idioma o instrucciones no basta por sí solo para demostrar reutilización; cambiar nombres o cifras tampoco acredita independencia.
 
-Se fijan los dos primeros identificadores por familia de P3: diez casos, tres estrategias (WSM, B1 y B2), treinta ejecuciones previstas. La regla es determinista y anterior a respuestas/puntuaciones; **no es una selección aleatoria ni se afirma representatividad estadística**. El plan completo se conserva localmente y su hash es público. No se cambian los casos al ver resultados.
+P1 tiene exposición previa de desarrollo declarada. P3 incluye algoritmos más complejos que varias tareas de P1; no se afirma dificultad equivalente ni muestras IID. Los recuentos de casos, grupos y respuestas deben informarse por separado y considerarse al interpretar incertidumbre y generalización.
 
-## Barreras de uso
+## Submuestra operativa
 
-`partitions.py` comprueba los materiales, crea una copia nueva y registra hashes. Rechaza sobrescribir una copia anterior. La exportación de solicitudes solo admite P2 y separa las referencias del prompt. No existe aquí una orden para liberar o ejecutar P3. Los ejecutores exploratorios se retiraron del árbol actual y se conservan en el historial. No reutilizarlos para introducir P3 por una ruta de desarrollo.
+Se conservan los dos primeros IDs de cada familia de P3: diez casos y treinta ejecuciones WSM/B1/B2. Los IDs se fijaron antes de respuestas y no se cambiaron en esta revisión. La selección es determinista, no aleatoria; no se afirma representatividad estadística.
 
-Los hashes permiten detectar cambios: no son cifrado ni impiden que alguien lea los archivos locales. La separación y el procedimiento evitan su uso accidental por estas herramientas; no sustituyen controles del sistema operativo.
+## Uso y barreras
 
-La copia es un **compromiso técnico provisional del material**, no la congelación definitiva del experimento. Antes de capturar formalmente faltan revisión semántica y real de los materiales, aprobación de la rúbrica, configuración de modelos y política de generación fijadas. Antes de abrir P3 faltan además P1/P2, catálogo empírico, límites de normalización, perfil, comparadores e hipótesis congelados. La autorización futura se debe acreditar con la configuración y evidencia reales, no con una casilla marcada por IA.
+`partitions.py` valida materiales y registro de grupos y crea una copia nueva con hashes. No sobrescribe una copia existente. Solo exporta solicitudes P2; no ofrece ejecución de P3. El capturador formal solo admite P1 y la configuración actual. Las versiones anteriores de herramientas permanecen en Git, fuera del árbol activo.
 
-Las cinco comprobaciones nuevas del procedimiento usan datos sintéticos de prueba que no revelan P3. Se comprueban duplicados entre particiones, cambios de tamaño, prohibición de exportar P3, ausencia de soluciones en la exportación P2, selección operativa independiente de puntuaciones y detección de modificaciones.
+Los hashes detectan cambios, pero no son cifrado, control de acceso ni prueba de aprobación humana. El compromiso sigue siendo provisional: faltan revisión real, cierre del protocolo y, antes de abrir resultados P3, P1/P2, catálogo, normalización, perfil, comparadores e hipótesis congelados.
 
-## Nota preparada para la memoria
-
-> Se redactaron las particiones de ajuste y prueba, con veinticinco y setenta y cinco solicitudes sintéticas respectivamente, equilibradas por las cinco familias. Se conservaron referencias, criterios de corrección y pruebas predeclaradas de código. Antes de cualquier respuesta de los modelos se fijó una submuestra operativa determinista de diez solicitudes. Los materiales de prueba se mantuvieron fuera del repositorio público y se registraron sus huellas para detectar modificaciones. Este compromiso técnico no equivale a aprobación humana ni a congelación completa del protocolo: la revisión semántica, la configuración y los artefactos derivados de P1/P2 deben cerrarse antes de abrir P3. La ausencia de duplicados exactos no demuestra independencia semántica y la submuestra operativa no se considera aleatoria.
-
-No se ha actualizado el Word en este incremento ni se han declarado resultados nuevos. La preparación de datos se informa separada de su evaluación.
+Inspeccionar los enunciados para autoría/revisión no equivale a disponer de resultados finales: no se han generado ni utilizado respuestas P3 para ajustar el router. La rúbrica v2 mantiene los pesos Q y evita exigir razonamientos no solicitados en salidas JSON. No se recalculan notas históricas ni se rellenan fichas humanas con ayuda de IA.

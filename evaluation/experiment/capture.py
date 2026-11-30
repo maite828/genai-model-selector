@@ -54,11 +54,11 @@ def capture_lock():
 
 def load_prepared(folder):
     folder=Path(folder);manifest=json.loads((folder/'manifest.json').read_text())
-    if manifest.get('version')!='p1-capture-preparation-v1' or manifest.get('assignment_count')!=200:
+    if manifest.get('version')!='p1-capture-preparation-v2' or manifest.get('assignment_count')!=200:
         raise ValueError('Not the 200-assignment P1 preparation.')
     for name,digest in manifest['artifact_sha256'].items():
         if Path(name).name!=name or cfg.sha(folder/name)!=digest:raise ValueError('Prepared file changed: '+name)
-    path=folder/'local-protocol.v1.json';protocol=cfg.load_protocol(path)
+    path=folder/'local-protocol.json';protocol=cfg.load_protocol(path)
     if cfg.sha(path)!=manifest['config_sha256'] or cfg.sha(path)!=cfg.sha(cfg.CONFIG):raise ValueError('Configuration differs from current pin.')
     for name in ('p1.cases.json','RUBRIC.md'):
         if cfg.sha(folder/name)!=protocol['material_sha256'][name]:raise ValueError('Material differs from pin.')
@@ -74,7 +74,7 @@ def require_review(path,protocol):
     if path is None:raise ValueError('Actual material review record required for formal capture.')
     record=json.loads(Path(path).read_text())
     if record.get('version')!='material-review-record-v1':raise ValueError('Unsupported material review record.')
-    expected={**protocol['material_sha256'],'local-protocol.v1.json':cfg.sha(cfg.CONFIG)}
+    expected={**protocol['material_sha256'],'local-protocol.json':cfg.sha(cfg.CONFIG)}
     if record.get('material_sha256')!=expected:raise ValueError('Review refers to different materials or configuration.')
     reviews=record.get('reviews',[])
     if len(reviews)!=2 or {r.get('reviewer') for r in reviews}!={'Maite','Arturo'}:

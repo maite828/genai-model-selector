@@ -83,7 +83,7 @@ def prepare(destination):
                     w.writerow(dict(case_id=c['id'],generator_slot=slot,estado='not_executed'))
     manifest=dict(version='p1-material-package-v1',status='draft_not_frozen',cases=len(cases),family_counts=dict(Counter(c['task'] for c in cases)),
                   planned_generator_slots=2,planned_responses=200,captured_responses=0,human_ratings_completed=0,
-                  independent_blind_review_packets_created=False,P2_P3_prepared=False,final_test_opened=False,
+                  independent_blind_review_packets_created=False,P2_P3_included_in_this_packet=False,final_test_opened=False,
                   semantic_independence_validated=False,source_sha256={n:sha(HERE/n) for n in ('p1.cases.json','RUBRIC.md','README.md','materials.py')},
                   artifact_sha256={p.name:sha(p) for p in sorted(destination.iterdir()) if p.is_file()})
     (destination/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

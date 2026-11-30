@@ -1,5 +1,5 @@
 {
-  "version": "p1-complete-draft-v1",
+  "version": "p1-reviewed-draft-v2",
   "split": "P1_characterization_draft",
   "protocol_status": "draft_not_frozen",
   "language": "es",
@@ -9,7 +9,7 @@
   "captured_responses_for_this_version": 0,
   "human_ratings_completed": 0,
   "models_frozen": false,
-  "P2_P3_prepared": false,
+  "P2_P3_prepared": true,
   "cases": [
     {
       "id": "P1-K01",
@@ -4537,5 +4537,6 @@
         "semantic_review": "pending"
       }
     }
-  ]
+  ],
+  "technical_review": "AI-assisted review; personal author review and formal protocol freeze remain pending."
 }
