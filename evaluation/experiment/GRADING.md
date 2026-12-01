@@ -107,3 +107,9 @@ La valoración actual del código está en `code_quality.py`: cuarenta inspeccio
 `reasoning_quality.py` conserva 40 inspecciones, 38 notas y dos desconocidas para R17. Corrección y claridad proceden de una inspección declarada de Codex; cobertura estructural e instrucciones tienen comprobaciones separadas. El procedimiento es posterior a la captura, con exposición a resultados anteriores y sin calibración humana. Los recuentos tipados originales siguen intactos.
 
 La valoración abierta primaria del incremento usa `mistral_quality.py`, con protocolo y reanálisis de controles descritos en [MISTRAL_QUALITY.md](MISTRAL_QUALITY.md). `open_quality_profile.py` y `quality_ledger.py` exportan informes conservadores; todos los intentos, puntuaciones ausentes, fuentes y procedimientos permanecen separados. El catálogo de demostración no se reemplaza automáticamente.
+
+## Resolución de la representación de R17
+
+`reasoning_resolution.py` conserva el conflicto entre el enunciado que solicita números y la referencia que escribe la hora como cadena. El cálculo del hecho central es inequívoco: lunes 22:30 más cinco horas es martes 03:30. Las respuestas originales locales devuelven 22 y 17; ninguna expresa 03:30 en horas decimales ni HHMM. Por ello, su corrección puede valorarse como error central sin escoger una codificación favorable del día.
+
+La enmienda acepta, solo para la entrega estructural de ese caso, representaciones no vacías en texto o números finitos para día/hora. Entregar un valor no lo convierte en correcto: cobertura e instrucciones estructurales se separan de C. La misma regla se aplica a ambos generadores y se reexportan las cuarenta respuestas con una versión nueva; las otras 38 anotaciones no cambian. Las respuestas, referencias originales y benchmark tipado permanecen intactos. Se documenta que la decisión es posterior a observar P1, sin revisión humana, ceguera ni aprobación académica atribuida.
