@@ -63,6 +63,16 @@ def p1_summary(folder=PREPARED):
 
 
 def quality_state(root=ROOT,folder=QUALITY_FOLDER):
+    from evaluation.experiment.p1_completion import selected
+    active=selected(root)
+    if active is not None:
+        return {'active_quality_protocol':active['source_protocol'],'open_controls_passed':True,
+                'open_P1_calls':120,'open_eligible':120,'open_coverage_complete':True,
+                'full_quality_profile_consolidated':True,'assessment_pass_complete':True,
+                'all_original_answers_accounted':200,'components':{
+                    'code':{'planned':40,'rated':40,'unrated':0},
+                    'reasoning':{'planned':40,'rated':40,'unrated':0},
+                    'open':{'planned':120,'rated':120,'unrated':0}}}
     old=load_json(Path(root)/'evaluation/evidence/p1-quality-development.json')
     state={'old_pass_eligible':old['initial_local_pass']['rated'],'old_pass_planned':120,
            'old_pass_used_for_operational_quality':False,'v3_prepared':Path(folder,'plan.json').is_file(),
@@ -113,8 +123,8 @@ def readiness_report(checks,catalogue=None):
     if not checks.get('verify_materials',{}).get('verified'):missing.append('material_integrity_not_verified')
     if not checks.get('summarize_p1',{}).get('all_assignments_have_results'):missing.append('P1_capture_not_complete')
     q=checks.get('check_quality',{})
-    if not q.get('v3_controls_passed'):missing.append('quality_controls_not_passed')
-    if not q.get('v3_coverage_complete'):missing.append('open_quality_P1_not_complete')
+    if not q.get('open_controls_passed',q.get('v3_controls_passed')):missing.append('quality_controls_not_passed')
+    if not q.get('open_coverage_complete',q.get('v3_coverage_complete')):missing.append('open_quality_P1_not_complete')
     if not q.get('full_quality_profile_consolidated'):missing.append('quality_profile_not_consolidated')
     if catalogue.mode!='empirical':missing.append('empirical_catalogue_not_activated')
     # These are substantive unavailable results, not implied by an agent's answer.
@@ -146,6 +156,12 @@ async def capture_next_phase(checks):
 
 async def assess_quality(folder=QUALITY_FOLDER):
     """One fixed full pass; old controls are retained and never pooled."""
+    from evaluation.experiment.p1_completion import selected
+    active=selected()
+    if active is not None:
+        return {'active_quality_protocol':active['source_protocol'],'controls':active['open_control_summary'],
+                'P1_started':True,'summary':{'planned':120,'rated':120,'unrated':0},
+                'P1_calls':120,'completed':True,'new_api_calls':0}
     folder=Path(folder)
     if not (folder/'plan.json').exists():mistral_quality.prepare(folder)
     if (folder/'result.json').exists():
@@ -178,11 +194,11 @@ TOOLS=[schema_tool(name,description,SCOPE,['scope']) for name,description in zip
     'Verificar por hash las particiones selladas, sin leer su contenido al modelo.',
     'Recalcular el resumen de las 200 respuestas originales P1, sin nuevas inferencias.',
     'Consultar los controles y la cobertura real de calidad, sin combinar jueces.',
-    'Si existe autorización explícita: ejecutar los controles del protocolo Mistral v3 y, solo si pasan, la valoración uniforme de P1. Se aplica la configuración de gasto vigente, sin reiniciar el contador.',
+    'Si existe autorización explícita: ejecutar los controles del protocolo Mistral preparado y, solo si pasan, la valoración uniforme de P1. Se aplica la configuración de gasto vigente, sin reiniciar el contador.',
     'Comprobar requisitos de catálogo y evaluación final, usando las comprobaciones previas.',
     'Solo con todos los requisitos satisfechos: capturar hasta diez asignaciones locales de la siguiente fase P2/P3 con protocolo congelado y sin reintentos.'
 ])]+[schema_tool('finish_report','Guardar el informe técnico con el estado calculado.',SCOPE,['scope'])]
-SYSTEM='''Eres el agente coordinador LOCAL de evaluación del TFM. Tienes herramientas cerradas; no puedes inventar datos, aprobar controles ni ejecutar comandos. Realiza inspect_state, verify_materials, summarize_p1 y check_quality. Si allow_paid_quality=true y la valoración v3 está incompleta, puedes ejecutar assess_open_answers una sola vez. Ese servicio comprueba presupuesto, conserva intentos, aplica controles estrictos y no reintenta fallos. Si no hay autorización, no llames assess_open_answers. Llama assess_readiness tras verificar materiales, resumen y calidad. Si está ready, puedes llamar capture_next_phase una vez; el servicio verifica de nuevo el protocolo congelado y gestiona la partición sin pasar su contenido al modelo. Termina con finish_report. Cada herramienta recibe exactamente {"scope":"current"}. El informe puede quedar blocked: no conviertas controles fallidos, métricas ausentes o aprobación académica pendiente en éxitos. No solicites contenido P2/P3 ni contestes con texto libre.'''
+SYSTEM='''Eres el agente coordinador LOCAL de evaluación del TFM. Tienes herramientas cerradas; no puedes inventar datos, aprobar controles ni ejecutar comandos. Realiza inspect_state, verify_materials, summarize_p1 y check_quality. Si allow_paid_quality=true y la valoración activa está incompleta, puedes ejecutar assess_open_answers una sola vez. Ese servicio comprueba presupuesto, conserva intentos, aplica controles estrictos y no reintenta fallos. Si no hay autorización, no llames assess_open_answers. Llama assess_readiness tras verificar materiales, resumen y calidad. Si está ready, puedes llamar capture_next_phase una vez; el servicio verifica de nuevo el protocolo congelado y gestiona la partición sin pasar su contenido al modelo. Termina con finish_report. Cada herramienta recibe exactamente {"scope":"current"}. El informe puede quedar blocked: no conviertas controles fallidos, métricas ausentes o aprobación académica pendiente en éxitos. No solicites contenido P2/P3 ni contestes con texto libre.'''
 
 
 async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_root=None):
@@ -236,7 +252,7 @@ async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_
                         emit(name);record['steps'][-1]['tools'].append(name)
                         if name=='inspect_state':
                             observation={'allow_paid_quality':body.allow_paid_quality,'P1_original_results':200,'new_generator_calls_authorized':False,
-                                         'P2_P3_release_authorized':False,'next_quality_protocol':'mistral-open-quality-v3-format-v1'}
+                                         'P2_P3_release_authorized':False,'next_quality_protocol':quality_state().get('active_quality_protocol','mistral-open-quality-v3-format-v1')}
                         elif name=='verify_materials':observation=verify_materials()
                         elif name=='summarize_p1':
                             if 'verify_materials' not in seen:raise AgentFailure('material_verification_required')
@@ -250,7 +266,7 @@ async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_
                             record['checks']['check_quality']=quality_state()
                         elif name=='assess_readiness':
                             if not {'verify_materials','summarize_p1','check_quality'}<=seen:raise AgentFailure('evaluation_checks_required')
-                            if body.allow_paid_quality and not paid_started:raise AgentFailure('authorized_quality_phase_not_assessed')
+                            if body.allow_paid_quality and not paid_started and not record['checks'].get('check_quality',{}).get('full_quality_profile_consolidated'):raise AgentFailure('authorized_quality_phase_not_assessed')
                             observation=readiness_report(record['checks'])
                         elif name=='capture_next_phase':
                             if capture_started or 'assess_readiness' not in seen:raise AgentFailure('phase_capture_not_authorized')

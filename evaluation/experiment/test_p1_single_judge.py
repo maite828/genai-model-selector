@@ -21,6 +21,11 @@ class SingleJudgeTests(unittest.TestCase):
     send.assert_not_called()
 
 class SingleJudgeJournalTests(unittest.IsolatedAsyncioTestCase):
+ async def asyncSetUp(self):
+  self.lock_workspace=tempfile.TemporaryDirectory()
+  self.lock_patch=patch.object(m.capture,'ROOT',Path(self.lock_workspace.name));self.lock_patch.start()
+ async def asyncTearDown(self):
+  self.lock_patch.stop();self.lock_workspace.cleanup()
  def fixture(self,folder):
   rows=[{'id':'r1'},{'id':'r2'}]
   entries=[{'key':f'P1-{i:03d}','id':r['id'],'text':'synthetic','sha256':hashlib.sha256(b'synthetic').hexdigest()} for i,r in enumerate(rows,1)]

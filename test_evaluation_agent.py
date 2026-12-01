@@ -124,6 +124,20 @@ class EvaluationSummaryApiTests(unittest.TestCase):
   self.assertEqual(response.json()['components'],state['components']);agent.assert_not_awaited()
 
 
+class ConsolidatedQualityTests(unittest.IsolatedAsyncioTestCase):
+ def test_selected_profile_updates_all_component_counts_and_removes_only_quality_blockers(self):
+  with patch('evaluation.experiment.p1_completion.selected',return_value={'source_protocol':'mistral-open-quality-v4-single-v1'}):
+   q=e.quality_state()
+  self.assertEqual(q['components']['open']['rated'],120);self.assertEqual(q['components']['reasoning']['rated'],40)
+  r=e.readiness_report({'verify_materials':{'verified':True},'summarize_p1':{'all_assignments_have_results':True},'check_quality':q})
+  self.assertNotIn('quality_controls_not_passed',r['blockers']);self.assertNotIn('open_quality_P1_not_complete',r['blockers'])
+  self.assertIn('empirical_catalogue_not_activated',r['blockers']);self.assertIn('defensible_cost_profiles_missing',r['blockers'])
+ async def test_complete_selected_profile_never_restarts_a_paid_assessment(self):
+  active={'source_protocol':'mistral-open-quality-v4-single-v1','open_control_summary':{'passed':True}}
+  with patch('evaluation.experiment.p1_completion.selected',return_value=active),patch.object(e.mistral_quality,'run',new=AsyncMock()) as paid:
+   result=await e.assess_quality()
+  self.assertEqual(result['new_api_calls'],0);self.assertEqual(result['P1_calls'],120);paid.assert_not_awaited()
+
 class FinalCaptureGuards(unittest.IsolatedAsyncioTestCase):
  async def test_unmet_evidence_stops_before_launching_capture_process(self):
   with patch.object(e.asyncio,'create_subprocess_exec') as launch:
