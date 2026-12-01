@@ -60,7 +60,9 @@ def build(cases, originals, components):
 
 
 def export(folder,open_folder):
-    folder=Path(folder);source=ROOT/'data/experiment/p1_prepared'
+    folder=Path(folder).resolve();open_folder=Path(open_folder).resolve()
+    if not open_folder.is_relative_to(ROOT):raise ValueError('Open-family component must remain inside the project evidence workspace.')
+    source=ROOT/'data/experiment/p1_prepared'
     cases={c['id']:c for c in json.loads((source/'p1.cases.json').read_text())['cases']}
     originals={e['assignment_id']:e for e in capture.read_lines(source/'capture-journal.jsonl') if e['event']=='result'}
     paths=[Path(open_folder)/'grades.json',ROOT/'data/experiment/p1_code_quality/grades.json',ROOT/'data/experiment/p1_reasoning_quality/grades.json']
