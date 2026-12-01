@@ -30,7 +30,7 @@ function providerMarkup(){
     const test=entry.active && entry.providers.some(p=>p.connection_test_ready);
     const state=entry.state==='invalid'?'Configuración no válida':!entry.active?'Perfil no activo':executable?'Ejecución habilitada':test?'Solo prueba de conexión':'Ejecución no habilitada';
     const reason=entry.state==='invalid'?'Revisar la configuración local.':!entry.active?'Fuera del perfil WSM de esta sesión. Se puede probar desde Ejecución directa.':executable?'Sujeto a privacidad, presupuesto y restricciones.':entry.providers.some(p=>p.blockers.includes('empirical_catalogue_not_bound'))?'La selección remota requiere un catálogo empírico validado. Para probarlo, usa Ejecución directa.':'Revisar credenciales, plan y presupuesto de este perfil.';
-    const budget=entry.state==='invalid'?'':entry.mode==='free_only'?'Plan gratuito · API: 0 €':`Tope autorizado del proyecto: ${fmt(entry.budget_eur,2)} €; no indica saldo disponible.`;
+    const budget=entry.state==='invalid'?'':entry.mode==='free_only'?'Plan gratuito · API: 0 €':entry.budget_eur==null?'Sin límite total configurado · API de pago':`Tope autorizado del proyecto: ${fmt(entry.budget_eur,2)} €; no indica saldo disponible.`;
     html+=`<article class="provider-item"><h3>${escape(entry.label)} <span class="badge ${executable?'success':'neutral'}">${state}</span></h3><p>${escape(models)}</p><small>${reason} ${budget}</small></article>`;
   }
   return html;
@@ -129,7 +129,7 @@ function setBusy(value){
   busy=value;
   $('route-btn').disabled=value;$('agent-run-btn').disabled=value;$('eval-run').disabled=value;
   $('request-form').setAttribute('aria-busy',String(value));
-  $('route-btn').lastChild.textContent=value?'Procesando…':'Evaluar selección';
+  $('route-btn').lastChild.textContent=value?'Procesando…':'Comparar sin generar';
   document.querySelectorAll('#request-form input, #request-form textarea, #request-form select, #request-form .segmented button').forEach(el=>el.disabled=value);
   if(!value)updateForm();
 }
@@ -175,8 +175,8 @@ document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('clic
   const id=btn.dataset.view;
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==id);
   document.querySelectorAll('.nav').forEach(el=>el.classList.toggle('active',el===btn));
-  $('view-title').textContent={workspace:'Selección de modelos',direct:'Ejecución directa',evaluation:'Evaluación del TFM',catalog:'Catálogo de modelos',history:'Decisiones registradas',method:'Metodología'}[id];
-  if(id==='workspace')weights();if(id==='direct')await refreshDirect();
+  $('view-title').textContent={workspace:'Resolver con agentes',direct:'Probar un modelo',evaluation:'Evaluación del TFM',catalog:'Modelos y conexiones',history:'Historial',method:'Cómo funciona'}[id];
+  if(id==='workspace')weights();if(id==='direct')await refreshDirect();if(id==='evaluation')await refreshEvaluationSummary();
   try{if(id==='history')await showHistory();if(id==='catalog')await checkHealth();}catch(err){const el=id==='history'?$('history-list'):$('health');el.textContent=err.message;}
 }));
 $('clear-history').addEventListener('click',async()=>{if(confirm('¿Borrar todas las decisiones guardadas en este equipo?')){try{await api('history',undefined,'DELETE');await showHistory();}catch(err){$('history-list').textContent=err.message;}}});
@@ -220,11 +220,12 @@ let directModels=[], directRecord=null;
 const directReason=(code)=>({privacy_or_selection_blocked:'Los datos internos, sensibles o detectados por las reglas locales no pueden enviarse a un proveedor remoto.',free_quota_interval_or_duplicate:'Cuota gratuita agotada o intervalo mínimo de 30 segundos. No se ha reintentado.',budget_exhausted_or_duplicate:'El presupuesto de proyecto no permite otra reserva. No se ha reintentado.',request_budget_insufficient_for_reservation:'Aumenta la reserva máxima de esta solicitud dentro del presupuesto autorizado.',output_limit_exceeded:'Reduce el límite de salida al máximo admitido por este proveedor.',input_limit_exceeded:'La solicitud supera el tamaño admitido por este proveedor.',truncated_response:'La respuesta alcanzó el límite de salida. Se conserva el intento como fallido.',timeout:'Se agotó el tiempo de espera. No se conoce si la inferencia terminó; no se reintenta automáticamente.',credentials_missing:'Falta la clave privada local.',free_plan_confirmation_required:'Es necesario renovar la confirmación del plan gratuito.',destination_not_configured:'Este proveedor no está configurado correctamente.',provider_http_error:'El proveedor rechazó la solicitud. Consulta el estado HTTP en la traza.',local_model_required:'El modelo debe estar instalado localmente y no depender de una conexión cloud.'}[code] || 'La prueba no se ha completado. Motivo: '+(code || 'desconocido'));
 function updateDirect(){
   const model=directModels.find(m=>m.id===$('direct-model').value);
-  $('direct-remote').disabled=$('direct-privacy').value!=='public' || busy;
+  $('direct-remote').disabled=model?.location!=='remote' || $('direct-privacy').value!=='public' || busy;
+  $('direct-remote').closest('label').hidden=model?.location!=='remote';
   if($('direct-privacy').value!=='public')$('direct-remote').checked=false;
   const blockedRemote=model?.location==='remote' && ($('direct-privacy').value!=='public' || !$('direct-remote').checked);
   $('direct-run').disabled=busy || !model?.ready || blockedRemote;
-  $('direct-status').textContent=!model?'Sin destino disponible.':!model.ready?model.blockers.map(directReason).join(' '):model.location==='local'?'Modelo local instalado. Un intento, sin cambiar de modelo.':'Solo solicitudes públicas autorizadas. Un intento; cuotas y presupuesto compartidos con el resto del proyecto.';
+  $('direct-status').textContent=!model?'Sin destino disponible.':!model.ready?model.blockers.map(directReason).join(' '):model.location==='local'?'Modelo local instalado. Un intento, sin cambiar de modelo.':'Solo solicitudes públicas autorizadas. Un intento; consumo registrado en el proyecto.';
 }
 async function refreshDirect(){
   if(busy)return;
@@ -306,8 +307,18 @@ $('eval-run').addEventListener('click',async()=>{
     const components=result.checks.check_quality?.components || {};
     const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
     const counts=Object.entries(components).map(([key,v])=>`<li>${escape(labels[key] || key)}: ${Number(v.rated)} de ${Number(v.planned)} respuestas con nota · ${Number(v.unrated)} sin nota</li>`).join('');
+    await refreshEvaluationSummary();
     $('eval-report').innerHTML=`${counts?`<h3>Valoración de P1</h3><ul>${counts}</ul>`:''}<h3>${result.status==='blocked'?'Requisitos pendientes':'Estado de la evaluación'}</h3><ul>${(gates?.blockers || []).map(x=>`<li>${escape(evaluationBlocker(x))}</li>`).join('')}</ul><p class="field-note">Particiones P2/P3 sin abrir. El informe no equivale a aprobación académica ni a calidad validada por personas.</p>`;
     $('eval-export').disabled=false;
   }catch(err){$('eval-progress').textContent='La evaluación no se ha completado. No se reintentará automáticamente.';$('eval-report').textContent=err.message;}
   finally{clearInterval(poll);setBusy(false);$('eval-paid').disabled=false;}
 });
+
+async function refreshEvaluationSummary(){
+  try{
+    const state=await api('evaluation/status');
+    const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
+    $('evaluation-summary').innerHTML=Object.entries(state.components).map(([key,v])=>`<article><strong>${Number(v.rated)}<small> / ${Number(v.planned)}</small></strong><span>${escape(labels[key] || key)}</span><small>${Number(v.unrated)} sin nota</small></article>`).join('');
+  }catch{ $('evaluation-summary').textContent='No se ha podido verificar el resumen. Usa Revisar y avanzar evaluación para obtener el diagnóstico.'; }
+}
+for(const form of [$('request-form'),$('direct-form')])form.addEventListener('invalid',event=>{const panel=event.target.closest('details');if(panel)panel.open=true;},true);

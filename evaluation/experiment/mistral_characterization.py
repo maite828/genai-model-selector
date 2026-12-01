@@ -67,7 +67,7 @@ def reservation(provider):
 
 
 def provider_matches(p,config,provider):
-    if (config.budget_eur!=Decimal('5') or config.budget_period!=PERIOD or config.mode!='paid'
+    if (config.budget_period!=PERIOD or config.mode!='paid'
         or config.timeout_seconds!=p['attempt_timeout_seconds']
         or provider.protocol!='mistral_chat' or provider.model!=p['model'] or provider.endpoint!=p['endpoint']
         or provider.reasoning_effort!='low' or provider.temperature!=0 or not provider.json_mode
@@ -81,6 +81,7 @@ def prepare(folder,snapshot):
     cases=public_cases(json.loads((PREPARED/'p1.cases.json').read_text())['cases'])
     capture.verify_partition_copy(snapshot,local)  # Hash only; never parse P2/P3 cases.
     config,provider=readiness();provider_matches(p,config,provider)
+    if config.budget_eur!=Decimal(p['project_budget_eur']):raise ValueError('Historical characterization protocol has a fixed budget; prepare an explicit amendment for new captures.')
     before=reserved_eur(LEDGER);needed=20*reservation(provider)
     if before+needed>config.budget_eur:raise ValueError('Remaining project budget cannot cover this complete P1 batch.')
     if any(len(c['prompt'].encode())+256>provider.input_token_ceiling for c in cases):raise ValueError('A prompt exceeds the frozen input ceiling.')

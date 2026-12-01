@@ -86,13 +86,19 @@ class MistralPrivateSetupTests(unittest.TestCase):
                 p.chmod(0o644)
                 with self.assertRaises(ValueError):setup.read_key()
 
-    def test_configuration_does_not_reset_or_raise_existing_budget(self):
+    def test_configuration_preserves_existing_cap_and_explicit_removal_preserves_period(self):
         with tempfile.TemporaryDirectory() as d,patch.object(setup,'CONFIG_PATH',Path(d)/'mistral.json'):
-            c=setup.configure();self.assertEqual(c.budget_eur,Decimal(5));self.assertEqual(c.budget_period,setup.PERIOD)
+            c=setup.configure();self.assertEqual(c.budget_eur,Decimal(0))
+            c=c.model_copy(update={'budget_eur':Decimal(5)})
+            setup.private_write(setup.CONFIG_PATH,c.model_dump_json())
             self.assertEqual(setup.configure(),c)
-            changed=c.model_copy(update={'budget_eur':Decimal(6)})
-            setup.private_write(setup.CONFIG_PATH,changed.model_dump_json())
-            with self.assertRaises(ValueError):setup.configure()
+            unlimited=setup.remove_project_limit();self.assertIsNone(unlimited.budget_eur)
+            self.assertEqual(unlimited.budget_period,c.budget_period)
+            self.assertEqual(unlimited.providers,c.providers)
+            self.assertEqual(setup.configure(),unlimited)
+            invalid=c.model_copy(update={'budget_period':'other-period'})
+            setup.private_write(setup.CONFIG_PATH,invalid.model_dump_json())
+            with self.assertRaises(ValueError):setup.remove_project_limit()
 
     def test_thinking_redaction_preserves_usage_and_original(self):
         data=reply();safe=setup.redact_thinking(data)

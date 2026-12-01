@@ -81,6 +81,29 @@ class ConfigurationTests(unittest.TestCase):
             self.assertEqual(sum(outcomes), 1)
             self.assertFalse(reserve(path, 'period', 'after-restart', 1, 10))
 
+    def test_unlimited_cap_keeps_existing_reservations_and_duplicate_guard(self):
+        import sqlite3
+        from contextlib import closing
+        with tempfile.TemporaryDirectory() as directory:
+            ledger=Path(directory)/'ledger.sqlite'
+            self.assertTrue(reserve(ledger,'project','old',5_000_000,5_000_000))
+            self.assertFalse(reserve(ledger,'project','capped',1,5_000_000))
+            self.assertTrue(reserve(ledger,'project','new',20_000_000,None))
+            self.assertFalse(reserve(ledger,'project','new',20_000_000,None))
+            with closing(sqlite3.connect(ledger)) as c:
+                self.assertEqual(c.execute('SELECT SUM(micro_eur) FROM remote_reservations').fetchone()[0],25_000_000)
+
+    def test_unlimited_readiness_is_explicit_null_and_cannot_enable_free_spending(self):
+        from external import blockers
+        catalogue,config,_=fixtures()
+        config=config.model_copy(update={'budget_eur':None})
+        with patch.dict(os.environ,{'TFM_TEST_EXTERNAL_KEY':'synthetic'}):
+            report=readiness(config,catalogue)
+            self.assertIsNone(report['budget_eur']);self.assertTrue(report['project_budget_unlimited'])
+            self.assertTrue(report['providers'][0]['ready'])
+            reasons=blockers(config.model_copy(update={'mode':'free_only'}),catalogue,config.providers[0])
+            self.assertIn('free_mode_requires_zero_budget',reasons)
+
     def test_output_parameter_and_optional_features_are_configurable(self):
         catalogue, config, request = fixtures()
         provider = config.providers[0]
@@ -127,6 +150,15 @@ class ExternalExecutionTests(unittest.IsolatedAsyncioTestCase):
         real_client = httpx.AsyncClient
         return patch('external.httpx.AsyncClient', side_effect=lambda **kwargs:
                      real_client(transport=httpx.MockTransport(handler), **kwargs))
+
+    async def test_unlimited_project_still_enforces_per_request_reservation(self):
+        from external import execute_provider
+        config=self.config.model_copy(update={'budget_eur':None})
+        decision={'id':'unlimited-request-test','trace':[]}
+        with patch('external.httpx.AsyncClient') as client:
+            text,status=await execute_provider(decision,self.request.model_copy(update={'max_cost':0}),config,config.providers[0],self.ledger)
+        self.assertEqual(status,409);self.assertEqual(decision['execution']['reason'],'request_budget_insufficient_for_reservation')
+        client.assert_not_called()
 
     async def test_zero_budget_and_disabled_never_open_client(self):
         for config in (self.config.model_copy(update={'budget_eur': Decimal(0)}),

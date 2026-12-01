@@ -51,4 +51,21 @@ class MistralQualityChecks(unittest.TestCase):
             with patch.object(m,'readiness') as network:
                 with self.assertRaises(ValueError):m.load(f)
                 network.assert_not_called()
+    def test_recorded_evidence_checks_archived_sources_but_execution_rejects_configuration_drift(self):
+        import hashlib
+        blob=b'Pinned historical source'
+        digest=hashlib.sha256(blob).hexdigest()
+        plan={'version':'mistral-open-quality-v3-format-v1','source_commit':'synthetic-pin',
+              'source_sha256':{'external.py':digest},'config_sha256':'old-config',
+              'artifact_sha256':{},'parent_control_plan_sha256':'parent',
+              'parent_control_journal_sha256':'parent','original_journal_sha256':'parent'}
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp);(f/'plan.json').write_text(json.dumps(plan))
+            with patch.object(m,'sources',return_value=plan['source_sha256']),patch.object(m.cfg,'sha',return_value='new-config'):
+                with self.assertRaises(ValueError):m.load(f)
+            with patch.object(m.cfg,'sha',return_value='parent'),patch.object(m.subprocess,'check_output',return_value=blob):
+                self.assertEqual(m.load(f,recorded=True),plan)
+            with patch.object(m.subprocess,'check_output',return_value=b'Changed archive'):
+                with self.assertRaises(ValueError):m.load(f,recorded=True)
+
 if __name__=='__main__':unittest.main()

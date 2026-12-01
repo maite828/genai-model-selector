@@ -56,7 +56,7 @@ Corte de código `50d6d91`: **315 pruebas** (162 aplicación/utilidades y 153 ev
 
 P1 conserva sus 200 respuestas locales originales. El [registro vigente](../evaluation/evidence/p1-quality-ledger.json) contabiliza las 200: **181 notas y 19 ausencias**. Código tiene 40/40 valoraciones; razonamiento, 38/40 (dos casos R17 ambiguos); abiertas, 103/120 (16 ausencias por lotes truncados y una cita no verificable). Se declaran procedimientos distintos por familia, exposición previa y cero revisiones humanas o validaciones independientes. No se combinan pasadas históricas, no se imputan ceros y no se activa el catálogo empírico con celdas incompletas.
 
-El [protocolo del juez](../evaluation/experiment/MISTRAL_QUALITY.md) conserva los controles fallidos y explica la enmienda objetiva de formato. Se completaron sesenta llamadas P1, sin repetición selectiva. Reserva Mistral acumulada **4,894032 € de 5 €**; factura desconocida. Groq mantiene presupuesto 0 €. La inspección de código incluye un [sondeo post hoc aislado](../evaluation/evidence/code-contract-probe.json), separado de los fixtures originales.
+El [protocolo del juez](../evaluation/experiment/MISTRAL_QUALITY.md) conserva los controles fallidos y explica la enmienda objetiva de formato. Se completaron sesenta llamadas P1, sin repetición selectiva. Reserva Mistral acumulada al cierre de esa pasada: **4,894032 €**, con límite histórico de 5 €. Desde el 01/12/2026 se ha retirado el tope acumulado por autorización expresa; [contador y política](../evaluation/evidence/mistral-budget-policy.json) conservados, factura desconocida. Groq mantiene presupuesto 0 €. La inspección de código incluye un [sondeo post hoc aislado](../evaluation/evidence/code-contract-probe.json), separado de los fixtures originales.
 
 Tres roles locales con contextos separados: analista, coordinador operativo y coordinador de evaluación. [Flujo real](../evaluation/evidence/agent-workflow.json) y [evaluación con captura actual](../evaluation/evidence/evaluation-agent.json). La vista muestra los tres recuentos anteriores y exporta metadatos sin respuestas. Ocho controles directos anteriores acreditan integración de seis locales y dos remotos; no calidad general. El modo demostración usa métricas sintéticas explícitas.
 
@@ -73,3 +73,7 @@ La [memoria vigente](../evaluation/evidence/thesis.json) tiene 87 páginas, 96 e
 [Plan de cierre](../evaluation/closure/plan.json) · [Método](../evaluation/experiment/METHOD.md) · [Configuración](../evaluation/experiment/CONFIGURATION.md) · [Custodia P2/P3](../evaluation/experiment/PARTITIONS.md).
 
 Los pilotos anteriores se consultan en sus protocolos, evidencias y el historial de Git; se retiró la narración duplicada del estado activo. No se borran registros necesarios para explicar decisiones y fallos.
+
+## Interfaz y configuración del 1 de diciembre
+
+Retirado el tope acumulado de Mistral sin reiniciar reservas ni modificar Groq. Vista Resolver con una acción principal, preferencias plegadas, prueba directa y resumen de evaluación visible sin inferencias. Se conservan los límites por solicitud, privacidad, diarios, controles experimentales y bloqueo de duplicados. Verificación local: 321 pruebas (167 aplicación/utilidades y 154 evaluación) e interfaz compilada; la cobertura y el Word enlazados arriba corresponden a su corte histórico explícito.

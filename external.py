@@ -79,7 +79,8 @@ class ExternalConfig(BaseModel):
     free_daily_limit: int = Field(default=20, ge=1, le=100)
     free_total_limit: int = Field(default=100, ge=1, le=1000)
     free_min_interval_seconds: int = Field(default=30, ge=1, le=300)
-    budget_eur: Decimal = Field(default=Decimal('0'), ge=0)
+    # null explicitly removes the cumulative paid-project cap; zero still disables spending.
+    budget_eur: Decimal | None = Field(default=Decimal('0'), ge=0)
     budget_period: str = Field(default='unapproved', pattern=r'^[a-zA-Z0-9_-]+$')
     catalogue_sha256: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
     timeout_seconds: float = Field(default=60, gt=0, le=120)
@@ -104,7 +105,7 @@ def blockers(config, catalogue, provider, *, connection_test=False):
     if not config.enabled:
         reasons.append('external_disabled')
     if config.mode == 'paid':
-        if config.budget_eur <= 0:
+        if config.budget_eur is not None and config.budget_eur <= 0:
             reasons.append('api_budget_zero')
         if config.budget_period == 'unapproved':
             reasons.append('budget_period_unapproved')
@@ -140,7 +141,8 @@ def blockers(config, catalogue, provider, *, connection_test=False):
 
 def readiness(config, catalogue):
     # No endpoint probes, key values, or key variable names in the public report.
-    return {'enabled': config.enabled, 'mode': config.mode, 'budget_eur': float(config.budget_eur),
+    return {'enabled': config.enabled, 'mode': config.mode, 'budget_eur': float(config.budget_eur) if config.budget_eur is not None else None,
+            'project_budget_unlimited': config.mode == 'paid' and config.budget_eur is None,
             'free_daily_limit': config.free_daily_limit, 'free_total_limit': config.free_total_limit,
             'network_probe_performed': False,
             'providers': [{'id': p.id, 'candidate_id': p.candidate_id, 'model': p.model,
@@ -219,7 +221,7 @@ def reserve(path, period, decision_id, amount_micro_eur, limit_micro_eur):
                      '(decision_id TEXT PRIMARY KEY, period TEXT NOT NULL, micro_eur INTEGER NOT NULL)')
         conn.execute('BEGIN IMMEDIATE')
         used = conn.execute('SELECT COALESCE(SUM(micro_eur),0) FROM remote_reservations WHERE period=?', (period,)).fetchone()[0]
-        if used + amount_micro_eur > limit_micro_eur:
+        if limit_micro_eur is not None and used + amount_micro_eur > limit_micro_eur:
             return False
         try:
             conn.execute('INSERT INTO remote_reservations VALUES (?,?,?)', (decision_id, period, amount_micro_eur))
@@ -309,11 +311,11 @@ async def execute_provider(result, request, config, provider, ledger, *, capture
     # whole declared input ceiling, not a guessed token count. No automatic refunds.
     amount = int((provider.input_eur_per_million * provider.input_token_ceiling
                   + provider.output_eur_per_million * request.output_tokens).to_integral_value(rounding=ROUND_CEILING))
-    limit = int(config.budget_eur * 1000000)
+    limit = int(config.budget_eur * 1000000) if config.budget_eur is not None else None
     if amount > int(Decimal(str(request.max_cost)) * 1000000):
         execution['reason'] = 'request_budget_insufficient_for_reservation'
         return None, 409
-    # Paid mode requires a positive budget; explicit free mode reserves attempt quota.
+    # Paid mode uses a positive cap or explicit null; free mode reserves attempt quota.
     try:
         reserved = (reserve_free(ledger, result['id'], config.free_daily_limit, config.free_total_limit,
                                 config.free_min_interval_seconds) if config.mode == 'free_only'

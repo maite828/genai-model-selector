@@ -28,7 +28,7 @@ Tres roles locales sobre Qwen2.5, con contextos separados: analista, coordinador
 
 **El catálogo activo es de demostración.** Las métricas sintéticas no son resultados empíricos. P1 conserva 200 respuestas originales: [181 valoradas y 19 sin nota](evaluation/evidence/p1-quality-ledger.json). Código: 40/40; razonamiento: 38/40; conocimiento, resumen y redacción: 103/120. Se registran motivos de ausencia y procedimientos de evaluación por familia, sin validación humana independiente ni mezcla de pasadas históricas. Las celdas incompletas no activan calidad candidata.
 
-Mistral Large 4 y Groq Free están integrados. Reserva acumulada Mistral: **4,894032 € de 5 €**, con factura desconocida; Groq conserva presupuesto 0 €. [Protocolo del juez y resultados](evaluation/experiment/MISTRAL_QUALITY.md). No se reinician cuotas ni se repiten llamadas selectivamente.
+Mistral Large 4 y Groq Free están integrados. Mistral está **sin límite total configurado** desde el 01/12/2026 por autorización expresa. Las reservas previas (4,894032 € al cambiar la política) y el mismo contador se conservan; el coste facturado es desconocido. [Registro del cambio](evaluation/evidence/mistral-budget-policy.json). Groq conserva presupuesto 0 €. [Protocolo del juez y resultados](evaluation/experiment/MISTRAL_QUALITY.md). No se reinician cuotas ni se repiten llamadas selectivamente.
 
 Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, privacidad independiente y comparación final. P2/P3 permanecen sellados y sin ejecutar. El núcleo original sigue en 430 inferencias (200 realizadas, 230 pendientes). El sensor estima CPU/GPU/ANE; no mide electricidad de enchufe ni acredita emisiones comparables.
 
@@ -62,11 +62,11 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 
 ## Usar la interfaz
 
-**Resolver con agentes:** introducir la solicitud y pulsar «Analizar, seleccionar y ejecutar». El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar expresamente la demostración local: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. El verificador comprueba formato y terminación, no corrección semántica. [Evidencia](evaluation/evidence/agent-workflow.json).
+**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar expresamente la demostración local: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. El verificador comprueba formato y terminación, no corrección semántica. [Evidencia](evaluation/evidence/agent-workflow.json).
 
-**Ejecución directa:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
+**Probar modelo:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
 
-**Evaluación:** audita hashes y registros y muestra código 40/40, razonamiento 38/40 y abiertas 103/120. La auditoría sin presupuesto no llama APIs de pago. La captura por fases exige protocolo y evidencia congelados; el agente mantiene bloqueado P2/P3 mientras falten requisitos. No repetir valoraciones remotas para intentar mejorar resultados. [Evidencia y captura actual](evaluation/evidence/evaluation-agent.json).
+**Evaluación:** muestra el progreso al abrirla sin ejecutar modelos; el botón Revisar y avanzar audita hashes y registros y muestra código 40/40, razonamiento 38/40 y abiertas 103/120. La auditoría sin presupuesto no llama APIs de pago. La captura por fases exige protocolo y evidencia congelados; el agente mantiene bloqueado P2/P3 mientras falten requisitos. No repetir valoraciones remotas para intentar mejorar resultados. [Evidencia y captura actual](evaluation/evidence/evaluation-agent.json).
 
 ## Comprobar y reproducir
 
@@ -76,9 +76,9 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 npm run build
 ```
 
-**315 pruebas superadas**: 162 aplicación/utilidades y 153 evaluación; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 50d6d91](https://github.com/maite828/genai-model-selector/actions/runs/46557223368).
+**321 pruebas superadas**: 167 aplicación/utilidades y 154 evaluación; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 50d6d91](https://github.com/maite828/genai-model-selector/actions/runs/46557223368).
 
-[Cobertura](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
+[Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
 [Memoria actualizada](evaluation/evidence/thesis.json): 87 páginas, estilos UNIR conservados y 96 entradas de índices contrastadas. El Word, claves, respuestas, bases y materiales completos P2/P3 son privados y permanecen fuera de Git.
 

@@ -104,6 +104,26 @@ class EvaluationApiTests(unittest.TestCase):
    self.assertEqual(c.post('/api/evaluation/run',json=payload,headers=headers).status_code,409);self.assertEqual(run.await_count,1)
    p=c.get('/api/evaluation/progress/'+payload['run_id']).json();self.assertEqual(p['status'],'blocked')
 
+class CompletedAssessmentTests(unittest.IsolatedAsyncioTestCase):
+ async def test_completed_frozen_pass_is_read_without_replaying_paid_calls_after_configuration_change(self):
+  with tempfile.TemporaryDirectory() as d:
+   folder=Path(d);(folder/'plan.json').write_text('{}');(folder/'result.json').write_text('{}')
+   report={'completed':True,'control_summary':{'passed':True},'summary':{'rated':103},'api_calls_P1':60,'project_limit_eur':'5'}
+   with patch.object(e.mistral_quality,'report',return_value=(report,[])),patch.object(e.mistral_quality,'load') as executable_load,patch.object(e.mistral_quality,'run',new=AsyncMock()) as paid:
+    result=await e.assess_quality(folder)
+   self.assertEqual(result['new_api_calls'],0);self.assertEqual(result['summary']['rated'],103)
+   executable_load.assert_not_called();paid.assert_not_awaited()
+
+
+class EvaluationSummaryApiTests(unittest.TestCase):
+ def test_progress_summary_is_read_only_without_llm_or_paid_api(self):
+  state={'components':{'code':{'rated':40,'planned':40,'unrated':0}},'all_original_answers_accounted':200,'full_quality_profile_consolidated':False}
+  with patch.object(e,'quality_state',return_value=state),patch.object(e,'run_evaluation',new=AsyncMock()) as agent:
+   response=TestClient(app.app).get('/api/evaluation/status')
+  self.assertEqual(response.status_code,200);self.assertEqual(response.json()['new_api_calls'],0)
+  self.assertEqual(response.json()['components'],state['components']);agent.assert_not_awaited()
+
+
 class FinalCaptureGuards(unittest.IsolatedAsyncioTestCase):
  async def test_unmet_evidence_stops_before_launching_capture_process(self):
   with patch.object(e.asyncio,'create_subprocess_exec') as launch:

@@ -43,7 +43,9 @@ class MistralCharacterizationChecks(unittest.TestCase):
         m.provider_matches(m.protocol(),self.config,self.provider)
         self.assertEqual(m.reservation(self.provider),Decimal('0.048576'))
         self.assertEqual(20*m.reservation(self.provider),Decimal('0.971520'))
-        for config,provider in [(self.config.model_copy(update={'budget_eur':Decimal('6')}),self.provider),
+        m.provider_matches(m.protocol(),self.config.model_copy(update={'budget_eur':None}),self.provider)
+        m.provider_matches(m.protocol(),self.config.model_copy(update={'budget_eur':Decimal('6')}),self.provider)
+        for config,provider in [(self.config.model_copy(update={'budget_period':'other-period'}),self.provider),
                                 (self.config,self.provider.model_copy(update={'reasoning_effort':'high'})),
                                 (self.config,self.provider.model_copy(update={'endpoint':'https://api.mistral.ai/v1/chat/completions'}))]:
             with self.assertRaises(ValueError):m.provider_matches(m.protocol(),config,provider)

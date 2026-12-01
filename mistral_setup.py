@@ -22,7 +22,8 @@ from router import RouteRequest
 KEY_PATH=ROOT/'data/mistral.key'
 CONFIG_PATH=ROOT/'data/mistral.external.json'
 PERIOD='tfm-mistral-project'
-AUTHORIZED_BUDGET=Decimal('5')
+# New installs remain blocked until a budget is explicitly configured.
+DEFAULT_BUDGET=Decimal('0')
 
 
 def read_key():
@@ -41,14 +42,22 @@ def set_key():
 def configure():
     if CONFIG_PATH.exists():
         current=load_external(CONFIG_PATH)
-        if current.budget_period!=PERIOD or current.budget_eur!=AUTHORIZED_BUDGET:
-            raise ValueError('La configuración existente no coincide con el tope autorizado; no se modifica.')
+        if current.budget_period!=PERIOD or current.mode!='paid':
+            raise ValueError('La configuración existente no coincide con el periodo de pago del proyecto; no se modifica.')
         return current
     raw=json.loads((ROOT/'config/mistral.example.json').read_text())
-    raw.update(enabled=True,budget_eur=str(AUTHORIZED_BUDGET),budget_period=PERIOD)
+    raw.update(enabled=True,budget_eur=str(DEFAULT_BUDGET),budget_period=PERIOD)
     config=ExternalConfig.model_validate(raw)
     private_write(CONFIG_PATH,config.model_dump_json(indent=2)+'\n')
     return config
+
+
+def remove_project_limit():
+    """Explicit local action: preserve all provider settings, the period and the ledger."""
+    current=configure()
+    updated=current.model_copy(update={'budget_eur':None})
+    private_write(CONFIG_PATH,updated.model_dump_json(indent=2)+'\n')
+    return updated
 
 
 def reserved_eur(ledger):
@@ -62,8 +71,8 @@ def reserved_eur(ledger):
 
 def readiness():
     config=load_external(CONFIG_PATH)
-    if config.mode!='paid' or config.budget_period!=PERIOD or config.budget_eur!=AUTHORIZED_BUDGET:
-        raise ValueError('Se requiere el presupuesto del proyecto de 5 € sin reiniciar su contador.')
+    if config.mode!='paid' or config.budget_period!=PERIOD:
+        raise ValueError('Se requiere el perfil de pago del proyecto sin reiniciar su contador.')
     provider=next(p for p in config.providers if p.id=='mistral-paid')
     if provider.model!='mistral-large-4-0' or provider.endpoint!='https://api.eu.mistral.ai/v1/chat/completions':
         raise ValueError('El modelo y la región no coinciden con la configuración revisada.')
@@ -107,7 +116,7 @@ async def smoke(folder):
     capture.write_new(folder/'plan.json',{'created_at':capture.now(),'purpose':'One public fictional integration control, not P1/P2/P3 characterization',
         'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'model':provider.model,'endpoint_host':urlsplit(provider.endpoint).hostname,'reasoning_effort':provider.reasoning_effort,
-        'max_tokens':4096,'authorized_project_budget_eur':str(config.budget_eur),'budget_period':PERIOD,
+        'max_tokens':4096,'authorized_project_budget_eur':str(config.budget_eur) if config.budget_eur is not None else None,'budget_period':PERIOD,
         'reservation_rates_eur_per_million':{'input':'2','output':'6','kind':'conservative ceilings, not vendor prices'},
         'config_sha256':cfg.sha(CONFIG_PATH),'source_sha256':{n:cfg.sha(ROOT/n) for n in ('external.py','mistral_adapter.py','mistral_setup.py','router.py')},
         'reserved_before_eur':str(reserved_eur(ledger)),'max_api_attempts':1,'human_reviews':0,'P1_P2_P3_calls':0})
@@ -132,12 +141,14 @@ async def smoke(folder):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('set-key','configure','models','smoke'))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('set-key','configure','remove-project-limit','models','smoke'))
     p.add_argument('--output',type=Path);a=p.parse_args()
     try:
         if a.action=='set-key':set_key()
         elif a.action=='configure':
             c=configure();print(json.dumps({'configured':True,'budget_eur':str(c.budget_eur),'period':c.budget_period}))
+        elif a.action=='remove-project-limit':
+            c=remove_project_limit();print(json.dumps({'configured':True,'budget_eur':None,'period':c.budget_period,'ledger_reset':False}))
         elif a.action=='models':print(json.dumps(check_models(),ensure_ascii=False))
         else:
             if a.output is None:p.error('--output es obligatorio')

@@ -148,6 +148,13 @@ async def assess_quality(folder=QUALITY_FOLDER):
     """One fixed full pass; old controls are retained and never pooled."""
     folder=Path(folder)
     if not (folder/'plan.json').exists():mistral_quality.prepare(folder)
+    if (folder/'result.json').exists():
+        report,_=mistral_quality.report(folder)
+        if report['completed']:
+            return {'controls':report['control_summary'],'P1_started':True,'summary':report['summary'],
+                    'P1_calls':report['api_calls_P1'],'completed':True,'new_api_calls':0,
+                    'project_limit_eur':report['project_limit_eur'],
+                    'quality_report_sha256':sha(folder/'result.json')}
     plan=mistral_quality.load(folder)
     controls=folder/'controls-result.json'
     if not controls.exists():await mistral_quality.run(folder,'CONTROL')
@@ -159,7 +166,7 @@ async def assess_quality(folder=QUALITY_FOLDER):
     result={'controls':gate,'P1_started':True,'summary':report['summary'],
             'P1_calls':report['api_calls_P1'],'completed':report['completed'],
             'reserved_project_total_eur':report['reserved_project_total_eur'],
-            'project_limit_eur':'5','actual_invoiced_eur':None,'quality_report_sha256':None}
+            'project_limit_eur':report['project_limit_eur'],'actual_invoiced_eur':None,'quality_report_sha256':None}
     if not (folder/'result.json').exists():mistral_quality.capture.write_new(folder/'result.json',report)
     result['quality_report_sha256']=sha(folder/'result.json')
     return result
@@ -171,7 +178,7 @@ TOOLS=[schema_tool(name,description,SCOPE,['scope']) for name,description in zip
     'Verificar por hash las particiones selladas, sin leer su contenido al modelo.',
     'Recalcular el resumen de las 200 respuestas originales P1, sin nuevas inferencias.',
     'Consultar los controles y la cobertura real de calidad, sin combinar jueces.',
-    'Si existe autorización explícita: ejecutar los controles del protocolo Mistral v3 y, solo si pasan, la valoración uniforme de P1. Tope compartido de 5 euros.',
+    'Si existe autorización explícita: ejecutar los controles del protocolo Mistral v3 y, solo si pasan, la valoración uniforme de P1. Se aplica la configuración de gasto vigente, sin reiniciar el contador.',
     'Comprobar requisitos de catálogo y evaluación final, usando las comprobaciones previas.',
     'Solo con todos los requisitos satisfechos: capturar hasta diez asignaciones locales de la siguiente fase P2/P3 con protocolo congelado y sin reintentos.'
 ])]+[schema_tool('finish_report','Guardar el informe técnico con el estado calculado.',SCOPE,['scope'])]

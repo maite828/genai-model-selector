@@ -1,0 +1,19 @@
+{
+  "changed_at": "2026-12-01T15:55:06.577658+00:00",
+  "provider": "mistral",
+  "prior_project_limit_eur": "5",
+  "project_limit_eur": null,
+  "project_budget_unlimited": true,
+  "budget_period": "tfm-mistral-project",
+  "reserved_before_eur": "4.894032",
+  "reserved_after_eur": "4.894032",
+  "ledger_unchanged": true,
+  "ledger_sha256": "6639b77688510662a47d690945006fdb7117bddfd8511647f6164300c3926b84",
+  "provider_settings_unchanged": true,
+  "paid_api_calls": 0,
+  "authorization": "User explicitly requested removing the 5 EUR Mistral project cap on 2026-12-01.",
+  "free_provider_budget_changed": false,
+  "privacy_rules_changed": false,
+  "historical_protocol_budgets_rewritten": false,
+  "per_request_limits_preserved": true
+}

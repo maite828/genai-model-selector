@@ -284,7 +284,7 @@
     "current_core_changed": false
   },
   "mistral_extension": {
-    "budget_eur": "5",
+    "budget_eur": null,
     "configuration": {
       "model": "mistral-large-4-0",
       "reasoning_effort": "low",
@@ -296,7 +296,10 @@
     "P2_P3_inferences": 0,
     "reserved_project_total_eur": "4.894032",
     "actual_invoiced_eur": null,
-    "quality_evidence": "evaluation/evidence/p1-open-quality.json"
+    "quality_evidence": "evaluation/evidence/p1-open-quality.json",
+    "previous_budget_eur": "5",
+    "budget_policy_evidence": "evaluation/evidence/mistral-budget-policy.json",
+    "budget_policy": "No cumulative project cap from 2026-12-01; historical plans unchanged, ledger and per-attempt limits retained."
   },
   "additional_P1_remote_generator_calls": 20,
   "possible_extension_40_calls": {

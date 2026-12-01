@@ -1,4 +1,5 @@
 """Loopback-only prototype. Prompt and generated text are not persisted."""
+import subprocess
 import json
 import os
 from pathlib import Path
@@ -79,8 +80,21 @@ def config():
             'external': readiness(EXTERNAL, CATALOGUE),
             'connection_profiles': connection_profiles(EXTERNAL, CATALOGUE),
             'remote_execution': any(p['ready'] for p in readiness(EXTERNAL, CATALOGUE)['providers']),
-            'api_budget_eur': float(EXTERNAL.budget_eur),
+            'api_budget_eur': float(EXTERNAL.budget_eur) if EXTERNAL.budget_eur is not None else None,
             'agent': {'model': AGENT_POLICY.model, 'local_only': True, 'max_steps': AGENT_POLICY.max_steps}}
+
+
+@app.get('/api/evaluation/status')
+def evaluation_status():
+    from evaluation_agent import quality_state
+    try:
+        state=quality_state()
+        return {'components':state['components'],
+                'accounted':state.get('all_original_answers_accounted',0),
+                'quality_consolidated':state['full_quality_profile_consolidated'],
+                'new_api_calls':0}
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError):
+        raise HTTPException(409,'Los registros de calidad requieren revisión; no se han realizado inferencias.') from None
 
 
 @app.get('/api/health')
