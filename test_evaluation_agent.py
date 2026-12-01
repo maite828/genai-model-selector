@@ -88,3 +88,13 @@ class EvaluationApiTests(unittest.TestCase):
    self.assertEqual(c.post('/api/evaluation/run',json=payload,headers=headers).status_code,200)
    self.assertEqual(c.post('/api/evaluation/run',json=payload,headers=headers).status_code,409);self.assertEqual(run.await_count,1)
    p=c.get('/api/evaluation/progress/'+payload['run_id']).json();self.assertEqual(p['status'],'blocked')
+
+class FinalCaptureGuards(unittest.IsolatedAsyncioTestCase):
+ async def test_unmet_evidence_stops_before_launching_capture_process(self):
+  with patch.object(e.asyncio,'create_subprocess_exec') as launch:
+   r=await e.capture_next_phase({})
+  self.assertEqual(r['status'],'blocked');self.assertEqual(r['new_attempts'],0);launch.assert_not_called()
+ def test_open_answer_completion_does_not_imply_a_complete_five_family_profile(self):
+  checks={'verify_materials':{'verified':True},'summarize_p1':{'all_assignments_have_results':True},
+          'check_quality':{'v2_controls_passed':True,'v2_coverage_complete':True,'full_quality_profile_consolidated':False}}
+  self.assertIn('quality_profile_not_consolidated',e.readiness_report(checks)['blockers'])

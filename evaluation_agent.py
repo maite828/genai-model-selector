@@ -1,7 +1,7 @@
 """Local evaluation coordinator with fixed tools and guarded paid quality assessment.
 
-No P2/P3 content is parsed or released. A report can be blocked even when every
-implemented audit step succeeds. No machine report is academic approval.
+Only the capture service can release P2/P3 after frozen prerequisites pass; their
+content never reaches this agent. No machine report is academic approval.
 """
 import asyncio
 from datetime import datetime, timezone
@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 from uuid import UUID, uuid4
 
 import httpx
@@ -19,6 +20,7 @@ from agent_workflow import CoordinatorPolicy
 from catalogue import CATALOGUE
 from external import ROOT
 from evaluation.experiment import summarize, mistral_quality
+from evaluation.experiment.phase_capture import inspect_freeze
 
 QUALITY_FOLDER=ROOT/'data/mistral/p1-open-quality-v2'
 SNAPSHOT=ROOT/'data/experiment/current'
@@ -65,6 +67,7 @@ def quality_state(root=ROOT,folder=QUALITY_FOLDER):
     state={'old_pass_eligible':old['initial_local_pass']['rated'],'old_pass_planned':120,
            'old_pass_used_for_operational_quality':False,'v2_prepared':Path(folder,'plan.json').is_file(),
            'v2_controls_passed':False,'v2_P1_calls':0,'v2_eligible':0,'v2_coverage_complete':False}
+    state['full_quality_profile_consolidated']=old['consolidated_Q_IA'] is True
     if state['v2_prepared']:
         if Path(folder,'controls-result.json').is_file():state['v2_controls_passed']=mistral_quality.gate(folder)['passed']
         if state['v2_controls_passed']:
@@ -82,15 +85,34 @@ def readiness_report(checks,catalogue=None):
     if not checks.get('summarize_p1',{}).get('all_assignments_have_results'):missing.append('P1_capture_not_complete')
     q=checks.get('check_quality',{})
     if not q.get('v2_controls_passed'):missing.append('quality_controls_not_passed')
-    if not q.get('v2_coverage_complete'):missing.append('quality_P1_not_complete')
+    if not q.get('v2_coverage_complete'):missing.append('open_quality_P1_not_complete')
+    if not q.get('full_quality_profile_consolidated'):missing.append('quality_profile_not_consolidated')
     if catalogue.mode!='empirical':missing.append('empirical_catalogue_not_activated')
     # These are substantive unavailable results, not implied by an agent's answer.
     if not all(m.eur_per_1k is not None and m.evidence['cost'].kind!='synthetic' for m in catalogue.models):
         missing.append('defensible_cost_profiles_missing')
-    missing+=['final_protocol_freeze_pending','P2_P3_capture_not_implemented_in_this_agent']
+    missing+=inspect_freeze()['blockers']
     return {'status':'blocked' if missing else 'ready','blockers':missing,
             'P2_P3_released':False,'automatic_catalogue_activation':False,
             'human_or_director_approval_claimed':False}
+
+
+async def capture_next_phase(checks):
+    gate=readiness_report(checks)
+    if gate['status']!='ready':return {'status':'blocked','blockers':gate['blockers'],'new_attempts':0}
+    parent=ROOT/'data/experiment/post-P1';journal=parent/'P2/capture-journal.jsonl'
+    events=mistral_quality.capture.read_lines(journal)
+    phase='P2' if sum(e['event']=='result' for e in events)<50 else 'P3'
+    process=await asyncio.create_subprocess_exec(sys.executable,str(ROOT/'evaluation/experiment/phase_capture.py'),phase,'--limit','10',
+                    cwd=ROOT,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE)
+    try:out,err=await process.communicate()
+    except asyncio.CancelledError:
+        if process.returncode is None:process.terminate()
+        await process.wait()
+        # The durable active-attempt marker blocks replay; cancellation does not prove inference stopped.
+        raise
+    if process.returncode!=0:raise AgentFailure('phase_capture_stopped_check_durable_journal')
+    return json.loads(out.decode().splitlines()[-1])
 
 
 async def assess_quality(folder=QUALITY_FOLDER):
@@ -114,22 +136,23 @@ async def assess_quality(folder=QUALITY_FOLDER):
     return result
 
 
-NAMES=('inspect_state','verify_materials','summarize_p1','check_quality','assess_open_answers','assess_readiness')
+NAMES=('inspect_state','verify_materials','summarize_p1','check_quality','assess_open_answers','assess_readiness','capture_next_phase')
 TOOLS=[schema_tool(name,description,SCOPE,['scope']) for name,description in zip(NAMES,[
     'Consultar el estado experimental y la autorización de presupuesto.',
     'Verificar por hash las particiones selladas, sin leer su contenido al modelo.',
     'Recalcular el resumen de las 200 respuestas originales P1, sin nuevas inferencias.',
     'Consultar los controles y la cobertura real de calidad, sin combinar jueces.',
     'Si existe autorización explícita: ejecutar los controles del protocolo Mistral v2 y, solo si pasan, la valoración uniforme de P1. Tope compartido de 5 euros.',
-    'Comprobar requisitos de catálogo y evaluación final, usando las comprobaciones previas.'
+    'Comprobar requisitos de catálogo y evaluación final, usando las comprobaciones previas.',
+    'Solo con todos los requisitos satisfechos: capturar hasta diez asignaciones locales de la siguiente fase P2/P3 con protocolo congelado y sin reintentos.'
 ])]+[schema_tool('finish_report','Guardar el informe técnico con el estado calculado.',SCOPE,['scope'])]
-SYSTEM='''Eres el agente coordinador LOCAL de evaluación del TFM. Tienes herramientas cerradas; no puedes inventar datos, aprobar controles ni ejecutar comandos. Realiza inspect_state, verify_materials, summarize_p1 y check_quality. Si allow_paid_quality=true y la valoración v2 está incompleta, puedes ejecutar assess_open_answers una sola vez. Ese servicio comprueba presupuesto, conserva intentos, aplica controles estrictos y no reintenta fallos. Después consulta check_quality otra vez. Si no hay autorización, no llames assess_open_answers. Llama assess_readiness tras verificar materiales, resumen y calidad, y termina con finish_report. Cada herramienta recibe exactamente {"scope":"current"}. El informe puede quedar blocked: no conviertas controles fallidos, métricas ausentes o aprobación académica pendiente en éxitos. No leas P2/P3 ni contestes con texto libre.'''
+SYSTEM='''Eres el agente coordinador LOCAL de evaluación del TFM. Tienes herramientas cerradas; no puedes inventar datos, aprobar controles ni ejecutar comandos. Realiza inspect_state, verify_materials, summarize_p1 y check_quality. Si allow_paid_quality=true y la valoración v2 está incompleta, puedes ejecutar assess_open_answers una sola vez. Ese servicio comprueba presupuesto, conserva intentos, aplica controles estrictos y no reintenta fallos. Si no hay autorización, no llames assess_open_answers. Llama assess_readiness tras verificar materiales, resumen y calidad. Si está ready, puedes llamar capture_next_phase una vez; el servicio verifica de nuevo el protocolo congelado y gestiona la partición sin pasar su contenido al modelo. Termina con finish_report. Cada herramienta recibe exactamente {"scope":"current"}. El informe puede quedar blocked: no conviertas controles fallidos, métricas ausentes o aprobación académica pendiente en éxitos. No solicites contenido P2/P3 ni contestes con texto libre.'''
 
 
 async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_root=None):
     policy=policy or CoordinatorPolicy(timeout_seconds=240)
     folder=Path(output_root or ROOT/'data/evaluation-agent')/str(body.run_id);folder.mkdir(parents=True,exist_ok=False)
-    record={'version':'evaluation-coordinator-v1','run_id':str(body.run_id),'created_at':datetime.now(timezone.utc).isoformat(),
+    record={'version':'evaluation-coordinator-v2','run_id':str(body.run_id),'created_at':datetime.now(timezone.utc).isoformat(),
             'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             'status':'running','model':policy.model,'model_digest':None,'steps':[],'checks':{},'reason':None,
             'allow_paid_quality':body.allow_paid_quality,'P2_P3_model_calls':0,'new_generator_calls':0,
@@ -138,7 +161,7 @@ async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_
         n:sha(ROOT/n) for n in ['evaluation_agent.py','evaluation/experiment/mistral_quality.py',
         'evaluation/experiment/summarize.py','evaluation/evidence/partitions-commitment.json']}},indent=2)+'\n')
     messages=[{'role':'system','content':SYSTEM},{'role':'user','content':json.dumps({'allow_paid_quality':body.allow_paid_quality})}]
-    seen=set();paid_started=False;calls=0
+    seen=set();paid_started=False;capture_started=False;calls=0
     def emit(stage):
         if progress:progress(stage)
     def finalize(status,reason=None):
@@ -188,10 +211,16 @@ async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_
                             if not body.allow_paid_quality or paid_started or not {'verify_materials','summarize_p1','check_quality'}<=seen:
                                 raise AgentFailure('paid_quality_not_authorized')
                             paid_started=True;observation=await assess_quality()
+                            record['checks']['check_quality']=quality_state()
                         elif name=='assess_readiness':
                             if not {'verify_materials','summarize_p1','check_quality'}<=seen:raise AgentFailure('evaluation_checks_required')
                             if body.allow_paid_quality and not paid_started:raise AgentFailure('authorized_quality_phase_not_assessed')
                             observation=readiness_report(record['checks'])
+                        elif name=='capture_next_phase':
+                            if capture_started or 'assess_readiness' not in seen:raise AgentFailure('phase_capture_not_authorized')
+                            capture_started=True;observation=await capture_next_phase(record['checks'])
+                            record['P2_P3_model_calls']+=observation.get('new_attempts',0)
+                            record['new_generator_calls']+=observation.get('new_attempts',0)
                         else:
                             if 'assess_readiness' not in seen:raise AgentFailure('readiness_assessment_required')
                             return finalize(record['checks']['assess_readiness']['status'])
