@@ -1,5 +1,6 @@
 import {createIcons, Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck} from 'lucide';
 import './style.css';
+import {executionFailure} from './execution-feedback.js';
 
 const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck};
 const $ = (id) => document.getElementById(id);
@@ -70,6 +71,7 @@ function updateForm() {
   if($('allow-remote').disabled)$('allow-remote').checked=false;
   $('char-count').textContent=$('prompt').value.length.toLocaleString('es-ES')+' / 20.000';
   $('quality-value').textContent=$('min-quality').value+'%';
+  $('output-budget-note').textContent='Salida máxima: '+fmt(Number($('tokens').value),0)+' tokens · Ajustable en opciones avanzadas.';
   document.querySelectorAll('[data-profile="emissions"]').forEach(button=>button.disabled=busy || (config && !config.active_criteria.includes('emissions')));
 }
 function invalidate() {
@@ -89,17 +91,17 @@ function renderTable() {
     <td>${current?(c.eligible?`<div class="score-cell"><span class="score-bar"><b style="width:${c.score*100}%"></b></span>${fmt(c.score,3)}</div>`:'Excluido'):'Sin evaluar'}</td></tr>`).join('');
 }
 function renderDecision() {
-  const r=current, c=r.selected;
-  $('decision-status').textContent=c?'Seleccionado':'Abstención';
-  $('decision-status').className='badge '+(c?'success':'warning');
+  const r=current, c=r.selected, failure=executionFailure(r);
+  $('decision-status').textContent=failure?failure.badge:c?'Seleccionado':'Abstención';
+  $('decision-status').className='badge '+(c && !failure?'success':'warning');
   const allowed=r.candidates.filter(x=>x.eligible).length;
-  $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${c?'RESULTADO DE LA SELECCIÓN':r.agent?.status==='needs_clarification'?'ACLARACIÓN NECESARIA':r.agent?.status==='failed'?'ANÁLISIS NO COMPLETADO':'SIN CANDIDATOS ADMISIBLES'}</p>
-    <h3>${c?escape(c.name):'Abstención'}</h3><p>${c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.clarification?escape(r.clarification.message):r.agent?.status==='failed'?'El agente local no ha podido completar el análisis. Puedes declarar el tipo de tarea y desactivar el agente.':r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha ejecutado un modelo generador.'}</p></div>
+  $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${failure?failure.eyebrow:c?'RESULTADO DE LA SELECCIÓN':r.agent?.status==='needs_clarification'?'ACLARACIÓN NECESARIA':r.agent?.status==='failed'?'ANÁLISIS NO COMPLETADO':'SIN CANDIDATOS ADMISIBLES'}</p>
+    <h3>${failure?failure.title:c?escape(c.name):'Abstención'}</h3><p>${failure?escape(failure.message):c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.clarification?escape(r.clarification.message):r.agent?.status==='failed'?'El agente local no ha podido completar el análisis. Puedes declarar el tipo de tarea y desactivar el agente.':r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha ejecutado un modelo generador.'}</p></div>
     ${c?`<div class="decision-metrics"><div><span>Puntuación WSM</span><strong>${fmt(c.score)}</strong><small>Utilidad normalizada</small></div><div><span>Coste estimado</span><strong>${fmt(c.cost,4)} €</strong><small>${evidenceName(c.evidence?.cost)}</small></div><div><span>Emisiones estimadas</span><strong>${fmt(c.emissions,3)}</strong><small>gCO₂e · ${evidenceName(c.evidence?.emissions)}</small></div></div>`:''}
     <ol class="trace"><li><span class="step">1</span><div><strong>Comprobación local de restricciones</strong><small>${r.analysis.input_tokens_estimated} tokens de entrada estimados · ${r.analysis.task_source==='agent'?'Tarea analizada por agente local':'Tarea declarada'}</small></div></li>
     <li><span class="step">2</span><div><strong>${r.analysis.local_only?'Privacidad: solo modelos locales':'Candidatos locales y remotos permitidos'}</strong><small>${r.analysis.sensitive_signal?'Señal sensible detectada por heurística local.':'Política aplicada antes de la comparación.'}</small></div></li>
     <li><span class="step">3</span><div><strong>${allowed} candidatos admisibles</strong><small>Filtro de privacidad, coste y calidad mínima</small></div></li>
-    <li><span class="step">4</span><div><strong>${c?'Decisión registrada':'Abstención registrada'}</strong><small>${escape(r.catalog_version)} · Sin guardar el contenido</small></div></li></ol>`;
+    <li><span class="step">4</span><div><strong>${failure?'Fallo registrado':c?'Decisión registrada':'Abstención registrada'}</strong><small>${escape(r.catalog_version)} · Sin guardar el contenido</small></div></li></ol>`;
   $('export').disabled=false;
   $('execution').hidden=!c;
   if(c){
@@ -119,7 +121,7 @@ function renderDecision() {
     const panel=document.createElement('div');panel.className='agent-result';
     const labels={analyze_request:'Delegó al analista local',inspect_candidates:'Consultó candidatos y evidencia',rank_candidates:'Solicitó la selección WSM',execute_selection:'Ejecutó el ganador autorizado',verify_result:'Comprobó formato y terminación',finish:'Finalizó'};
     const states={completed:'Completado',selected:'Seleccionado',abstained:'Abstención',needs_clarification:'Necesita aclaración',failed:'No completado'};
-    panel.innerHTML=`<h4>Agente coordinador · ${escape(states[r.workflow.status] || r.workflow.status)}</h4><p>${r.workflow.evidence_mode==='demonstration'?'Demostración local con métricas sintéticas; no es evaluación científica.':'Exige métricas empíricas. Las métricas ausentes impiden ejecutar.'}</p><small>${escape(r.workflow.coordinator_model)} · ${fmt(r.workflow.latency_ms/1000,2)} s</small><ol>${r.workflow.steps.map(step=>`<li>${step.tools.map(t=>escape(labels[t] || 'Herramienta autorizada')).join(' → ')}</li>`).join('')}</ol>${r.workflow.reason?`<p>Motivo: ${escape(({no_candidate_with_required_evidence:'No hay candidatos con la evidencia y restricciones necesarias.',coordinator_timeout:'Se agotó el tiempo del flujo; consulta si hay un intento con resultado desconocido.',coordinator_context_limit:'La solicitud y observaciones superan el límite del coordinador.'})[r.workflow.reason] || r.workflow.reason)}</p>`:''}`;
+    panel.innerHTML=`<h4>Agente coordinador · ${escape(states[r.workflow.status] || r.workflow.status)}</h4><p>${r.workflow.evidence_mode==='demonstration'?'Demostración local con métricas sintéticas; no es evaluación científica.':'Exige métricas empíricas. Las métricas ausentes impiden ejecutar.'}</p><small>${escape(r.workflow.coordinator_model)} · ${fmt(r.workflow.latency_ms/1000,2)} s</small><ol>${r.workflow.steps.map(step=>`<li>${step.tools.map(t=>escape(labels[t] || 'Herramienta autorizada')).join(' → ')}</li>`).join('')}</ol>${r.workflow.reason?`<p>Motivo: ${escape(({truncated_response:failure?.message || 'La respuesta alcanzó el límite de salida.',no_candidate_with_required_evidence:'No hay candidatos con la evidencia y restricciones necesarias.',coordinator_timeout:'Se agotó el tiempo del flujo; consulta si hay un intento con resultado desconocido.',coordinator_context_limit:'La solicitud y observaciones superan el límite del coordinador.'})[r.workflow.reason] || r.workflow.reason)}</p>`:''}`;
     $('decision').append(panel);
     $('execution-note').textContent='Selección y ejecución coordinadas por agentes locales. Calidad semántica no certificada.';
   }
@@ -285,7 +287,7 @@ $('agent-run-btn').addEventListener('click',async()=>{
     $('agent-progress').textContent=current.workflow.status==='completed'?'Flujo completado y formato verificado.':current.workflow.status==='abstained'?'Abstención: falta evidencia o no se cumplen las restricciones.':'Consulta la traza del coordinador.';
   }catch(err){
     if(err.decision){current=err.decision;renderDecision();}
-    showError(err);$('agent-progress').textContent='Flujo no completado. Revisa la traza antes de iniciar otro.';
+    showError(err);$('agent-progress').textContent=err.decision?.execution?.reason==='truncated_response'?'Respuesta interrumpida por el límite de salida. Consulta el detalle de la decisión.':'Flujo no completado. Revisa la traza antes de iniciar otro.';
   }finally{setBusy(false);}
 });
 
