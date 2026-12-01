@@ -56,8 +56,10 @@ Máximo: doce llamadas de control y, únicamente si pasan, 120 de valoración. R
 
 El plan, código, materiales y configuración se vinculan por hashes antes de la ejecución. Los resultados se registrarán sin anticipar éxito. Es desarrollo posterior a la exposición a P1 y regresión de ingeniería con controles reutilizados, no validación independiente ni humana. La pasada no genera nuevas respuestas P1 ni abre P2/P3.
 
-### Alineación de citas con negritas
+### Alineación de citas y metadatos auxiliares
 
 Durante la pasada v4 se observó una cita rechazada por omitir los delimitadores de negrita que rodeaban una palabra del original. La enmienda separada `quote_evidence.py` procesa las 132 respuestas guardadas, incluidos los controles. Mantiene el resultado estricto y solo recupera una cita cuando coincide de forma única después de eliminar pares `**texto**` de una sola línea, fuera de fragmentos de código. Vincula la coincidencia a posiciones y a una subcadena literal del original. No normaliza espacios, cifras ni palabras; una cita inventada o ambigua sigue sin nota.
 
 Los textos originales, las respuestas del juez, sus categorías y las dimensiones numéricas permanecen intactos. Se conserva la cita recibida junto al tramo recuperado y el motivo del rechazo original. No hay nuevas llamadas ni combinación de jueces. Los controles deben seguir superando exactamente los umbrales anteriores. Es una corrección de alineación posterior a observar el fallo, no una validación independiente. El registro conjunto solo puede seleccionarse si las 200 notas resultan elegibles; si no, conserva las ausencias.
+
+También se observó una explicación auxiliar `why.fmt`, fuera de las claves previstas. La misma enmienda conserva por separado las claves adicionales de `why` cuyo valor sea una cadena de hasta 1024 caracteres, sin convertirlas en criterios ni evidencias obligatorias. Después valida íntegramente el esquema original de categorías y puntuaciones. No recupera errores de identidad, puntuaciones fuera de rango, referencias inutilizables, citas inventadas ni explicaciones de claridad ausentes. La regla se aplica a todos los controles y originales; el rechazo estricto y el JSON recibido permanecen en el diario. Protocolo derivado: `mistral-open-quality-v4-evidence-alignment-v1`.

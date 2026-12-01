@@ -32,5 +32,21 @@ class QuoteEvidenceTests(unittest.TestCase):
         self.assertEqual(strict['scores'],derived['scores']);self.assertEqual(derived['source_verdict'],raw)
         self.assertEqual(derived['strict_eligibility_issues'],['error_quote_not_in_response'])
 
+    def test_auxiliary_notes_are_retained_without_becoming_scoring_fields(self):
+        row={'id':'X','packet':{'response':'Respuesta','reference':{'expected_points':['a','b','c'],'format_checks':['x','y']},'preprocessing':{'known_format_checks':{}}}}
+        raw={'id':'X','r':'ok','errors':[],'anchors':['correcto']*3,'checks':['cumple']*2,'cl':3,'why':{'fmt':'Comentario auxiliar'}}
+        a=m.assess(json.dumps({'rows':[raw]}),row)
+        self.assertEqual(a['Q_IA'],1);self.assertEqual(a['source_verdict'],raw)
+        self.assertEqual(a['auxiliary_notes_preserved_separately'],{'fmt':'Comentario auxiliar'})
+        self.assertNotIn('fmt',a['verdict']['why'])
+        raw['cl']=4
+        self.assertIsNone(m.assess(json.dumps({'rows':[raw]}),row)['Q_IA'])
+
+    def test_extra_notes_cannot_replace_missing_clarity_evidence(self):
+        row={'id':'X','packet':{'response':'Respuesta','reference':{'expected_points':['a','b','c'],'format_checks':['x','y']},'preprocessing':{'known_format_checks':{}}}}
+        raw={'id':'X','r':'ok','errors':[],'anchors':['correcto']*3,'checks':['cumple']*2,'cl':2,'why':{'fmt':'No explica claridad'}}
+        a=m.assess(json.dumps({'rows':[raw]}),row)
+        self.assertIsNone(a['Q_IA']);self.assertIn('missing_clarity_evidence',a['eligibility_issues'])
+
 
 if __name__=='__main__':unittest.main()

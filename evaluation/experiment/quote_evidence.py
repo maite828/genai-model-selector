@@ -1,4 +1,4 @@
-"""Recover literal evidence spans across paired Markdown bold delimiters only.
+"""Align literal bold spans and preserve auxiliary notes outside score fields.
 
 Derived analysis of the entire frozen v4 pass, never a provider retry. The raw
 judge reply and generator answer remain unchanged. Ambiguous or fabricated
@@ -10,10 +10,10 @@ import re
 from pathlib import Path
 from evaluation.experiment import capture, configuration as cfg, p1_single_judge as parent, grade_records, grade_open
 
-VERSION='mistral-open-quality-v4-bold-spans-v1'
+VERSION='mistral-open-quality-v4-evidence-alignment-v1'
 ROOT=parent.ROOT
 SOURCE=ROOT/'data/mistral/p1-open-quality-v4-single'
-OUTPUT=ROOT/'data/mistral/p1-open-quality-v4-bold-spans'
+OUTPUT=ROOT/'data/mistral/p1-open-quality-v4-evidence-alignment'
 
 
 def literal_span(response,quote):
@@ -39,20 +39,28 @@ def literal_span(response,quote):
 
 def assess(text,row):
     strict=parent.parse(text,row)[row['id']]
-    if not strict['eligibility_issues'] or set(strict['eligibility_issues'])!={'error_quote_not_in_response'}:return strict
-    raw=copy.deepcopy(strict.get('source_verdict'));repairs=[]
+    raw=copy.deepcopy(strict.get('source_verdict'));repairs=[];auxiliary={}
     if not isinstance(raw,dict):return strict
+    why=raw.get('why')
+    if isinstance(why,dict):
+        extra=set(why)-{'cov','i','cl','ref'}
+        if all(isinstance(why[k],str) and len(why[k])<=1024 for k in extra):
+            auxiliary={k:why.pop(k) for k in sorted(extra)}
+    # No schema accommodation outside optional explanation metadata.
+    try:grade_records.Rating.model_validate(raw)
+    except ValueError:return strict
     for index,error in enumerate(raw.get('errors',[])):
         if not isinstance(error,dict) or not isinstance(error.get('quote'),str):continue
         span=literal_span(row['packet']['response'],error['quote'])
         if span is not None:
             error['quote']=span['literal_quote'];repairs.append({'error_index':index,**span})
-    if not repairs:return strict
+    if not repairs and not auxiliary:return strict
     derived=parent.parse(json.dumps({'rows':[raw]},ensure_ascii=False),row)[row['id']]
     derived['source_verdict']=strict['source_verdict']
     derived['strict_Q_IA']=strict['Q_IA'];derived['strict_eligibility_issues']=strict['eligibility_issues']
     derived['literal_span_recovery']=repairs
-    if derived['scores']!=strict['scores']:raise ValueError('Preprocessing must not change numerical dimensions.')
+    derived['auxiliary_notes_preserved_separately']=auxiliary
+    if strict['scores'] is not None and derived['scores']!=strict['scores']:raise ValueError('Preprocessing must not change numerical dimensions.')
     return derived
 
 
@@ -62,14 +70,14 @@ def report(folder=SOURCE):
     original_rows=json.loads((folder/'grades.json').read_text())
     if original_rows!=original_grades:raise ValueError('Parent grades changed.')
     rows=json.loads((folder/'packets.json').read_text());controls=json.loads((folder/'controls.json').read_text())
-    payloads=json.loads((folder/'payloads.json').read_text());assessments={};recovered=[]
+    payloads=json.loads((folder/'payloads.json').read_text());assessments={};recovered=[];notes=[]
     control_assessments={}
     for phase,packets,target in [('CONTROL',controls,control_assessments),('P1',rows,assessments)]:
         entries={r['key']:r['id'] for r in payloads[phase]};byid={r['id']:r for r in packets}
         for event in capture.read_lines(folder/(phase.lower()+'-journal.jsonl')):
             if event['event']!='result':continue
             result=event['result'];key=entries[event['blind_id']];row=byid[key]
-            # Do not salvage transport, identity, truncation or schema failures.
+            # Do not salvage transport, identity, truncation or score-schema failures.
             strict=result['assessments'][key]
             if strict.get('source_verdict') is None or result['status']!=200 or not result['integrity_ok']:
                 target[key]=strict;continue
@@ -78,6 +86,10 @@ def report(folder=SOURCE):
                 recovered.append({'phase':phase,'id':key,'strict_eligibility_issues':strict['eligibility_issues'],
                                   'recovered':target[key]['Q_IA'] is not None,
                                   'spans':target[key]['literal_span_recovery']})
+            if target[key].get('auxiliary_notes_preserved_separately'):
+                notes.append({'phase':phase,'id':key,'strict_eligibility_issues':strict['eligibility_issues'],
+                              'recovered':target[key]['Q_IA'] is not None,
+                              'notes':target[key]['auxiliary_notes_preserved_separately']})
     control_summary=parent.mistral_quality.control_summary(controls,control_assessments)
     if not original['control_summary']['passed'] or not control_summary['passed']:raise ValueError('Strict control thresholds must still pass.')
     grades=[]
@@ -89,12 +101,12 @@ def report(folder=SOURCE):
     result={**original,'version':VERSION,'parent_version':parent.VERSION,'parent_summary':original['summary'],
             'created_at':capture.now(),'summary':grade_open.aggregate(grades),'control_summary':control_summary,
             'models':{slot:{t:grade_open.aggregate([r for r in grades if r['generator_slot']==slot and r['task']==t]) for t in grade_open.FAMILIES} for slot in ('A','B')},
-            'preprocessing':{'rule':'paired-markdown-bold-only-v1','applied_to_all_132':True,'recovered_spans':recovered,
+            'preprocessing':{'rule':'bold-spans-and-auxiliary-notes-v1','applied_to_all_132':True,'recovered_spans':recovered,'auxiliary_notes':notes,
                 'original_answers_changed':False,'original_judge_replies_changed':False,'numerical_dimensions_changed':False,
-                'new_api_calls':0,'amendment':'Post-capture evidence alignment: uniquely match a quote after removing paired ** delimiters only, then bind it to a literal original span. Ambiguous or fabricated quotes stay unknown.'},
+                'new_api_calls':0,'amendment':'Post-capture alignment: bind unique bold-normalized quotes to literal original spans; retain extra string-valued why notes separately, without treating them as scoring fields. No score-schema recovery or word/number/space normalization.'},
             'parent_source_sha256':{str((folder/n).relative_to(ROOT)):cfg.sha(folder/n) for n in paths},
             'preprocessor_sha256':cfg.sha(Path(__file__)),
-            'limitations':original['limitations']+['Bold-span alignment was introduced after observing a strict quote rejection; the strict result remains archived.']}
+            'limitations':original['limitations']+['Evidence alignment was introduced after observing a quote rejection and an auxiliary why.fmt field; the strict results remain archived.']}
     return result,grades
 
 

@@ -157,7 +157,7 @@ async def capture_next_phase(checks):
 async def assess_quality(folder=QUALITY_FOLDER):
     """One fixed full pass; old controls are retained and never pooled."""
     from evaluation.experiment.p1_completion import selected
-    active=selected()
+    active=selected() if Path(folder).resolve()==QUALITY_FOLDER.resolve() else None
     if active is not None:
         return {'active_quality_protocol':active['source_protocol'],'controls':active['open_control_summary'],
                 'P1_started':True,'summary':{'planned':120,'rated':120,'unrated':0},
