@@ -18,16 +18,17 @@ from pydantic import Field
 from external import execute_provider,Provider
 from router import RouteRequest
 from mistral_setup import readiness,reserved_eur,redact_thinking,CONFIG_PATH
-from evaluation.experiment import capture,configuration as cfg,grade_batches as batching,grade_records as records,grade_open as old,mistral_characterization as remote
+from evaluation.experiment import quality_format, capture,configuration as cfg,grade_batches as batching,grade_records as records,grade_open as old,mistral_characterization as remote
 
 SOURCE=ROOT/'data/experiment/p1_quality_small'
+PREVIOUS=ROOT/'data/mistral/p1-open-quality-v3'
 PREPARED=ROOT/'data/experiment/p1_prepared'
 LEDGER=ROOT/'data/remote_budget.sqlite'
 BATCH=2
 INPUT=6500
 OUTPUT=6144
 CAP=Decimal('0.049864')
-SOURCES=('external.py','mistral_adapter.py','mistral_setup.py','router.py','catalogue.py','privacy.py','verification.py','evaluation/experiment/capture.py','evaluation/experiment/configuration.py','evaluation/experiment/rubric.py','evaluation/experiment/grade_open.py','evaluation/experiment/grade_open_v2.py','evaluation/experiment/grade_batches.py','evaluation/experiment/grade_records.py','evaluation/experiment/anchored_judge.py','evaluation/experiment/reference_judge.py','evaluation/experiment/mistral_characterization.py','evaluation/experiment/mistral_quality.py')
+SOURCES=('external.py','mistral_adapter.py','mistral_setup.py','router.py','catalogue.py','privacy.py','verification.py','evaluation/experiment/capture.py','evaluation/experiment/configuration.py','evaluation/experiment/rubric.py','evaluation/experiment/grade_open.py','evaluation/experiment/grade_open_v2.py','evaluation/experiment/grade_batches.py','evaluation/experiment/grade_records.py','evaluation/experiment/anchored_judge.py','evaluation/experiment/reference_judge.py','evaluation/experiment/mistral_characterization.py','evaluation/experiment/mistral_quality.py','evaluation/experiment/quality_format.py')
 
 class JudgeProvider(Provider):
     """Judge-only ceiling; ordinary UI/generator provider limits stay at 4096."""
@@ -62,11 +63,44 @@ def verify_originals(rows,mapping):
         if packet['prompt']!=case['prompt'] or sha_text(packet['response'])!=m['response_sha256']:raise ValueError('Original text changed.')
         if packet['response']!=original[m['assignment_id']]['response']:raise ValueError('Answer differs from original capture.')
 
+def parse_reply(text,rows):
+    prepared,facts=quality_format.preprocess(rows)
+    assessments=records.parse_batch(text,prepared)
+    for key,value in assessments.items():value['deterministic_format_facts']=facts.get(key,{})
+    return assessments
+
+def inherited_controls(controls,payloads):
+    previous=json.loads((PREVIOUS/'plan.json').read_text())
+    if previous['version']!='mistral-open-quality-v3':raise ValueError('Expected the complete original v3 control pass.')
+    for name,digest in previous['artifact_sha256'].items():
+        if Path(name).name!=name or cfg.sha(PREVIOUS/name)!=digest:raise ValueError('Original v3 artifacts changed.')
+    for name,digest in previous['source_sha256'].items():
+        blob=subprocess.check_output(['git','show',previous['source_commit']+':'+name],cwd=ROOT)
+        if hashlib.sha256(blob).hexdigest()!=digest:raise ValueError('Historical source differs from its committed pin.')
+    original_payloads=json.loads((PREVIOUS/'payloads.json').read_text())
+    if payloads!=original_payloads:raise ValueError('Original judge presentation changed.')
+    events=capture.read_lines(PREVIOUS/'control-journal.jsonl')
+    if old.pending([{'blind_id':f'CONTROL-{i:02d}'} for i in range(1,7)],events):raise ValueError('Original controls incomplete.')
+    amended=[];all_assessments={}
+    for event in events:
+        event=dict(event)
+        if event['event']=='result':
+            value=dict(event['result'])
+            if value['status']!=200 or value.get('outcome_unknown') or not value.get('integrity_ok'):
+                raise ValueError('Only complete, identity-verified original replies can be reanalysed.')
+            chunk=chunks(controls)[int(event['blind_id'].split('-')[-1])-1]
+            value['assessments']=parse_reply(value['response'],chunk)
+            value['analysis_amendment']='Objective complete-Q&A-line count; original judge categories and text unchanged.'
+            all_assessments.update(value['assessments']);event['result']=value
+        event['inherited_without_new_api_call']=True
+        amended.append(event)
+    return amended,control_summary(controls,all_assessments)
+
 def prepare(folder):
     rows=json.loads((SOURCE/'packets.json').read_text());mapping=json.loads((SOURCE/'mapping.json').read_text());controls=json.loads((SOURCE/'controls.json').read_text())
     verify_originals(rows,mapping)
     if len(controls)!=12:raise ValueError('Twelve fixed regression controls required.')
-    config,p=provider();before=reserved_eur(LEDGER);needed=66*CAP
+    config,p=provider();before=reserved_eur(LEDGER);needed=60*CAP
     if before+needed>config.budget_eur:raise ValueError('Insufficient unchanged project budget.')
     payloads={}
     for phase,groups in [('CONTROL',chunks(controls)),('P1',chunks(rows))]:
@@ -75,16 +109,23 @@ def prepare(folder):
             if len(text.encode())+256>INPUT:raise ValueError('Input byte bound exceeded before any call.')
             JudgeRequest(prompt=text,privacy='public',allow_remote=True,max_cost=float(CAP),expected_format='json')
             payloads[key]={'text':text,'sha256':sha_text(text),'ids':[r['id'] for r in chunk]}
+    events,control_check=inherited_controls(controls,payloads)
+    if not control_check['passed']:raise ValueError('Amended hybrid controls failed; no paid P1 plan.')
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
     for name,value in [('packets.json',rows),('mapping.json',mapping),('controls.json',controls),('payloads.json',payloads)]:capture.write_new(folder/name,value)
-    plan={'version':'mistral-open-quality-v3','created_at':capture.now(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'source_sha256':sources(),'config_sha256':cfg.sha(CONFIG_PATH),'provider':p.model_dump(mode='json'),'artifact_sha256':{n:cfg.sha(folder/n) for n in ('packets.json','mapping.json','controls.json','payloads.json')},'original_journal_sha256':cfg.sha(PREPARED/'capture-journal.jsonl'),'inherited_material_sha256':{n:cfg.sha(SOURCE/n) for n in ('packets.json','mapping.json','controls.json')},'batch_size':BATCH,'input_byte_bound_with_overhead':INPUT,'judge_output_tokens':OUTPUT,'generator_output_policy_changed':False,'control_calls':6,'P1_calls':60,'maximum_calls':66,'reservation_per_call_eur':str(CAP),'reserved_before_eur':str(before),'maximum_additional_reservation_eur':str(needed),'project_limit_eur':'5','budget_period':'tfm-mistral-project','human_reviews':0,'P2_P3_calls':0,'new_generator_calls':0,'thresholds':'All nine ordinary controls eligible; C/Cob/I 9/9 each, clarity 9/9 in expected range, central errors 3/3, reference abstention 3/3. Any failure blocks P1.','limitations':['Existing synthetic controls are reused engineering regression, not independent validation or human calibration.','Judge-only output raised from 4096 to 6144 after a control exhausted 4095 reasoning tokens; byte-based input bound reduced to 6500 after checking every unchanged two-case payload. Separate uniform pass over all 120 originals; no pooling.','Cloud alias, reasoning low and stochastic infrastructure are not bitwise reproducible.','Mistral does not judge its own generator responses in this P1.','Full original text and reference are retained. Historical source external.py changed during Mistral integration; this plan independently binds current sources and verifies originals instead of bypassing an old plan hash.']}
-    capture.write_new(folder/'plan.json',plan);return plan
+    capture.write_new(folder/'inherited-control-journal.json',capture.read_lines(PREVIOUS/'control-journal.jsonl'))
+    plan={'version':'mistral-open-quality-v3-format-v1','created_at':capture.now(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'source_sha256':sources(),'config_sha256':cfg.sha(CONFIG_PATH),'provider':p.model_dump(mode='json'),'artifact_sha256':{n:cfg.sha(folder/n) for n in ('packets.json','mapping.json','controls.json','payloads.json','inherited-control-journal.json')},'original_journal_sha256':cfg.sha(PREPARED/'capture-journal.jsonl'),'inherited_material_sha256':{n:cfg.sha(SOURCE/n) for n in ('packets.json','mapping.json','controls.json')},'batch_size':BATCH,'input_byte_bound_with_overhead':INPUT,'judge_output_tokens':OUTPUT,'generator_output_policy_changed':False,'control_calls':6,'inherited_control_calls':6,'new_control_calls':0,'P1_calls':60,'maximum_calls':60,'parent_control_plan_sha256':cfg.sha(PREVIOUS/'plan.json'),'parent_control_journal_sha256':cfg.sha(PREVIOUS/'control-journal.jsonl'),'parser_amendment':'After v3 controls, a two-pair response was wrongly labelled as three pairs. A conservative deterministic format check overrides only a provable count mismatch in complete one-pair-per-line layouts. Raw replies and judge categories unchanged; applied uniformly to controls and all P1 rows. Reanalysis is not new independent validation.','reservation_per_call_eur':str(CAP),'reserved_before_eur':str(before),'maximum_additional_reservation_eur':str(needed),'project_limit_eur':'5','budget_period':'tfm-mistral-project','human_reviews':0,'P2_P3_calls':0,'new_generator_calls':0,'thresholds':'All nine ordinary controls eligible; C/Cob/I 9/9 each, clarity 9/9 in expected range, central errors 3/3, reference abstention 3/3. Any failure blocks P1.','limitations':['Existing synthetic controls are reused engineering regression, not independent validation or human calibration.','Judge-only output raised from 4096 to 6144 after a control exhausted 4095 reasoning tokens; byte-based input bound reduced to 6500 after checking every unchanged two-case payload. Separate uniform pass over all 120 originals; no pooling.','Cloud alias, reasoning low and stochastic infrastructure are not bitwise reproducible.','Mistral does not judge its own generator responses in this P1.','Full original text and reference are retained. Historical source external.py changed during Mistral integration; this plan independently binds current sources and verifies originals instead of bypassing an old plan hash.']}
+    capture.write_new(folder/'plan.json',plan)
+    for event in events:capture.append(folder/'control-journal.jsonl',event)
+    capture.write_new(folder/'controls-result.json',control_check)
+    return plan
 
 def load(folder):
     f=Path(folder);p=json.loads((f/'plan.json').read_text())
-    if p['version']!='mistral-open-quality-v3' or p['source_sha256']!=sources() or cfg.sha(CONFIG_PATH)!=p['config_sha256']:raise ValueError('Frozen source or configuration changed.')
+    if p['version']!='mistral-open-quality-v3-format-v1' or p['source_sha256']!=sources() or cfg.sha(CONFIG_PATH)!=p['config_sha256']:raise ValueError('Frozen source or configuration changed.')
     for n,h in p['artifact_sha256'].items():
         if Path(n).name!=n or cfg.sha(f/n)!=h:raise ValueError('Frozen artifact changed.')
+    if cfg.sha(PREVIOUS/'plan.json')!=p['parent_control_plan_sha256'] or cfg.sha(PREVIOUS/'control-journal.jsonl')!=p['parent_control_journal_sha256']:raise ValueError('Inherited controls changed.')
     if cfg.sha(PREPARED/'capture-journal.jsonl')!=p['original_journal_sha256']:raise ValueError('Original capture changed.')
     return p
 
@@ -111,6 +152,7 @@ def gate(folder):
 
 async def run(folder,phase):
     f=Path(folder);plan=load(f)
+    if phase=='CONTROL':return gate(f)  # Original complete replies are reanalysed, never resent.
     if phase=='P1' and not gate(f)['passed']:raise ValueError('Regression failed; no P1 calls.')
     config,p=provider()
     if p.model_dump(mode='json')!=plan['provider']:raise ValueError('Provider changed.')
@@ -134,7 +176,7 @@ async def run(folder,phase):
             ex=decision['execution'];unknown=ex.get('outcome_unknown',False);integrity=not raw or len(raw)==1 and raw[0].get('model')==p.model
             assessments={};parse_error=None
             if status==200 and integrity:
-                try:assessments=records.parse_batch(answer,chunk)
+                try:assessments=parse_reply(answer,chunk)
                 except ValueError:parse_error='invalid_envelope_or_ids'
             if not assessments:assessments={r['id']:records.unrated(None,'provider_or_batch_failure') for r in chunk}
             value={'status':status,'execution':ex,'response':answer,'outcome_unknown':unknown,'integrity_ok':integrity,'parse_error':parse_error,'assessments':assessments}
@@ -150,7 +192,7 @@ def report(folder):
     expected=[{'blind_id':f'P1-{i:02d}'} for i in range(1,61)];pending=old.pending(expected,capture.read_lines(f/'p1-journal.jsonl'))
     mapping=json.loads((f/'mapping.json').read_text());assess=results(f,'P1')
     rows=[{**m,'attempted':m['blind_id'] in assess,'Q_IA':assess.get(m['blind_id'],{}).get('Q_IA'),'verdict':assess.get(m['blind_id'],{}).get('scores'),'eligibility_issues':assess.get(m['blind_id'],{}).get('eligibility_issues',['not_attempted'])} for m in mapping]
-    summary={'version':plan['version'],'created_at':capture.now(),'source_commit':plan['source_commit'],'source_sha256':plan['source_sha256'],'plan_sha256':cfg.sha(f/'plan.json'),'control_summary':g,'completed':not pending,'summary':old.aggregate(rows),'models':{slot:{t:old.aggregate([r for r in rows if r['generator_slot']==slot and r['task']==t]) for t in old.FAMILIES} for slot in ('A','B')},'api_calls_P1':60-len(pending),'control_api_calls':6,'reserved_project_total_eur':str(reserved_eur(LEDGER)),'project_limit_eur':'5','actual_invoiced_eur':None,'human_reviews':0,'P2_P3_calls':0,'new_generator_calls':0,'catalogue_activated':False,'limitations':plan['limitations']}
+    summary={'version':plan['version'],'created_at':capture.now(),'source_commit':plan['source_commit'],'source_sha256':plan['source_sha256'],'plan_sha256':cfg.sha(f/'plan.json'),'control_summary':g,'completed':not pending,'summary':old.aggregate(rows),'models':{slot:{t:old.aggregate([r for r in rows if r['generator_slot']==slot and r['task']==t]) for t in old.FAMILIES} for slot in ('A','B')},'api_calls_P1':60-len(pending),'control_api_calls':0,'inherited_control_api_calls':6,'parser_amendment':plan['parser_amendment'],'reserved_project_total_eur':str(reserved_eur(LEDGER)),'project_limit_eur':'5','actual_invoiced_eur':None,'human_reviews':0,'P2_P3_calls':0,'new_generator_calls':0,'catalogue_activated':False,'limitations':plan['limitations']}
     return summary,rows
 
 if __name__=='__main__':

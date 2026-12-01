@@ -22,7 +22,7 @@ from external import ROOT
 from evaluation.experiment import summarize, mistral_quality
 from evaluation.experiment.phase_capture import inspect_freeze
 
-QUALITY_FOLDER=ROOT/'data/mistral/p1-open-quality-v3'
+QUALITY_FOLDER=ROOT/'data/mistral/p1-open-quality-v3-format-v1'
 SNAPSHOT=ROOT/'data/experiment/current'
 PREPARED=ROOT/'data/experiment/p1_prepared'
 
@@ -200,7 +200,7 @@ async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_
                         emit(name);record['steps'][-1]['tools'].append(name)
                         if name=='inspect_state':
                             observation={'allow_paid_quality':body.allow_paid_quality,'P1_original_results':200,'new_generator_calls_authorized':False,
-                                         'P2_P3_release_authorized':False,'next_quality_protocol':'mistral-open-quality-v3'}
+                                         'P2_P3_release_authorized':False,'next_quality_protocol':'mistral-open-quality-v3-format-v1'}
                         elif name=='verify_materials':observation=verify_materials()
                         elif name=='summarize_p1':
                             if 'verify_materials' not in seen:raise AgentFailure('material_verification_required')
