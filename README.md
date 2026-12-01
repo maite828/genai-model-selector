@@ -26,7 +26,7 @@ Para explorar solo selección e interfaz, sin generar respuestas:
 
 Tres roles locales sobre Qwen2.5, con contextos separados: analista, coordinador operativo y coordinador de evaluación. El modelo elige herramientas dentro de límites; WSM, privacidad, presupuesto y validación de formato son servicios deterministas. Historial y descarga conservan metadatos sin solicitud ni respuesta.
 
-**El catálogo activo es de demostración.** Las métricas sintéticas no son resultados empíricos. P1 conserva 200 respuestas originales: [181 valoradas y 19 sin nota](evaluation/evidence/p1-quality-ledger.json). Código: 40/40; razonamiento: 38/40; conocimiento, resumen y redacción: 103/120. Se registran motivos de ausencia y procedimientos de evaluación por familia, sin validación humana independiente ni mezcla de pasadas históricas. Las celdas incompletas no activan calidad candidata.
+**El catálogo activo es de demostración.** Las métricas sintéticas no son resultados empíricos. P1 conserva sus 200 respuestas originales y tiene [200 notas con procedencia](evaluation/evidence/p1-quality-ledger.json): código 40/40, razonamiento 40/40 y abiertas 120/120. Se declaran las enmiendas posteriores de representación y alineación de evidencia, sin validación humana independiente ni mezcla de pasadas históricas. La calidad consolidada no activa costes, catálogo ni P2/P3.
 
 Mistral Large 4 y Groq Free están integrados. Mistral está **sin límite total configurado** desde el 01/12/2026 por autorización expresa. Las reservas previas (4,894032 € al cambiar la política) y el mismo contador se conservan; el coste facturado es desconocido. [Registro del cambio](evaluation/evidence/mistral-budget-policy.json). Groq conserva presupuesto 0 €. [Protocolo del juez y resultados](evaluation/experiment/MISTRAL_QUALITY.md). No se reinician cuotas ni se repiten llamadas selectivamente.
 
@@ -66,7 +66,7 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 
 **Probar modelo:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
 
-**Evaluación:** muestra el progreso al abrirla sin ejecutar modelos; el botón Revisar y avanzar audita hashes y registros y muestra código 40/40, razonamiento 38/40 y abiertas 103/120. La auditoría sin presupuesto no llama APIs de pago. La captura por fases exige protocolo y evidencia congelados; el agente mantiene bloqueado P2/P3 mientras falten requisitos. No repetir valoraciones remotas para intentar mejorar resultados. [Evidencia y captura actual](evaluation/evidence/evaluation-agent.json).
+**Evaluación:** muestra los recuentos al abrirla sin ejecutar modelos. Revisar y avanzar audita hashes y registros: código 40/40, razonamiento 40/40 y abiertas 120/120. La calidad seleccionada se consulta sin repetir llamadas de pago. La captura por fases exige costes defendibles, catálogo empírico y protocolo final congelado; P2/P3 siguen bloqueadas. [Evidencia y captura actual](evaluation/evidence/evaluation-agent.json).
 
 ## Comprobar y reproducir
 
@@ -77,7 +77,7 @@ node --test tests/*.test.js
 npm run build
 ```
 
-**335 pruebas superadas**: 169 Python de aplicación/utilidades, 154 Python de evaluación y 12 de la interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 6bb2c7f](https://github.com/maite828/genai-model-selector/actions/runs/46693322292).
+**361 pruebas superadas**: 171 Python de aplicación/utilidades, 178 Python de evaluación y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código d5289eb](https://github.com/maite828/genai-model-selector/actions/runs/46711667589).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 

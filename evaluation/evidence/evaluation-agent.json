@@ -1,192 +1,10 @@
 {
-  "version": "evaluation-agent-acceptance-v1",
+  "version": "evaluation-agent-acceptance-v2",
   "date_local": "2026-12-01",
   "runs": [
     {
-      "run_id": "fcc6495b-cbd8-4ca7-b934-16a81b889f39",
-      "source_commit": "1078430ddc291f3944421487c4c63338c6608781",
-      "version": "evaluation-coordinator-v3",
-      "status": "blocked",
-      "paid_quality_authorized": true,
-      "tools": [
-        "inspect_state",
-        "verify_materials",
-        "summarize_p1",
-        "check_quality",
-        "assess_open_answers",
-        "assess_readiness",
-        "capture_next_phase",
-        "finish_report"
-      ],
-      "readiness": {
-        "status": "blocked",
-        "blockers": [
-          "open_quality_P1_not_complete",
-          "quality_profile_not_consolidated",
-          "empirical_catalogue_not_activated",
-          "defensible_cost_profiles_missing",
-          "final_protocol_freeze_pending"
-        ],
-        "P2_P3_released": false,
-        "automatic_catalogue_activation": false,
-        "human_or_director_approval_claimed": false
-      },
-      "material_check": {
-        "verified": true,
-        "counts": {
-          "P1": 100,
-          "P2": 25,
-          "P3": 75
-        },
-        "sealed_files_hashed": 8,
-        "P2_P3_content_parsed": false,
-        "semantic_independence_validated": false
-      },
-      "quality_state": {
-        "old_pass_eligible": 51,
-        "old_pass_planned": 120,
-        "old_pass_used_for_operational_quality": false,
-        "v3_prepared": true,
-        "v3_controls_passed": true,
-        "v3_P1_calls": 60,
-        "v3_eligible": 103,
-        "v3_coverage_complete": false,
-        "full_quality_profile_consolidated": false,
-        "v3_summary": {
-          "planned": 120,
-          "attempted": 120,
-          "rated": 103,
-          "unrated": 17,
-          "Q_IA_mean": 0.8741100323624595,
-          "critical_errors_among_rated": 13,
-          "critical_error_denominator": 103,
-          "eligibility_issues": {
-            "provider_or_batch_failure": 16,
-            "error_quote_not_in_response": 1
-          },
-          "declared_group_bootstrap_95": {
-            "mean": 0.8720338983050847,
-            "groups": 59,
-            "lower": 0.8240112994350283,
-            "upper": 0.91454802259887
-          }
-        }
-      },
-      "P1_results_recomputed": 200,
-      "report_sha256": "d867f7c7eda0a86f32825fe69898bcb44a93dee000e1d852f273f92eb26224b2",
-      "P2_P3_model_calls": 0
-    },
-    {
-      "run_id": "4697fddf-128a-47d4-a594-7123cb1f2929",
-      "source_commit": "16298dfd0c98b0498c53fbd0ee13b4944aaa9490",
-      "version": "evaluation-coordinator-v2",
-      "status": "blocked",
-      "paid_quality_authorized": false,
-      "tools": [
-        "inspect_state",
-        "verify_materials",
-        "summarize_p1",
-        "check_quality",
-        "assess_readiness",
-        "finish_report"
-      ],
-      "readiness": {
-        "status": "blocked",
-        "blockers": [
-          "quality_controls_not_passed",
-          "open_quality_P1_not_complete",
-          "quality_profile_not_consolidated",
-          "empirical_catalogue_not_activated",
-          "defensible_cost_profiles_missing",
-          "final_protocol_freeze_pending"
-        ],
-        "P2_P3_released": false,
-        "automatic_catalogue_activation": false,
-        "human_or_director_approval_claimed": false
-      },
-      "material_check": {
-        "verified": true,
-        "counts": {
-          "P1": 100,
-          "P2": 25,
-          "P3": 75
-        },
-        "sealed_files_hashed": 8,
-        "P2_P3_content_parsed": false,
-        "semantic_independence_validated": false
-      },
-      "quality_state": {
-        "old_pass_eligible": 51,
-        "old_pass_planned": 120,
-        "old_pass_used_for_operational_quality": false,
-        "v2_prepared": true,
-        "v2_controls_passed": false,
-        "v2_P1_calls": 0,
-        "v2_eligible": 0,
-        "v2_coverage_complete": false,
-        "full_quality_profile_consolidated": false
-      },
-      "P1_results_recomputed": 200,
-      "report_sha256": "7656a87972b7fe50167bc26f750090b6628ab7810c7a170fa715ce9b4ac88bde",
-      "P2_P3_model_calls": 0
-    },
-    {
-      "run_id": "9dc16bf6-4e86-4635-a234-f3e8aec037b2",
-      "source_commit": "64aa9e083d499776cdb22400aa4d089147bb5bfa",
-      "version": "evaluation-coordinator-v1",
-      "status": "blocked",
-      "paid_quality_authorized": true,
-      "tools": [
-        "inspect_state",
-        "verify_materials",
-        "summarize_p1",
-        "check_quality",
-        "assess_open_answers",
-        "assess_readiness",
-        "finish_report"
-      ],
-      "readiness": {
-        "status": "blocked",
-        "blockers": [
-          "quality_controls_not_passed",
-          "quality_P1_not_complete",
-          "empirical_catalogue_not_activated",
-          "defensible_cost_profiles_missing",
-          "final_protocol_freeze_pending",
-          "P2_P3_capture_not_implemented_in_this_agent"
-        ],
-        "P2_P3_released": false,
-        "automatic_catalogue_activation": false,
-        "human_or_director_approval_claimed": false
-      },
-      "material_check": {
-        "verified": true,
-        "counts": {
-          "P1": 100,
-          "P2": 25,
-          "P3": 75
-        },
-        "sealed_files_hashed": 8,
-        "P2_P3_content_parsed": false,
-        "semantic_independence_validated": false
-      },
-      "quality_state": {
-        "old_pass_eligible": 51,
-        "old_pass_planned": 120,
-        "old_pass_used_for_operational_quality": false,
-        "v2_prepared": false,
-        "v2_controls_passed": false,
-        "v2_P1_calls": 0,
-        "v2_eligible": 0,
-        "v2_coverage_complete": false
-      },
-      "P1_results_recomputed": 200,
-      "report_sha256": "fbf51def7e8a308e80399a34fd0f9421d0ae150aa632e055510fafb8ce4c9de1",
-      "P2_P3_model_calls": 0
-    },
-    {
-      "run_id": "6e06bf4b-7276-4eda-8357-322eae0ab22e",
-      "source_commit": "50d6d917e4087c3c3eabfd584fde7cb5b49c88de",
+      "run_id": "39f0b2db-8603-4126-97fd-a13b0f0e9ea7",
+      "source_commit": "d5289ebe88968f95339f7818bd73b94e1b7cbf6f",
       "version": "evaluation-coordinator-v3",
       "status": "blocked",
       "paid_quality_authorized": false,
@@ -201,8 +19,6 @@
       "readiness": {
         "status": "blocked",
         "blockers": [
-          "open_quality_P1_not_complete",
-          "quality_profile_not_consolidated",
           "empirical_catalogue_not_activated",
           "defensible_cost_profiles_missing",
           "final_protocol_freeze_pending"
@@ -223,34 +39,14 @@
         "semantic_independence_validated": false
       },
       "quality_state": {
-        "old_pass_eligible": 51,
-        "old_pass_planned": 120,
-        "old_pass_used_for_operational_quality": false,
-        "v3_prepared": true,
-        "v3_controls_passed": true,
-        "v3_P1_calls": 60,
-        "v3_eligible": 103,
-        "v3_coverage_complete": false,
-        "full_quality_profile_consolidated": false,
-        "v3_summary": {
-          "planned": 120,
-          "attempted": 120,
-          "rated": 103,
-          "unrated": 17,
-          "Q_IA_mean": 0.8741100323624595,
-          "critical_errors_among_rated": 13,
-          "critical_error_denominator": 103,
-          "eligibility_issues": {
-            "provider_or_batch_failure": 16,
-            "error_quote_not_in_response": 1
-          },
-          "declared_group_bootstrap_95": {
-            "mean": 0.8720338983050847,
-            "groups": 59,
-            "lower": 0.8240112994350283,
-            "upper": 0.91454802259887
-          }
-        },
+        "active_quality_protocol": "mistral-open-quality-v4-evidence-alignment-v1",
+        "open_controls_passed": true,
+        "open_P1_calls": 121,
+        "open_eligible": 120,
+        "open_coverage_complete": true,
+        "full_quality_profile_consolidated": true,
+        "assessment_pass_complete": true,
+        "all_original_answers_accounted": 200,
         "components": {
           "code": {
             "planned": 40,
@@ -259,80 +55,22 @@
           },
           "reasoning": {
             "planned": 40,
-            "rated": 38,
-            "unrated": 2
+            "rated": 40,
+            "unrated": 0
           },
           "open": {
             "planned": 120,
-            "rated": 103,
-            "unrated": 17
+            "rated": 120,
+            "unrated": 0
           }
-        },
-        "assessment_pass_complete": true,
-        "all_original_answers_accounted": 200
+        }
       },
       "P1_results_recomputed": 200,
-      "report_sha256": "94c991e57406952145160cd814347af4470c0da3a6a990969090fa77c3483b3f",
-      "P2_P3_model_calls": 0
-    },
-    {
-      "run_id": "7b614c9f-43a0-4029-bcae-1b7b1b902d5b",
-      "source_commit": "508ade388bf8b3707402f97dbfdfc79136c5d143",
-      "version": "evaluation-coordinator-v3",
-      "status": "blocked",
-      "paid_quality_authorized": true,
-      "tools": [
-        "inspect_state",
-        "verify_materials",
-        "summarize_p1",
-        "check_quality",
-        "assess_open_answers",
-        "assess_readiness",
-        "capture_next_phase",
-        "finish_report"
-      ],
-      "readiness": {
-        "status": "blocked",
-        "blockers": [
-          "quality_controls_not_passed",
-          "open_quality_P1_not_complete",
-          "quality_profile_not_consolidated",
-          "empirical_catalogue_not_activated",
-          "defensible_cost_profiles_missing",
-          "final_protocol_freeze_pending"
-        ],
-        "P2_P3_released": false,
-        "automatic_catalogue_activation": false,
-        "human_or_director_approval_claimed": false
-      },
-      "material_check": {
-        "verified": true,
-        "counts": {
-          "P1": 100,
-          "P2": 25,
-          "P3": 75
-        },
-        "sealed_files_hashed": 8,
-        "P2_P3_content_parsed": false,
-        "semantic_independence_validated": false
-      },
-      "quality_state": {
-        "old_pass_eligible": 51,
-        "old_pass_planned": 120,
-        "old_pass_used_for_operational_quality": false,
-        "v3_prepared": true,
-        "v3_controls_passed": false,
-        "v3_P1_calls": 0,
-        "v3_eligible": 0,
-        "v3_coverage_complete": false,
-        "full_quality_profile_consolidated": false
-      },
-      "P1_results_recomputed": 200,
-      "report_sha256": "1304d86709c2b2b259baeabe537d57348541caeb1633f73ea015f4a7d9773ed1",
+      "report_sha256": "c25ee6eb8972a421cc9866dc1383d491aae443ce22992574a1d53966fdd752d9",
       "P2_P3_model_calls": 0
     }
   ],
-  "quality_control_evidence": "evaluation/evidence/mistral-quality-amendment.json",
+  "quality_control_evidence": "evaluation/evidence/mistral-quality-controls-v4.json",
   "P2_P3_released": false,
   "phase_capture_implemented": true,
   "phase_capture_live_guard": {
@@ -346,24 +84,26 @@
   },
   "unit_tests_only_for_authorized_future_phase_execution": true,
   "downloaded_report_verified_in_browser": true,
-  "reserved_eur_as_of": "2026-12-01T02:57:09.181275+01:00",
-  "reserved_project_total_eur": "4.894032",
-  "project_limit_eur": "5",
+  "reserved_eur_as_of": "2026-12-01T18:14:06.651537+00:00",
+  "reserved_project_total_eur": "19.74604",
+  "project_limit_eur": null,
   "other_direct_calls_since_prior_receipt": 0,
   "actual_invoiced_eur": null,
   "screenshots": {
-    "agent-evaluation.jpg": "ff2354cb52fee1fd47b477772a27dae33d66813eb18efc083215b5b6c2760383"
+    "agent-evaluation.jpg": "5ad77361e0158aa27a132c361c18da49047ef92d06027cc767f0e9673dd656c4"
   },
   "limitations": [
     "Autonomous orchestration is not academic approval or independent quality validation.",
     "No P2/P3 inference, hypothesis comparison or empirical catalogue activation in these runs.",
-    "All original P1 answers are accounted, with missing quality preserved and candidate metrics withheld for incomplete cells.",
+    "All 200 original P1 answers now have disclosed AI/objective ratings; no independent human calibration or academic approval is implied.",
     "Cost and the final experimental protocol remain pending."
   ],
   "open_quality_evidence": "evaluation/evidence/p1-open-quality.json",
   "quality_ledger_evidence": "evaluation/evidence/p1-quality-ledger.json",
   "direct_calls_total": 3,
-  "prior_receipt_reserved_eur": "1.603008",
-  "new_control_api_calls": 6,
-  "new_open_quality_api_calls": 60
+  "prior_receipt_reserved_eur": "4.942608",
+  "new_control_api_calls": 12,
+  "new_open_quality_api_calls": 121,
+  "new_paid_api_calls_in_current_audit": 0,
+  "prior_agent_runs_preserved_in_git": true
 }

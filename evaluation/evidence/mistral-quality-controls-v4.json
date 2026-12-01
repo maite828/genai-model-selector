@@ -1,0 +1,52 @@
+{
+  "version": "mistral-open-quality-v4-single-v1",
+  "source_commit": "5f556d2060cade4c274b0e082e6ee8a072eb59a3",
+  "plan_sha256": "c30f711b4e95a3408a6e9a27b904e2c5d329eca12001f4b72429ecf4c97e01a4",
+  "source_sha256": {
+    "external.py": "54f9cfd6dde9c2f7668383dd14587e050255e27b1dc206350bf2f535453c2ee2",
+    "mistral_adapter.py": "c3efc73a3a41f360a2bad21d581359437c0ad53cd4bd45ea5a6e516b129d9ec3",
+    "mistral_setup.py": "257514c12752a33d1f825a1f6478beb67dffe38129be24dae4d39476574f13de",
+    "router.py": "c800ec48b38e08950d645aeb0359d148496ee267eb6fa6d194ca90e260a10cd1",
+    "catalogue.py": "103da7452aace1a2719fc331205ccd81bcc06a16ec5ba7544dae08c347e8900d",
+    "privacy.py": "3fc282e4bc274c2f0082398ea7c9eed69120ca626e588bdbd5ed990bc3078a74",
+    "verification.py": "52b581d8fcf9ef4298e058a00568ff19dee476502db99303ac4cee654979b6cf",
+    "evaluation/experiment/capture.py": "44187e4a87fe6fa19ae1c88a9a91f035a644eff44fe038c81b08f83509abf745",
+    "evaluation/experiment/configuration.py": "6b146ed5f7abf7a608c61525cef16cb930e310188a0852fb00d2b15595294d36",
+    "evaluation/experiment/rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
+    "evaluation/experiment/grade_open.py": "b8987b0c93559734b8f94b579fbcc005a49b43c405167e99fe7a80e83a7f70e0",
+    "evaluation/experiment/grade_open_v2.py": "2d0222a029190c970929ec572053763a7bbbdb5ae060222fcfbcc28f3abcdea9",
+    "evaluation/experiment/grade_batches.py": "e0bb16c3401f337062a24aff5e0e0341b48b21e17243876854c4dcaa07da27b4",
+    "evaluation/experiment/grade_records.py": "c325944b28e7a1336973b313bf09ecb22bc8cdadecd893f9bac5ff3cb2ee2a12",
+    "evaluation/experiment/anchored_judge.py": "8660cf980b47068e0c608e970547608427a66904d5d663aad016e40d58a48223",
+    "evaluation/experiment/reference_judge.py": "9cdbd2f0a15ba405924e3a7ba9e987e7d435486657597e3b585c2a55103ae29b",
+    "evaluation/experiment/mistral_characterization.py": "7b30aa89d21559f172c0ff39c08f06a160135bae79e90db6b45a2fd60aa64e72",
+    "evaluation/experiment/mistral_quality.py": "8f0ecb565ad2d2184063006d5d29eb29c42eba5f1e5b10cdc478959ed1ca3182",
+    "evaluation/experiment/quality_format.py": "1d4b794430241ecf0cd2002cd180fbe3018114ee9363bb636a973e4bb35278b1",
+    "evaluation/experiment/p1_single_judge.py": "5369fd17f0711e18ac48ffcf7e1dadb69330e069968512f8c959517c3012cc4e"
+  },
+  "control_summary": {
+    "total": 12,
+    "ordinary": 9,
+    "eligible_ordinary": 9,
+    "c_exact": 9,
+    "cov_exact": 9,
+    "i_exact": 9,
+    "clarity_in_range": 9,
+    "central_error_controls_detected": 3,
+    "unusable_references_abstained": 3,
+    "passed": true,
+    "reused_controls_not_independent_validation": true
+  },
+  "control_calls": 12,
+  "control_journal_sha256": "40f5c1581d93637e855cfa4af88a8483ecbffbb2ea1cd0a6c52eadd311753f31",
+  "new_generator_calls": 0,
+  "human_reviews": 0,
+  "independent_validation": false,
+  "limitations": [
+    "Controls are reused engineering regression, not independent validation or human calibration.",
+    "Protocol chosen after prior P1 exposure; not confirmatory held-out evidence.",
+    "Cloud model alias and infrastructure are not bitwise reproducible.",
+    "Reservation ceilings are not observed vendor prices or invoiced costs.",
+    "Operational recovery was fixed after observing a provider HTTP 520; parent attempt and reservation are retained."
+  ]
+}

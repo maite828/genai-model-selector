@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `088dbb45662198d8c1cbecbedcedb5f2d8d3f36d7b2e5e4a009353c31984caec`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
+Fuente vigente: TFM actualizado, SHA-256 `1a2ea4620ed0b3b7fce84acd3fa9821ad396d8090352edbe1c022d1d73b81032`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -17,7 +17,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-02 | Analizar localmente sensibilidad por reglas y estimar longitud; conservar tarea declarada. — Núcleo — OE3, OE4 | Implementado; detector imperfecto | privacy.py; test_privacy.py; desarrollo v3: 0 FN/20 sensibles conocidos, 4 FP; no valida clases no cubiertas |
 | RF-03 | Clasificación avanzada y reclasificación con incertidumbre. — Ampliación — OE3 | Analista y coordinador locales implementados; validación independiente pendiente | agent.py; test_agent.py; evaluation/verify_agent.py |
 | RF-04 | Consultar catálogo versionado y declarar origen sintético o empírico. — Núcleo — OE2, OE4 | Implementado | catalogue.py; test_catalogue.py |
-| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo pendiente — OE2 | Carga implementada; calidad empírica sin consolidar | catalogue.py; P1 con 100 enunciados; 200 resultados P1; código 40/40, razonamiento 38/40 y abiertas 103/120; consolidación pendiente |
+| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo — OE2 | Calidad P1 consolidada; catálogo operativo pendiente de costes | 200 originales valorados: código 40/40, razonamiento 40/40 y abiertas 120/120; procedencia y enmiendas declaradas |
 | RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad integrada en ejecución; supuestos privados de tarifa y compra registrados; energía AC y amortización pendientes | resources.py; costing.py; test_resources.py; test_costing.py |
 | RF-07 | Excluir destinos prohibidos antes de ordenar; registrar motivos. — Núcleo — OE3 | Política probada; detector y red integral pendientes | privacy.py; router.py; test_external.py |
 | RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Sensor SoC operativo contrastado; cobertura aceptada en ambos bloques; energía AC y emisiones pendientes | energy.py; evaluation/evidence/energy-sustained.json; AC y emisiones desconocidas como null |
@@ -52,34 +52,31 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 
 ## Cierre vigente
 
-Corte de código `50d6d91`: **315 pruebas** (162 aplicación/utilidades y 153 evaluación), interfaz compilada y [CI satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46557223368). [Cobertura](../evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos; excluye navegador, herramientas experimentales e inferencia real.
+Corte `d5289eb`: **361 pruebas superadas** (171 aplicación/utilidades, 178 evaluación y 12 interfaz), compilación y [CI satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46711667589). La [cobertura histórica](../evaluation/evidence/python-coverage.json) corresponde exclusivamente a 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. No se atribuye al código posterior.
 
-P1 conserva sus 200 respuestas locales originales. El [registro vigente](../evaluation/evidence/p1-quality-ledger.json) contabiliza las 200: **181 notas y 19 ausencias**. Código tiene 40/40 valoraciones; razonamiento, 38/40 (dos casos R17 ambiguos); abiertas, 103/120 (16 ausencias por lotes truncados y una cita no verificable). Se declaran procedimientos distintos por familia, exposición previa y cero revisiones humanas o validaciones independientes. No se combinan pasadas históricas, no se imputan ceros y no se activa el catálogo empírico con celdas incompletas.
+P1 conserva sus 200 respuestas originales y tiene **200 notas, cero ausencias y veinte por cada celda modelo/familia**. Código: 40/40; razonamiento: 40/40; abiertas: 120/120. El [registro seleccionado](../evaluation/evidence/p1-quality-ledger.json) vincula las fuentes y rechaza cambios posteriores. Son valoraciones objetivas y de IA, sin revisión humana independiente ni aprobación académica.
 
-El [protocolo del juez](../evaluation/experiment/MISTRAL_QUALITY.md) conserva los controles fallidos y explica la enmienda objetiva de formato. Se completaron sesenta llamadas P1, sin repetición selectiva. Reserva Mistral acumulada al cierre de esa pasada: **4,894032 €**, con límite histórico de 5 €. Desde el 01/12/2026 se ha retirado el tope acumulado por autorización expresa; [contador y política](../evaluation/evidence/mistral-budget-policy.json) conservados, factura desconocida. Groq mantiene presupuesto 0 €. La inspección de código incluye un [sondeo post hoc aislado](../evaluation/evidence/code-contract-probe.json), separado de los fixtures originales.
+La enmienda R17 distingue entrega estructural y corrección: ambas horas locales son incorrectas bajo las representaciones admitidas; las coincidencias tipadas originales no cambian. El nuevo juez hizo doce controles y 120 respuestas de valoración en 121 intentos: una recuperación acotada tras un HTTP 520 sin contenido, con el fallo original conservado. Se conserva el resultado estricto. El preprocesamiento uniforme recupera citas separadas por negritas y preserva notas auxiliares fuera de los campos de puntuación. No cambia palabras, cifras, dimensiones ni criterios; el preprocesamiento no hace llamadas ni mezcla jueces. [Método y límites](../evaluation/experiment/MISTRAL_QUALITY.md).
 
-Tres roles locales con contextos separados: analista, coordinador operativo y coordinador de evaluación. [Flujo real](../evaluation/evidence/agent-workflow.json) y [evaluación con captura actual](../evaluation/evidence/evaluation-agent.json). La vista muestra los tres recuentos anteriores y exporta metadatos sin respuestas. Ocho controles directos anteriores acreditan integración de seis locales y dos remotos; no calidad general. El modo demostración usa métricas sintéticas explícitas.
+Reserva contable acumulada Mistral al corte: **19,74604 €**; factura desconocida. El tope acumulado de 5 € se retiró por autorización expresa; periodo, contador y límites por intento se conservan. Groq mantiene presupuesto cero. [Política de gasto](../evaluation/evidence/mistral-budget-policy.json).
 
-La [memoria vigente](../evaluation/evidence/thesis.json) tiene 87 páginas, 96 entradas de índices verificadas y estilos oficiales conservados. El Word es local; no se publica junto con claves, respuestas o materiales completos P2/P3.
+Tres roles LLM locales con contextos separados: analista, coordinador operativo y coordinador de evaluación. [Flujo real](../evaluation/evidence/agent-workflow.json) y [auditoría actual](../evaluation/evidence/evaluation-agent.json). La interfaz muestra 40/40, 40/40 y 120/120 y mantiene los requisitos pendientes. La auditoría sin pago no repite el juez. El catálogo continúa siendo de demostración; no hay costes ni emisiones inventados.
+
+La [memoria vigente](../evaluation/evidence/thesis.json) tiene 87 páginas, 96 entradas de índices contrastadas y estilos oficiales conservados. Se actualizaron resumen, abstract, presupuesto, interfaz, resultados, conclusiones y anexo de evidencia. El Word es local; claves, respuestas y materiales completos P2/P3 no se publican.
 
 ## Pendientes que bloquean el cierre
 
-1. Resolver las ausencias de calidad con un procedimiento explícito, sin escoger respuestas favorables, y aceptar sus límites antes de activar métricas.
-2. Cerrar coste marginal/completo, supuestos económicos y perfil ambiental. Solo hay sensor CPU/GPU/ANE, sin medición AC; las emisiones comparables siguen desconocidas.
+1. Cerrar coste marginal/completo, supuestos económicos y perfil ambiental. Solo hay sensor CPU/GPU/ANE, sin medición AC; las emisiones comparables siguen desconocidas.
+2. Construir el catálogo operativo y congelar normalización, comparadores e hipótesis; ejecutar P2/P3 y P3-op. El núcleo sigue siendo 430 inferencias: 200 realizadas y 230 pendientes. Mistral/Qwen3 permanecen separados y no adoptados.
 3. Validar privacidad y fallos con evidencia independiente del desarrollo. La regresión v3 de 36 casos obtuvo 20 TP, 4 FP, 12 TN y 0 FN; no cubre todas las clases ni la red global.
-4. Congelar catálogo, normalización, comparadores e hipótesis; ejecutar P2/P3 y P3-op. El núcleo sigue siendo 430 inferencias: 200 realizadas y 230 pendientes; las extensiones Mistral/Qwen3 permanecen separadas y no adoptadas.
-5. Completar análisis final, aceptación sistemática y memoria de entrega. No hay hipótesis confirmadas ni aprobación académica atribuida.
+4. Completar análisis final, aceptación sistemática y entrega. El método objetivo/IA y sus enmiendas requieren contraste académico; no hay hipótesis confirmadas ni aprobaciones atribuidas.
 
 [Plan de cierre](../evaluation/closure/plan.json) · [Método](../evaluation/experiment/METHOD.md) · [Configuración](../evaluation/experiment/CONFIGURATION.md) · [Custodia P2/P3](../evaluation/experiment/PARTITIONS.md).
 
-Los pilotos anteriores se consultan en sus protocolos, evidencias y el historial de Git; se retiró la narración duplicada del estado activo. No se borran registros necesarios para explicar decisiones y fallos.
-
 ## Interfaz vigente
 
-Corte `6bb2c7f`: **335 pruebas superadas** (169 aplicación/utilidades, 154 evaluación y 12 de interfaz), compilación y CI satisfactorias. La respuesta se presenta antes de los detalles técnicos, con listas, negritas, código y copia completa. Trazas y comparación plegadas; el progreso sigue eventos del servidor. Se distinguen generación terminada, formato comprobado y contenido no validado. [Evidencia vigente](../evaluation/evidence/interface-usability.json).
+La respuesta se presenta antes de los detalles técnicos, con listas, negritas, código y copia completa. Trazas y comparación plegadas; progreso basado en eventos del servidor. Se distinguen generación terminada, formato comprobado y contenido no validado. [Comprobación de usabilidad](../evaluation/evidence/interface-usability.json).
 
-Comprobación real: un flujo agéntico local, una prueba directa local, copias al portapapeles, exportaciones sin contenido y pantalla de 390 px sin desbordamiento de página. Se conservan las pruebas históricas en Git; esto no es una prueba SUS ni validación independiente. El modelo alteró parte del texto de ejemplo: no se acredita cumplimiento semántico integral.
+Las comprobaciones de ese corte incluyen un flujo agéntico local, una prueba directa local, copias al portapapeles, exportaciones sin contenido y pantalla de 390 px sin desbordamiento. No son SUS ni validación independiente. La salida inicial interactiva es 2048 tokens; las capturas experimentales conservan 512. La [corrección del corte de salida](../evaluation/evidence/output-limit-fix.json) conserva el fallo original.
 
-La salida inicial interactiva es 2048 tokens; las capturas experimentales congeladas mantienen 512. La [corrección del corte de salida](../evaluation/evidence/output-limit-fix.json) conserva el fallo original y su repetición controlada.
-
-Mistral sigue sin tope acumulado configurado, con el mismo contador y [política de gasto](../evaluation/evidence/mistral-budget-policy.json). Estas comprobaciones no hacen llamadas de pago. La última reserva acumulada observada continúa en 4,942608 €, con factura desconocida. Groq no cambia. Calidad empírica consolidada, costes, privacidad independiente, P2/P3 y entrega final siguen pendientes según el plan.
+Los protocolos fallidos y las enmiendas son evidencia metodológica conservada en sus registros y en Git; las versiones previas no se presentan como estado vigente.

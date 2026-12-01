@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "088dbb45662198d8c1cbecbedcedb5f2d8d3f36d7b2e5e4a009353c31984caec",
+  "source_document_sha256": "1a2ea4620ed0b3b7fce84acd3fa9821ad396d8090352edbe1c022d1d73b81032",
   "core": {
     "generators": 2,
     "families": 5,
@@ -29,8 +29,8 @@
         "RF-03",
         "RNF-03"
       ],
-      "status": "local_P1_capture_complete_operational_analyst_validation_pending",
-      "evidence": "200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Evaluación funcional ejecutada; registro Q_IA de 181 notas y 19 ausencias, sin consolidación completa. Configuración v3 y digests verificados antes/después de cada llamada.",
+      "status": "local_P1_capture_and_quality_complete_operational_analyst_validation_pending",
+      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2/P3 sin inferencias; versiones y digests originales conservados.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -43,8 +43,8 @@
         "RF-05",
         "RP-05"
       ],
-      "status": "references_checked_P1_assessment_pass_recorded_with_unknowns",
-      "evidence": "200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Evaluación funcional ejecutada; registro Q_IA de 181 notas y 19 ausencias, sin consolidación completa. Cuarenta referencias de razonamiento contrastadas en los materiales.",
+      "status": "references_checked_P1_quality_consolidated_AI_method",
+      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2/P3 sin inferencias; versiones y digests originales conservados.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },
@@ -67,8 +67,8 @@
         "OE2",
         "RF-05"
       ],
-      "status": "P1_assessment_pass_recorded_with_unknowns",
-      "evidence": "200 respuestas originales contabilizadas: 181 notas y 19 ausencias. Código: 40/40 valoradas, siete incumplimientos de contrato identificados y 33 sin incidencia adicional; sondeo post hoc aislado separado de los 121 fixtures por modelo. Razonamiento: 38/40 valoradas; dos R17 sin nota por ambigüedad original. Abiertas: 103/120 notas, 16 ausencias por ocho lotes truncados y una cita no verificable; sesenta llamadas, sin repeticiones. Se conserva el control v3 fallido y la enmienda objetiva uniforme sobre las mismas seis respuestas, sin nuevas llamadas de control. Código y razonamiento inspeccionados con Codex; sin revisiones humanas, ceguera ni validación independiente. No se combinan pasadas anteriores. Reserva acumulada Mistral 4,894032 € de 5 €, factura desconocida. Catálogo no activado; costes y P2/P3 pendientes.",
+      "status": "P1_quality_consolidated_AI_method_academic_acceptance_not_claimed",
+      "evidence": "200 originales valorados: código 40/40, razonamiento 40/40 y abiertas 120/120; veinte por modelo/familia. Doce controles v4 estrictos superados y 121 intentos y 120 valoraciones individuales; el HTTP 520 sin contenido y su recuperación acotada se conservan. Reanálisis uniforme sin llamadas nuevas: R17 y alineación de evidencia declarados. Rechazos estrictos y pasadas anteriores conservados, sin mezcla ni imputación. Cero revisiones humanas o validaciones independientes. Reserva Mistral 19,74604 €, factura desconocida. Catálogo, costes y P2/P3 pendientes.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -85,8 +85,8 @@
         "RF-09",
         "RF-04"
       ],
-      "status": "blocked_by_quality_and_cost_prerequisites",
-      "evidence": "Registro P1 completo en cobertura administrativa (200), incompleto en notas (181/200). Solo código tiene veinte notas por celda; las demás medias son descriptivas y no activan métricas candidatas. Coste defendible y normalización P2 pendientes; catálogo activo de demostración.",
+      "status": "blocked_by_cost_catalogue_and_final_freeze",
+      "evidence": "Calidad P1 seleccionada y vinculada por hashes: 200 notas, veinte por modelo/familia. Coste defendible y normalización P2 pendientes; catálogo activo de demostración. Ninguna selección automática del perfil de calidad activa un catálogo ni libera P2/P3.",
       "deliverable": "Catálogo versionado con n, fuente, incertidumbre y clase observada/estimada/desconocida; límites obtenidos de P2 y congelados antes de P3.",
       "acceptance": "No números de demostración presentados como datos reales. Unidades/fronteras comparables, ausencia explícita y selección reproducible."
     },
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria actualizada de 87 páginas, 96 entradas de índices contrastadas; 27 páginas modificadas inspeccionadas y 60 idénticas a una revisión nativa anterior. Solo cambia documento principal e imagen de Figura 9; estilos UNIR, secciones, campos y marcadores conservados. Código 50d6d91, CI satisfactoria y 315 pruebas. Documenta 181 notas/19 ausencias, presupuesto y procedimientos reales sin activar catálogo ni alterar núcleo de 430 inferencias. Calidad consolidada, costes, privacidad independiente y comparación final pendientes.",
+      "evidence": "Memoria de 87 páginas e índices contrastados; estilos UNIR, secciones, campos y marcadores conservados. Código d5289eb, 361 pruebas y CI satisfactoria. Documenta 200 notas, enmiendas y presupuesto real autorizado; mantiene costes, catálogo, privacidad independiente y comparación final pendientes. Núcleo de 430 inferencias conservado.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -294,7 +294,7 @@
     "evidence": "evaluation/evidence/mistral-reasoning.json",
     "P1_inferences": 20,
     "P2_P3_inferences": 0,
-    "reserved_project_total_eur": "4.942608",
+    "reserved_project_total_eur": "19.74604",
     "actual_invoiced_eur": null,
     "quality_evidence": "evaluation/evidence/p1-open-quality.json",
     "previous_budget_eur": "5",
@@ -354,13 +354,14 @@
     "policies_and_wsm": "deterministic_services",
     "verifier_scope": "format_and_termination_not_semantic_quality",
     "independent_quality_or_academic_approval_claimed": false,
-    "evaluation_registered_runs": 6
+    "evaluation_registered_runs": 6,
+    "latest_evaluation_browser_run": "39f0b2db-8603-4126-97fd-a13b0f0e9ea7"
   },
   "P1_quality": {
     "accounted": 200,
-    "rated": 181,
-    "unrated": 19,
-    "all_cells_twenty_rated": false,
+    "rated": 200,
+    "unrated": 0,
+    "all_cells_twenty_rated": true,
     "catalogue_activated": false,
     "evidence": "evaluation/evidence/p1-quality-ledger.json"
   },

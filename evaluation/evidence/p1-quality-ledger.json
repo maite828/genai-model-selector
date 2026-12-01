@@ -1,48 +1,43 @@
 {
-  "version": "p1-quality-ledger-v1",
+  "version": "p1-quality-ledger-v2",
   "planned": 200,
   "accounted": 200,
-  "rated": 181,
-  "unrated": 19,
+  "rated": 200,
+  "unrated": 0,
   "assessment_pass_complete": true,
-  "all_cells_twenty_rated": false,
+  "all_cells_twenty_rated": true,
   "models": {
     "A": {
       "knowledge": {
         "planned": 20,
         "attempted": 20,
-        "rated": 13,
-        "unrated": 7,
-        "Q_IA_mean": 0.6269230769230769,
-        "critical_errors_among_rated": 5,
-        "critical_error_denominator": 13,
-        "eligibility_issues": {
-          "provider_or_batch_failure": 6,
-          "error_quote_not_in_response": 1
-        },
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.6716666666666666,
+        "critical_errors_among_rated": 8,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.6269230769230769,
-          "groups": 13,
-          "lower": 0.5051282051282051,
-          "upper": 0.7551282051282051
+          "mean": 0.6716666666666666,
+          "groups": 20,
+          "lower": 0.5466666666666666,
+          "upper": 0.7958333333333333
         }
       },
       "reasoning": {
         "planned": 20,
         "attempted": 20,
-        "rated": 19,
-        "unrated": 1,
-        "Q_IA_mean": 0.5157894736842106,
-        "critical_errors_among_rated": 18,
-        "critical_error_denominator": 19,
-        "eligibility_issues": {
-          "reference_or_instruction_ambiguity": 1
-        },
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.515,
+        "critical_errors_among_rated": 19,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.5157894736842106,
-          "groups": 19,
-          "lower": 0.44912280701754387,
-          "upper": 0.5877192982456141
+          "mean": 0.515,
+          "groups": 20,
+          "lower": 0.4533333333333333,
+          "upper": 0.5833333333333334
         }
       },
       "code": {
@@ -64,37 +59,33 @@
       "summary": {
         "planned": 20,
         "attempted": 20,
-        "rated": 17,
-        "unrated": 3,
-        "Q_IA_mean": 0.8754901960784314,
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.9066666666666666,
         "critical_errors_among_rated": 2,
-        "critical_error_denominator": 17,
-        "eligibility_issues": {
-          "provider_or_batch_failure": 3
-        },
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.8754901960784314,
-          "groups": 17,
-          "lower": 0.7676470588235293,
-          "upper": 0.9598039215686275
+          "mean": 0.9066666666666666,
+          "groups": 20,
+          "lower": 0.8291666666666667,
+          "upper": 0.9675
         }
       },
       "writing": {
         "planned": 20,
         "attempted": 20,
-        "rated": 17,
-        "unrated": 3,
-        "Q_IA_mean": 0.9431372549019608,
-        "critical_errors_among_rated": 1,
-        "critical_error_denominator": 17,
-        "eligibility_issues": {
-          "provider_or_batch_failure": 3
-        },
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.91,
+        "critical_errors_among_rated": 3,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.9431372549019608,
-          "groups": 17,
-          "lower": 0.8745098039215686,
-          "upper": 1.0
+          "mean": 0.91,
+          "groups": 20,
+          "lower": 0.8241666666666667,
+          "upper": 0.9791666666666666
         }
       }
     },
@@ -102,37 +93,33 @@
       "knowledge": {
         "planned": 20,
         "attempted": 20,
-        "rated": 18,
-        "unrated": 2,
-        "Q_IA_mean": 0.8518518518518519,
-        "critical_errors_among_rated": 3,
-        "critical_error_denominator": 18,
-        "eligibility_issues": {
-          "provider_or_batch_failure": 2
-        },
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.8375,
+        "critical_errors_among_rated": 4,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.8518518518518519,
-          "groups": 18,
-          "lower": 0.7268518518518519,
-          "upper": 0.9583333333333333
+          "mean": 0.8375,
+          "groups": 20,
+          "lower": 0.7191666666666666,
+          "upper": 0.9483333333333333
         }
       },
       "reasoning": {
         "planned": 20,
         "attempted": 20,
-        "rated": 19,
-        "unrated": 1,
-        "Q_IA_mean": 0.5701754385964912,
-        "critical_errors_among_rated": 17,
-        "critical_error_denominator": 19,
-        "eligibility_issues": {
-          "reference_or_instruction_ambiguity": 1
-        },
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.5666666666666667,
+        "critical_errors_among_rated": 18,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.5701754385964912,
-          "groups": 19,
-          "lower": 0.5263157894736842,
-          "upper": 0.631578947368421
+          "mean": 0.5666666666666667,
+          "groups": 20,
+          "lower": 0.5166666666666666,
+          "upper": 0.625
         }
       },
       "code": {
@@ -154,50 +141,46 @@
       "summary": {
         "planned": 20,
         "attempted": 20,
-        "rated": 19,
-        "unrated": 1,
-        "Q_IA_mean": 0.9359649122807018,
-        "critical_errors_among_rated": 1,
-        "critical_error_denominator": 19,
-        "eligibility_issues": {
-          "provider_or_batch_failure": 1
-        },
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.9349999999999999,
+        "critical_errors_among_rated": 0,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.9359649122807018,
-          "groups": 19,
-          "lower": 0.8859649122807017,
-          "upper": 0.9736842105263158
+          "mean": 0.9349999999999999,
+          "groups": 20,
+          "lower": 0.8891666666666667,
+          "upper": 0.9708333333333333
         }
       },
       "writing": {
         "planned": 20,
         "attempted": 20,
-        "rated": 19,
-        "unrated": 1,
-        "Q_IA_mean": 0.9394736842105262,
-        "critical_errors_among_rated": 1,
-        "critical_error_denominator": 19,
-        "eligibility_issues": {
-          "provider_or_batch_failure": 1
-        },
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.9566666666666667,
+        "critical_errors_among_rated": 0,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
         "declared_group_bootstrap_95": {
-          "mean": 0.9394736842105262,
-          "groups": 19,
-          "lower": 0.869298245614035,
-          "upper": 0.9903508771929824
+          "mean": 0.9566666666666667,
+          "groups": 20,
+          "lower": 0.8975,
+          "upper": 0.9933333333333333
         }
       }
     }
   },
   "primary_assessor_by_family": {
     "code": "Codex-assisted inspection plus original isolated fixtures and separate post-hoc exception probe",
-    "reasoning": "Codex-assisted inspection plus deterministic structural checks",
-    "knowledge": "Mistral v3 with objective format amendment",
-    "summary": "Mistral v3 with objective format amendment",
-    "writing": "Mistral v3 with objective format amendment"
+    "reasoning": "Codex-assisted inspection with disclosed R17 representation amendment",
+    "knowledge": "Mistral v4, single-answer uniform pass with objective format checks",
+    "summary": "Mistral v4, single-answer uniform pass with objective format checks",
+    "writing": "Mistral v4, single-answer uniform pass with objective format checks"
   },
   "candidate": {
-    "version": "p1-five-family-quality-candidate-v1",
+    "version": "p1-five-family-quality-candidate-v2",
     "mode": "empirical",
     "active_criteria": [
       "quality",
@@ -209,11 +192,11 @@
         "name": "Llama 3.2 3.2B Q4_K_M",
         "location": "local",
         "quality": {
-          "knowledge": null,
-          "reasoning": null,
+          "knowledge": 0.6716666666666666,
+          "reasoning": 0.515,
           "code": 0.7625,
-          "summary": null,
-          "writing": null
+          "summary": 0.9066666666666666,
+          "writing": 0.91
         },
         "eur_per_1k": null,
         "g_per_1k": null,
@@ -232,11 +215,11 @@
           }
         },
         "quality_samples": {
-          "knowledge": 13,
-          "reasoning": 19,
+          "knowledge": 20,
+          "reasoning": 20,
           "code": 20,
-          "summary": 17,
-          "writing": 17
+          "summary": 20,
+          "writing": 20
         }
       },
       {
@@ -244,11 +227,11 @@
         "name": "Qwen 2.5 7.6B Q4_K_M",
         "location": "local",
         "quality": {
-          "knowledge": null,
-          "reasoning": null,
+          "knowledge": 0.8375,
+          "reasoning": 0.5666666666666667,
           "code": 0.8458333333333333,
-          "summary": null,
-          "writing": null
+          "summary": 0.9349999999999999,
+          "writing": 0.9566666666666667
         },
         "eur_per_1k": null,
         "g_per_1k": null,
@@ -267,11 +250,11 @@
           }
         },
         "quality_samples": {
-          "knowledge": 18,
-          "reasoning": 19,
+          "knowledge": 20,
+          "reasoning": 20,
           "code": 20,
-          "summary": 19,
-          "writing": 19
+          "summary": 20,
+          "writing": 20
         }
       }
     ]
@@ -285,14 +268,50 @@
     "All 200 original answers are accounted, but missing scores are not observations of zero quality.",
     "Candidate quality requires all twenty scores in a cell; partial means remain descriptive and do not activate that cell.",
     "There is no independently calibrated quality estimate or overall model ranking.",
-    "Cost, environmental comparability, held-out privacy and final experimental gates remain separate."
+    "Cost, environmental comparability, held-out privacy and final experimental gates remain separate.",
+    "R17 representation was amended after P1 exposure; original typed benchmark unchanged.",
+    "No earlier open-family pass is pooled into this profile."
   ],
+  "source_protocol": "mistral-open-quality-v4-evidence-alignment-v1",
+  "open_control_summary": {
+    "total": 12,
+    "ordinary": 9,
+    "eligible_ordinary": 9,
+    "c_exact": 9,
+    "cov_exact": 9,
+    "i_exact": 9,
+    "clarity_in_range": 9,
+    "central_error_controls_detected": 3,
+    "unusable_references_abstained": 3,
+    "passed": true,
+    "reused_controls_not_independent_validation": true
+  },
+  "open_api_calls": 121,
+  "unique_open_answers_attempted": 120,
   "source_sha256": {
     "data/experiment/p1_prepared/capture-journal.jsonl": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
-    "data/mistral/p1-open-quality-v3-format-v1/grades.json": "c38767d539ba92a1cbb558f0a5392fa8301122c303c2f0573b55255b92127efd",
+    "data/mistral/p1-open-quality-v4-evidence-alignment/result.json": "c44c921d9023b5e36ad6f4867d596974e52aacbab1d089956688ea84aa53b8b3",
+    "data/mistral/p1-open-quality-v4-evidence-alignment/grades.json": "9ed2f5447badc8b81984f011aa4185052efe6fda9e14191a0e38e086d4003b32",
     "data/experiment/p1_code_quality/grades.json": "c6918de438739115f841448dcc36a99e4ad676c131945c5659cdf86f261ce102",
-    "data/experiment/p1_reasoning_quality/grades.json": "3d2f5996969762adca55495b3b69b8df7108966af9fd5000ac8ffb16617c0013",
-    "evaluation/experiment/quality_ledger.py": "22f6d786e854bb2b1b7faa4c46829ea802f480aafadf011344c2b5342ff5ee32"
+    "data/experiment/p1_reasoning_quality_v2/plan.json": "6ebb36f21f4e416220feaf308f7c000bf6d870448204bd33af315d1d786878a5",
+    "data/experiment/p1_reasoning_quality_v2/annotations.json": "1b712fd462a6db58283b22a6c202dc2139c70c9ed99f4cc8bb83d69b0641e4c4",
+    "data/experiment/p1_reasoning_quality_v2/grades.json": "c5783587d53c62e2c3a4683762d9d23e8c50055d867d521cd87702ffd677a8c2",
+    "evaluation/experiment/p1_completion.py": "66a99f4026949b1976f3882dff3622648da40c9eef5f976c40151430582cc222",
+    "evaluation/experiment/quote_evidence.py": "d4e92b5159edc6b844f6968f0aa906309bb38b7534787d07b598ad160238ce18",
+    "data/mistral/p1-open-quality-v4-single/plan.json": "c30f711b4e95a3408a6e9a27b904e2c5d329eca12001f4b72429ecf4c97e01a4",
+    "data/mistral/p1-open-quality-v4-single/control-journal.jsonl": "40f5c1581d93637e855cfa4af88a8483ecbffbb2ea1cd0a6c52eadd311753f31",
+    "data/mistral/p1-open-quality-v4-single/p1-journal.jsonl": "f059a422eda26fd0209ac97d2a6026886f17ae9e45efd048e4a0b36f124953c2",
+    "data/mistral/p1-open-quality-v4-single/packets.json": "9ef4d0cf520cb718cf6f4a4d07aa90269b3d3820ca38dc844c0688fae6e9ad37",
+    "data/mistral/p1-open-quality-v4-single/mapping.json": "4d2c436fa383d24dff250befaf80a0e73edaec054c55045d7436fbdbae307638",
+    "data/mistral/p1-open-quality-v4-transport-recovery/plan.json": "5241db2e719c3edee0646d3bc204492c75f6c661b3c7b1f9021e26d425aec621",
+    "data/mistral/p1-open-quality-v4-transport-recovery/p1-journal.jsonl": "a9b5eae3052fa8a737b9d8ef780910d9c3fe1ed91754ab1e0624f531255f2278",
+    "data/mistral/p1-open-quality-v4-transport-recovery/grades.json": "278f6cc423cf1afaeca8550c106f4744c2f7a3838e954ff43b23ec2e9efe6816",
+    "evaluation/experiment/p1_transport_recovery.py": "05bcd5177636a0a17799d420040ed66e2f52ea0b57aaf3c3c6e6c31c7a7a7d9c"
   },
-  "private_grades_sha256": "0bbd68c1ebac5cac62e12146574c43703f2a8ee8bba995e8bcf1989e0aa63e28"
+  "created_at": "2026-12-01T18:13:36.677578+00:00",
+  "new_model_calls": 0,
+  "private_grades_sha256": "1152f4f259a1f98c86758fedca4e16246daa3324ef927ed1ad53695d9f544bd1",
+  "selected_profile_sha256": "a4e0164fb1826777e4645cce853599363c7d5ed5d68c0ef2a0bfc215eab950c2",
+  "selection_sha256": "20544c032b1a4b0524185139fad9c90e63f1b067b551c0d6c4148c57ee413d51",
+  "quality_selected": true
 }
