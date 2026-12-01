@@ -303,7 +303,10 @@ $('eval-run').addEventListener('click',async()=>{
     const result=await api('evaluation/run',body);evaluationRecord=result;
     const gates=result.checks.assess_readiness;
     $('eval-progress').textContent=evaluationStage(result.status);
-    $('eval-report').innerHTML=`<h3>${result.status==='blocked'?'Requisitos pendientes':'Estado de la evaluación'}</h3><ul>${(gates?.blockers || []).map(x=>`<li>${escape(evaluationBlocker(x))}</li>`).join('')}</ul><p class="field-note">Particiones P2/P3 sin abrir. El informe no equivale a aprobación académica ni a calidad validada por personas.</p>`;
+    const components=result.checks.check_quality?.components || {};
+    const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
+    const counts=Object.entries(components).map(([key,v])=>`<li>${escape(labels[key] || key)}: ${Number(v.rated)} de ${Number(v.planned)} respuestas con nota · ${Number(v.unrated)} sin nota</li>`).join('');
+    $('eval-report').innerHTML=`${counts?`<h3>Valoración de P1</h3><ul>${counts}</ul>`:''}<h3>${result.status==='blocked'?'Requisitos pendientes':'Estado de la evaluación'}</h3><ul>${(gates?.blockers || []).map(x=>`<li>${escape(evaluationBlocker(x))}</li>`).join('')}</ul><p class="field-note">Particiones P2/P3 sin abrir. El informe no equivale a aprobación académica ni a calidad validada por personas.</p>`;
     $('eval-export').disabled=false;
   }catch(err){$('eval-progress').textContent='La evaluación no se ha completado. No se reintentará automáticamente.';$('eval-report').textContent=err.message;}
   finally{clearInterval(poll);setBusy(false);$('eval-paid').disabled=false;}

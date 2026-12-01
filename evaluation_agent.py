@@ -75,7 +75,36 @@ def quality_state(root=ROOT,folder=QUALITY_FOLDER):
             state.update(v3_P1_calls=report['api_calls_P1'],v3_summary=report['summary'],
                          v3_eligible=report['summary']['rated'],
                          v3_coverage_complete=report['completed'] and report['summary']['rated']==120)
+    state['components']=component_state(root)
+    state['components']['open']={'planned':120,'rated':state['v3_eligible'],
+                                 'unrated':120-state['v3_eligible']}
+    ledger=Path(root)/'data/experiment/p1_quality_ledger/result.json'
+    if ledger.exists():
+        value=load_json(ledger)
+        for name,digest in value['source_sha256'].items():
+            if sha(Path(root)/name)!=digest:raise ValueError('quality_ledger_source_changed')
+        state['assessment_pass_complete']=value['assessment_pass_complete']
+        state['all_original_answers_accounted']=value['accounted']
+        state['full_quality_profile_consolidated']=value['all_cells_twenty_rated'] is True
     return state
+
+
+def component_state(root=ROOT):
+    """Only verified aggregate progress enters the agent context or the interface."""
+    result={}
+    for kind in ('code','reasoning'):
+        folder=Path(root)/f'data/experiment/p1_{kind}_quality'
+        if not (folder/'result.json').exists():
+            result[kind]={'planned':40,'rated':0,'unrated':40};continue
+        report=load_json(folder/'result.json');plan=load_json(folder/'plan.json')
+        if sha(folder/'plan.json')!=report['plan_sha256'] or sha(folder/'annotations.json')!=report['annotations_sha256']:
+            raise ValueError('quality_component_receipt_changed')
+        for name,digest in plan['source_sha256'].items():
+            if sha(Path(root)/name)!=digest:raise ValueError('quality_component_source_changed')
+        summary=report['summary']
+        if report['version']!=f'p1-{kind}-four-axis-v1' or any(type(summary.get(k)) is not int or not 0<=summary[k]<=40 for k in ('planned','rated','unrated')) or summary['planned']!=40 or summary['rated']+summary['unrated']!=40:raise ValueError('quality_component_counts_invalid')
+        result[kind]={k:summary[k] for k in ('planned','rated','unrated')}
+    return result
 
 
 def readiness_report(checks,catalogue=None):

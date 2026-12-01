@@ -32,6 +32,21 @@ class EvidenceGateTests(unittest.TestCase):
   r=e.readiness_report({'verify_materials':{'verified':True},'summarize_p1':{'all_assignments_have_results':True},'check_quality':{'v3_controls_passed':False,'v3_coverage_complete':False}})
   self.assertEqual(r['status'],'blocked');self.assertIn('quality_controls_not_passed',r['blockers']);self.assertIn('empirical_catalogue_not_activated',r['blockers']);self.assertFalse(r['P2_P3_released'])
 
+ def test_quality_component_progress_requires_bound_sources_and_annotations(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);folder=root/'data/experiment/p1_code_quality';folder.mkdir(parents=True)
+   (root/'source.txt').write_text('Pinned source')
+   (folder/'annotations.json').write_text('[]')
+   plan={'source_sha256':{'source.txt':e.sha(root/'source.txt')}}
+   (folder/'plan.json').write_text(json.dumps(plan))
+   report={'version':'p1-code-four-axis-v1','plan_sha256':e.sha(folder/'plan.json'),
+           'annotations_sha256':e.sha(folder/'annotations.json'),'summary':{'planned':40,'rated':39,'unrated':1}}
+   (folder/'result.json').write_text(json.dumps(report))
+   self.assertEqual(e.component_state(root)['code']['rated'],39)
+   self.assertEqual(e.component_state(root)['reasoning']['rated'],0)
+   (root/'source.txt').write_text('Changed source')
+   with self.assertRaises(ValueError):e.component_state(root)
+
 
 class EvaluationAgentTests(unittest.IsolatedAsyncioTestCase):
  def transport(self,replies,cloud=False):
