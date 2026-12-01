@@ -29,7 +29,7 @@ class EvidenceGateTests(unittest.TestCase):
    with self.assertRaises(ValueError):e.verify_materials(snap,root)
 
  def test_missing_quality_and_synthetic_catalogue_never_approve_final_evaluation(self):
-  r=e.readiness_report({'verify_materials':{'verified':True},'summarize_p1':{'all_assignments_have_results':True},'check_quality':{'v2_controls_passed':False,'v2_coverage_complete':False}})
+  r=e.readiness_report({'verify_materials':{'verified':True},'summarize_p1':{'all_assignments_have_results':True},'check_quality':{'v3_controls_passed':False,'v3_coverage_complete':False}})
   self.assertEqual(r['status'],'blocked');self.assertIn('quality_controls_not_passed',r['blockers']);self.assertIn('empirical_catalogue_not_activated',r['blockers']);self.assertFalse(r['P2_P3_released'])
 
 
@@ -45,7 +45,7 @@ class EvaluationAgentTests(unittest.IsolatedAsyncioTestCase):
   return httpx.MockTransport(handle)
 
  async def run_case(self,replies,*,paid=False,cloud=False):
-  with tempfile.TemporaryDirectory() as d,patch.object(e,'verify_materials',return_value={'verified':True}),patch.object(e,'p1_summary',return_value={'all_assignments_have_results':True,'quality_consolidated':False,'new_generator_calls':0,'summary':{'results':200}}),patch.object(e,'quality_state',return_value={'v2_controls_passed':False,'v2_coverage_complete':False}),patch.object(e,'assess_quality',new=AsyncMock(return_value={'controls':{'passed':False},'P1_started':False})) as paid_tool:
+  with tempfile.TemporaryDirectory() as d,patch.object(e,'verify_materials',return_value={'verified':True}),patch.object(e,'p1_summary',return_value={'all_assignments_have_results':True,'quality_consolidated':False,'new_generator_calls':0,'summary':{'results':200}}),patch.object(e,'quality_state',return_value={'v3_controls_passed':False,'v3_coverage_complete':False}),patch.object(e,'assess_quality',new=AsyncMock(return_value={'controls':{'passed':False},'P1_started':False})) as paid_tool:
    result=await e.run_evaluation(e.EvaluationRequest(allow_paid_quality=paid),transport=self.transport(replies,cloud),output_root=d)
    files=list(Path(d).glob('*/report.json'));self.assertEqual(len(files),1)
    return result,paid_tool
@@ -96,5 +96,5 @@ class FinalCaptureGuards(unittest.IsolatedAsyncioTestCase):
   self.assertEqual(r['status'],'blocked');self.assertEqual(r['new_attempts'],0);launch.assert_not_called()
  def test_open_answer_completion_does_not_imply_a_complete_five_family_profile(self):
   checks={'verify_materials':{'verified':True},'summarize_p1':{'all_assignments_have_results':True},
-          'check_quality':{'v2_controls_passed':True,'v2_coverage_complete':True,'full_quality_profile_consolidated':False}}
+          'check_quality':{'v3_controls_passed':True,'v3_coverage_complete':True,'full_quality_profile_consolidated':False}}
   self.assertIn('quality_profile_not_consolidated',e.readiness_report(checks)['blockers'])

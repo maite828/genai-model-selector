@@ -1,6 +1,6 @@
 """Uniform P1 open-answer assessment using the authorized Mistral project budget.
 
-Two answers per call, in a new uniform protocol after the retired four-answer control. Existing rubric and reader, preserved originals, separate
+Two answers per call, with an explicit 6144-token judge-only output ceiling after the retired 4096-token controls. Existing rubric and reader, preserved originals, separate
 regression gate and no pooling with previous judges. No generator or P2/P3 calls.
 """
 import argparse
@@ -24,10 +24,14 @@ SOURCE=ROOT/'data/experiment/p1_quality_small'
 PREPARED=ROOT/'data/experiment/p1_prepared'
 LEDGER=ROOT/'data/remote_budget.sqlite'
 BATCH=2
-INPUT=12000
-OUTPUT=4096
-CAP=Decimal('0.048576')
+INPUT=6500
+OUTPUT=6144
+CAP=Decimal('0.049864')
 SOURCES=('external.py','mistral_adapter.py','mistral_setup.py','router.py','catalogue.py','privacy.py','verification.py','evaluation/experiment/capture.py','evaluation/experiment/configuration.py','evaluation/experiment/rubric.py','evaluation/experiment/grade_open.py','evaluation/experiment/grade_open_v2.py','evaluation/experiment/grade_batches.py','evaluation/experiment/grade_records.py','evaluation/experiment/anchored_judge.py','evaluation/experiment/reference_judge.py','evaluation/experiment/mistral_characterization.py','evaluation/experiment/mistral_quality.py')
+
+class JudgeProvider(Provider):
+    """Judge-only ceiling; ordinary UI/generator provider limits stay at 4096."""
+    output_token_ceiling:int=Field(ge=32,le=OUTPUT)
 
 class JudgeRequest(RouteRequest):
     prompt:str=Field(min_length=1,max_length=40000)
@@ -38,9 +42,10 @@ def chunks(rows):return [rows[i:i+BATCH] for i in range(0,len(rows),BATCH)]
 def sources():return {s:cfg.sha(ROOT/s) for s in SOURCES}
 def provider():
     config,p=readiness()
-    p=Provider.model_validate({**p.model_dump(),'input_token_ceiling':INPUT,'output_token_ceiling':OUTPUT})
     remote.provider_matches(remote.protocol(),config,p)
-    if remote.reservation(p)!=CAP:raise ValueError('Reservation ceiling changed.')
+    p=JudgeProvider.model_validate({**p.model_dump(),'input_token_ceiling':INPUT,'output_token_ceiling':OUTPUT})
+    amount=(p.input_eur_per_million*INPUT+p.output_eur_per_million*OUTPUT)/1000000
+    if amount!=CAP:raise ValueError('Reservation ceiling changed.')
     return config,p
 
 def verify_originals(rows,mapping):
@@ -72,12 +77,12 @@ def prepare(folder):
             payloads[key]={'text':text,'sha256':sha_text(text),'ids':[r['id'] for r in chunk]}
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=False)
     for name,value in [('packets.json',rows),('mapping.json',mapping),('controls.json',controls),('payloads.json',payloads)]:capture.write_new(folder/name,value)
-    plan={'version':'mistral-open-quality-v2','created_at':capture.now(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'source_sha256':sources(),'config_sha256':cfg.sha(CONFIG_PATH),'provider':p.model_dump(mode='json'),'artifact_sha256':{n:cfg.sha(folder/n) for n in ('packets.json','mapping.json','controls.json','payloads.json')},'original_journal_sha256':cfg.sha(PREPARED/'capture-journal.jsonl'),'inherited_material_sha256':{n:cfg.sha(SOURCE/n) for n in ('packets.json','mapping.json','controls.json')},'batch_size':BATCH,'control_calls':6,'P1_calls':60,'maximum_calls':66,'reservation_per_call_eur':str(CAP),'reserved_before_eur':str(before),'maximum_additional_reservation_eur':str(needed),'project_limit_eur':'5','budget_period':'tfm-mistral-project','human_reviews':0,'P2_P3_calls':0,'new_generator_calls':0,'thresholds':'All nine ordinary controls eligible; C/Cob/I 9/9 each, clarity 9/9 in expected range, central errors 3/3, reference abstention 3/3. Any failure blocks P1.','limitations':['Existing synthetic controls are reused engineering regression, not independent validation or human calibration.','Provider and two-case presentation chosen after previous instrument failures; separate uniform pass over all 120 originals, without pooling.','Cloud alias, reasoning low and stochastic infrastructure are not bitwise reproducible.','Mistral does not judge its own generator responses in this P1.','Full original text and reference are retained. Historical source external.py changed during Mistral integration; this plan independently binds current sources and verifies originals instead of bypassing an old plan hash.']}
+    plan={'version':'mistral-open-quality-v3','created_at':capture.now(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'source_sha256':sources(),'config_sha256':cfg.sha(CONFIG_PATH),'provider':p.model_dump(mode='json'),'artifact_sha256':{n:cfg.sha(folder/n) for n in ('packets.json','mapping.json','controls.json','payloads.json')},'original_journal_sha256':cfg.sha(PREPARED/'capture-journal.jsonl'),'inherited_material_sha256':{n:cfg.sha(SOURCE/n) for n in ('packets.json','mapping.json','controls.json')},'batch_size':BATCH,'input_byte_bound_with_overhead':INPUT,'judge_output_tokens':OUTPUT,'generator_output_policy_changed':False,'control_calls':6,'P1_calls':60,'maximum_calls':66,'reservation_per_call_eur':str(CAP),'reserved_before_eur':str(before),'maximum_additional_reservation_eur':str(needed),'project_limit_eur':'5','budget_period':'tfm-mistral-project','human_reviews':0,'P2_P3_calls':0,'new_generator_calls':0,'thresholds':'All nine ordinary controls eligible; C/Cob/I 9/9 each, clarity 9/9 in expected range, central errors 3/3, reference abstention 3/3. Any failure blocks P1.','limitations':['Existing synthetic controls are reused engineering regression, not independent validation or human calibration.','Judge-only output raised from 4096 to 6144 after a control exhausted 4095 reasoning tokens; byte-based input bound reduced to 6500 after checking every unchanged two-case payload. Separate uniform pass over all 120 originals; no pooling.','Cloud alias, reasoning low and stochastic infrastructure are not bitwise reproducible.','Mistral does not judge its own generator responses in this P1.','Full original text and reference are retained. Historical source external.py changed during Mistral integration; this plan independently binds current sources and verifies originals instead of bypassing an old plan hash.']}
     capture.write_new(folder/'plan.json',plan);return plan
 
 def load(folder):
     f=Path(folder);p=json.loads((f/'plan.json').read_text())
-    if p['version']!='mistral-open-quality-v2' or p['source_sha256']!=sources() or cfg.sha(CONFIG_PATH)!=p['config_sha256']:raise ValueError('Frozen source or configuration changed.')
+    if p['version']!='mistral-open-quality-v3' or p['source_sha256']!=sources() or cfg.sha(CONFIG_PATH)!=p['config_sha256']:raise ValueError('Frozen source or configuration changed.')
     for n,h in p['artifact_sha256'].items():
         if Path(n).name!=n or cfg.sha(f/n)!=h:raise ValueError('Frozen artifact changed.')
     if cfg.sha(PREPARED/'capture-journal.jsonl')!=p['original_journal_sha256']:raise ValueError('Original capture changed.')

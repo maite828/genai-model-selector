@@ -17,3 +17,13 @@ La versión v2, fijada en el commit 64aa9e0, usa dos respuestas por llamada y co
 El agente local de evaluación ejecutó los seis controles: cinco llamadas completas y una truncada. Resultado: ocho de nueve controles ordinarios elegibles, ejes exactos 8/9, claridad 8/9, errores centrales 3/3 y abstención ante referencias no utilizables 2/3. **El umbral falló y P1 no se puntuó.** Se conserva cada intento sin reparación ni repetición selectiva. La reserva de estos controles fue 0,291456 €; el contador acumulado observado fue 1,603008 € de 5 €, incluyendo otras dos ejecuciones directas. No es factura observada.
 
 El coordinador posterior audita el resultado y bloquea los pasos que necesitan calidad completa y catálogo empírico. Repetir la auditoría no reinicia controles ni cuotas. [Evidencia v2](../evidence/mistral-quality-controls-v2.json) · [Agente de evaluación](../evidence/evaluation-agent.json).
+
+## Protocolo v3 y diagnóstico del truncamiento
+
+El control CONTROL-05 de v2 terminó con `finish_reason=length`: 4096 tokens de salida, 4095 de razonamiento y sin valoración final utilizable. Las otras cinco llamadas terminaron normalmente. No se corrige ni repite esa llamada dentro de v2.
+
+La variante v3 conserva los mismos doce controles, las 120 respuestas originales, el orden, la presentación por parejas, la rúbrica, el lector y los umbrales estrictos. Cambia exclusivamente el presupuesto técnico del evaluador: salida máxima 6144 y cota de entrada de 6500 bytes más la comprobación de sobrecarga incluida. Todos los mensajes se verifican antes de cualquier envío. La configuración de los generadores y los límites ordinarios de la interfaz permanecen en 4096.
+
+Se exige una nueva pasada completa y separada: seis llamadas de control y, solo si superan el umbral, sesenta de P1. Reserva máxima por llamada 0,049864 €; máximo adicional 3,291024 €. Con la reserva previa 1,603008 €, el máximo acumulado sería 4,894032 €, dentro del mismo tope de 5 €. No hay reinicio del contador ni devolución automática de reservas. Un resultado desconocido detiene el lote y conserva el marcador; los fallos completos no se repiten ni se combinan con jueces anteriores.
+
+Mistral Large 4 siempre razona, incluso en `low`; no admite `none`, según la [documentación oficial de razonamiento](https://docs.mistral.ai/inference/conversations/reasoning), consultada el 1 de diciembre de 2026. La variante aumenta el espacio de salida, sin cambiar el esfuerzo ni bajar el umbral para favorecer el resultado. Los controles reutilizados siguen siendo desarrollo y no validación independiente. El resultado efectivo se registrará tras la ejecución, sin anticipar su aprobación.

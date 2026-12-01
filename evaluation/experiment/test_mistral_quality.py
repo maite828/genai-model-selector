@@ -30,11 +30,21 @@ class MistralQualityChecks(unittest.TestCase):
     def test_fixed_two_case_batches_keep_all_ids(self):
         rows=[{'id':i} for i in range(120)];b=m.chunks(rows)
         self.assertEqual(len(b),60);self.assertEqual([x for chunk in b for x in chunk],rows)
-        self.assertTrue(all(len(chunk)==2 for chunk in b));self.assertEqual(str(m.CAP),'0.048576')
-    def test_request_has_explicit_public_paid_cap_and_4096_limit(self):
+        self.assertTrue(all(len(chunk)==2 for chunk in b));self.assertEqual(str(m.CAP),'0.049864')
+    def test_judge_only_request_6144_and_ordinary_request_4096(self):
         req=m.JudgeRequest(prompt='Ficticio',privacy='public',allow_remote=True,max_cost=float(m.CAP),expected_format='json')
-        self.assertEqual(req.output_tokens,4096);self.assertEqual(req.max_cost,.048576)
-        with self.assertRaises(ValueError):m.JudgeRequest(prompt='x',output_tokens=4097)
+        self.assertEqual(req.output_tokens,6144);self.assertEqual(req.max_cost,.049864)
+        with self.assertRaises(ValueError):m.JudgeRequest(prompt='x',output_tokens=6145)
+        with self.assertRaises(ValueError):m.RouteRequest(prompt='x',output_tokens=4097)
+    def test_full_planned_budget_fits_unchanged_five_euro_project(self):
+        from decimal import Decimal
+        self.assertEqual(Decimal('1.603008')+66*m.CAP,Decimal('4.894032'))
+        self.assertLess(Decimal('1.603008')+66*m.CAP,Decimal('5'))
+    def test_judge_provider_does_not_expand_standard_provider_limits(self):
+        from pydantic import ValidationError
+        value={'id':'judge','candidate_id':'remote','endpoint':'https://api.eu.mistral.ai/v1/chat/completions','model':'mistral-large-4-0','key_env':'PRIVATE_KEY','input_token_ceiling':m.INPUT,'output_token_ceiling':m.OUTPUT}
+        self.assertEqual(m.JudgeProvider.model_validate(value).output_token_ceiling,6144)
+        with self.assertRaises(ValidationError):m.Provider.model_validate(value)
     def test_changed_frozen_source_blocks_loading_before_inference(self):
         with tempfile.TemporaryDirectory() as tmp:
             f=Path(tmp);(f/'plan.json').write_text(json.dumps({'version':'mistral-open-quality-v1','source_sha256':{}}))
