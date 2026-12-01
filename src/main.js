@@ -1,6 +1,7 @@
 import {createIcons, Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck} from 'lucide';
 import './style.css';
 import {executionFailure} from './execution-feedback.js';
+import {formatResponse} from './response-format.js';
 
 const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck};
 const $ = (id) => document.getElementById(id);
@@ -9,8 +10,8 @@ const fmt = (value, digits=3) => value == null || !Number.isFinite(Number(value)
 const exclusionName=(s)=>({empirical_catalogue_required:'Catálogo empírico pendiente',metrics_missing:'Perfil de métricas pendiente',empirical_provider_binding_required:'Proveedor sin vinculación empírica validada',provider_specific_metrics_missing:'Métricas de este proveedor pendientes',destination_not_configured:'Destino sin configurar',no_available_destinations:'No hay destinos disponibles'})[s] || s;
 const evidenceName = (entry) => ({synthetic:'Sintético',observed:'Observado',estimated:'Estimado',unknown:'Sin evidencia'}[entry?.kind] || 'Sin evidencia');
 const profileNames = {balanced:'Equilibrio', quality:'Calidad', cost:'Coste', emissions:'Emisiones'};
-const executionNames = {completed:'Ejecución completada', failed:'Ejecución fallida', blocked:'Ejecución bloqueada'};
-let config, profile='balanced', current=null, busy=false;
+const executionNames = {completed:'Generación terminada', failed:'Ejecución fallida', blocked:'Ejecución bloqueada'};
+let config, profile='balanced', current=null, busy=false, responseText='', directText='';
 function destination(candidate){
   if(!candidate)return null;
   if(candidate.location==='local')return config?.bindings[candidate.id] || null;
@@ -75,7 +76,7 @@ function updateForm() {
   document.querySelectorAll('[data-profile="emissions"]').forEach(button=>button.disabled=busy || (config && !config.active_criteria.includes('emissions')));
 }
 function invalidate() {
-  current=null;$('decision').innerHTML=emptyDecision;$('decision-status').textContent='Pendiente';
+  current=null;responseText='';$('answer-card').hidden=true;$('copy-status').textContent='';$('decision-details').open=false;$('run-progress').hidden=true;$('decision').innerHTML=emptyDecision;$('decision-status').textContent='Pendiente';
   $('decision-status').className='badge neutral';$('export').disabled=true;
   $('execution').hidden=true;$('response').hidden=true;$('response').textContent='';$('error').hidden=true;
   updateForm();renderTable();
@@ -92,7 +93,8 @@ function renderTable() {
 }
 function renderDecision() {
   const r=current, c=r.selected, failure=executionFailure(r);
-  $('decision-status').textContent=failure?failure.badge:c?'Seleccionado':'Abstención';
+  $('decision-status').textContent=failure?failure.badge:r.execution?.status==='completed'?'Generación terminada':c?'Modelo seleccionado':'Abstención';
+  $('decision-details').open=!!failure || !!r.clarification || r.agent?.status==='failed';
   $('decision-status').className='badge '+(c && !failure?'success':'warning');
   const allowed=r.candidates.filter(x=>x.eligible).length;
   $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${failure?failure.eyebrow:c?'RESULTADO DE LA SELECCIÓN':r.agent?.status==='needs_clarification'?'ACLARACIÓN NECESARIA':r.agent?.status==='failed'?'ANÁLISIS NO COMPLETADO':'SIN CANDIDATOS ADMISIBLES'}</p>
@@ -103,7 +105,7 @@ function renderDecision() {
     <li><span class="step">3</span><div><strong>${allowed} candidatos admisibles</strong><small>Filtro de privacidad, coste y calidad mínima</small></div></li>
     <li><span class="step">4</span><div><strong>${failure?'Fallo registrado':c?'Decisión registrada':'Abstención registrada'}</strong><small>${escape(r.catalog_version)} · Sin guardar el contenido</small></div></li></ol>`;
   $('export').disabled=false;
-  $('execution').hidden=!c;
+  $('execution').hidden=!c || r.execution?.status==='completed';
   if(c){
     const binding=destination(c);
     $('execute-btn').hidden=!!r.workflow;$('execute-btn').disabled=!binding;
@@ -162,7 +164,7 @@ $('execute-btn').addEventListener('click',async()=>{
   if(!confirm(external?(config.external.mode==='free_only'?'¿Enviar esta solicitud pública a Groq con el plan Free confirmado? Se contará un intento de la cuota gratuita.':'¿Enviar esta solicitud pública al proveedor externo configurado? Se reservará presupuesto de API.'):'¿Ejecutar esta solicitud en el modelo local de Ollama? Puede tardar y consumir recursos del equipo.'))return;
   $('execute-btn').disabled=true;setBusy(true);$('error').hidden=true;
   $('response').hidden=true;$('response').textContent='';
-  try{const result=await api('execute',requestBody());current=result.decision;renderDecision();$('response').textContent=result.response;$('response').hidden=false;const ex=current.execution;const parts=ex.reasoning_tokens==null?'':` · razonamiento ${ex.reasoning_tokens} · respuesta ${ex.answer_tokens??'N/D'}`;$('execution-note').textContent=`Respuesta ${external?'externa':'local'} · ${fmt(ex.latency_ms/1000,2)} s · ${ex.output_tokens??'N/D'} tokens de salida${parts} · Energía no medida`;}catch(err){if(err.decision){current=err.decision;renderDecision();}showError(err);}finally{setBusy(false);$('execute-btn').disabled=!destination(current?.selected);}
+  try{const result=await api('execute',requestBody());current=result.decision;renderDecision();showResponse(result.response);const ex=current.execution;const parts=ex.reasoning_tokens==null?'':` · razonamiento ${ex.reasoning_tokens} · respuesta ${ex.answer_tokens??'N/D'}`;$('execution-note').textContent=`Respuesta ${external?'externa':'local'} · ${fmt(ex.latency_ms/1000,2)} s · ${ex.output_tokens??'N/D'} tokens de salida${parts} · Energía no medida`;}catch(err){if(err.decision){current=err.decision;renderDecision();}showError(err);}finally{setBusy(false);$('execute-btn').disabled=!destination(current?.selected);}
 });
 async function showHistory(){
   const rows=await api('history');
@@ -250,7 +252,7 @@ $('direct-privacy').addEventListener('change',updateDirect);
 $('direct-remote').addEventListener('change',updateDirect);
 $('direct-form').addEventListener('input',()=>{
   if(busy)return;
-  directRecord=null;$('direct-export').disabled=true;
+  directRecord=null;directText='';$('copy-direct').hidden=true;$('copy-direct-status').textContent='';$('direct-export').disabled=true;
   $('direct-response').hidden=true;$('direct-response').textContent='';$('direct-error').hidden=true;
   $('direct-progress').textContent='Solicitud modificada. Sin ejecutar.';
 });
@@ -259,13 +261,13 @@ $('direct-form').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   const body={destination_id:$('direct-model').value,request:{prompt:$('direct-prompt').value,privacy:$('direct-privacy').value,allow_remote:$('direct-remote').checked,expected_format:$('direct-format').value,output_tokens:Number($('direct-tokens').value),max_cost:Number($('direct-budget').value)}};
   setBusy(true);document.querySelectorAll('#direct-form input,#direct-form textarea,#direct-form select,#direct-form button').forEach(el=>el.disabled=true);$('refresh-direct').disabled=true;
-  $('direct-error').hidden=true;$('direct-response').hidden=true;$('direct-response').textContent='';directRecord=null;
+  $('direct-error').hidden=true;$('direct-response').hidden=true;$('direct-response').textContent='';directText='';$('copy-direct').hidden=true;$('copy-direct-status').textContent='';directRecord=null;
   $('direct-progress').textContent='Ejecutando el modelo elegido… Puede tardar varios minutos. No cierres la página para repetir el envío.';
   try{
     const result=await api('direct/execute',body);directRecord=result.decision;
-    $('direct-response').textContent=result.response;$('direct-response').hidden=false;
+    directText=result.response;$('direct-response').innerHTML=formatResponse(result.response,$('direct-format').value);$('direct-response').hidden=false;$('copy-direct').hidden=false;
     const ex=directRecord.execution;
-    $('direct-progress').textContent=`${ex.model} · ${fmt(ex.latency_ms/1000,2)} s · ${ex.output_tokens??'N/D'} tokens de salida${ex.reasoning_tokens==null?'':` · ${ex.reasoning_tokens} de razonamiento · ${ex.answer_tokens??'N/D'} de respuesta`} · Reserva API: ${ex.reserved_eur==null?'N/D':fmt(ex.reserved_eur,6)+' €'} · Energía y coste local sin medir.`;
+    $('direct-progress').textContent=`Generación terminada · Contenido no validado. ${ex.model} · ${fmt(ex.latency_ms/1000,2)} s · ${ex.output_tokens??'N/D'} tokens de salida${ex.reasoning_tokens==null?'':` · ${ex.reasoning_tokens} de razonamiento · ${ex.answer_tokens??'N/D'} de respuesta`} · Reserva API: ${ex.reserved_eur==null?'N/D':fmt(ex.reserved_eur,6)+' €'} · Energía y coste local sin medir.`;
   }catch(err){
     directRecord=err.decision || null;
     $('direct-error').textContent=directRecord?directReason(directRecord.execution?.reason):err.message;$('direct-error').hidden=false;
@@ -280,15 +282,18 @@ $('agent-run-btn').addEventListener('click',async()=>{
   if(!$('request-form').reportValidity())return;
   const request={...requestBody(),analysis_mode:'agent'};
   const body={run_id:crypto.randomUUID(),request,evidence_mode:$('agent-demo').checked?'demonstration':'empirical',execute:true};
-  invalidate();setBusy(true);$('agent-progress').textContent='Los agentes locales están analizando y coordinando la solicitud. Puede tardar varios minutos. No se repite automáticamente.';
+  invalidate();setBusy(true);$('agent-progress').textContent='Solicitud en curso. El progreso aparece junto al resultado.';
+  showRunStage('planning');let pollActive=true,pollBusy=false;
+  const poll=setInterval(async()=>{if(pollBusy || !pollActive)return;pollBusy=true;try{const state=await api('agent/progress/'+body.run_id);if(pollActive)showRunStage(state.status);}catch{if(pollActive)$('run-stage').textContent='La solicitud sigue en curso; no se ha podido actualizar el progreso.';}finally{pollBusy=false;}},1000);
   try{
     const result=await api('agent/run',body);current=result.decision;renderDecision();
-    if(result.response!=null){$('response').textContent=result.response;$('response').hidden=false;}
-    $('agent-progress').textContent=current.workflow.status==='completed'?'Flujo completado y formato verificado.':current.workflow.status==='abstained'?'Abstención: falta evidencia o no se cumplen las restricciones.':'Consulta la traza del coordinador.';
+    if(result.response!=null){showResponse(result.response);}
+    showRunStage(current.workflow.status);
+    $('agent-progress').textContent=current.workflow.status==='completed'?'Generación terminada. Consulta la respuesta.':current.workflow.status==='abstained'?'Abstención: falta evidencia o no se cumplen las restricciones.':'Consulta la traza del coordinador.';
   }catch(err){
     if(err.decision){current=err.decision;renderDecision();}
-    showError(err);$('agent-progress').textContent=err.decision?.execution?.reason==='truncated_response'?'Respuesta interrumpida por el límite de salida. Consulta el detalle de la decisión.':'Flujo no completado. Revisa la traza antes de iniciar otro.';
-  }finally{setBusy(false);}
+    showRunStage('failed');showError(err);$('agent-progress').textContent=err.decision?.execution?.reason==='truncated_response'?'Respuesta interrumpida por el límite de salida. Consulta el detalle de la decisión.':'Flujo no completado. Revisa la traza antes de iniciar otro.';
+  }finally{pollActive=false;clearInterval(poll);setBusy(false);}
 });
 
 let evaluationRecord=null;
@@ -324,3 +329,27 @@ async function refreshEvaluationSummary(){
   }catch{ $('evaluation-summary').textContent='No se ha podido verificar el resumen. Usa Revisar y avanzar evaluación para obtener el diagnóstico.'; }
 }
 for(const form of [$('request-form'),$('direct-form')])form.addEventListener('invalid',event=>{const panel=event.target.closest('details');if(panel)panel.open=true;},true);
+
+function showResponse(text){
+  responseText=text;$('response').innerHTML=formatResponse(text,current?.constraints?.expected_format || 'text');
+  $('response').hidden=false;$('answer-card').hidden=false;$('execution').hidden=true;
+  $('answer-status').textContent='Generación terminada · Formato comprobado · Contenido no validado';
+  const ex=current?.execution || {};
+  $('answer-meta').textContent=[ex.model || current?.selected?.name,ex.output_tokens!=null?ex.output_tokens+' tokens de salida':null].filter(Boolean).join(' · ');
+}
+function showRunStage(stage){
+  const names={not_found:'Iniciando solicitud…',planning:'Preparando el análisis…',analyzing:'Analizando tu solicitud…',selecting:'Seleccionando un modelo admisible…',generating:'Generando la respuesta…',verifying:'Comprobando formato y finalización…',completed:'Generación terminada. El contenido no está validado.',abstained:'No hay un modelo admisible con la evidencia necesaria.',needs_clarification:'Se necesita una aclaración.',failed:'Proceso detenido. Consulta el motivo.',interrupted:'Proceso interrumpido. Consulta el registro antes de repetir.'};
+  $('run-progress').hidden=stage==='completed';$('run-stage').textContent=names[stage] || 'Coordinando la solicitud…';
+  const order=['analyzing','selecting','generating','verifying'];const index=stage==='completed'?order.length:order.indexOf(stage);
+  document.querySelectorAll('#run-progress [data-stage]').forEach((el,i)=>{el.classList.toggle('stage-done',index>i);el.classList.toggle('stage-current',index===i);if(index===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+}
+async function copyAnswer(text,status){
+  if(!text)return;
+  try{
+    try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);}
+    catch{const previous=document.activeElement,field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');field.style.cssText='position:fixed;left:-10000px;top:0';document.body.append(field);field.select();const copied=document.execCommand('copy');field.remove();previous?.focus();if(!copied)throw new Error('Copy unavailable');}
+    status.textContent='Respuesta copiada.';
+  }catch{status.textContent='No se ha podido copiar. Selecciona el texto y usa Copiar.';}
+}
+$('copy-response').addEventListener('click',()=>copyAnswer(responseText,$('copy-status')));
+$('copy-direct').addEventListener('click',()=>copyAnswer(directText,$('copy-direct-status')));

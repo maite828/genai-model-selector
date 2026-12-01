@@ -61,12 +61,12 @@ class CoordinatorTests(unittest.IsolatedAsyncioTestCase):
    return httpx.Response(200,json=data)
   return httpx.MockTransport(handle)
 
- async def run_case(self,replies,*,mode='demonstration',execute=True,executor=None,policy=None,analysis_status='completed',cloud=False):
+ async def run_case(self,replies,*,mode='demonstration',execute=True,executor=None,policy=None,analysis_status='completed',cloud=False,progress=None):
   req=RouteRequest(prompt='WRITE_PRIVATE_TOKEN',privacy='internal',analysis_mode='agent')
   analysis={'status':analysis_status,'reason':'missing_requirements' if analysis_status!='completed' else None}
   with patch('agent_workflow.analyze_with_agent',new=AsyncMock(return_value=(req,analysis,'missing_requirements' if analysis_status!='completed' else None))),patch('agent_workflow.execute_direct',new=executor or AsyncMock(return_value=({'execution':{'status':'completed','model':'llama3.2:latest'}},'PRIVATE GENERATED TEXT',200))) as send,patch('agent_workflow.remote_profile',side_effect=ValueError):
    result=await run_workflow(WorkflowRequest(request=req,evidence_mode=mode,execute=execute),ACTIVE,BINDINGS,'unused',
-       transport=self.transport(replies,cloud),inventory=inventory(),policy=policy)
+       transport=self.transport(replies,cloud),inventory=inventory(),policy=policy,progress=progress)
    return result,send
 
  async def test_real_tool_control_with_two_roles_and_verified_generation(self):
@@ -78,6 +78,12 @@ class CoordinatorTests(unittest.IsolatedAsyncioTestCase):
   body=send.await_args.args[0];self.assertEqual(body.destination_id,'ollama:llama3.2:latest')
   self.assertEqual(body.request.privacy,'internal');self.assertNotIn('WRITE_PRIVATE_TOKEN',json.dumps(record));self.assertNotIn('PRIVATE GENERATED TEXT',json.dumps(record));self.assertNotIn('private model text',json.dumps(record))
   self.assertFalse(record['workflow']['semantic_quality_verified'])
+
+ async def test_progress_follows_actual_actions_and_never_exposes_user_content(self):
+  stages=[]
+  (record,_,_),send=await self.run_case([reply(call('analyze_request'),call('inspect_candidates'),call('rank_candidates'),call('execute_selection'),call('verify_result'))],progress=stages.append)
+  self.assertEqual(stages,['planning','analyzing','selecting','generating','verifying','completed'])
+  self.assertNotIn('WRITE_PRIVATE_TOKEN',json.dumps(stages));self.assertEqual(send.await_count,1)
 
  async def test_empirical_gate_stops_before_generator(self):
   (record,text,status),send=await self.run_case([reply(call('analyze_request'),call('inspect_candidates'),call('rank_candidates'))],mode='empirical')
@@ -126,3 +132,16 @@ class WorkflowApiTests(unittest.TestCase):
    client=TestClient(app.app)
    self.assertEqual(client.post('/api/agent/run',json=payload,headers=headers).status_code,409);self.assertEqual(run.await_count,1)
    self.assertNotIn('PRIVATE_123',json.dumps(client.get('/api/history').json()))
+
+class WorkflowProgressApiTests(unittest.TestCase):
+ def test_progress_returns_only_status_and_rejects_non_uuid(self):
+  from uuid import uuid4
+  identifier=str(uuid4())
+  with tempfile.TemporaryDirectory() as d,patch.object(app,'DB_PATH',Path(d)/'db.sqlite'):
+   client=TestClient(app.app)
+   self.assertEqual(client.get('/api/agent/progress/'+identifier).json(),{'status':'not_found'})
+   with app.database() as conn:
+    conn.execute('CREATE TABLE workflow_runs (id TEXT PRIMARY KEY,status TEXT,decision_id TEXT)')
+    conn.execute('INSERT INTO workflow_runs VALUES (?,?,?)',(identifier,'generating','private-decision-id'))
+   self.assertEqual(client.get('/api/agent/progress/'+identifier).json(),{'status':'generating'})
+   self.assertEqual(client.get('/api/agent/progress/not-a-uuid').status_code,422)

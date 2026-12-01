@@ -97,7 +97,7 @@ def select_authorized(request,snapshot,gates):
 
 
 async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analyst_policy=None,
-                       transport=None,analyst_transport=None,inventory=None):
+                       transport=None,analyst_transport=None,inventory=None,progress=None):
     base=base or CATALOGUE;policy=policy or CoordinatorPolicy();request=body.request
     started=time.perf_counter();inventory=inventory if inventory is not None else (await available_models(active))['models']
     snapshot,gates,identities=routing_snapshot(base,inventory,bindings,body.evidence_mode)
@@ -113,6 +113,9 @@ async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analy
                         'semantic_quality_verified':False,'latency_ms':None,'reason':None}
     workflow=result['workflow'];effective=request;analyzed=False;inspected=False;ranked=False;attempted=False;verified=False
     response=None;execution_status=None
+    def emit(stage):
+        if progress:progress(stage)
+    emit('planning')
     messages=[{'role':'system','content':SYSTEM},{'role':'user','content':json.dumps({'request_text':request.prompt,
                 'execute':body.execute,'evidence_mode':body.evidence_mode,'task_mode':request.task_mode},ensure_ascii=False)}]
     def replace_decision(decision):
@@ -121,6 +124,7 @@ async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analy
         if body.evidence_mode=='empirical' and base.mode!='empirical':result['metric_source']='empirical-evidence-unavailable'
     def finish(status,reason=None):
         workflow.update(status=status,reason=reason)
+        emit(status)
         if status in ('failed','abstained','needs_clarification') and execution_status!=200:
             result.update(status='abstained',selected=None)
         return result,response,200 if status in ('completed','selected','abstained','needs_clarification') else 409
@@ -166,6 +170,7 @@ async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analy
                         workflow['tool_calls']+=1;step['tools'].append(name)
                         if name=='analyze_request':
                             if analyzed or attempted:raise AgentFailure('analysis_already_completed')
+                            emit('analyzing')
                             effective,analysis,clarification=await analyze_with_agent(request,task_mode=request.task_mode,
                                 policy=analyst_policy or AgentPolicy(model=policy.model),catalogue=snapshot,transport=analyst_transport)
                             result['agent']=analysis;analyzed=True
@@ -173,6 +178,7 @@ async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analy
                                 result['clarification']={'reason':clarification,'message':'Añade los requisitos o el texto que faltan.'} if clarification else None
                                 return finish('needs_clarification' if clarification else 'failed',analysis['reason'])
                             observation={'status':'completed','task':effective.task,'privacy':effective.privacy}
+                            emit('selecting')
                         elif name=='inspect_candidates':
                             if not analyzed:raise AgentFailure('analysis_required')
                             inspected=True
@@ -189,6 +195,7 @@ async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analy
                         elif name=='execute_selection':
                             if not body.execute or not ranked or not result['selected'] or attempted:raise AgentFailure('execution_not_authorized')
                             attempted=True;winner=result['selected']['id']
+                            emit('generating')
                             if winner not in identities:raise AgentFailure('destination_identity_missing')
                             current=select_authorized(effective,snapshot,gates)
                             if not current['selected'] or current['selected']['id']!=winner:raise AgentFailure('decision_changed')
@@ -210,6 +217,7 @@ async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analy
                             observation={'status':'completed','model':result['execution'].get('model'),'format':effective.expected_format}
                         elif name=='verify_result':
                             if execution_status!=200 or response is None:raise AgentFailure('completed_execution_required')
+                            emit('verifying')
                             validate_output({'done':True,'done_reason':'stop','response':response},effective.expected_format,effective.output_contract)
                             verified=True;result['verification']={'format_and_termination':'passed','semantic_quality':'not_assessed'}
                             # No further LLM call after verified side effects: deterministic finalization.

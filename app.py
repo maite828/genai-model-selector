@@ -146,6 +146,17 @@ def evaluation_progress(identifier: str):
     return {'status':row[0] if row else 'not_found','completed_api_calls':counts}
 
 
+@app.get('/api/agent/progress/{identifier}')
+def workflow_progress(identifier: str):
+    from uuid import UUID
+    try:identifier=str(UUID(identifier))
+    except ValueError:raise HTTPException(422,'Identificador no válido')
+    with database() as conn:
+        exists=conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='workflow_runs'").fetchone()
+        row=conn.execute('SELECT status FROM workflow_runs WHERE id=?',(identifier,)).fetchone() if exists else None
+    return {'status':row[0] if row else 'not_found'}
+
+
 @app.post('/api/agent/run')
 async def agent_workflow(body: WorkflowRequest):
     # Persistent claim prevents a browser/network retry from repeating inference.
@@ -155,9 +166,11 @@ async def agent_workflow(body: WorkflowRequest):
             conn.execute('INSERT INTO workflow_runs VALUES (?, ?, NULL)', (str(body.run_id), 'running'))
         except sqlite3.IntegrityError:
             return JSONResponse({'detail':'Este identificador de ejecución ya se ha utilizado. No se repite el envío.'}, status_code=409)
+    def progress(stage):
+        with database() as conn:conn.execute('UPDATE workflow_runs SET status=? WHERE id=?',(stage,str(body.run_id)))
     try:
         record, response, status = await run_workflow(body, EXTERNAL, LOCAL_BINDINGS, REMOTE_LEDGER,
-                policy=CoordinatorPolicy(model=AGENT_POLICY.model), analyst_policy=AGENT_POLICY)
+                policy=CoordinatorPolicy(model=AGENT_POLICY.model), analyst_policy=AGENT_POLICY,progress=progress)
         save(record)
         with database() as conn:
             conn.execute('UPDATE workflow_runs SET status=?, decision_id=? WHERE id=?',
