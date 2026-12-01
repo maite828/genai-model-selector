@@ -21,6 +21,7 @@ from costing import attach_local_accounting
 from connections import connection_profiles
 from direct import DirectRequest, available_models, execute_direct
 from agent_workflow import WorkflowRequest, CoordinatorPolicy, run_workflow
+from evaluation_agent import EvaluationRequest, run_evaluation, QUALITY_FOLDER
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv('TFM_DB_PATH', ROOT / 'data' / 'decisions.sqlite'))
@@ -97,6 +98,38 @@ def health():
 @app.get('/api/direct/models')
 async def direct_models():
     return await available_models(EXTERNAL)
+
+
+@app.post('/api/evaluation/run')
+async def evaluation_run(body: EvaluationRequest):
+    identifier='evaluation:'+str(body.run_id)
+    with database() as conn:
+        conn.execute('CREATE TABLE IF NOT EXISTS workflow_runs (id TEXT PRIMARY KEY, status TEXT NOT NULL, decision_id TEXT)')
+        try:conn.execute('INSERT INTO workflow_runs VALUES (?, ?, NULL)', (identifier, 'running'))
+        except sqlite3.IntegrityError:
+            return JSONResponse({'detail':'Esta ejecución de evaluación ya se ha iniciado. No se repite.'},status_code=409)
+    def progress(stage):
+        with database() as conn:conn.execute('UPDATE workflow_runs SET status=? WHERE id=?',(stage,identifier))
+    record=await run_evaluation(body,policy=CoordinatorPolicy(model=AGENT_POLICY.model),progress=progress)
+    progress(record['status'])
+    return JSONResponse(record,status_code=200 if record['status']!='failed' else 409)
+
+
+@app.get('/api/evaluation/progress/{identifier}')
+def evaluation_progress(identifier: str):
+    from uuid import UUID
+    try:identifier=str(UUID(identifier))
+    except ValueError:raise HTTPException(422,'Identificador no válido')
+    with database() as conn:
+        exists=conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='workflow_runs'").fetchone()
+        row=conn.execute('SELECT status FROM workflow_runs WHERE id=?',('evaluation:'+identifier,)).fetchone() if exists else None
+    counts={}
+    # Only aggregate counts leave the server; journals and assessments remain private.
+    if row and row[0]=='assess_open_answers':
+        for name in ['control','p1']:
+            path=QUALITY_FOLDER/(name+'-journal.jsonl')
+            counts[name]=sum(json.loads(line).get('event')=='result' for line in path.read_text().splitlines()) if path.exists() else 0
+    return {'status':row[0] if row else 'not_found','completed_api_calls':counts}
 
 
 @app.post('/api/agent/run')

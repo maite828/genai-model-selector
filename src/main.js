@@ -5,6 +5,7 @@ const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskC
 const $ = (id) => document.getElementById(id);
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (value, digits=3) => value == null || !Number.isFinite(Number(value)) ? 'N/D' : Number(value).toLocaleString('es-ES', {minimumFractionDigits:digits, maximumFractionDigits:digits});
+const exclusionName=(s)=>({empirical_catalogue_required:'Catálogo empírico pendiente',metrics_missing:'Perfil de métricas pendiente',empirical_provider_binding_required:'Proveedor sin vinculación empírica validada',provider_specific_metrics_missing:'Métricas de este proveedor pendientes',destination_not_configured:'Destino sin configurar',no_available_destinations:'No hay destinos disponibles'})[s] || s;
 const evidenceName = (entry) => ({synthetic:'Sintético',observed:'Observado',estimated:'Estimado',unknown:'Sin evidencia'}[entry?.kind] || 'Sin evidencia');
 const profileNames = {balanced:'Equilibrio', quality:'Calidad', cost:'Coste', emissions:'Emisiones'};
 const executionNames = {completed:'Ejecución completada', failed:'Ejecución fallida', blocked:'Ejecución bloqueada'};
@@ -81,7 +82,7 @@ function invalidate() {
 function renderTable() {
   const candidates=current?.candidates || config?.catalog || [];
   $('comparison-body').innerHTML=candidates.map(c=>`<tr class="${current?.selected?.id===c.id?'selected':''}">
-    <td>${escape(c.name)}${configuredTarget(c)?`<small>${escape(configuredTarget(c))}</small>`:''}${c.reasons?.length?`<small>${escape(c.reasons.join(' · '))}</small>`:''}</td>
+    <td>${escape(c.name)}${configuredTarget(c)?`<small>${escape(configuredTarget(c))}</small>`:''}${c.reasons?.length?`<small>${escape([...new Set(c.reasons.map(exclusionName))].join(' · '))}</small>`:''}</td>
     <td><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span></td>
     <td>${current?(c.quality==null?'N/D':fmt(c.quality*100,0)+'%'):'—'}</td><td>${current?fmt(c.cost,5)+' €':'—'}</td>
     <td>${current?fmt(c.emissions,3)+' gCO₂e':'—'}</td>
@@ -126,7 +127,7 @@ function renderDecision() {
 }
 function setBusy(value){
   busy=value;
-  $('route-btn').disabled=value;$('agent-run-btn').disabled=value;
+  $('route-btn').disabled=value;$('agent-run-btn').disabled=value;$('eval-run').disabled=value;
   $('request-form').setAttribute('aria-busy',String(value));
   $('route-btn').lastChild.textContent=value?'Procesando…':'Evaluar selección';
   document.querySelectorAll('#request-form input, #request-form textarea, #request-form select, #request-form .segmented button').forEach(el=>el.disabled=value);
@@ -174,7 +175,7 @@ document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('clic
   const id=btn.dataset.view;
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==id);
   document.querySelectorAll('.nav').forEach(el=>el.classList.toggle('active',el===btn));
-  $('view-title').textContent={workspace:'Selección de modelos',direct:'Ejecución directa',catalog:'Catálogo de modelos',history:'Decisiones registradas',method:'Metodología'}[id];
+  $('view-title').textContent={workspace:'Selección de modelos',direct:'Ejecución directa',evaluation:'Evaluación del TFM',catalog:'Catálogo de modelos',history:'Decisiones registradas',method:'Metodología'}[id];
   if(id==='workspace')weights();if(id==='direct')await refreshDirect();
   try{if(id==='history')await showHistory();if(id==='catalog')await checkHealth();}catch(err){const el=id==='history'?$('history-list'):$('health');el.textContent=err.message;}
 }));
@@ -285,4 +286,25 @@ $('agent-run-btn').addEventListener('click',async()=>{
     if(err.decision){current=err.decision;renderDecision();}
     showError(err);$('agent-progress').textContent='Flujo no completado. Revisa la traza antes de iniciar otro.';
   }finally{setBusy(false);}
+});
+
+let evaluationRecord=null;
+const evaluationStage=(s)=>({planning:'El agente está decidiendo la siguiente comprobación',inspect_state:'Revisando el estado experimental',verify_materials:'Verificando las particiones selladas',summarize_p1:'Recalculando el resumen original de P1',check_quality:'Comprobando controles y cobertura de calidad',assess_open_answers:'Evaluando controles y respuestas abiertas con Mistral',assess_readiness:'Comprobando los requisitos de la evaluación final',blocked:'Informe terminado con requisitos pendientes',failed:'Ejecución no completada',ready:'Comprobaciones terminadas'})[s] || 'Coordinando evaluación';
+const evaluationBlocker=(s)=>({material_integrity_not_verified:'Integridad de los materiales sin verificar',P1_capture_not_complete:'Captura original P1 incompleta',quality_controls_not_passed:'Controles del evaluador sin superar',quality_P1_not_complete:'Valoración completa de calidad P1 pendiente',empirical_catalogue_not_activated:'Catálogo empírico sin activar',defensible_cost_profiles_missing:'Perfiles de coste defendibles pendientes',final_protocol_freeze_pending:'Protocolo final sin congelar',P2_P3_capture_not_implemented_in_this_agent:'Este coordinador todavía no ejecuta la captura P2/P3'})[s] || s;
+$('eval-export').addEventListener('click',()=>evaluationRecord && download({...evaluationRecord,id:evaluationRecord.run_id}));
+$('eval-run').addEventListener('click',async()=>{
+  if(busy)return;
+  const body={run_id:crypto.randomUUID(),allow_paid_quality:$('eval-paid').checked};
+  setBusy(true);$('eval-paid').disabled=true;$('eval-export').disabled=true;evaluationRecord=null;$('eval-report').textContent='';
+  $('eval-progress').textContent='Iniciando el agente local…';
+  let checking=false;
+  const poll=setInterval(async()=>{if(checking)return;checking=true;try{const p=await api('evaluation/progress/'+body.run_id);const n=p.completed_api_calls;$('eval-progress').textContent=evaluationStage(p.status)+(n?.control!=null?` · Controles ${n.control}/6 · Lotes P1 ${n.p1}/60`:'');}catch{}finally{checking=false;}},3000);
+  try{
+    const result=await api('evaluation/run',body);evaluationRecord=result;
+    const gates=result.checks.assess_readiness;
+    $('eval-progress').textContent=evaluationStage(result.status);
+    $('eval-report').innerHTML=`<h3>${result.status==='blocked'?'Requisitos pendientes':'Estado de la evaluación'}</h3><ul>${(gates?.blockers || []).map(x=>`<li>${escape(evaluationBlocker(x))}</li>`).join('')}</ul><p class="field-note">Particiones P2/P3 sin abrir. El informe no equivale a aprobación académica ni a calidad validada por personas.</p>`;
+    $('eval-export').disabled=false;
+  }catch(err){$('eval-progress').textContent='La evaluación no se ha completado. No se reintentará automáticamente.';$('eval-report').textContent=err.message;}
+  finally{clearInterval(poll);setBusy(false);$('eval-paid').disabled=false;}
 });

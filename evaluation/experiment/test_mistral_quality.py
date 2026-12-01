@@ -27,10 +27,10 @@ class MistralQualityChecks(unittest.TestCase):
             if part=='reference':a['9']['verdict']['reference_reason']=None
             else:a['0']['scores'][part]=1
             self.assertFalse(m.control_summary(rows,a)['passed'])
-    def test_fixed_four_case_batches_keep_all_ids(self):
+    def test_fixed_two_case_batches_keep_all_ids(self):
         rows=[{'id':i} for i in range(120)];b=m.chunks(rows)
-        self.assertEqual(len(b),30);self.assertEqual([x for chunk in b for x in chunk],rows)
-        self.assertTrue(all(len(chunk)==4 for chunk in b));self.assertEqual(str(m.CAP),'0.048576')
+        self.assertEqual(len(b),60);self.assertEqual([x for chunk in b for x in chunk],rows)
+        self.assertTrue(all(len(chunk)==2 for chunk in b));self.assertEqual(str(m.CAP),'0.048576')
     def test_request_has_explicit_public_paid_cap_and_4096_limit(self):
         req=m.JudgeRequest(prompt='Ficticio',privacy='public',allow_remote=True,max_cost=float(m.CAP),expected_format='json')
         self.assertEqual(req.output_tokens,4096);self.assertEqual(req.max_cost,.048576)

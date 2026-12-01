@@ -1,0 +1,90 @@
+"""Evaluation agents cannot release sealed material or bypass controls and budget."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import AsyncMock, patch
+
+import httpx
+from fastapi.testclient import TestClient
+
+import app
+from agent_workflow import CoordinatorPolicy
+import evaluation_agent as e
+
+
+def call(name,**args):return {'function':{'name':name,'arguments':args or {'scope':'current'}}}
+def reply(*calls):return {'done':True,'done_reason':'stop','message':{'role':'assistant','content':'private internal rationale','tool_calls':list(calls)}}
+
+
+class EvidenceGateTests(unittest.TestCase):
+ def test_materials_hashed_without_parsing_sealed_content(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);snap=root/'snap';snap.mkdir();(root/'evaluation/evidence').mkdir(parents=True)
+   (snap/'p3.cases.json').write_text('SEALED_NOT_EVEN_VALID_JSON')
+   commitment={'file_sha256':{'p3.cases.json':e.sha(snap/'p3.cases.json')},'counts':{'P1':100,'P2':25,'P3':75},'semantic_independence_validated':False}
+   for p in [snap/'commitment.json',root/'evaluation/evidence/partitions-commitment.json']:p.write_text(json.dumps(commitment))
+   result=e.verify_materials(snap,root);self.assertTrue(result['verified']);self.assertFalse(result['P2_P3_content_parsed'])
+   (snap/'p3.cases.json').write_text('CHANGED')
+   with self.assertRaises(ValueError):e.verify_materials(snap,root)
+
+ def test_missing_quality_and_synthetic_catalogue_never_approve_final_evaluation(self):
+  r=e.readiness_report({'verify_materials':{'verified':True},'summarize_p1':{'all_assignments_have_results':True},'check_quality':{'v2_controls_passed':False,'v2_coverage_complete':False}})
+  self.assertEqual(r['status'],'blocked');self.assertIn('quality_controls_not_passed',r['blockers']);self.assertIn('empirical_catalogue_not_activated',r['blockers']);self.assertFalse(r['P2_P3_released'])
+
+
+class EvaluationAgentTests(unittest.IsolatedAsyncioTestCase):
+ def transport(self,replies,cloud=False):
+  queue=iter(replies)
+  def handle(request):
+   self.assertEqual(request.url.host,'127.0.0.1')
+   if request.url.path=='/api/tags':data={'models':[{'name':'qwen2.5:latest','digest':'synthetic-digest',**({'remote_host':'example.invalid'} if cloud else {})}]}
+   elif request.url.path=='/api/show':data={'capabilities':['completion','tools']}
+   else:data=next(queue)
+   return httpx.Response(200,json=data)
+  return httpx.MockTransport(handle)
+
+ async def run_case(self,replies,*,paid=False,cloud=False):
+  with tempfile.TemporaryDirectory() as d,patch.object(e,'verify_materials',return_value={'verified':True}),patch.object(e,'p1_summary',return_value={'all_assignments_have_results':True,'quality_consolidated':False,'new_generator_calls':0,'summary':{'results':200}}),patch.object(e,'quality_state',return_value={'v2_controls_passed':False,'v2_coverage_complete':False}),patch.object(e,'assess_quality',new=AsyncMock(return_value={'controls':{'passed':False},'P1_started':False})) as paid_tool:
+   result=await e.run_evaluation(e.EvaluationRequest(allow_paid_quality=paid),transport=self.transport(replies,cloud),output_root=d)
+   files=list(Path(d).glob('*/report.json'));self.assertEqual(len(files),1)
+   return result,paid_tool
+
+ async def test_agent_selects_audit_tools_and_reports_real_blockers(self):
+  r,paid=await self.run_case([reply(call('inspect_state'),call('verify_materials'),call('summarize_p1'),call('check_quality')),
+      reply(call('assess_readiness'),call('finish_report'))])
+  self.assertEqual(r['status'],'blocked');paid.assert_not_awaited();self.assertNotIn('private internal rationale',json.dumps(r));self.assertEqual(r['P2_P3_model_calls'],0)
+
+ async def test_no_paid_phase_without_explicit_budget_authorization(self):
+  r,paid=await self.run_case([reply(call('verify_materials'),call('summarize_p1'),call('check_quality'),call('assess_open_answers'))])
+  self.assertEqual(r['reason'],'paid_quality_not_authorized');paid.assert_not_awaited()
+
+ async def test_paid_control_failure_never_becomes_quality_success(self):
+  r,paid=await self.run_case([reply(call('verify_materials'),call('summarize_p1'),call('check_quality'),call('assess_open_answers')),
+      reply(call('check_quality'),call('assess_readiness'),call('finish_report'))],paid=True)
+  self.assertEqual(paid.await_count,1);self.assertEqual(r['status'],'blocked');self.assertFalse(r['checks']['assess_open_answers']['P1_started'])
+
+ async def test_unknown_tools_extra_args_and_premature_report_fail_closed(self):
+  for item in [call('read_p3'),call('verify_materials',scope='current',path='secret'),call('finish_report')]:
+   r,paid=await self.run_case([reply(item)]);self.assertEqual(r['status'],'failed');paid.assert_not_awaited()
+
+ async def test_remote_backed_coordinator_is_rejected(self):
+  r,paid=await self.run_case([],cloud=True);self.assertEqual(r['reason'],'installed_local_evaluation_agent_required');paid.assert_not_awaited()
+
+ async def test_failed_controls_stop_before_grading_without_pooling(self):
+  with tempfile.TemporaryDirectory() as d:
+   folder=Path(d);(folder/'plan.json').write_text('{}');(folder/'controls-result.json').write_text('{}')
+   with patch.object(e.mistral_quality,'load',return_value={}),patch.object(e.mistral_quality,'gate',return_value={'passed':False}),patch.object(e.mistral_quality,'run',new=AsyncMock()) as run:
+    r=await e.assess_quality(folder)
+   self.assertFalse(r['P1_started']);run.assert_not_awaited()
+
+
+class EvaluationApiTests(unittest.TestCase):
+ def test_session_and_idempotency_stop_a_second_evaluation(self):
+  payload={'run_id':'83601430-895f-4f66-8bc0-035ed632a58d','allow_paid_quality':False}
+  with tempfile.TemporaryDirectory() as d,patch.object(app,'DB_PATH',Path(d)/'db.sqlite'),patch.object(app,'run_evaluation',new=AsyncMock(return_value={'status':'blocked'})) as run:
+   c=TestClient(app.app);headers={'X-Session-Token':app.TOKEN}
+   self.assertEqual(c.post('/api/evaluation/run',json=payload).status_code,403)
+   self.assertEqual(c.post('/api/evaluation/run',json=payload,headers=headers).status_code,200)
+   self.assertEqual(c.post('/api/evaluation/run',json=payload,headers=headers).status_code,409);self.assertEqual(run.await_count,1)
+   p=c.get('/api/evaluation/progress/'+payload['run_id']).json();self.assertEqual(p['status'],'blocked')

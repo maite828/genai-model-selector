@@ -1,0 +1,206 @@
+"""Local evaluation coordinator with fixed tools and guarded paid quality assessment.
+
+No P2/P3 content is parsed or released. A report can be blocked even when every
+implemented audit step succeeds. No machine report is academic approval.
+"""
+import asyncio
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from uuid import UUID, uuid4
+
+import httpx
+from pydantic import BaseModel, ConfigDict, Field
+
+from agent import AgentFailure, ENDPOINT, SCOPE, schema_tool
+from agent_workflow import CoordinatorPolicy
+from catalogue import CATALOGUE
+from external import ROOT
+from evaluation.experiment import summarize, mistral_quality
+
+QUALITY_FOLDER=ROOT/'data/mistral/p1-open-quality-v2'
+SNAPSHOT=ROOT/'data/experiment/current'
+PREPARED=ROOT/'data/experiment/p1_prepared'
+
+
+class EvaluationRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    run_id: UUID=Field(default_factory=uuid4)
+    allow_paid_quality: bool=False
+
+
+def sha(path):
+    digest=hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b''):digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_json(path):return json.loads(Path(path).read_text())
+
+
+def verify_materials(snapshot=SNAPSHOT,root=ROOT):
+    """Stream sealed file hashes; never parse P2/P3 prompts or references."""
+    snapshot=Path(snapshot);root=Path(root)
+    public=load_json(root/'evaluation/evidence/partitions-commitment.json')
+    local=load_json(snapshot/'commitment.json')
+    if public['file_sha256']!=local['file_sha256']:raise ValueError('partition_commitment_mismatch')
+    for name,digest in local['file_sha256'].items():
+        if Path(name).name!=name or sha(snapshot/name)!=digest:raise ValueError('partition_hash_mismatch')
+    return {'verified':True,'counts':public['counts'],'sealed_files_hashed':len(local['file_sha256']),
+            'P2_P3_content_parsed':False,'semantic_independence_validated':public['semantic_independence_validated']}
+
+
+def p1_summary(folder=PREPARED):
+    report,_=summarize.summarize(folder)
+    return {'source_journal_sha256':report['source_sha256']['journal'],'summary':report['summary'],
+            'all_assignments_have_results':report['all_assignments_have_results'],
+            'P2_P3_calls':0,'new_generator_calls':0,'quality_consolidated':False}
+
+
+def quality_state(root=ROOT,folder=QUALITY_FOLDER):
+    old=load_json(Path(root)/'evaluation/evidence/p1-quality-development.json')
+    state={'old_pass_eligible':old['initial_local_pass']['rated'],'old_pass_planned':120,
+           'old_pass_used_for_operational_quality':False,'v2_prepared':Path(folder,'plan.json').is_file(),
+           'v2_controls_passed':False,'v2_P1_calls':0,'v2_eligible':0,'v2_coverage_complete':False}
+    if state['v2_prepared']:
+        if Path(folder,'controls-result.json').is_file():state['v2_controls_passed']=mistral_quality.gate(folder)['passed']
+        if state['v2_controls_passed']:
+            report,_=mistral_quality.report(folder)
+            state.update(v2_P1_calls=report['api_calls_P1'],v2_summary=report['summary'],
+                         v2_eligible=report['summary']['rated'],
+                         v2_coverage_complete=report['completed'] and report['summary']['rated']==120)
+    return state
+
+
+def readiness_report(checks,catalogue=None):
+    catalogue=catalogue or CATALOGUE
+    missing=[]
+    if not checks.get('verify_materials',{}).get('verified'):missing.append('material_integrity_not_verified')
+    if not checks.get('summarize_p1',{}).get('all_assignments_have_results'):missing.append('P1_capture_not_complete')
+    q=checks.get('check_quality',{})
+    if not q.get('v2_controls_passed'):missing.append('quality_controls_not_passed')
+    if not q.get('v2_coverage_complete'):missing.append('quality_P1_not_complete')
+    if catalogue.mode!='empirical':missing.append('empirical_catalogue_not_activated')
+    # These are substantive unavailable results, not implied by an agent's answer.
+    if not all(m.eur_per_1k is not None and m.evidence['cost'].kind!='synthetic' for m in catalogue.models):
+        missing.append('defensible_cost_profiles_missing')
+    missing+=['final_protocol_freeze_pending','P2_P3_capture_not_implemented_in_this_agent']
+    return {'status':'blocked' if missing else 'ready','blockers':missing,
+            'P2_P3_released':False,'automatic_catalogue_activation':False,
+            'human_or_director_approval_claimed':False}
+
+
+async def assess_quality(folder=QUALITY_FOLDER):
+    """One fixed full pass; old controls are retained and never pooled."""
+    folder=Path(folder)
+    if not (folder/'plan.json').exists():mistral_quality.prepare(folder)
+    plan=mistral_quality.load(folder)
+    controls=folder/'controls-result.json'
+    if not controls.exists():await mistral_quality.run(folder,'CONTROL')
+    gate=mistral_quality.gate(folder)
+    if not gate['passed']:
+        return {'controls':gate,'P1_started':False,'reason':'quality_controls_failed'}
+    await mistral_quality.run(folder,'P1')
+    report,_=mistral_quality.report(folder)
+    result={'controls':gate,'P1_started':True,'summary':report['summary'],
+            'P1_calls':report['api_calls_P1'],'completed':report['completed'],
+            'reserved_project_total_eur':report['reserved_project_total_eur'],
+            'project_limit_eur':'5','actual_invoiced_eur':None,'quality_report_sha256':None}
+    if not (folder/'result.json').exists():mistral_quality.capture.write_new(folder/'result.json',report)
+    result['quality_report_sha256']=sha(folder/'result.json')
+    return result
+
+
+NAMES=('inspect_state','verify_materials','summarize_p1','check_quality','assess_open_answers','assess_readiness')
+TOOLS=[schema_tool(name,description,SCOPE,['scope']) for name,description in zip(NAMES,[
+    'Consultar el estado experimental y la autorización de presupuesto.',
+    'Verificar por hash las particiones selladas, sin leer su contenido al modelo.',
+    'Recalcular el resumen de las 200 respuestas originales P1, sin nuevas inferencias.',
+    'Consultar los controles y la cobertura real de calidad, sin combinar jueces.',
+    'Si existe autorización explícita: ejecutar los controles del protocolo Mistral v2 y, solo si pasan, la valoración uniforme de P1. Tope compartido de 5 euros.',
+    'Comprobar requisitos de catálogo y evaluación final, usando las comprobaciones previas.'
+])]+[schema_tool('finish_report','Guardar el informe técnico con el estado calculado.',SCOPE,['scope'])]
+SYSTEM='''Eres el agente coordinador LOCAL de evaluación del TFM. Tienes herramientas cerradas; no puedes inventar datos, aprobar controles ni ejecutar comandos. Realiza inspect_state, verify_materials, summarize_p1 y check_quality. Si allow_paid_quality=true y la valoración v2 está incompleta, puedes ejecutar assess_open_answers una sola vez. Ese servicio comprueba presupuesto, conserva intentos, aplica controles estrictos y no reintenta fallos. Después consulta check_quality otra vez. Si no hay autorización, no llames assess_open_answers. Llama assess_readiness tras verificar materiales, resumen y calidad, y termina con finish_report. Cada herramienta recibe exactamente {"scope":"current"}. El informe puede quedar blocked: no conviertas controles fallidos, métricas ausentes o aprobación académica pendiente en éxitos. No leas P2/P3 ni contestes con texto libre.'''
+
+
+async def run_evaluation(body,*,policy=None,transport=None,progress=None,output_root=None):
+    policy=policy or CoordinatorPolicy(timeout_seconds=240)
+    folder=Path(output_root or ROOT/'data/evaluation-agent')/str(body.run_id);folder.mkdir(parents=True,exist_ok=False)
+    record={'version':'evaluation-coordinator-v1','run_id':str(body.run_id),'created_at':datetime.now(timezone.utc).isoformat(),
+            'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+            'status':'running','model':policy.model,'model_digest':None,'steps':[],'checks':{},'reason':None,
+            'allow_paid_quality':body.allow_paid_quality,'P2_P3_model_calls':0,'new_generator_calls':0,
+            'semantic_or_human_validation_claimed':False}
+    (folder/'plan.json').write_text(json.dumps({**record,'source_sha256':{
+        n:sha(ROOT/n) for n in ['evaluation_agent.py','evaluation/experiment/mistral_quality.py',
+        'evaluation/experiment/summarize.py','evaluation/evidence/partitions-commitment.json']}},indent=2)+'\n')
+    messages=[{'role':'system','content':SYSTEM},{'role':'user','content':json.dumps({'allow_paid_quality':body.allow_paid_quality})}]
+    seen=set();paid_started=False;calls=0
+    def emit(stage):
+        if progress:progress(stage)
+    def finalize(status,reason=None):
+        record.update(status=status,reason=reason)
+        (folder/'report.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+        return record
+    try:
+        # Per-request model waits are bounded. The paid phase has its own durable journal and budget.
+        async with asyncio.timeout(900 if body.allow_paid_quality else policy.timeout_seconds):
+            async with httpx.AsyncClient(base_url=ENDPOINT,timeout=120,trust_env=False,follow_redirects=False,transport=transport) as client:
+                tags=(await client.get('/api/tags')).raise_for_status().json().get('models',[])
+                model=next((m for m in tags if m.get('name')==policy.model),None)
+                if not model or not model.get('digest') or model.get('remote_host') or model.get('remote_model') or 'cloud' in policy.model.lower():raise AgentFailure('installed_local_evaluation_agent_required')
+                show=(await client.post('/api/show',json={'model':policy.model})).raise_for_status().json()
+                if show.get('remote_host') or show.get('remote_model') or 'tools' not in show.get('capabilities',[]):raise AgentFailure('evaluation_agent_tools_required')
+                record['model_digest']=model['digest']
+                for turn in range(policy.max_steps):
+                    if len(json.dumps(messages).encode())+len(json.dumps(TOOLS).encode())+policy.output_tokens>8192:raise AgentFailure('evaluation_agent_context_limit')
+                    emit('planning')
+                    data=(await client.post('/api/chat',json={'model':policy.model,'messages':messages,'tools':TOOLS,'stream':False,'keep_alive':'2m',
+                        'options':{'temperature':0,'seed':42,'num_ctx':8192,'num_predict':policy.output_tokens}})).raise_for_status().json()
+                    if data.get('done') is not True or data.get('done_reason')!='stop':raise AgentFailure('incomplete_evaluation_agent_response')
+                    message=data.get('message',{});batch=message.get('tool_calls')
+                    if message.get('role')!='assistant' or not isinstance(batch,list) or not batch:raise AgentFailure('evaluation_tool_required')
+                    names=[]
+                    for entry in batch:
+                        fn=entry.get('function',{}) if isinstance(entry,dict) else {}
+                        name=fn.get('name')
+                        if name not in NAMES+('finish_report',) or fn.get('arguments')!={'scope':'current'}:raise AgentFailure('evaluation_tool_not_allowed')
+                        if names and names[-1]=='finish_report':raise AgentFailure('tool_after_report')
+                        names.append(name)
+                    calls+=len(names)
+                    if calls>16:raise AgentFailure('evaluation_tool_limit')
+                    record['steps'].append({'turn':turn+1,'tools':[]});messages.append({k:message[k] for k in ('role','content','tool_calls') if k in message})
+                    for name in names:
+                        emit(name);record['steps'][-1]['tools'].append(name)
+                        if name=='inspect_state':
+                            observation={'allow_paid_quality':body.allow_paid_quality,'P1_original_results':200,'new_generator_calls_authorized':False,
+                                         'P2_P3_release_authorized':False,'next_quality_protocol':'mistral-open-quality-v2'}
+                        elif name=='verify_materials':observation=verify_materials()
+                        elif name=='summarize_p1':
+                            if 'verify_materials' not in seen:raise AgentFailure('material_verification_required')
+                            observation=p1_summary()
+                            # Compact model-facing observation; detailed metrics remain in the local report.
+                        elif name=='check_quality':observation=quality_state()
+                        elif name=='assess_open_answers':
+                            if not body.allow_paid_quality or paid_started or not {'verify_materials','summarize_p1','check_quality'}<=seen:
+                                raise AgentFailure('paid_quality_not_authorized')
+                            paid_started=True;observation=await assess_quality()
+                        elif name=='assess_readiness':
+                            if not {'verify_materials','summarize_p1','check_quality'}<=seen:raise AgentFailure('evaluation_checks_required')
+                            if body.allow_paid_quality and not paid_started:raise AgentFailure('authorized_quality_phase_not_assessed')
+                            observation=readiness_report(record['checks'])
+                        else:
+                            if 'assess_readiness' not in seen:raise AgentFailure('readiness_assessment_required')
+                            return finalize(record['checks']['assess_readiness']['status'])
+                        seen.add(name);record['checks'][name]=observation
+                        (folder/'progress.json').write_text(json.dumps({'stage':name,'steps':record['steps']},ensure_ascii=False,indent=2)+'\n')
+                        compact=observation
+                        if name=='summarize_p1':compact={k:observation[k] for k in ['all_assignments_have_results','quality_consolidated','new_generator_calls']};compact['results']=observation['summary']['results']
+                        messages.append({'role':'tool','tool_name':name,'content':json.dumps(compact,ensure_ascii=False)})
+                raise AgentFailure('evaluation_step_limit')
+    except (TimeoutError,httpx.TimeoutException):return finalize('failed','evaluation_timeout')
+    except AgentFailure as error:return finalize('failed',str(error))
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,httpx.HTTPError):return finalize('failed','evaluation_protocol_or_evidence_error')
