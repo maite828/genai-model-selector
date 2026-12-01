@@ -364,5 +364,6 @@
     "catalogue_activated": false,
     "evidence": "evaluation/evidence/p1-quality-ledger.json"
   },
-  "interface_usability_evidence": "evaluation/evidence/interface-usability.json"
+  "interface_usability_evidence": "evaluation/evidence/interface-usability.json",
+  "interactive_output_fix_evidence": "evaluation/evidence/output-limit-fix.json"
 }

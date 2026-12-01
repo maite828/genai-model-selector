@@ -1,0 +1,53 @@
+{
+  "version": "interactive-output-fix-v1",
+  "checked_at": "2026-12-01T16:29:51.594861+00:00",
+  "source_commit": "79771d968db5635a52aeb07fd5b5379eeefd89bd",
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46691270993",
+  "original_user_run": {
+    "id": "85957b52-a31d-4984-abb1-69d3944fa22b",
+    "status": "failed",
+    "reason": "truncated_response",
+    "output_limit": 512,
+    "eligible_candidates": 2
+  },
+  "new_interactive_run": {
+    "id": "0a7ba283-8422-487a-8abb-c18e1e7f4bc5",
+    "workflow_status": "completed",
+    "model": "llama3.2:latest",
+    "done_reason": "stop",
+    "output_limit": 2048,
+    "output_tokens": 616,
+    "attempts": 1,
+    "workflow_latency_ms": 64648.634,
+    "export_sha256": "83ace5c76952ce040ed246cfce061be1519615f76b62c08bd105552bfdf50e32"
+  },
+  "same_request_and_restrictions_except_output_limit": true,
+  "ui_changes": [
+    "Interactive default increased to 2048 tokens and visible before running.",
+    "Generation failure label and explanation follow the failed attempt, independently of eligible candidate count.",
+    "Truncation message names the model, limit and how to change it; unknown outcomes do not prompt automatic retry."
+  ],
+  "regression_tests": {
+    "python_application_and_utilities": 167,
+    "python_evaluation": 154,
+    "javascript_failure_presentation": 5,
+    "total": 326,
+    "all_passed_in_ci": true
+  },
+  "fixed_experimental_generation_policy_changed": false,
+  "original_failure_modified": false,
+  "P1_P2_P3_model_calls": 0,
+  "new_paid_calls": 0,
+  "new_local_generator_calls": 1,
+  "semantic_quality_verified": false,
+  "instruction_compliance_observation": "The returned text has five advantages and five limitations, rather than five combined points. This check establishes normal completion, not compliance with every natural-language instruction.",
+  "screenshot": {
+    "path": "evaluation/evidence/output-limit-result.jpg",
+    "sha256": "9a5834563300e1907f3f17d53d239a4aa6a83ff35d51d08b6c12e437c1539f66"
+  },
+  "limitations": [
+    "Engineering check of one interactive example, not a guarantee that every request fits 2048 tokens.",
+    "Demonstration WSM metrics are synthetic; no empirical catalogue activated.",
+    "Frozen P1 output policy remains 512 tokens; this interactive change does not revise or replay experiments."
+  ]
+}

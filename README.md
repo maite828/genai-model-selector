@@ -62,7 +62,7 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 
 ## Usar la interfaz
 
-**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar «Usar demostración local» en el recuadro verde situado encima de la solicitud: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. El verificador comprueba formato y terminación, no corrección semántica. [Evidencia](evaluation/evidence/agent-workflow.json).
+**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. La salida inicial de la interfaz es 2048 tokens y se muestra antes de ejecutar; puede ajustarse sin cambiar los protocolos experimentales. Un corte de salida se muestra como respuesta incompleta, con su causa y el intento registrado. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar «Usar demostración local» en el recuadro verde situado encima de la solicitud: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. El verificador comprueba formato y terminación, no corrección semántica. [Evidencia](evaluation/evidence/agent-workflow.json).
 
 **Probar modelo:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
 
@@ -73,10 +73,11 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 ```sh
 .venv/bin/python -m unittest -q
 .venv/bin/python -m unittest discover -s evaluation/experiment -q
+node --test tests/*.test.js
 npm run build
 ```
 
-**321 pruebas superadas**: 167 aplicación/utilidades y 154 evaluación; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 459c5c3](https://github.com/maite828/genai-model-selector/actions/runs/46685663970).
+**326 pruebas superadas**: 167 Python de aplicación/utilidades, 154 Python de evaluación y 5 de mensajes de la interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 79771d9](https://github.com/maite828/genai-model-selector/actions/runs/46691270993).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
@@ -85,3 +86,5 @@ npm run build
 La [configuración P1](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente), el [método](evaluation/experiment/METHOD.md) y la [valoración](evaluation/experiment/GRADING.md) describen preparación y procedencia. Por defecto, las herramientas comprueban preparación sin red; generar exige activación expresa. No se debe repetir el P1 ya capturado. Las extensiones [Mistral](evaluation/experiment/MISTRAL.md) y [Qwen3](evaluation/experiment/QWEN3.md) permanecen separadas del núcleo; no se adoptan por una comparación desigual de cómputo.
 
 Los diagnósticos y controles fallidos se conservan en [CORRECTIONS.md](evaluation/experiment/CORRECTIONS.md), los protocolos y el historial. El [estado de requisitos](docs/STATUS.md) y el [plan de cierre](evaluation/closure/plan.json) son las referencias vigentes; se ha retirado la narración histórica duplicada de este README.
+
+[Corrección del límite interactivo](evaluation/evidence/output-limit-fix.json): el ejemplo que se cortó en 512 tokens terminó con 616 tras elevar la salida inicial a 2048. Acredita terminación y formato; no calidad semántica ni cumplimiento de toda instrucción de redacción.
