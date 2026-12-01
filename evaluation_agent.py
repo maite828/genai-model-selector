@@ -67,7 +67,7 @@ def quality_state(root=ROOT,folder=QUALITY_FOLDER):
     active=selected(root)
     if active is not None:
         return {'active_quality_protocol':active['source_protocol'],'open_controls_passed':True,
-                'open_P1_calls':120,'open_eligible':120,'open_coverage_complete':True,
+                'open_P1_calls':active.get('open_api_calls',120),'open_eligible':120,'open_coverage_complete':True,
                 'full_quality_profile_consolidated':True,'assessment_pass_complete':True,
                 'all_original_answers_accounted':200,'components':{
                     'code':{'planned':40,'rated':40,'unrated':0},
@@ -161,7 +161,7 @@ async def assess_quality(folder=QUALITY_FOLDER):
     if active is not None:
         return {'active_quality_protocol':active['source_protocol'],'controls':active['open_control_summary'],
                 'P1_started':True,'summary':{'planned':120,'rated':120,'unrated':0},
-                'P1_calls':120,'completed':True,'new_api_calls':0}
+                'P1_calls':active.get('open_api_calls',120),'completed':True,'new_api_calls':0}
     folder=Path(folder)
     if not (folder/'plan.json').exists():mistral_quality.prepare(folder)
     if (folder/'result.json').exists():

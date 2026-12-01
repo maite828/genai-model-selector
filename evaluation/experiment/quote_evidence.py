@@ -8,7 +8,7 @@ import copy
 import json
 import re
 from pathlib import Path
-from evaluation.experiment import capture, configuration as cfg, p1_single_judge as parent, grade_records, grade_open
+from evaluation.experiment import capture, configuration as cfg, p1_single_judge as parent, grade_records, grade_open,p1_transport_recovery as recovery
 
 VERSION='mistral-open-quality-v4-evidence-alignment-v1'
 ROOT=parent.ROOT
@@ -65,16 +65,17 @@ def assess(text,row):
 
 
 def report(folder=SOURCE):
-    folder=Path(folder);original,original_grades=parent.report(folder)
-    if not original['completed'] or original['api_calls_P1']!=120:raise ValueError('The complete original pass is required.')
-    original_rows=json.loads((folder/'grades.json').read_text())
+    folder=Path(folder);original,original_grades,combined=recovery.report()
+    if not original['completed'] or original['unique_P1_answers_attempted']!=120:raise ValueError('The complete original pass is required.')
+    original_rows=json.loads((recovery.FOLDER/'grades.json').read_text())
     if original_rows!=original_grades:raise ValueError('Parent grades changed.')
     rows=json.loads((folder/'packets.json').read_text());controls=json.loads((folder/'controls.json').read_text())
     payloads=json.loads((folder/'payloads.json').read_text());assessments={};recovered=[];notes=[]
     control_assessments={}
     for phase,packets,target in [('CONTROL',controls,control_assessments),('P1',rows,assessments)]:
         entries={r['key']:r['id'] for r in payloads[phase]};byid={r['id']:r for r in packets}
-        for event in capture.read_lines(folder/(phase.lower()+'-journal.jsonl')):
+        events=capture.read_lines(folder/'control-journal.jsonl') if phase=='CONTROL' else [{'event':'result','blind_id':key,'result':value} for key,value in combined.items()]
+        for event in events:
             if event['event']!='result':continue
             result=event['result'];key=entries[event['blind_id']];row=byid[key]
             # Do not salvage transport, identity, truncation or score-schema failures.
@@ -97,14 +98,16 @@ def report(folder=SOURCE):
         a=assessments[identity['blind_id']]
         grades.append({**identity,'attempted':True,'Q_IA':a['Q_IA'],'verdict':a['scores'],
                        'eligibility_issues':a['eligibility_issues']})
-    paths=['plan.json','control-journal.jsonl','p1-journal.jsonl','grades.json','packets.json','mapping.json']
-    result={**original,'version':VERSION,'parent_version':parent.VERSION,'parent_summary':original['summary'],
+    paths=[folder/n for n in ('plan.json','control-journal.jsonl','p1-journal.jsonl','packets.json','mapping.json')]
+    paths.extend(recovery.FOLDER/n for n in ('plan.json','p1-journal.jsonl','grades.json'))
+    paths.append(Path(recovery.__file__))
+    result={**original,'version':VERSION,'parent_version':original['version'],'parent_summary':original['summary'],
             'created_at':capture.now(),'summary':grade_open.aggregate(grades),'control_summary':control_summary,
             'models':{slot:{t:grade_open.aggregate([r for r in grades if r['generator_slot']==slot and r['task']==t]) for t in grade_open.FAMILIES} for slot in ('A','B')},
             'preprocessing':{'rule':'bold-spans-and-auxiliary-notes-v1','applied_to_all_132':True,'recovered_spans':recovered,'auxiliary_notes':notes,
                 'original_answers_changed':False,'original_judge_replies_changed':False,'numerical_dimensions_changed':False,
                 'new_api_calls':0,'amendment':'Post-capture alignment: bind unique bold-normalized quotes to literal original spans; retain extra string-valued why notes separately, without treating them as scoring fields. No score-schema recovery or word/number/space normalization.'},
-            'parent_source_sha256':{str((folder/n).relative_to(ROOT)):cfg.sha(folder/n) for n in paths},
+            'parent_source_sha256':{str(path.relative_to(ROOT)):cfg.sha(path) for path in paths},
             'preprocessor_sha256':cfg.sha(Path(__file__)),
             'limitations':original['limitations']+['Evidence alignment was introduced after observing a quote rejection and an auxiliary why.fmt field; the strict results remain archived.']}
     return result,grades

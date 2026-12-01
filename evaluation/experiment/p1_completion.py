@@ -18,10 +18,10 @@ def checked_path(root,name):
  return path
 
 def build(open_summary,open_rows,code_rows,reason_rows,cases,originals):
- if not open_summary['completed'] or open_summary['api_calls_P1']!=120 or not open_summary['control_summary']['passed']:
+ if not open_summary['completed'] or open_summary['unique_P1_answers_attempted']!=120 or open_summary['api_calls_P1']!=121 or not open_summary['control_summary']['passed']:
   raise ValueError('The complete uniform single-answer pass and strict controls are required.')
  result=quality_ledger.build(cases,originals,[open_rows,code_rows,reason_rows])
- result.update(version='p1-quality-ledger-v2',source_protocol=open_summary['version'],open_control_summary=open_summary['control_summary'])
+ result.update(version='p1-quality-ledger-v2',source_protocol=open_summary['version'],open_control_summary=open_summary['control_summary'],open_api_calls=open_summary['api_calls_P1'],unique_open_answers_attempted=120)
  result['primary_assessor_by_family'].update(reasoning='Codex-assisted inspection with disclosed R17 representation amendment',**{family:'Mistral v4, single-answer uniform pass with objective format checks' for family in ('knowledge','summary','writing')})
  result['candidate']['version']='p1-five-family-quality-candidate-v2'
  result['limitations']+=['R17 representation was amended after P1 exposure; original typed benchmark unchanged.','No earlier open-family pass is pooled into this profile.']
