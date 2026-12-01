@@ -77,3 +77,5 @@ Los pilotos anteriores se consultan en sus protocolos, evidencias y el historial
 ## Interfaz y configuración del 1 de diciembre
 
 Retirado el tope acumulado de Mistral sin reiniciar reservas ni modificar Groq. Vista Resolver con una acción principal, preferencias plegadas, prueba directa y resumen de evaluación visible sin inferencias. Se conservan los límites por solicitud, privacidad, diarios, controles experimentales y bloqueo de duplicados. Verificación local: 321 pruebas (167 aplicación/utilidades y 154 evaluación) e interfaz compilada; la cobertura y el Word enlazados arriba corresponden a su corte histórico explícito.
+
+[Comprobación real de interfaz](../evaluation/evidence/interface-usability.json): generación directa local y Mistral, abstención empírica, demostración local completa, auditoría de evaluación y descargas sin contenido. Mistral suma una reserva adicional de 0,048576 €; acumulado observado 4,942608 €, sin tope total configurado y sin factura observada. Estas pruebas de integración están fuera del experimento P1/P2/P3 y no sustituyen su cierre.

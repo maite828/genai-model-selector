@@ -200,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "315 pruebas superadas: 162 aplicación/utilidades y 153 evaluación. Cobertura 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. CI Linux satisfactoria. Ocho controles directos previos, tres recorridos operativos con agentes y cinco ejecuciones del coordinador de evaluación registradas. Captura actual y descarga verifican 40/40 código, 38/40 razonamiento y 103/120 abiertas. No acredita validación independiente ni auditoría integral de red.",
+      "evidence": "315 pruebas superadas: 162 aplicación/utilidades y 153 evaluación. Cobertura 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. CI Linux satisfactoria. Ocho controles directos previos, tres recorridos operativos con agentes y cinco ejecuciones del coordinador de evaluación registradas. Captura actual y descarga verifican 40/40 código, 38/40 razonamiento y 103/120 abiertas. No acredita validación independiente ni auditoría integral de red. Incremento 459c5c3: 321 pruebas y comprobación real de interfaz simplificada, generación local/remota, abstención y demostración agéntica; interfaz móvil de 390 px sin desbordamiento de página. Evidencia interface-usability.json; sin validación SUS.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -294,7 +294,7 @@
     "evidence": "evaluation/evidence/mistral-reasoning.json",
     "P1_inferences": 20,
     "P2_P3_inferences": 0,
-    "reserved_project_total_eur": "4.894032",
+    "reserved_project_total_eur": "4.942608",
     "actual_invoiced_eur": null,
     "quality_evidence": "evaluation/evidence/p1-open-quality.json",
     "previous_budget_eur": "5",
@@ -346,15 +346,15 @@
     "separate_contexts": true,
     "operational_evidence": "evaluation/evidence/agent-workflow.json",
     "evaluation_evidence": "evaluation/evidence/evaluation-agent.json",
-    "runtime_browser_controls": 3,
-    "evaluation_browser_runs": 3,
+    "runtime_browser_controls": 5,
+    "evaluation_browser_runs": 4,
     "phase_capture_implemented": true,
     "authorized_phase_capture_live_path_exercised": false,
     "P2_P3_model_calls": 0,
     "policies_and_wsm": "deterministic_services",
     "verifier_scope": "format_and_termination_not_semantic_quality",
     "independent_quality_or_academic_approval_claimed": false,
-    "evaluation_registered_runs": 5
+    "evaluation_registered_runs": 6
   },
   "P1_quality": {
     "accounted": 200,
@@ -363,5 +363,6 @@
     "all_cells_twenty_rated": false,
     "catalogue_activated": false,
     "evidence": "evaluation/evidence/p1-quality-ledger.json"
-  }
+  },
+  "interface_usability_evidence": "evaluation/evidence/interface-usability.json"
 }

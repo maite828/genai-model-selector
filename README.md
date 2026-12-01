@@ -76,7 +76,7 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 npm run build
 ```
 
-**321 pruebas superadas**: 167 aplicación/utilidades y 154 evaluación; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 50d6d91](https://github.com/maite828/genai-model-selector/actions/runs/46557223368).
+**321 pruebas superadas**: 167 aplicación/utilidades y 154 evaluación; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 459c5c3](https://github.com/maite828/genai-model-selector/actions/runs/46685663970).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
