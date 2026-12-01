@@ -74,10 +74,12 @@ La [memoria vigente](../evaluation/evidence/thesis.json) tiene 87 páginas, 96 e
 
 Los pilotos anteriores se consultan en sus protocolos, evidencias y el historial de Git; se retiró la narración duplicada del estado activo. No se borran registros necesarios para explicar decisiones y fallos.
 
-## Interfaz y configuración del 1 de diciembre
+## Interfaz vigente
 
-Retirado el tope acumulado de Mistral sin reiniciar reservas ni modificar Groq. Vista Resolver con una acción principal, preferencias plegadas, prueba directa y resumen de evaluación visible sin inferencias. Se conservan los límites por solicitud, privacidad, diarios, controles experimentales y bloqueo de duplicados. Verificación local: 321 pruebas (167 aplicación/utilidades y 154 evaluación) e interfaz compilada; la cobertura y el Word enlazados arriba corresponden a su corte histórico explícito.
+Corte `6bb2c7f`: **335 pruebas superadas** (169 aplicación/utilidades, 154 evaluación y 12 de interfaz), compilación y CI satisfactorias. La respuesta se presenta antes de los detalles técnicos, con listas, negritas, código y copia completa. Trazas y comparación plegadas; el progreso sigue eventos del servidor. Se distinguen generación terminada, formato comprobado y contenido no validado. [Evidencia vigente](../evaluation/evidence/interface-usability.json).
 
-[Comprobación real de interfaz](../evaluation/evidence/interface-usability.json): generación directa local y Mistral, abstención empírica, demostración local completa, auditoría de evaluación y descargas sin contenido. Mistral suma una reserva adicional de 0,048576 €; acumulado observado 4,942608 €, sin tope total configurado y sin factura observada. Estas pruebas de integración están fuera del experimento P1/P2/P3 y no sustituyen su cierre.
+Comprobación real: un flujo agéntico local, una prueba directa local, copias al portapapeles, exportaciones sin contenido y pantalla de 390 px sin desbordamiento de página. Se conservan las pruebas históricas en Git; esto no es una prueba SUS ni validación independiente. El modelo alteró parte del texto de ejemplo: no se acredita cumplimiento semántico integral.
 
-Corrección de salida interactiva: [evidencia y límites](../evaluation/evidence/output-limit-fix.json). Nuevo valor inicial 2048 tokens; el ejemplo original terminó en 616, sin corte. Se corrige el falso mensaje de ausencia de candidatos y se añaden cinco pruebas de presentación (326 pruebas totales). Las inferencias experimentales congeladas mantienen 512 tokens. La respuesta se completó, pero separa cinco ventajas y cinco limitaciones: no se acredita cumplimiento semántico integral.
+La salida inicial interactiva es 2048 tokens; las capturas experimentales congeladas mantienen 512. La [corrección del corte de salida](../evaluation/evidence/output-limit-fix.json) conserva el fallo original y su repetición controlada.
+
+Mistral sigue sin tope acumulado configurado, con el mismo contador y [política de gasto](../evaluation/evidence/mistral-budget-policy.json). Estas comprobaciones no hacen llamadas de pago. La última reserva acumulada observada continúa en 4,942608 €, con factura desconocida. Groq no cambia. Calidad empírica consolidada, costes, privacidad independiente, P2/P3 y entrega final siguen pendientes según el plan.

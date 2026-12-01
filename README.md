@@ -62,7 +62,7 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 
 ## Usar la interfaz
 
-**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. La salida inicial de la interfaz es 2048 tokens y se muestra antes de ejecutar; puede ajustarse sin cambiar los protocolos experimentales. Un corte de salida se muestra como respuesta incompleta, con su causa y el intento registrado. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar «Usar demostración local» en el recuadro verde situado encima de la solicitud: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. El verificador comprueba formato y terminación, no corrección semántica. [Evidencia](evaluation/evidence/agent-workflow.json).
+**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. La salida inicial de la interfaz es 2048 tokens y se muestra antes de ejecutar; puede ajustarse sin cambiar los protocolos experimentales. Un corte de salida se muestra como respuesta incompleta, con su causa y el intento registrado. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar «Usar demostración local» en el recuadro verde situado encima de la solicitud: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. La respuesta aparece arriba, con listas, negritas, código y «Copiar respuesta». La selección y las trazas quedan plegadas; el progreso muestra etapas reales. «Generación terminada» acredita terminación y formato, con «Contenido no validado» explícito. [Comprobación de interfaz](evaluation/evidence/interface-usability.json) · [Flujo agéntico](evaluation/evidence/agent-workflow.json).
 
 **Probar modelo:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
 
@@ -77,7 +77,7 @@ node --test tests/*.test.js
 npm run build
 ```
 
-**326 pruebas superadas**: 167 Python de aplicación/utilidades, 154 Python de evaluación y 5 de mensajes de la interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 79771d9](https://github.com/maite828/genai-model-selector/actions/runs/46691270993).
+**335 pruebas superadas**: 169 Python de aplicación/utilidades, 154 Python de evaluación y 12 de la interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 6bb2c7f](https://github.com/maite828/genai-model-selector/actions/runs/46693322292).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 

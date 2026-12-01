@@ -1,115 +1,104 @@
 {
-  "version": "interface-usability-v1",
-  "checked_at": "2026-12-01T16:02:30.613432+00:00",
-  "source_commit": "459c5c306df37eefd4296a7b7508a4a37c163a97",
-  "project_limit_eur": null,
-  "budget_policy_evidence": "evaluation/evidence/mistral-budget-policy.json",
-  "reserved_project_total_eur": "4.942608",
-  "actual_invoiced_eur": null,
+  "version": "interface-usability-v2",
+  "checked_at": "2026-12-01T16:41:21.779594+00:00",
+  "source_commit": "6bb2c7f85ec775ec3e51f45944e18cf2f3cd746b",
+  "prior_browser_evidence_commit": "6ca9d9b48a6421320627dccc4ba577ba0e87921d",
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46693322292",
   "tests": {
-    "application_and_utilities": 167,
-    "evaluation": 154,
-    "total": 321,
-    "inference_in_tests": false
+    "python_application_and_utilities": 169,
+    "python_evaluation": 154,
+    "javascript": 12,
+    "total": 335,
+    "all_passed": true,
+    "inference_in_unit_tests": false
   },
   "interface_build_passed": true,
   "changes": [
-    "Single primary agent action; selection preferences and compare-without-generation in disclosure.",
-    "Provider details collapsed; six local and two remote destinations available in direct trial.",
-    "Evaluation progress loads through a read-only endpoint without model calls.",
-    "Paid project cap is explicit null; per-attempt limits, same ledger, privacy and duplicate guard retained.",
-    "Mobile navigation uses labelled buttons and no page-wide horizontal overflow at 390 CSS pixels."
+    "The formatted answer precedes model selection, traces and candidate metrics.",
+    "Technical details and candidate comparison are collapsed; failure and clarification open relevant details.",
+    "Locally rendered headings, lists, emphasis and code; all model-provided HTML escaped; no links or external media rendered.",
+    "Copy buttons use the complete original response in agent and direct modes, and clear stale content on new requests.",
+    "Actual server stages are polled; no simulated percentages or estimated completion.",
+    "Generation termination and structural format checks are distinguished from semantic quality validation."
   ],
   "browser_checks": {
-    "local": {
-      "id": "060d9228-7533-486b-a606-ecd003ba513c",
-      "status": "completed",
-      "model": "llama3.2:latest"
-    },
-    "remote": {
-      "id": "fa17880d-79df-47a2-8e5b-09d46df824f2",
-      "status": "completed",
-      "model": "mistral-large-4-0",
-      "literal_json_matched": true,
-      "reserved_eur": 0.048576
-    },
-    "empirical_agent": {
-      "id": "04b6ed34-4970-4a6b-bc74-481b59999761",
-      "status": "abstained",
-      "new_generator_calls": 0
-    },
-    "demonstration_agent": {
-      "id": "5c60a0c9-cf80-4264-b1a0-5de2176ac585",
-      "status": "completed",
+    "agent": {
+      "decision_id": "5704e49b-9dfb-4e0d-8672-b41fa15c88f4",
+      "run_id": "8621b0bf-d2d9-44cc-906f-8ce7d1ba8fcb",
+      "workflow_status": "completed",
       "model": "llama3.2:latest",
-      "latency_ms": 34191.942,
-      "new_local_generator_calls": 1,
-      "semantic_quality_certified": false
+      "output_tokens": 83,
+      "attempts": 1,
+      "copy_confirmation_seen": true,
+      "clipboard_contains_original_markdown": true,
+      "copied_characters": 298,
+      "rendered_bold_elements": 2,
+      "rendered_code_blocks": 1,
+      "rendered_unsafe_elements": 0,
+      "answer_precedes_details": true,
+      "technical_details_closed": true,
+      "semantic_quality_claimed": false
     },
-    "evaluation": {
-      "id": "756f43cc-74df-45ba-934d-e427125df812",
-      "status": "blocked",
-      "allow_paid_quality": false,
-      "components": {
-        "code": {
-          "planned": 40,
-          "rated": 40,
-          "unrated": 0
+    "direct": {
+      "decision_id": "c40a3b53-b23f-4316-be2d-87754d9c1460",
+      "model": "llama3.2:latest",
+      "status": "completed",
+      "clipboard_json_matches_literal_control": true
+    },
+    "progress": {
+      "run_id": "8621b0bf-d2d9-44cc-906f-8ce7d1ba8fcb",
+      "observations": [
+        {
+          "observed_at": 1796143062.322272,
+          "status": "selecting"
         },
-        "reasoning": {
-          "planned": 40,
-          "rated": 38,
-          "unrated": 2
+        {
+          "observed_at": 1796143064.339222,
+          "status": "generating"
         },
-        "open": {
-          "planned": 120,
-          "rated": 103,
-          "unrated": 17
+        {
+          "observed_at": 1796143082.536463,
+          "status": "completed"
         }
-      },
-      "P2_P3_model_calls": 0
+      ]
     },
-    "exports_verified_without_content": true,
-    "history_navigation_verified": true,
+    "exports_without_content": true,
     "mobile": {
-      "width_css_px": 390,
+      "viewport_css_px": 390,
       "document_width_css_px": 390,
-      "viewport_override_reset": true
+      "answer_precedes_details": true,
+      "details_closed": true,
+      "copy_button_usable": true,
+      "override_reset": true,
+      "desktop_restored_width_css_px": 1388
     },
     "browser_console_errors_or_warnings": []
   },
-  "new_paid_api_calls": 1,
-  "new_direct_local_calls": 1,
-  "new_agent_local_generator_calls": 1,
-  "core_P1_P2_P3_calls": 0,
-  "raw_exports_sha256": {
-    "local": "d11e7f04439da855316fdb82f1f77a18f3c5992924431290319f401a2930c188",
-    "remote": "99d76ed2c6a8c1ebd2a513e817a008d678fef5c36f710b6d9dfc3359afeba3e0",
-    "empirical_abstention": "4fe27da57b87fa30a00d0b60d447b617c02710d4cf68d9cc13e913725af47939",
-    "demonstration": "113dd58596c9df0a72431db54e38c5d634f03414d88c6ff38474653b3138e027",
-    "evaluation": "64a0480e60ee6d805a85c292d20353d20594254f1ca88a4b788e290fab3cd45e"
+  "sources_sha256": {
+    "src/main.js": "e312b3473acbc3b0aec09019f3e56c9309ab0bddc8a91941d45f1fcf476e1e59",
+    "src/style.css": "7f84ec9bc6bc250629317993aeaaea7cf3f8306490a2d8d11baec6657a79a519",
+    "src/response-format.js": "e1c5019a0f0af4d344d33d859c0ed03de05e87660c37ff0e5ae3433cdc6a25d1",
+    "index.html": "09cc34e8ae200b47b0019dd70329ec6c672ad73a1b6a12b4696b3ab0445cb577",
+    "app.py": "7fe67b1db79509bc912395a0014c604f08f5f6fc188646bb5d95a6ceacccf774",
+    "agent_workflow.py": "23e91f4a1850516a22a789de02f0b992a7cf17717ce2e01c7ef6b33b21dcbf2e"
+  },
+  "export_sha256": {
+    "agent": "ceb95f00d2b83ae88fe74c1bdf083ff4b9e8f61ae9417261a8dc32edb7db9fde",
+    "direct": "f536c15b31c5298396b363031711bdbba23711b3226fdb898d0e22dc31bc4849"
   },
   "screenshot": {
     "path": "evaluation/evidence/interface-current.jpg",
-    "sha256": "dd762efec70399192d7f6e2baac60c45f71ff2f00508fec482fbfbea0d79d2fb",
-    "layout_follow_up": {
-      "date_local": "2026-12-01",
-      "change": "Moved Usar demostración local to a prominent green panel above the prompt, enlarged the switch and linked its help text.",
-      "source_sha256": {
-        "index.html": "e3759c8adbb7ba4e53c276dd1baf12ab301d7749bc25878341b95f52918b717d",
-        "src/style.css": "716f2c4b1ab7aeadd1561849ef5d5f7c6d4488fb36b7ac42862a8d206114581e"
-      },
-      "browser_checked_on_and_off": true,
-      "default_enabled": false,
-      "new_model_calls": 0,
-      "build_passed": true
-    }
+    "sha256": "07752bea78d70bcd2db74ba93250406b2313aca0d2afdb5aea39bc0b377cef08"
   },
+  "new_paid_api_calls": 0,
+  "new_local_generator_calls": 2,
+  "P1_P2_P3_model_calls": 0,
+  "project_budget_policy_changed": false,
   "limitations": [
-    "Engineering smoke checks, not independent usability study or SUS.",
-    "Synthetic demonstration metrics do not validate the empirical catalogue.",
-    "Historical frozen sources and budgets are unchanged; read-only audit uses their archived Git pins.",
-    "Paid execution cannot resume an old frozen protocol after source/configuration drift."
-  ],
-  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46685663970"
+    "Engineering checks by the assistant on controlled examples, not an independent usability study or SUS.",
+    "Markdown support is an intentionally small subset; links, HTML and embedded media are displayed as text.",
+    "The model changed some requested sample wording/code; this proves display/copy and normal completion, not exact instruction compliance.",
+    "Live progress sampling observed selecting, generating and completed; tests verify all emitted stages.",
+    "The empirical catalogue and remaining experimental gates are unchanged."
+  ]
 }
