@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "f32204610be1ec770bf1f9db203c8d438b8ae86fce5d5512573ef4c80a223268",
+  "source_document_sha256": "ad8e6b8df4b59cab99f584180e26d5c76bc4ab452b3fe72dd8482759a4cacead",
   "core": {
     "generators": 2,
     "families": 5,
@@ -68,7 +68,7 @@
         "RF-05"
       ],
       "status": "P1_partial_quality_not_consolidated",
-      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general. Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática. Control Mistral posterior: tres llamadas, dos truncadas; umbral fallido, cero valoraciones P1. Reserva tras ese control 1,165824 €; no se habilita el juez.",
+      "evidence": "P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente. Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general. Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática. Control Mistral posterior: tres llamadas, dos truncadas; umbral fallido, cero valoraciones P1. Reserva tras ese control 1,165824 €; no se habilita el juez. Control v2 posterior, en protocolo separado: seis llamadas de dos casos; cinco completas y una truncada. Ocho de nueve ordinarios elegibles y dos de tres abstenciones esperadas; umbral fallido, cero valoraciones P1. No se combinan protocolos ni se repiten controles selectivamente. Reserva acumulada al corte 1,603008 € de 5 €, incluidas tres ejecuciones directas registradas; factura desconocida.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -145,9 +145,9 @@
         "RT-02"
       ],
       "status": "implemented_partial_validation",
-      "evidence": "Analizador local con herramientas y límites implementado; agentes de respuesta exploratorios retirados del árbol actual y conservados en el historial. Recuperación probada con simulación.",
+      "evidence": "Tres roles LLM locales implementados con contextos separados: analista, coordinador operativo y coordinador de evaluación. Tres controles reales de navegador: aclaración, abstención empírica por ausencia de métricas y demostración local completa; ocho destinos inspeccionados y dos perfiles sintéticos admisibles. Un generador local ejecutado, sin llamadas remotas. WSM y políticas siguen como servicios deterministas; el verificador comprueba formato y terminación, no calidad semántica. Validación independiente y campaña integral de fallos pendientes.",
       "deliverable": "Trazas reales de inspección, aclaración, selección, abstención y límites; campaña controlada de fallos locales y contrato de salidas.",
-      "acceptance": "Se distingue autonomía del analizador y servicios deterministas. No se atribuye al sistema una capacidad que solo existe como experimento."
+      "acceptance": "Se distingue autonomía de los tres roles LLM y servicios deterministas. No se atribuye calidad semántica al verificador de formato ni calibración empírica a la demostración. Exactitud general, fallos y límites deben evaluarse con sus propios denominadores."
     },
     {
       "id": "C09",
@@ -178,7 +178,7 @@
         "OE7"
       ],
       "status": "blocked_by_prerequisites_not_executed",
-      "evidence": "P3 y P3-op todavía no ejecutados.",
+      "evidence": "P2/P3 y P3-op todavía no ejecutados. Capturador por lotes de hasta diez asignaciones implementado con protocolo derivado congelado, comprobación de fuentes en Git y registros de calidad/coste; ejecución autorizada futura solo probada con simulación. El control real se bloquea por falta de congelación antes de interpretar contenido sellado. Los dos recorridos del agente de evaluación no abrieron P2/P3 ni llamaron generadores de esas fases.",
       "deliverable": "150 respuestas de P3 y 30 inferencias P3-op del selector/B1/B2 sobre diez solicitudes elegidas antes de resultados.",
       "acceptance": "Solo tras congelar catálogo, política, comparadores, perfil y materiales; sin reintentos selectivos ni cambios tras abrir resultados."
     },
@@ -200,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "262 pruebas superadas: 138 aplicación/utilidades y 124 evaluación. Cobertura 4a1aba2: 1385/1606 líneas y 420/574 ramas en 21 módulos. Ocho controles directos completados, seis locales por API y dos remotos desde navegador; bloqueo previo de un ejemplo sensible y descarga de metadatos verificados. No es validación de calidad ni auditoría integral de red.",
+      "evidence": "290 pruebas superadas: 161 aplicación/utilidades y 129 evaluación. Cobertura 16298df: 1724/1999 líneas y 518/728 ramas en 23 módulos. CI Linux satisfactoria. Se mantienen los ocho controles directos anteriores y se añaden tres recorridos operativos con agentes y dos de evaluación en navegador real, con descargas sin contenido verificadas. No es validación independiente de calidad ni auditoría integral de red.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 86 páginas, 96 entradas verificadas y estilos UNIR conservados; siete páginas modificadas inspeccionadas y 79 idénticas a una revisión previa. Código 4a1aba2 con CI satisfactoria, 262 pruebas y cobertura medida. Documenta el modo manual de ocho destinos sin activación empírica ni cambios al núcleo experimental. Calidad consolidada, costes, privacidad independiente y comparación final pendientes.",
+      "evidence": "Memoria de 86 páginas, 96 entradas verificadas y estilos UNIR conservados; 24 páginas modificadas inspeccionadas y 62 idénticas a una revisión previa. Código 16298df con CI satisfactoria, 290 pruebas y cobertura medida. Documenta tres roles LLM, componentes, captura real del coordinador, controles de evaluación fallidos y captura futura condicionada, sin activación empírica ni cambios al núcleo de 430 inferencias. Calidad consolidada, costes, privacidad independiente y comparación final pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -229,7 +229,7 @@
     "Groq": "Implemented and explored; final participation fixed before P3, budget 0 and configured quotas preserved.",
     "SUS": "Optional with real external participants; never fabricate scores.",
     "AHP_TOPSIS": "Outside current mandatory core, retained explicitly as extensions.",
-    "advanced_multiagent_and_multimodality": "Future extensions; existing local analyst evaluated as actually implemented."
+    "advanced_multiagent_and_multimodality": "Advanced autonomy and multimodality remain extensions; three bounded local LLM roles are now implemented and described with their actual evidence and limitations."
   },
   "human_conditions": [
     "No personal reviewer scores or signatures are fabricated. The adopted objective/AI design records zero human validation and does not claim academic acceptance.",
@@ -293,7 +293,9 @@
     "status": "P1_public_reasoning_20_captured_remaining_quality_and_P2_P3_pending",
     "evidence": "evaluation/evidence/mistral-reasoning.json",
     "P1_inferences": 20,
-    "P2_P3_inferences": 0
+    "P2_P3_inferences": 0,
+    "reserved_project_total_eur": "1.603008",
+    "actual_invoiced_eur": null
   },
   "additional_P1_remote_generator_calls": 20,
   "possible_extension_40_calls": {
@@ -331,6 +333,22 @@
     "controls_completed": 8,
     "additional_to_core": true,
     "quality_evidence": false,
-    "mistral_reserved_eur": "1.214400"
+    "mistral_reserved_eur": "1.214400",
+    "reservation_scope": "Historical cut of the eight original direct controls; current shared project reservation is recorded in mistral_extension."
+  },
+  "agent_automation": {
+    "local_llm_roles": 3,
+    "model": "qwen2.5:latest",
+    "separate_contexts": true,
+    "operational_evidence": "evaluation/evidence/agent-workflow.json",
+    "evaluation_evidence": "evaluation/evidence/evaluation-agent.json",
+    "runtime_browser_controls": 3,
+    "evaluation_browser_runs": 2,
+    "phase_capture_implemented": true,
+    "authorized_phase_capture_live_path_exercised": false,
+    "P2_P3_model_calls": 0,
+    "policies_and_wsm": "deterministic_services",
+    "verifier_scope": "format_and_termination_not_semantic_quality",
+    "independent_quality_or_academic_approval_claimed": false
   }
 }

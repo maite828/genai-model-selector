@@ -24,7 +24,7 @@ Para explorar solo selección e interfaz, sin generar respuestas:
 
 ## Estado actual
 
-La aplicación incluye interfaz local, selección WSM, restricciones de privacidad, abstención, ejecución Ollama, recuperación acotada e historial de trazas sin prompt ni respuesta. El analizador agéntico opcional utiliza herramientas locales y puede pedir aclaraciones; las restricciones se aplican en código. Hay un adaptador externo genérico y perfiles opcionales para Groq Free y Mistral de pago con presupuesto acotado.
+La aplicación incorpora tres roles agénticos locales: analista, coordinador operativo y coordinador de evaluación, sobre Qwen2.5 con contextos separados. «Resolver con agentes» consulta candidatos y coordina selección, ejecución y verificación; «Evaluación» audita materiales y coordina fases autorizadas. WSM, privacidad, presupuesto y validación de formato permanecen en servicios deterministas. La ejecución directa permite probar seis modelos locales, Groq Free y Mistral dentro de los límites configurados. El historial conserva metadatos sin prompt ni respuesta.
 
 **El catálogo predeterminado es de demostración:** sus métricas sintéticas no son resultados empíricos. La evaluación formal del TFM sigue pendiente. El detector de sensibilidad tiene errores conocidos y la inspección completa de comunicaciones todavía no está cerrada.
 
@@ -49,6 +49,7 @@ Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y 
 | --- | --- |
 | `app.py`, `router.py`, `agent.py` | API, selección y analizador local |
 | `direct.py`, `connections.py` | Ejecución directa e inventario de proveedores |
+| `agent_workflow.py`, `evaluation_agent.py` | Coordinadores locales con herramientas y barreras de evidencia |
 | `execution.py`, `external.py`, `privacy.py` | Ejecución y controles |
 | `catalogue.py`, `resources.py`, `costing.py`, `energy.py`, `verification.py` | Catálogo, métricas y validación de salidas |
 | `src/`, `index.html` | Interfaz |
@@ -77,7 +78,7 @@ Por defecto solo verifica la preparación, sin red. La generación exige activac
 npm run build
 ```
 
-Validación vigente: **262 pruebas superadas** (138 de aplicación/utilidades y 124 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
+Validación vigente: **290 pruebas superadas** (161 de aplicación/utilidades y 129 de materiales/evaluación) e interfaz compilada. Estas pruebas no ejecutan inferencias reales. GitHub Actions repite instalación, compilación y pruebas simuladas. Su resultado corresponde al commit de cada ejecución; no demuestra que el experimento esté terminado.
 
 Los secretos, respuestas, revisiones, bases locales y materiales completos P2/P3 permanecen en `data/`, excluido de Git. Los pilotos e informes anteriores se conservan en el [historial anterior a la limpieza](https://github.com/maite828/genai-model-selector/tree/e78942b704a097539db4e73d86370bcd7367935e).
 
@@ -85,9 +86,9 @@ Las [correcciones y diagnósticos de calidad](evaluation/experiment/CORRECTIONS.
 
 La [valoración de P1](evaluation/experiment/GRADING.md) conserva incertidumbre y fallos del instrumento. Evidencias: [desarrollo de calidad](evaluation/evidence/p1-quality-development.json), [contratos de código](evaluation/evidence/code-contract-audit.json) y [conexión Mistral](evaluation/evidence/mistral-connection.json).
 
-Cobertura Python: 1385/1606 líneas (86,24 %) y 420/574 ramas (73,17 %) en 21 módulos de la raíz. Excluye navegador e inferencia real; mide ejecución de código, no suficiencia de las aserciones. [Evidencia y alcance](evaluation/evidence/python-coverage.json). Para repetir: instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
+Cobertura Python: 1724/1999 líneas (86,24 %) y 518/728 ramas (71,15 %) en 23 módulos de la raíz. Excluye navegador e inferencia real; mide ejecución de código, no suficiencia de las aserciones. [Evidencia y alcance](evaluation/evidence/python-coverage.json). Para repetir: instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
-La [CI del código verificado 4a1aba2](https://github.com/maite828/genai-model-selector/actions/runs/46538970854) terminó satisfactoriamente. La [memoria actualizada](evaluation/evidence/thesis.json) conserva 86 páginas y 96 entradas de índices contrastadas; el Word permanece como documento local, sin credenciales ni datos completos P2/P3 en el repositorio.
+La [CI del código verificado 16298df](https://github.com/maite828/genai-model-selector/actions/runs/46545382928) terminó satisfactoriamente. La [memoria actualizada](evaluation/evidence/thesis.json) conserva 86 páginas y 96 entradas de índices contrastadas; el Word permanece como documento local, sin credenciales ni datos completos P2/P3 en el repositorio.
 
 ## Caracterización remota vigente
 
@@ -115,4 +116,18 @@ En la interfaz, abrir **Ejecución directa**, elegir proveedor y modelo, escribi
 
 Disponibles en este equipo: Qwen3 8B, Gemma3, Llama3.2, Mistral local, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. La lista local se obtiene de Ollama. Los perfiles remotos privados se leen por proveedor, sin cambiar el perfil WSM. No se descargan modelos ni se reinician cuotas o presupuestos.
 
-Ocho controles literales completados: seis locales por API y dos remotos desde el navegador. Un ejemplo ficticio de ingresos fue bloqueado antes del envío remoto. Historial y descarga conservan metadatos; editar el formulario retira el resultado anterior. Son pruebas de integración ajenas a P1/P2/P3 y no acreditan calidad ni activan el catálogo empírico. Reserva Mistral actual: **1,214400 € de 5 €**, factura desconocida. Groq mantiene presupuesto 0 €. [Evidencia](evaluation/evidence/direct-execution.json).
+Ocho controles literales completados: seis locales por API y dos remotos desde el navegador. Un ejemplo ficticio de ingresos fue bloqueado antes del envío remoto. Historial y descarga conservan metadatos; editar el formulario retira el resultado anterior. Son pruebas de integración ajenas a P1/P2/P3 y no acreditan calidad ni activan el catálogo empírico. Reserva Mistral tras esos controles directos: **1,214400 € de 5 €**, factura desconocida. Groq mantiene presupuesto 0 €. [Evidencia](evaluation/evidence/direct-execution.json).
+
+## Automatización con agentes
+
+**Selección y ejecución:** el botón «Analizar, seleccionar y ejecutar» delega en un analista y un coordinador locales sobre Qwen2.5, con contextos separados. El modelo elige herramientas; los servicios conservan WSM, restricciones y ejecución acotada. El modo empírico excluye métricas ausentes. Para probar el flujo actual hay que activar expresamente la demostración local, que solo usa los dos perfiles sintéticos disponibles. Los otros seis destinos se inspeccionan y quedan excluidos por falta de métricas o vinculación. No se asignan puntuaciones ficticias para incorporarlos.
+
+Tres controles reales: una petición de aclaración, una abstención empírica y un flujo local completo de código en 35,438 s. La respuesta incluyó Markdown; solo se comprobó formato de texto y terminación, sin certificar corrección semántica. La traza omite solicitud, respuesta y razonamiento libre. Un identificador persistente bloquea repetir el mismo envío.
+
+**Evaluación:** la vista «Evaluación» ofrece un coordinador local que verifica las particiones por hash, recalcula las 200 respuestas P1 originales y coordina controles de calidad. La valoración remota requiere la opción expresa de presupuesto y conserva el tope compartido de 5 €. Mistral v2 usó seis llamadas de dos controles: cinco completas, una truncada, ocho de nueve casos ordinarios elegibles y dos de tres abstenciones requeridas. El umbral falló: cero valoraciones P1. Un recorrido posterior confirmó bloqueos sin llamadas de pago.
+
+La captura P2/P3 está implementada por lotes de hasta diez asignaciones, con protocolo derivado explícito, fuentes congeladas en Git, recibos de calidad/coste y diarios que impiden repetir intentos. P3 exige completar P2 y congelar su ajuste. Las rutas autorizadas se probaron con ejecución simulada; la comprobación real se detuvo antes de abrir P3 porque falta el protocolo final. No hay resultados P2/P3 ni comparación final.
+
+Reserva acumulada al corte: **1,603008 € de 5 €**, con factura desconocida. Incluye seis nuevos controles del juez y otras dos ejecuciones directas registradas desde el corte anterior. Los agentes no convierten los controles fallidos en calidad válida ni activan el catálogo.
+
+[Evidencia del flujo](evaluation/evidence/agent-workflow.json) · [Coordinador de evaluación](evaluation/evidence/evaluation-agent.json) · [Controles Mistral v2](evaluation/evidence/mistral-quality-controls-v2.json).

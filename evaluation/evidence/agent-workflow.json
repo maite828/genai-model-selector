@@ -1,0 +1,86 @@
+{
+  "date_local": "2026-12-01",
+  "version": "agent-workflow-acceptance-v1",
+  "execution_source_commit": "12b9987a1f982bc58a04c0297843a026758722b4",
+  "current_code_commit": "16298dfd0c98b0498c53fbd0ee13b4944aaa9490",
+  "roles": {
+    "analyst": "local_llm_agent",
+    "coordinator": "local_llm_agent",
+    "evaluation_coordinator": "local_llm_agent",
+    "selector": "deterministic_wsm",
+    "verifier": "format_and_termination_only"
+  },
+  "model": "qwen2.5:latest",
+  "independent_models_or_human_judges_claimed": false,
+  "controls": [
+    {
+      "record_id": "701f7191-9121-4154-b01c-e335d8224cb6",
+      "workflow_status": "completed",
+      "evidence_mode": "demonstration",
+      "latency_ms": 35437.784,
+      "tools": [
+        "analyze_request",
+        "inspect_candidates",
+        "rank_candidates",
+        "execute_selection",
+        "verify_result"
+      ],
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "agent_status": "completed",
+      "coordinator_turns": 5,
+      "analyst_turns": 4,
+      "candidate_count": 8,
+      "admissible_count": 2,
+      "generator_attempts": 1
+    },
+    {
+      "record_id": "1438587b-85ac-4a34-a54f-d29f3c2dbe93",
+      "workflow_status": "abstained",
+      "evidence_mode": "empirical",
+      "latency_ms": 19050.974,
+      "tools": [
+        "analyze_request",
+        "inspect_candidates",
+        "rank_candidates"
+      ],
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "agent_status": "completed",
+      "coordinator_turns": 3,
+      "analyst_turns": 4,
+      "candidate_count": 8,
+      "admissible_count": 0,
+      "generator_attempts": 0
+    },
+    {
+      "record_id": "090d4936-b777-48a6-9592-4165f927eab0",
+      "workflow_status": "needs_clarification",
+      "evidence_mode": "empirical",
+      "latency_ms": 22819.232,
+      "tools": [
+        "analyze_request"
+      ],
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "agent_status": "needs_clarification",
+      "coordinator_turns": 1,
+      "analyst_turns": 4,
+      "candidate_count": 8,
+      "admissible_count": 0,
+      "generator_attempts": 0
+    }
+  ],
+  "remote_generator_calls": 0,
+  "local_generator_calls": 1,
+  "P1_P2_P3_cases_used": 0,
+  "limitations": [
+    "Single synthetic integration scenarios, not held-out accuracy or performance estimates.",
+    "Empirical mode abstains with the current demonstration catalogue.",
+    "Demo mode admits only the two local synthetic profiles; other destinations are inspected but lack metrics.",
+    "The text response includes Markdown fences; format validation does not certify instruction compliance or semantic correctness.",
+    "Latency includes both local agents and generation; no performance-target compliance or quality superiority claimed."
+  ],
+  "download_omits_prompt_and_response": true,
+  "private_records_sha256": "1d6f1d0ae80ad9fcfade5777710a2f71119b052079ada95213827b5b65939fe7",
+  "screenshots": {
+    "agent-runtime.jpg": "5a606806540d9dd3a34b15fd9914fc04b02d83ce01e10191fc54b7a71d2e0ff6"
+  }
+}

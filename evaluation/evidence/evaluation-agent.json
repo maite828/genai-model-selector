@@ -1,0 +1,121 @@
+{
+  "version": "evaluation-agent-acceptance-v1",
+  "date_local": "2026-12-01",
+  "runs": [
+    {
+      "run_id": "4697fddf-128a-47d4-a594-7123cb1f2929",
+      "source_commit": "16298dfd0c98b0498c53fbd0ee13b4944aaa9490",
+      "version": "evaluation-coordinator-v2",
+      "status": "blocked",
+      "paid_quality_authorized": false,
+      "tools": [
+        "inspect_state",
+        "verify_materials",
+        "summarize_p1",
+        "check_quality",
+        "assess_readiness",
+        "finish_report"
+      ],
+      "readiness": {
+        "status": "blocked",
+        "blockers": [
+          "quality_controls_not_passed",
+          "open_quality_P1_not_complete",
+          "quality_profile_not_consolidated",
+          "empirical_catalogue_not_activated",
+          "defensible_cost_profiles_missing",
+          "final_protocol_freeze_pending"
+        ],
+        "P2_P3_released": false,
+        "automatic_catalogue_activation": false,
+        "human_or_director_approval_claimed": false
+      },
+      "material_check": {
+        "verified": true,
+        "counts": {
+          "P1": 100,
+          "P2": 25,
+          "P3": 75
+        },
+        "sealed_files_hashed": 8,
+        "P2_P3_content_parsed": false,
+        "semantic_independence_validated": false
+      },
+      "P1_results_recomputed": 200,
+      "report_sha256": "7656a87972b7fe50167bc26f750090b6628ab7810c7a170fa715ce9b4ac88bde",
+      "P2_P3_model_calls": 0
+    },
+    {
+      "run_id": "9dc16bf6-4e86-4635-a234-f3e8aec037b2",
+      "source_commit": "64aa9e083d499776cdb22400aa4d089147bb5bfa",
+      "version": "evaluation-coordinator-v1",
+      "status": "blocked",
+      "paid_quality_authorized": true,
+      "tools": [
+        "inspect_state",
+        "verify_materials",
+        "summarize_p1",
+        "check_quality",
+        "assess_open_answers",
+        "assess_readiness",
+        "finish_report"
+      ],
+      "readiness": {
+        "status": "blocked",
+        "blockers": [
+          "quality_controls_not_passed",
+          "quality_P1_not_complete",
+          "empirical_catalogue_not_activated",
+          "defensible_cost_profiles_missing",
+          "final_protocol_freeze_pending",
+          "P2_P3_capture_not_implemented_in_this_agent"
+        ],
+        "P2_P3_released": false,
+        "automatic_catalogue_activation": false,
+        "human_or_director_approval_claimed": false
+      },
+      "material_check": {
+        "verified": true,
+        "counts": {
+          "P1": 100,
+          "P2": 25,
+          "P3": 75
+        },
+        "sealed_files_hashed": 8,
+        "P2_P3_content_parsed": false,
+        "semantic_independence_validated": false
+      },
+      "P1_results_recomputed": 200,
+      "report_sha256": "fbf51def7e8a308e80399a34fd0f9421d0ae150aa632e055510fafb8ce4c9de1",
+      "P2_P3_model_calls": 0
+    }
+  ],
+  "quality_control_evidence": "evaluation/evidence/mistral-quality-controls-v2.json",
+  "P2_P3_released": false,
+  "phase_capture_implemented": true,
+  "phase_capture_live_guard": {
+    "phase": "P3",
+    "status": "blocked",
+    "new_attempts": 0,
+    "sealed_content_parsed": false,
+    "blockers": [
+      "final_protocol_freeze_pending"
+    ]
+  },
+  "unit_tests_only_for_authorized_future_phase_execution": true,
+  "downloaded_report_verified_in_browser": true,
+  "reserved_eur_as_of": "2026-12-01T01:33:39.738982+01:00",
+  "reserved_project_total_eur": "1.603008",
+  "project_limit_eur": "5",
+  "other_direct_calls_since_prior_receipt": 2,
+  "actual_invoiced_eur": null,
+  "screenshots": {
+    "agent-evaluation.jpg": "42714a7c32e5364076cb543ca917fa17d502fb513125476ef5d1a25569873562"
+  },
+  "limitations": [
+    "Autonomous tool orchestration and technical gates are not academic approval or independent quality validation.",
+    "No P2/P3 inference, hypothesis comparison or empirical catalogue activation in these runs.",
+    "Gated phase capture is implemented and tested with mocked execution, but its authorized live path is not yet exercised.",
+    "Open-answer quality and five-family empirical profiles remain incomplete."
+  ]
+}
