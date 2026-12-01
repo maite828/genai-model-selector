@@ -103,7 +103,7 @@ function renderDecision() {
   $('execution').hidden=!c;
   if(c){
     const binding=destination(c);
-    $('execute-btn').disabled=!binding;
+    $('execute-btn').hidden=!!r.workflow;$('execute-btn').disabled=!binding;
     $('execute-btn').lastChild.textContent=c.location==='local'?'Ejecutar en Ollama':`Ejecutar ${configuredTarget(c) || 'en proveedor externo'}`;
     $('execution-note').textContent=binding?`Destino ${c.location==='local'?'local':'externo'}: ${binding}. Calidad: ${evidenceName(c.evidence?.quality).toLowerCase()}.`:
       c.location==='remote'?'Conexión externa preparada y desactivada. Presupuesto API: '+fmt(config.api_budget_eur,2)+' €.':'Modelo Ollama sin vincular. Solo selección, sin generación.';
@@ -114,11 +114,19 @@ function renderDecision() {
     panel.innerHTML=`<h4>Agente local · ${escape(status)}</h4><p>${escape(r.clarification?.message || 'Tipo de tarea: '+({knowledge:'Conocimiento',reasoning:'Razonamiento',code:'Código',summary:'Resumen',writing:'Redacción'})[r.agent.effective_task])}</p><small>${escape(r.agent.requested_model)} · ${fmt(r.agent.latency_ms/1000,2)} s</small><ol>${r.agent.steps.map(step=>`<li>${step.tools.map(name=>escape(({inspect_request:'Revisó la solicitud',inspect_catalogue:'Consultó el catálogo',inspect_models:'Comprobó los modelos locales',submit_analysis:'Concluyó el análisis',request_clarification:'Pidió una aclaración'})[name]||'Herramienta de análisis')).join(' → ')}</li>`).join('')}</ol>`;
     $('decision').append(panel);
   }
+  if(r.workflow){
+    const panel=document.createElement('div');panel.className='agent-result';
+    const labels={analyze_request:'Delegó al analista local',inspect_candidates:'Consultó candidatos y evidencia',rank_candidates:'Solicitó la selección WSM',execute_selection:'Ejecutó el ganador autorizado',verify_result:'Comprobó formato y terminación',finish:'Finalizó'};
+    const states={completed:'Completado',selected:'Seleccionado',abstained:'Abstención',needs_clarification:'Necesita aclaración',failed:'No completado'};
+    panel.innerHTML=`<h4>Agente coordinador · ${escape(states[r.workflow.status] || r.workflow.status)}</h4><p>${r.workflow.evidence_mode==='demonstration'?'Demostración local con métricas sintéticas; no es evaluación científica.':'Exige métricas empíricas. Las métricas ausentes impiden ejecutar.'}</p><small>${escape(r.workflow.coordinator_model)} · ${fmt(r.workflow.latency_ms/1000,2)} s</small><ol>${r.workflow.steps.map(step=>`<li>${step.tools.map(t=>escape(labels[t] || 'Herramienta autorizada')).join(' → ')}</li>`).join('')}</ol>${r.workflow.reason?`<p>Motivo: ${escape(({no_candidate_with_required_evidence:'No hay candidatos con la evidencia y restricciones necesarias.',coordinator_timeout:'Se agotó el tiempo del flujo; consulta si hay un intento con resultado desconocido.',coordinator_context_limit:'La solicitud y observaciones superan el límite del coordinador.'})[r.workflow.reason] || r.workflow.reason)}</p>`:''}`;
+    $('decision').append(panel);
+    $('execution-note').textContent='Selección y ejecución coordinadas por agentes locales. Calidad semántica no certificada.';
+  }
   renderTable();
 }
 function setBusy(value){
   busy=value;
-  $('route-btn').disabled=value;
+  $('route-btn').disabled=value;$('agent-run-btn').disabled=value;
   $('request-form').setAttribute('aria-busy',String(value));
   $('route-btn').lastChild.textContent=value?'Procesando…':'Evaluar selección';
   document.querySelectorAll('#request-form input, #request-form textarea, #request-form select, #request-form .segmented button').forEach(el=>el.disabled=value);
@@ -155,7 +163,7 @@ $('execute-btn').addEventListener('click',async()=>{
 });
 async function showHistory(){
   const rows=await api('history');
-  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.purpose==='direct_trial'?'Prueba directa · '+(r.execution?.model || r.execution?.requested_model || r.selected?.name || 'Sin completar'):r.purpose?'Prueba de conexión Groq':r.selected?.name||'Abstención')} <span class="badge neutral">${executionNames[r.execution?.status]||(r.status==='abstained'?'Abstención':'Selección')}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Sin decisiones registradas</h3></div>';
+  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.purpose==='agent_workflow'?'Flujo agéntico · '+(r.execution?.model || r.selected?.name || 'Abstención'):r.purpose==='direct_trial'?'Prueba directa · '+(r.execution?.model || r.execution?.requested_model || r.selected?.name || 'Sin completar'):r.purpose?'Prueba de conexión Groq':r.selected?.name||'Abstención')} <span class="badge neutral">${executionNames[r.execution?.status]||(r.status==='abstained'?'Abstención':'Selección')}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Sin decisiones registradas</h3></div>';
   document.querySelectorAll('.history-download').forEach(btn=>btn.addEventListener('click',()=>download(rows.find(r=>r.id===btn.dataset.id))));createIcons({icons});
 }
 async function checkHealth(){
@@ -261,4 +269,20 @@ $('direct-form').addEventListener('submit',async e=>{
   }finally{
     setBusy(false);document.querySelectorAll('#direct-form input,#direct-form textarea,#direct-form select,#direct-form button').forEach(el=>el.disabled=false);$('refresh-direct').disabled=false;$('direct-export').disabled=!directRecord;updateDirect();
   }
+});
+
+$('agent-run-btn').addEventListener('click',async()=>{
+  if(busy || !config)return;
+  if(!$('request-form').reportValidity())return;
+  const request={...requestBody(),analysis_mode:'agent'};
+  const body={run_id:crypto.randomUUID(),request,evidence_mode:$('agent-demo').checked?'demonstration':'empirical',execute:true};
+  invalidate();setBusy(true);$('agent-progress').textContent='Los agentes locales están analizando y coordinando la solicitud. Puede tardar varios minutos. No se repite automáticamente.';
+  try{
+    const result=await api('agent/run',body);current=result.decision;renderDecision();
+    if(result.response!=null){$('response').textContent=result.response;$('response').hidden=false;}
+    $('agent-progress').textContent=current.workflow.status==='completed'?'Flujo completado y formato verificado.':current.workflow.status==='abstained'?'Abstención: falta evidencia o no se cumplen las restricciones.':'Consulta la traza del coordinador.';
+  }catch(err){
+    if(err.decision){current=err.decision;renderDecision();}
+    showError(err);$('agent-progress').textContent='Flujo no completado. Revisa la traza antes de iniciar otro.';
+  }finally{setBusy(false);}
 });

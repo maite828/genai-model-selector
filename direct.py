@@ -52,7 +52,7 @@ async def available_models(active):
                 if not isinstance(name, str) or model.get('remote_host') or model.get('remote_model') or 'cloud' in name.lower():
                     continue
                 models.append({'id': 'ollama:'+name, 'provider': 'Ollama', 'model': name,
-                               'location': 'local', 'ready': True, 'blockers': []})
+                               'location': 'local', 'ready': True, 'blockers': [], 'digest': model.get('digest')})
             ollama = True
     except (httpx.HTTPError, ValueError, TypeError, AttributeError):
         pass

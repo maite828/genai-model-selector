@@ -20,6 +20,7 @@ from resources import snapshot
 from costing import attach_local_accounting
 from connections import connection_profiles
 from direct import DirectRequest, available_models, execute_direct
+from agent_workflow import WorkflowRequest, CoordinatorPolicy, run_workflow
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv('TFM_DB_PATH', ROOT / 'data' / 'decisions.sqlite'))
@@ -96,6 +97,30 @@ def health():
 @app.get('/api/direct/models')
 async def direct_models():
     return await available_models(EXTERNAL)
+
+
+@app.post('/api/agent/run')
+async def agent_workflow(body: WorkflowRequest):
+    # Persistent claim prevents a browser/network retry from repeating inference.
+    with database() as conn:
+        conn.execute('CREATE TABLE IF NOT EXISTS workflow_runs (id TEXT PRIMARY KEY, status TEXT NOT NULL, decision_id TEXT)')
+        try:
+            conn.execute('INSERT INTO workflow_runs VALUES (?, ?, NULL)', (str(body.run_id), 'running'))
+        except sqlite3.IntegrityError:
+            return JSONResponse({'detail':'Este identificador de ejecución ya se ha utilizado. No se repite el envío.'}, status_code=409)
+    try:
+        record, response, status = await run_workflow(body, EXTERNAL, LOCAL_BINDINGS, REMOTE_LEDGER,
+                policy=CoordinatorPolicy(model=AGENT_POLICY.model), analyst_policy=AGENT_POLICY)
+        save(record)
+        with database() as conn:
+            conn.execute('UPDATE workflow_runs SET status=?, decision_id=? WHERE id=?',
+                         (record['workflow']['status'], record['id'], str(body.run_id)))
+        return JSONResponse({'decision':record,'response':response,
+                             'detail':'Flujo agéntico no completado; consulta la traza.'}, status_code=status)
+    except Exception:
+        with database() as conn:
+            conn.execute('UPDATE workflow_runs SET status=? WHERE id=?', ('interrupted', str(body.run_id)))
+        raise
 
 
 @app.post('/api/direct/execute')
