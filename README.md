@@ -62,7 +62,7 @@ Pendientes: consolidación de calidad, costes defendibles, catálogo empírico, 
 
 ## Usar la interfaz
 
-**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar expresamente la demostración local: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. El verificador comprueba formato y terminación, no corrección semántica. [Evidencia](evaluation/evidence/agent-workflow.json).
+**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar «Usar demostración local» en el recuadro verde situado encima de la solicitud: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. El verificador comprueba formato y terminación, no corrección semántica. [Evidencia](evaluation/evidence/agent-workflow.json).
 
 **Probar modelo:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
 

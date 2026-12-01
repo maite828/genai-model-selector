@@ -91,7 +91,19 @@
   },
   "screenshot": {
     "path": "evaluation/evidence/interface-current.jpg",
-    "sha256": "ee3b166e3d2011ca7c54c58ea14b8484d02cddbc98708bc852d3688317e9982a"
+    "sha256": "dd762efec70399192d7f6e2baac60c45f71ff2f00508fec482fbfbea0d79d2fb",
+    "layout_follow_up": {
+      "date_local": "2026-12-01",
+      "change": "Moved Usar demostración local to a prominent green panel above the prompt, enlarged the switch and linked its help text.",
+      "source_sha256": {
+        "index.html": "e3759c8adbb7ba4e53c276dd1baf12ab301d7749bc25878341b95f52918b717d",
+        "src/style.css": "716f2c4b1ab7aeadd1561849ef5d5f7c6d4488fb36b7ac42862a8d206114581e"
+      },
+      "browser_checked_on_and_off": true,
+      "default_enabled": false,
+      "new_model_calls": 0,
+      "build_passed": true
+    }
   },
   "limitations": [
     "Engineering smoke checks, not independent usability study or SUS.",
