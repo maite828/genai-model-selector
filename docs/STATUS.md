@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `ad8e6b8df4b59cab99f584180e26d5c76bc4ab452b3fe72dd8482759a4cacead`. La matriz resume compromisos y estados; las notas históricas conservan el contexto de cada incremento.
+Fuente vigente: TFM actualizado, SHA-256 `088dbb45662198d8c1cbecbedcedb5f2d8d3f36d7b2e5e4a009353c31984caec`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -17,7 +17,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-02 | Analizar localmente sensibilidad por reglas y estimar longitud; conservar tarea declarada. — Núcleo — OE3, OE4 | Implementado; detector imperfecto | privacy.py; test_privacy.py; desarrollo v3: 0 FN/20 sensibles conocidos, 4 FP; no valida clases no cubiertas |
 | RF-03 | Clasificación avanzada y reclasificación con incertidumbre. — Ampliación — OE3 | Analista y coordinador locales implementados; validación independiente pendiente | agent.py; test_agent.py; evaluation/verify_agent.py |
 | RF-04 | Consultar catálogo versionado y declarar origen sintético o empírico. — Núcleo — OE2, OE4 | Implementado | catalogue.py; test_catalogue.py |
-| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo pendiente — OE2 | Carga implementada; calidad empírica sin consolidar | catalogue.py; P1 con 100 enunciados; 200 resultados P1; pruebas de código ejecutadas; Q_IA pendiente |
+| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo pendiente — OE2 | Carga implementada; calidad empírica sin consolidar | catalogue.py; P1 con 100 enunciados; 200 resultados P1; código 40/40, razonamiento 38/40 y abiertas 103/120; consolidación pendiente |
 | RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad integrada en ejecución; supuestos privados de tarifa y compra registrados; energía AC y amortización pendientes | resources.py; costing.py; test_resources.py; test_costing.py |
 | RF-07 | Excluir destinos prohibidos antes de ordenar; registrar motivos. — Núcleo — OE3 | Política probada; detector y red integral pendientes | privacy.py; router.py; test_external.py |
 | RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Sensor SoC operativo contrastado; cobertura aceptada en ambos bloques; energía AC y emisiones pendientes | energy.py; evaluation/evidence/energy-sustained.json; AC y emisiones desconocidas como null |
@@ -52,70 +52,24 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 
 ## Cierre vigente
 
-Materiales: P1 100, P2 25 y P3 75. Configuración técnica de los dos generadores fijada; 200 asignaciones P1 capturadas; consolidación de calidad pendiente. P2/P3 completos permanecen en `data/` fuera de Git. Capturador P1 implementado y probado con dos controles locales; evaluación objetiva/asistida completa, validación de grupos provisionales, catálogo empírico, normalización P2, comparadores y evaluación final pendientes. El núcleo sigue en 430 inferencias previstas.
+Corte de código `50d6d91`: **315 pruebas** (162 aplicación/utilidades y 153 evaluación), interfaz compilada y [CI satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46557223368). [Cobertura](../evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos; excluye navegador, herramientas experimentales e inferencia real.
 
-[Plan detallado](../evaluation/closure/plan.json) · [Configuración P1](../evaluation/experiment/CONFIGURATION.md) · [Custodia P2/P3](../evaluation/experiment/PARTITIONS.md).
+P1 conserva sus 200 respuestas locales originales. El [registro vigente](../evaluation/evidence/p1-quality-ledger.json) contabiliza las 200: **181 notas y 19 ausencias**. Código tiene 40/40 valoraciones; razonamiento, 38/40 (dos casos R17 ambiguos); abiertas, 103/120 (16 ausencias por lotes truncados y una cita no verificable). Se declaran procedimientos distintos por familia, exposición previa y cero revisiones humanas o validaciones independientes. No se combinan pasadas históricas, no se imputan ceros y no se activa el catálogo empírico con celdas incompletas.
 
-## Material histórico retirado
+El [protocolo del juez](../evaluation/experiment/MISTRAL_QUALITY.md) conserva los controles fallidos y explica la enmienda objetiva de formato. Se completaron sesenta llamadas P1, sin repetición selectiva. Reserva Mistral acumulada **4,894032 € de 5 €**; factura desconocida. Groq mantiene presupuesto 0 €. La inspección de código incluye un [sondeo post hoc aislado](../evaluation/evidence/code-contract-probe.json), separado de los fixtures originales.
 
-Los pilotos, agentes de respuesta experimentales, comparaciones y notas acumuladas se retiraron del árbol actual sin alterar el historial. El corte anterior completo es [e78942b](https://github.com/maite828/genai-model-selector/tree/e78942b704a097539db4e73d86370bcd7367935e). Los estados históricos se consultan en ese corte; no equivalen a resultados finales. Las tres fuentes mínimas utilizadas para comprobar procedencia y exclusiones se conservan en `evaluation/experiment/sources/`. Las respuestas privadas y los documentos locales no se han borrado.
+Tres roles locales con contextos separados: analista, coordinador operativo y coordinador de evaluación. [Flujo real](../evaluation/evidence/agent-workflow.json) y [evaluación con captura actual](../evaluation/evidence/evaluation-agent.json). La vista muestra los tres recuentos anteriores y exporta metadatos sin respuestas. Ocho controles directos anteriores acreditan integración de seis locales y dos remotos; no calidad general. El modo demostración usa métricas sintéticas explícitas.
 
-Revisión técnica de materiales (30/11): rúbrica común v3, seis sustituciones en P2/P3 por proximidad de fuente/mecanismo y registro provisional de 194 grupos para 200 casos. Los 41 objetos JSON de referencia pueden alcanzar cobertura completa sin pasos ocultos. Se añadieron 40 referencias de razonamiento contrastadas con cálculos separados (40 coincidencias) y cuatro barreras de captura verificadas sin instanciar HTTP. Las fichas anteriores para autores se retiran del proceso vigente; sus comprobaciones se conservan como evidencia asistida. El método vigente sustituye revisiones personales por comprobaciones objetivas y Q_IA; no afirma acuerdo humano ni aprobación académica. En aquel corte aún no había captura formal. Las versiones anteriores se retiran del árbol actual; la evidencia vigente es [materials-review.json](../evaluation/evidence/materials-review.json).
+La [memoria vigente](../evaluation/evidence/thesis.json) tiene 87 páginas, 96 entradas de índices verificadas y estilos oficiales conservados. El Word es local; no se publica junto con claves, respuestas o materiales completos P2/P3.
 
-Método vigente: [objetivo e IA](../evaluation/experiment/METHOD.md). Control del juez local: 18 salidas válidas, 12/12 clases correctas y 5/6 repeticiones estables, con el fallo conservado. No equivale a validación humana. El registro técnico permite preparar la captura sin suplantar a los autores.
+## Pendientes que bloquean el cierre
 
-Captura P1 vigente (30/11): 200/200 asignaciones locales P1 con resultado; 200 completadas técnicamente, 0 inválidas y 0 truncadas. Un intento por asignación; sin llamadas remotas ni apertura de resultados P2/P3. Pruebas de código ejecutadas; consolidación de Q_IA pendiente. Se publican recuentos, tiempos, alcance de memoria y hashes en [p1-capture.json](../evaluation/evidence/p1-capture.json); los originales permanecen fuera de Git. Sin medición energética asociada a este lote, energía, emisiones y coste completo quedan desconocidos.
+1. Resolver las ausencias de calidad con un procedimiento explícito, sin escoger respuestas favorables, y aceptar sus límites antes de activar métricas.
+2. Cerrar coste marginal/completo, supuestos económicos y perfil ambiental. Solo hay sensor CPU/GPU/ANE, sin medición AC; las emisiones comparables siguen desconocidas.
+3. Validar privacidad y fallos con evidencia independiente del desarrollo. La regresión v3 de 36 casos obtuvo 20 TP, 4 FP, 12 TN y 0 FN; no cubre todas las clases ni la red global.
+4. Congelar catálogo, normalización, comparadores e hipótesis; ejecutar P2/P3 y P3-op. El núcleo sigue siendo 430 inferencias: 200 realizadas y 230 pendientes; las extensiones Mistral/Qwen3 permanecen separadas y no adoptadas.
+5. Completar análisis final, aceptación sistemática y memoria de entrega. No hay hipótesis confirmadas ni aprobación académica atribuida.
 
-Diagnóstico del lote: 42/42 objetos JSON válidos, pero solo 4/42 coinciden en todos los valores de referencia (2/21 por generador). La inspección puntual confirma desacuerdos numéricos; no se atribuyen todos a diferencias de redacción ni se usan como Q global. Los resultados se conservan y cualquier intervención se evaluará por separado.
+[Plan de cierre](../evaluation/closure/plan.json) · [Método](../evaluation/experiment/METHOD.md) · [Configuración](../evaluation/experiment/CONFIGURATION.md) · [Custodia P2/P3](../evaluation/experiment/PARTITIONS.md).
 
-Correcciones posteriores: código P1 probado en aislamiento (Llama 106/121 fixtures, 16/20 funciones completas; Qwen 120/121, 19/20). Los diagnósticos locales de razonamiento no alcanzaron sus umbrales. Groq coincide en seis controles sintéticos, sin validación independiente ni cambio del catálogo. Véanse [code-checks.json](../evaluation/evidence/code-checks.json), [reasoning-corrections.json](../evaluation/evidence/reasoning-corrections.json) y [CORRECTIONS.md](../evaluation/experiment/CORRECTIONS.md).
-
-## Evidencia del 30 de noviembre
-
-P1 conserva 200 respuestas locales originales. Las cuarenta funciones se probaron y se inspeccionaron con asistencia de IA: seis incumplimientos, una duda y 33 sin incidencia adicional identificada. La primera valoración local de 120 respuestas abiertas produjo 51 notas elegibles. Las revisiones posteriores del evaluador y sus fallos se conservan: el piloto remoto tiene 29 notas en 75 respuestas intentadas; no se mezclan protocolos ni se promueven esas notas al catálogo. El último control perdió su cuerpo por una excepción del lector; se declara sin nota y sin repetición. La consolidación de calidad, costes, perfiles y P2/P3 sigue pendiente.
-
-Mistral Large 4 está integrado con reasoning_effort=low, salida máxima 4096 y endpoint europeo. Una llamada ficticia pública terminó correctamente: 57 tokens de entrada, 52 de salida, de ellos 43 de razonamiento y 9 visibles derivados. Presupuesto total autorizado: 5 €; reserva del control 0,048576 € y acumulada del proyecto 1,020096 € tras P1, coste facturado desconocido. Groq mantiene su perfil Free y presupuesto 0 €. El catálogo activo sigue siendo de demostración; esta prueba no lo valida.
-
-[Calidad y fallos conservados](../evaluation/evidence/p1-quality-development.json) · [Contratos](../evaluation/evidence/code-contract-audit.json) · [Cobertura](../evaluation/evidence/python-coverage.json) · [Mistral](../evaluation/evidence/mistral-connection.json).
-
-## Caracterización Mistral
-
-Caracterización Mistral P1 completada: veinte solicitudes públicas originales de razonamiento, veinte respuestas sin truncar y 19/20 coincidencias JSON tipadas. En esas mismas solicitudes locales originales: Llama 1/20 y Qwen 1/20. La única discrepancia Mistral es la representación de una hora, numérica frente a la cadena de referencia; el contrato original era ambiguo. La observación posterior no cambia el 19/20. Salida remota máxima 4096, incluido razonamiento, frente a 512 locales; contraste descriptivo, sin afirmar superioridad a igual cómputo ni calidad general.
-
-Reserva tras aquel lote 1,020096 € de 5 €, con factura, energía y emisiones desconocidas. [Veinte resultados y procedencia](../evaluation/evidence/mistral-reasoning.json). La CI del capturador [8b20f17](https://github.com/maite828/genai-model-selector/actions/runs/46480189557) superó 233 pruebas. Las métricas empíricas completas de calidad y coste siguen pendientes antes de construir el catálogo.
-
-## Candidato local Qwen3
-
-Qwen3 8B Q4_K_M registró veinte intentos en los casos P1 originales de razonamiento: 19 completados técnicamente, 0 truncados y 17/20 coincidencias JSON tipadas. Los originales Llama y Qwen2.5 conservan 1/20 cada uno; Mistral, 19/20. La mediana local fue 64.146 s y Ollama informó 6.18 GB de asignación cargada, sin medir RAM física residente o disponible. Cambian arquitectura, muestreo, contexto y límite de salida: es un contraste exploratorio, sin Q_IA consolidada, igualdad de cómputo ni adopción automática.
-
-[Evidencia y controles separados](../evaluation/evidence/qwen3-reasoning.json) · [Protocolo](../evaluation/experiment/QWEN3.md). Veinte intentos adicionales, dos controles; núcleo original de 430 intacto. CI 16298df satisfactoria con 290 pruebas; calidad consolidada, catálogo empírico, costes y P2/P3 siguen pendientes.
-
-Revisión en navegador real: selección, abstención por presupuesto, exclusión remota con datos sensibles, historial y descarga JSON comprobados. Se corrigió el servidor antiguo mediante reinicio. Una generación truncada Llama activó Qwen2.5 local y terminó correctamente. [Evidencia de interfaz](../evaluation/evidence/interface-acceptance.json). No es una auditoría exhaustiva ni valida el catálogo sintético.
-
-## Correcciones de privacidad y cierre del evaluador
-
-La política v3 detecta domicilio, ingresos, correo ofuscado y claves Mistral. En los 36 casos conocidos: 20 TP, 4 FP, 12 TN, 0 FN; se conservan los resultados v2. Es regresión de desarrollo, no validación independiente. La afiliación sindical sin otra señal sigue sin cubrirse. Se verificó el bloqueo de un ingreso ficticio desde la interfaz, con etiqueta pública y permiso remoto. [Evidencia](../evaluation/evidence/privacy-development-v3.json).
-
-El control de Mistral como evaluador falló: tres llamadas, dos truncadas, cuatro de nueve controles ordinarios elegibles y cero respuestas P1 puntuadas. No se repite selectivamente ni se mezclan notas. Reserva tras esos controles 1,165824 € de 5 €, factura desconocida. [Control y límites](../evaluation/evidence/mistral-quality-controls.json). Calidad consolidada, catálogo, coste defendible y P2/P3 siguen pendientes.
-
-## Ejecución directa de los ocho modelos
-
-En la interfaz, abrir **Ejecución directa**, elegir proveedor y modelo, escribir la solicitud y pulsar **Ejecutar modelo elegido**. Para remotos, marcar datos **Públicos** y autorizar el envío. El servidor aplica además las reglas locales de privacidad.
-
-Disponibles en este equipo: Qwen3 8B, Gemma3, Llama3.2, Mistral local, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. La lista local se obtiene de Ollama. Los perfiles remotos privados se leen por proveedor, sin cambiar el perfil WSM. No se descargan modelos ni se reinician cuotas o presupuestos.
-
-Ocho controles literales completados: seis locales por API y dos remotos desde el navegador. Un ejemplo ficticio de ingresos fue bloqueado antes del envío remoto. Historial y descarga conservan metadatos; editar el formulario retira el resultado anterior. Son pruebas de integración ajenas a P1/P2/P3 y no acreditan calidad ni activan el catálogo empírico. Reserva Mistral tras esos controles directos: **1,214400 € de 5 €**, factura desconocida. Groq mantiene presupuesto 0 €. [Evidencia](../evaluation/evidence/direct-execution.json).
-
-## Automatización con agentes
-
-**Selección y ejecución:** el botón «Analizar, seleccionar y ejecutar» delega en un analista y un coordinador locales sobre Qwen2.5, con contextos separados. El modelo elige herramientas; los servicios conservan WSM, restricciones y ejecución acotada. El modo empírico excluye métricas ausentes. Para probar el flujo actual hay que activar expresamente la demostración local, que solo usa los dos perfiles sintéticos disponibles. Los otros seis destinos se inspeccionan y quedan excluidos por falta de métricas o vinculación. No se asignan puntuaciones ficticias para incorporarlos.
-
-Tres controles reales: una petición de aclaración, una abstención empírica y un flujo local completo de código en 35,438 s. La respuesta incluyó Markdown; solo se comprobó formato de texto y terminación, sin certificar corrección semántica. La traza omite solicitud, respuesta y razonamiento libre. Un identificador persistente bloquea repetir el mismo envío.
-
-**Evaluación:** la vista «Evaluación» ofrece un coordinador local que verifica las particiones por hash, recalcula las 200 respuestas P1 originales y coordina controles de calidad. La valoración remota requiere la opción expresa de presupuesto y conserva el tope compartido de 5 €. Mistral v2 usó seis llamadas de dos controles: cinco completas, una truncada, ocho de nueve casos ordinarios elegibles y dos de tres abstenciones requeridas. El umbral falló: cero valoraciones P1. Un recorrido posterior confirmó bloqueos sin llamadas de pago.
-
-La captura P2/P3 está implementada por lotes de hasta diez asignaciones, con protocolo derivado explícito, fuentes congeladas en Git, recibos de calidad/coste y diarios que impiden repetir intentos. P3 exige completar P2 y congelar su ajuste. Las rutas autorizadas se probaron con ejecución simulada; la comprobación real se detuvo antes de abrir P3 porque falta el protocolo final. No hay resultados P2/P3 ni comparación final.
-
-Reserva acumulada al corte: **1,603008 € de 5 €**, con factura desconocida. Incluye seis nuevos controles del juez y otras dos ejecuciones directas registradas desde el corte anterior. Los agentes no convierten los controles fallidos en calidad válida ni activan el catálogo.
-
-[Evidencia del flujo](../evaluation/evidence/agent-workflow.json) · [Coordinador de evaluación](../evaluation/evidence/evaluation-agent.json) · [Controles Mistral v2](../evaluation/evidence/mistral-quality-controls-v2.json).
+Los pilotos anteriores se consultan en sus protocolos, evidencias y el historial de Git; se retiró la narración duplicada del estado activo. No se borran registros necesarios para explicar decisiones y fallos.

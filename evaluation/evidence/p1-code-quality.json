@@ -1,0 +1,84 @@
+{
+  "version": "p1-code-four-axis-v1",
+  "created_at": "2026-12-01T01:28:47.147094+00:00",
+  "plan_sha256": "863e87e4f4716ca38bdb44678597dac4fc2fb911b20ddf2e9a135a1ce9b24599",
+  "annotations_sha256": "92fc97cc7457646373b1408278c0d2b3fc245accb7a3e9bd2461a0e632cc03a6",
+  "summary": {
+    "planned": 40,
+    "attempted": 40,
+    "rated": 40,
+    "unrated": 0,
+    "Q_IA_mean": 0.8041666666666666,
+    "critical_errors_among_rated": 6,
+    "critical_error_denominator": 40,
+    "eligibility_issues": {},
+    "declared_group_bootstrap_95": {
+      "mean": 0.8041666666666666,
+      "groups": 20,
+      "lower": 0.7495833333333333,
+      "upper": 0.8508333333333332
+    }
+  },
+  "models": {
+    "A": {
+      "planned": 20,
+      "attempted": 20,
+      "rated": 20,
+      "unrated": 0,
+      "Q_IA_mean": 0.7625,
+      "critical_errors_among_rated": 4,
+      "critical_error_denominator": 20,
+      "eligibility_issues": {},
+      "declared_group_bootstrap_95": {
+        "mean": 0.7625,
+        "groups": 20,
+        "lower": 0.6566666666666666,
+        "upper": 0.8433333333333333
+      }
+    },
+    "B": {
+      "planned": 20,
+      "attempted": 20,
+      "rated": 20,
+      "unrated": 0,
+      "Q_IA_mean": 0.8458333333333333,
+      "critical_errors_among_rated": 2,
+      "critical_error_denominator": 20,
+      "eligibility_issues": {},
+      "declared_group_bootstrap_95": {
+        "mean": 0.8458333333333333,
+        "groups": 20,
+        "lower": 0.8049999999999999,
+        "upper": 0.8799999999999999
+      }
+    }
+  },
+  "coverage_complete": true,
+  "human_reviews": 0,
+  "new_model_api_calls": 0,
+  "new_generated_code_executions_in_this_step": 0,
+  "separate_post_hoc_probe_executions": 1,
+  "original_fixture_counts_per_generator": 121,
+  "catalogue_activated": false,
+  "assessor": "Codex assistant in this conversation; exact model revision and sampling parameters not observable",
+  "limitations": [
+    "AI inspection is not independent validation or proof of the complete domain.",
+    "Published format checks overlap for cases C06-C20: Markdown fails both; this overlap is retained and disclosed, not reweighted.",
+    "The assessor previously saw aggregate results and contract issues. No human calibration or reviewer agreement is claimed."
+  ],
+  "source_commit": "62963dbdbdbd2f07d3e95acaddde7939650974b0",
+  "source_sha256": {
+    "data/experiment/p1_code_audit/annotations.json": "681285062a70b10212a9205f4901f5f7e2bd7a95ac13e90ac5c6cf5b3cccdbc8",
+    "data/experiment/p1_code_audit/packets.json": "6163ec749cd15747b51c9706390ed4d621e12101fc111215fd1190b0a2a75cab",
+    "data/experiment/p1_prepared/capture-journal.jsonl": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+    "data/experiment/p1_prepared/RUBRIC.md": "a0cb63daab9af55f90ad8c4df55544287af09c3894a9c28fe623aaa9853ae473",
+    "data/experiment/p1_code_checks/journal.jsonl": "b942c6ba953ce6f7c6e66f05c5fe0b9152c17bb7afe45ad5e65444ba399c2669",
+    "data/experiment/p1_code_large_integer_probe/plan.json": "ca975fbb517019bc729b42e9e79919238c76c1d943db8e307d86b01a91021442",
+    "data/experiment/p1_code_large_integer_probe/result.json": "481b075e5a040221397394812428fd5113ab2ea19876eda3fa4e47c61bd6941c",
+    "evaluation/experiment/code_quality.py": "0064f58fc7422c9a1c4875164a576b021f5b8c6b28263922cead6cf77c1537fc",
+    "evaluation/experiment/code_checks.py": "31203575009237b570b9f1ab31954d446ed58af755738b7ee9a4f9c9f9a9cdbb",
+    "evaluation/experiment/contract_probe.py": "171136628e2e727c1ef1d03e9164effebc061fec921c77b864df294984ba57b8"
+  },
+  "private_grades_sha256": "c6918de438739115f841448dcc36a99e4ad676c131945c5659cdf86f261ce102",
+  "blindness_claimed": false
+}

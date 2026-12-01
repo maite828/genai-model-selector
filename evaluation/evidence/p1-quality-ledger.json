@@ -1,0 +1,298 @@
+{
+  "version": "p1-quality-ledger-v1",
+  "planned": 200,
+  "accounted": 200,
+  "rated": 181,
+  "unrated": 19,
+  "assessment_pass_complete": true,
+  "all_cells_twenty_rated": false,
+  "models": {
+    "A": {
+      "knowledge": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 13,
+        "unrated": 7,
+        "Q_IA_mean": 0.6269230769230769,
+        "critical_errors_among_rated": 5,
+        "critical_error_denominator": 13,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 6,
+          "error_quote_not_in_response": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.6269230769230769,
+          "groups": 13,
+          "lower": 0.5051282051282051,
+          "upper": 0.7551282051282051
+        }
+      },
+      "reasoning": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 19,
+        "unrated": 1,
+        "Q_IA_mean": 0.5157894736842106,
+        "critical_errors_among_rated": 18,
+        "critical_error_denominator": 19,
+        "eligibility_issues": {
+          "reference_or_instruction_ambiguity": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.5157894736842106,
+          "groups": 19,
+          "lower": 0.44912280701754387,
+          "upper": 0.5877192982456141
+        }
+      },
+      "code": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.7625,
+        "critical_errors_among_rated": 4,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.7625,
+          "groups": 20,
+          "lower": 0.6566666666666666,
+          "upper": 0.8433333333333333
+        }
+      },
+      "summary": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 17,
+        "unrated": 3,
+        "Q_IA_mean": 0.8754901960784314,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 17,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 3
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.8754901960784314,
+          "groups": 17,
+          "lower": 0.7676470588235293,
+          "upper": 0.9598039215686275
+        }
+      },
+      "writing": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 17,
+        "unrated": 3,
+        "Q_IA_mean": 0.9431372549019608,
+        "critical_errors_among_rated": 1,
+        "critical_error_denominator": 17,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 3
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9431372549019608,
+          "groups": 17,
+          "lower": 0.8745098039215686,
+          "upper": 1.0
+        }
+      }
+    },
+    "B": {
+      "knowledge": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 18,
+        "unrated": 2,
+        "Q_IA_mean": 0.8518518518518519,
+        "critical_errors_among_rated": 3,
+        "critical_error_denominator": 18,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 2
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.8518518518518519,
+          "groups": 18,
+          "lower": 0.7268518518518519,
+          "upper": 0.9583333333333333
+        }
+      },
+      "reasoning": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 19,
+        "unrated": 1,
+        "Q_IA_mean": 0.5701754385964912,
+        "critical_errors_among_rated": 17,
+        "critical_error_denominator": 19,
+        "eligibility_issues": {
+          "reference_or_instruction_ambiguity": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.5701754385964912,
+          "groups": 19,
+          "lower": 0.5263157894736842,
+          "upper": 0.631578947368421
+        }
+      },
+      "code": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 20,
+        "unrated": 0,
+        "Q_IA_mean": 0.8458333333333333,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 20,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.8458333333333333,
+          "groups": 20,
+          "lower": 0.8049999999999999,
+          "upper": 0.8799999999999999
+        }
+      },
+      "summary": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 19,
+        "unrated": 1,
+        "Q_IA_mean": 0.9359649122807018,
+        "critical_errors_among_rated": 1,
+        "critical_error_denominator": 19,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9359649122807018,
+          "groups": 19,
+          "lower": 0.8859649122807017,
+          "upper": 0.9736842105263158
+        }
+      },
+      "writing": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 19,
+        "unrated": 1,
+        "Q_IA_mean": 0.9394736842105262,
+        "critical_errors_among_rated": 1,
+        "critical_error_denominator": 19,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9394736842105262,
+          "groups": 19,
+          "lower": 0.869298245614035,
+          "upper": 0.9903508771929824
+        }
+      }
+    }
+  },
+  "primary_assessor_by_family": {
+    "code": "Codex-assisted inspection plus original isolated fixtures and separate post-hoc exception probe",
+    "reasoning": "Codex-assisted inspection plus deterministic structural checks",
+    "knowledge": "Mistral v3 with objective format amendment",
+    "summary": "Mistral v3 with objective format amendment",
+    "writing": "Mistral v3 with objective format amendment"
+  },
+  "candidate": {
+    "version": "p1-five-family-quality-candidate-v1",
+    "mode": "empirical",
+    "active_criteria": [
+      "quality",
+      "cost"
+    ],
+    "models": [
+      {
+        "id": "local-small",
+        "name": "Llama 3.2 3.2B Q4_K_M",
+        "location": "local",
+        "quality": {
+          "knowledge": null,
+          "reasoning": null,
+          "code": 0.7625,
+          "summary": null,
+          "writing": null
+        },
+        "eur_per_1k": null,
+        "g_per_1k": null,
+        "evidence": {
+          "quality": {
+            "kind": "estimated",
+            "reference": "evaluation/evidence/p1-quality-ledger.json"
+          },
+          "cost": {
+            "kind": "unknown",
+            "reference": null
+          },
+          "emissions": {
+            "kind": "unknown",
+            "reference": null
+          }
+        },
+        "quality_samples": {
+          "knowledge": 13,
+          "reasoning": 19,
+          "code": 20,
+          "summary": 17,
+          "writing": 17
+        }
+      },
+      {
+        "id": "local-large",
+        "name": "Qwen 2.5 7.6B Q4_K_M",
+        "location": "local",
+        "quality": {
+          "knowledge": null,
+          "reasoning": null,
+          "code": 0.8458333333333333,
+          "summary": null,
+          "writing": null
+        },
+        "eur_per_1k": null,
+        "g_per_1k": null,
+        "evidence": {
+          "quality": {
+            "kind": "estimated",
+            "reference": "evaluation/evidence/p1-quality-ledger.json"
+          },
+          "cost": {
+            "kind": "unknown",
+            "reference": null
+          },
+          "emissions": {
+            "kind": "unknown",
+            "reference": null
+          }
+        },
+        "quality_samples": {
+          "knowledge": 18,
+          "reasoning": 19,
+          "code": 20,
+          "summary": 19,
+          "writing": 19
+        }
+      }
+    ]
+  },
+  "catalogue_activated": false,
+  "cost_profiles_complete": false,
+  "human_reviews": 0,
+  "P2_P3_calls": 0,
+  "limitations": [
+    "Different families have different disclosed assessment procedures; no cross-judge pooling within a family.",
+    "All 200 original answers are accounted, but missing scores are not observations of zero quality.",
+    "Candidate quality requires all twenty scores in a cell; partial means remain descriptive and do not activate that cell.",
+    "There is no independently calibrated quality estimate or overall model ranking.",
+    "Cost, environmental comparability, held-out privacy and final experimental gates remain separate."
+  ],
+  "source_sha256": {
+    "data/experiment/p1_prepared/capture-journal.jsonl": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+    "data/mistral/p1-open-quality-v3-format-v1/grades.json": "c38767d539ba92a1cbb558f0a5392fa8301122c303c2f0573b55255b92127efd",
+    "data/experiment/p1_code_quality/grades.json": "c6918de438739115f841448dcc36a99e4ad676c131945c5659cdf86f261ce102",
+    "data/experiment/p1_reasoning_quality/grades.json": "3d2f5996969762adca55495b3b69b8df7108966af9fd5000ac8ffb16617c0013",
+    "evaluation/experiment/quality_ledger.py": "22f6d786e854bb2b1b7faa4c46829ea802f480aafadf011344c2b5342ff5ee32"
+  },
+  "private_grades_sha256": "0bbd68c1ebac5cac62e12146574c43703f2a8ee8bba995e8bcf1989e0aa63e28"
+}

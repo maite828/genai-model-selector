@@ -10,7 +10,7 @@ Reserva adicional: 0,145728 €. Reserva acumulada del proyecto: 1,165824 € de
 
 Este instrumento no está habilitado para la evaluación final. La consolidación de calidad sigue pendiente. Los controles fallidos se conservan como desarrollo; no se presentan como validación favorable.
 
-## Protocolo activo v2
+## Protocolo v2
 
 La versión v2, fijada en el commit 64aa9e0, usa dos respuestas por llamada y conserva íntegros los originales, referencias, rúbrica, lector y umbrales de la versión anterior. Se planificaron seis llamadas de control y hasta sesenta de P1, con reserva máxima adicional 3,206016 € dentro del mismo tope de proyecto. El cambio se decidió después de observar truncamientos; los controles reutilizados son regresión de ingeniería, no validación independiente. No se modifican ni combinan los resultados v1.
 
@@ -22,11 +22,11 @@ El coordinador posterior audita el resultado y bloquea los pasos que necesitan c
 
 El control CONTROL-05 de v2 terminó con `finish_reason=length`: 4096 tokens de salida, 4095 de razonamiento y sin valoración final utilizable. Las otras cinco llamadas terminaron normalmente. No se corrige ni repite esa llamada dentro de v2.
 
-La variante v3 conserva los mismos doce controles, las 120 respuestas originales, el orden, la presentación por parejas, la rúbrica, el lector y los umbrales estrictos. Cambia exclusivamente el presupuesto técnico del evaluador: salida máxima 6144 y cota de entrada de 6500 bytes más la comprobación de sobrecarga incluida. Todos los mensajes se verifican antes de cualquier envío. La configuración de los generadores y los límites ordinarios de la interfaz permanecen en 4096.
+La variante v3 conserva los mismos doce controles, las 120 respuestas originales, el orden, la presentación por parejas, la rúbrica, el lector y los umbrales estrictos. Cambia exclusivamente el presupuesto técnico del evaluador: salida máxima 6144 y cota de entrada de 6500 bytes, incluidos 256 bytes de margen de sobrecarga. Todos los mensajes se verifican antes de cualquier envío. La configuración de los generadores y los límites ordinarios de la interfaz permanecen en 4096.
 
 Se exige una nueva pasada completa y separada: seis llamadas de control y, solo si superan el umbral, sesenta de P1. Reserva máxima por llamada 0,049864 €; máximo adicional 3,291024 €. Con la reserva previa 1,603008 €, el máximo acumulado sería 4,894032 €, dentro del mismo tope de 5 €. No hay reinicio del contador ni devolución automática de reservas. Un resultado desconocido detiene el lote y conserva el marcador; los fallos completos no se repiten ni se combinan con jueces anteriores.
 
-Mistral Large 4 siempre razona, incluso en `low`; no admite `none`, según la [documentación oficial de razonamiento](https://docs.mistral.ai/inference/conversations/reasoning), consultada el 1 de diciembre de 2026. La variante aumenta el espacio de salida, sin cambiar el esfuerzo ni bajar el umbral para favorecer el resultado. Los controles reutilizados siguen siendo desarrollo y no validación independiente. El resultado efectivo se registrará tras la ejecución, sin anticipar su aprobación.
+Mistral Large 4 siempre razona, incluso en `low`; no admite `none`, según la [documentación oficial de razonamiento](https://docs.mistral.ai/inference/conversations/reasoning), consultada el 1 de diciembre de 2026. La variante aumenta el espacio de salida, sin cambiar el esfuerzo ni bajar el umbral para favorecer el resultado. Los controles reutilizados siguen siendo desarrollo y no validación independiente. El resultado efectivo se registra a continuación.
 
 ### Resultado v3 y corrección objetiva de formato
 
@@ -37,3 +37,11 @@ La enmienda `mistral-open-quality-v3-format-v1` incorpora `quality_format.py`: s
 Se reanalizan las seis respuestas completas guardadas, sin nuevas llamadas, sin editar categorías del juez y conservando la discrepancia y el hecho objetivo aplicado. El instrumento híbrido corregido alcanza 9/9 en C/Cob/I y 3/3 abstenciones sobre los mismos controles reutilizados. La corrección es posterior a observar el fallo y no constituye una nueva validación independiente. No se baja ningún umbral ni se presenta el juez original como aprobado.
 
 Antes de la primera valoración P1 se congelan código, entradas y esta regla uniforme. Se aplicará a las 120 respuestas originales con el mismo orden y presentación v3. Solo se autorizan las sesenta llamadas todavía no realizadas; reserva máxima adicional 2,991840 €, máximo acumulado 4,894032 €. No se repiten los controles remotos ni se combinan notas de pasadas anteriores. El exportador `open_quality_profile.py` conserva el denominador de veinte casos por modelo/familia, dispersión, intervalos descriptivos y exposición previa; las celdas incompletas no pueblan calidad candidata y código, razonamiento, coste y emisiones permanecen desconocidos cuando falta su evaluación propia.
+
+## Resultado de la pasada P1 enmendada
+
+Se completaron las sesenta llamadas previstas una sola vez: 52 HTTP 200 y ocho lotes truncados conocidos. De 120 respuestas originales hay **103 valoraciones elegibles y 17 sin nota**: dieciséis por esos ocho lotes y una por cita de error no verificable en la respuesta. No quedan desenlaces de transporte desconocidos ni se repitieron lotes para obtener notas favorables. Los controles son las seis respuestas v3 ya guardadas, reanalizadas sin nuevas llamadas.
+
+La reserva adicional de P1 fue 2,991840 €; la acumulada del proyecto quedó en **4,894032 € de 5 €**, sin factura observada. Las 99 reservas del proyecto incluyen controles, caracterización, uso directo y juez; no son 99 inferencias del núcleo. No se amplió el presupuesto ni se reiniciaron cuotas.
+
+Las medias parciales se publican con sus denominadores, dispersión, exposición previa e intervalos descriptivos. Las ausencias pueden no ser aleatorias; no prueban calidad general ni se sustituyen por cero. Ninguna celda abierta tiene veinte notas completas y no se activa su calidad candidata. Código y razonamiento tienen evaluaciones propias separadas. [Resultado abierto](../evidence/p1-open-quality.json) · [Control v3 original fallido](../evidence/mistral-quality-controls-v3.json) · [Enmienda objetiva](../evidence/mistral-quality-amendment.json) · [Registro completo de 200 respuestas](../evidence/p1-quality-ledger.json).

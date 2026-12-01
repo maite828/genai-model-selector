@@ -1,0 +1,17 @@
+{
+  "version": "code-large-integer-probe-v1",
+  "assignment_id": "P1-C13-B",
+  "plan_sha256": "ca975fbb517019bc729b42e9e79919238c76c1d943db8e307d86b01a91021442",
+  "status": "raised",
+  "exception": "OverflowError",
+  "post_hoc": true,
+  "original_fixtures_added": 0,
+  "new_model_calls": 0,
+  "cleanup_confirmed": true,
+  "source_commit": "6858ad7de7c8e14c6fe47afac03b4d7362f99531",
+  "source_packet_sha256": "6163ec749cd15747b51c9706390ed4d621e12101fc111215fd1190b0a2a75cab",
+  "response_sha256": "57e65774172e57ef9a338f855d3b3cd1a2a60c55929fd6391ed4e9dff8e025c5",
+  "probe_input": "10**400",
+  "image_id": "sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b",
+  "scope": "Post-hoc exception observation only; original fixtures and generated answer unchanged."
+}

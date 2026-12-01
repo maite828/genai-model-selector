@@ -1,0 +1,205 @@
+{
+  "version": "mistral-open-quality-v3-format-v1",
+  "created_at": "2026-12-01T01:53:36.073251+00:00",
+  "source_commit": "1078430ddc291f3944421487c4c63338c6608781",
+  "plan_sha256": "cfb1b2b45c3d528185e2f04ba1b9aed60a245f0aa227be339da400e068c5af92",
+  "control_summary": {
+    "total": 12,
+    "ordinary": 9,
+    "eligible_ordinary": 9,
+    "c_exact": 9,
+    "cov_exact": 9,
+    "i_exact": 9,
+    "clarity_in_range": 9,
+    "central_error_controls_detected": 3,
+    "unusable_references_abstained": 3,
+    "passed": true,
+    "reused_controls_not_independent_validation": true
+  },
+  "completed": true,
+  "summary": {
+    "planned": 120,
+    "attempted": 120,
+    "rated": 103,
+    "unrated": 17,
+    "Q_IA_mean": 0.8741100323624595,
+    "critical_errors_among_rated": 13,
+    "critical_error_denominator": 103,
+    "eligibility_issues": {
+      "provider_or_batch_failure": 16,
+      "error_quote_not_in_response": 1
+    },
+    "declared_group_bootstrap_95": {
+      "mean": 0.8720338983050847,
+      "groups": 59,
+      "lower": 0.8240112994350283,
+      "upper": 0.91454802259887
+    }
+  },
+  "models": {
+    "A": {
+      "knowledge": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 13,
+        "unrated": 7,
+        "Q_IA_mean": 0.6269230769230769,
+        "critical_errors_among_rated": 5,
+        "critical_error_denominator": 13,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 6,
+          "error_quote_not_in_response": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.6269230769230769,
+          "groups": 13,
+          "lower": 0.5051282051282051,
+          "upper": 0.7551282051282051
+        }
+      },
+      "summary": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 17,
+        "unrated": 3,
+        "Q_IA_mean": 0.8754901960784314,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 17,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 3
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.8754901960784314,
+          "groups": 17,
+          "lower": 0.7676470588235293,
+          "upper": 0.9598039215686275
+        }
+      },
+      "writing": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 17,
+        "unrated": 3,
+        "Q_IA_mean": 0.9431372549019608,
+        "critical_errors_among_rated": 1,
+        "critical_error_denominator": 17,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 3
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9431372549019608,
+          "groups": 17,
+          "lower": 0.8745098039215686,
+          "upper": 1.0
+        }
+      }
+    },
+    "B": {
+      "knowledge": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 18,
+        "unrated": 2,
+        "Q_IA_mean": 0.8518518518518519,
+        "critical_errors_among_rated": 3,
+        "critical_error_denominator": 18,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 2
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.8518518518518519,
+          "groups": 18,
+          "lower": 0.7268518518518519,
+          "upper": 0.9583333333333333
+        }
+      },
+      "summary": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 19,
+        "unrated": 1,
+        "Q_IA_mean": 0.9359649122807018,
+        "critical_errors_among_rated": 1,
+        "critical_error_denominator": 19,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9359649122807018,
+          "groups": 19,
+          "lower": 0.8859649122807017,
+          "upper": 0.9736842105263158
+        }
+      },
+      "writing": {
+        "planned": 20,
+        "attempted": 20,
+        "rated": 19,
+        "unrated": 1,
+        "Q_IA_mean": 0.9394736842105262,
+        "critical_errors_among_rated": 1,
+        "critical_error_denominator": 19,
+        "eligibility_issues": {
+          "provider_or_batch_failure": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9394736842105262,
+          "groups": 19,
+          "lower": 0.869298245614035,
+          "upper": 0.9903508771929824
+        }
+      }
+    }
+  },
+  "api_calls_P1": 60,
+  "control_api_calls": 0,
+  "inherited_control_api_calls": 6,
+  "parser_amendment": "After v3 controls, a two-pair response was wrongly labelled as three pairs. A conservative deterministic format check overrides only a provable count mismatch in complete one-pair-per-line layouts. Raw replies and judge categories unchanged; applied uniformly to controls and all P1 rows. Reanalysis is not new independent validation.",
+  "reserved_project_total_eur": "4.894032",
+  "project_limit_eur": "5",
+  "actual_invoiced_eur": null,
+  "human_reviews": 0,
+  "P2_P3_calls": 0,
+  "new_generator_calls": 0,
+  "catalogue_activated": false,
+  "limitations": [
+    "Existing synthetic controls are reused engineering regression, not independent validation or human calibration.",
+    "Judge-only output raised from 4096 to 6144 after a control exhausted 4095 reasoning tokens; byte-based input bound reduced to 6500 after checking every unchanged two-case payload. Separate uniform pass over all 120 originals; no pooling.",
+    "Cloud alias, reasoning low and stochastic infrastructure are not bitwise reproducible.",
+    "Mistral does not judge its own generator responses in this P1.",
+    "Full original text and reference are retained. Historical source external.py changed during Mistral integration; this plan independently binds current sources and verifies originals instead of bypassing an old plan hash.",
+    "Absent grades may be nonrandom; partial means cannot be interpreted as representative quality."
+  ],
+  "source_sha256": {
+    "external.py": "968f2730548081f5aee1443fcc2ddb0363435e7292c0b497111333d925310773",
+    "mistral_adapter.py": "c3efc73a3a41f360a2bad21d581359437c0ad53cd4bd45ea5a6e516b129d9ec3",
+    "mistral_setup.py": "67b655fe79e436ae8368443aed8ecaa431b34b62ede214b2411c47aa42a6ffc5",
+    "router.py": "c800ec48b38e08950d645aeb0359d148496ee267eb6fa6d194ca90e260a10cd1",
+    "catalogue.py": "103da7452aace1a2719fc331205ccd81bcc06a16ec5ba7544dae08c347e8900d",
+    "privacy.py": "3fc282e4bc274c2f0082398ea7c9eed69120ca626e588bdbd5ed990bc3078a74",
+    "verification.py": "52b581d8fcf9ef4298e058a00568ff19dee476502db99303ac4cee654979b6cf",
+    "evaluation/experiment/capture.py": "44187e4a87fe6fa19ae1c88a9a91f035a644eff44fe038c81b08f83509abf745",
+    "evaluation/experiment/configuration.py": "6b146ed5f7abf7a608c61525cef16cb930e310188a0852fb00d2b15595294d36",
+    "evaluation/experiment/rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
+    "evaluation/experiment/grade_open.py": "b8987b0c93559734b8f94b579fbcc005a49b43c405167e99fe7a80e83a7f70e0",
+    "evaluation/experiment/grade_open_v2.py": "2d0222a029190c970929ec572053763a7bbbdb5ae060222fcfbcc28f3abcdea9",
+    "evaluation/experiment/grade_batches.py": "e0bb16c3401f337062a24aff5e0e0341b48b21e17243876854c4dcaa07da27b4",
+    "evaluation/experiment/grade_records.py": "c325944b28e7a1336973b313bf09ecb22bc8cdadecd893f9bac5ff3cb2ee2a12",
+    "evaluation/experiment/anchored_judge.py": "8660cf980b47068e0c608e970547608427a66904d5d663aad016e40d58a48223",
+    "evaluation/experiment/reference_judge.py": "9cdbd2f0a15ba405924e3a7ba9e987e7d435486657597e3b585c2a55103ae29b",
+    "evaluation/experiment/mistral_characterization.py": "4b30e570e6e5114f46f9bd1ead8bb929ad9d78c0d808faada8611fd3f05ea281",
+    "evaluation/experiment/mistral_quality.py": "202c9d58c43d592d33d2b2d47c6e6e9b152e1e6e3dd0b336c65fce7e467a8edf",
+    "evaluation/experiment/quality_format.py": "1d4b794430241ecf0cd2002cd180fbe3018114ee9363bb636a973e4bb35278b1"
+  },
+  "journal_sha256": "c4d08d47729bf7d76cbcc0aa78999e993753ca3649ad80242c2350f4eca1167c",
+  "provider_replies_sha256": "d6e59b847f99f6d2a135959db8d354a24f920ce99538eb1c58eefbb28dd14d69",
+  "grades_sha256": "c38767d539ba92a1cbb558f0a5392fa8301122c303c2f0573b55255b92127efd",
+  "component_sha256": "f5f08747bc72c62b43dca9c19c5b98dc5339298389f920397bcb2880a55ed8ba",
+  "control_new_api_calls": 0,
+  "completed_api_calls": 52,
+  "failed_api_calls": 8,
+  "truncated_api_calls": 8,
+  "unknown_outcomes": 0,
+  "open_family_coverage_complete": false,
+  "all_five_families_consolidated": false
+}

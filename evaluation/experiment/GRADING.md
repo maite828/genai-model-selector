@@ -99,3 +99,11 @@ El primer control del protocolo de ocho respuestas falló por una excepción del
 El lector comprueba ahora la presencia material de los tres anclajes antes de aceptar la valoración, aunque el modelo declare la referencia utilizable. Una referencia ausente produce dimensiones y Q desconocidas, con procedencia determinista declarada. El capturador persiste la respuesta del proveedor antes de puntuarla. Estas correcciones cuentan con pruebas de regresión, pero no convierten el control perdido en superado ni consolidan las notas parciales anteriores.
 
 La incorporación posterior de Mistral amplía a 4096 el máximo configurable de salida de la aplicación. Los límites de los protocolos ya congelados no se modifican; el núcleo local P1 conserva 512 tokens. Los planes anteriores mantienen sus hashes y su código archivado.
+
+## Componentes vigentes de código y razonamiento
+
+La valoración actual del código está en `code_quality.py`: cuarenta inspecciones asistidas y 40/40 notas de cuatro ejes, con corrección vinculada a las pruebas originales. El sondeo de `contract_probe.py` es post hoc y resolvió la única duda anterior; no modifica los 121 fixtures por generador. El contrato de lista nueva y los tipos forman parte de la inspección, y Markdown incumple las comprobaciones publicadas aunque el código extraído pueda ejecutarse.
+
+`reasoning_quality.py` conserva 40 inspecciones, 38 notas y dos desconocidas para R17. Corrección y claridad proceden de una inspección declarada de Codex; cobertura estructural e instrucciones tienen comprobaciones separadas. El procedimiento es posterior a la captura, con exposición a resultados anteriores y sin calibración humana. Los recuentos tipados originales siguen intactos.
+
+La valoración abierta primaria del incremento usa `mistral_quality.py`, con protocolo y reanálisis de controles descritos en [MISTRAL_QUALITY.md](MISTRAL_QUALITY.md). `open_quality_profile.py` y `quality_ledger.py` exportan informes conservadores; todos los intentos, puntuaciones ausentes, fuentes y procedimientos permanecen separados. El catálogo de demostración no se reemplaza automáticamente.

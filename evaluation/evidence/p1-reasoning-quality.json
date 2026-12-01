@@ -1,0 +1,86 @@
+{
+  "version": "p1-reasoning-four-axis-v1",
+  "created_at": "2026-12-01T01:34:04.548795+00:00",
+  "plan_sha256": "e473cf21ffda8449085c44fa947f24f61d293a3ffad91bd6b854cbf814d02858",
+  "annotations_sha256": "e4f17168e8a5ae8a7eb056b65322405896bd22bc58241070e72947c3cf4c633b",
+  "summary": {
+    "planned": 40,
+    "attempted": 40,
+    "rated": 38,
+    "unrated": 2,
+    "Q_IA_mean": 0.5429824561403509,
+    "critical_errors_among_rated": 35,
+    "critical_error_denominator": 38,
+    "eligibility_issues": {
+      "reference_or_instruction_ambiguity": 2
+    },
+    "declared_group_bootstrap_95": {
+      "mean": 0.5429824561403509,
+      "groups": 19,
+      "lower": 0.5017543859649123,
+      "upper": 0.587719298245614
+    }
+  },
+  "models": {
+    "A": {
+      "planned": 20,
+      "attempted": 20,
+      "rated": 19,
+      "unrated": 1,
+      "Q_IA_mean": 0.5157894736842106,
+      "critical_errors_among_rated": 18,
+      "critical_error_denominator": 19,
+      "eligibility_issues": {
+        "reference_or_instruction_ambiguity": 1
+      },
+      "declared_group_bootstrap_95": {
+        "mean": 0.5157894736842106,
+        "groups": 19,
+        "lower": 0.44912280701754387,
+        "upper": 0.5877192982456141
+      }
+    },
+    "B": {
+      "planned": 20,
+      "attempted": 20,
+      "rated": 19,
+      "unrated": 1,
+      "Q_IA_mean": 0.5701754385964912,
+      "critical_errors_among_rated": 17,
+      "critical_error_denominator": 19,
+      "eligibility_issues": {
+        "reference_or_instruction_ambiguity": 1
+      },
+      "declared_group_bootstrap_95": {
+        "mean": 0.5701754385964912,
+        "groups": 19,
+        "lower": 0.5263157894736842,
+        "upper": 0.631578947368421
+      }
+    }
+  },
+  "all_original_answers_accounted": true,
+  "coverage_complete": false,
+  "human_reviews": 0,
+  "new_model_api_calls": 0,
+  "P2_P3_calls": 0,
+  "catalogue_activated": false,
+  "original_typed_match_counts_changed": false,
+  "assessor": "Codex assistant in this conversation; exact model revision and sampling parameters not observable",
+  "limitations": [
+    "Post-capture AI inspection is neither independent nor calibrated against humans.",
+    "Primary conclusion/constraint contradictions receive C=0; relevant errors in a part of an otherwise partly correct answer may receive C=1, with explicit per-answer evidence.",
+    "Unresolved day/hour representation instructions in R17 retain unknown Q and dimensions rather than choosing a favourable interpretation.",
+    "Coverage is structural delivery and is not factual correctness. No original benchmark values or answers are changed."
+  ],
+  "source_commit": "f9592cf6456e6a4c9c9125248870c2bf4b069c71",
+  "source_sha256": {
+    "data/experiment/p1_prepared/p1.cases.json": "009b2922b677f36a9b8c017b3c9153f5c39df283dd31ccf27b290e0543af3c86",
+    "data/experiment/p1_prepared/capture-journal.jsonl": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+    "data/experiment/p1_prepared/RUBRIC.md": "a0cb63daab9af55f90ad8c4df55544287af09c3894a9c28fe623aaa9853ae473",
+    "evaluation/experiment/reasoning_quality.py": "d082bf3f930e34f67c210dbba02e32187b59857b9e59b25fc9c788737bb0497b",
+    "evaluation/experiment/grade_open.py": "b8987b0c93559734b8f94b579fbcc005a49b43c405167e99fe7a80e83a7f70e0"
+  },
+  "private_grades_sha256": "3d2f5996969762adca55495b3b69b8df7108966af9fd5000ac8ffb16617c0013",
+  "blindness_claimed": false
+}

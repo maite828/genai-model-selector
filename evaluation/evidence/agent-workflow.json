@@ -2,7 +2,7 @@
   "date_local": "2026-12-01",
   "version": "agent-workflow-acceptance-v1",
   "execution_source_commit": "12b9987a1f982bc58a04c0297843a026758722b4",
-  "current_code_commit": "16298dfd0c98b0498c53fbd0ee13b4944aaa9490",
+  "current_code_commit": "50d6d917e4087c3c3eabfd584fde7cb5b49c88de",
   "roles": {
     "analyst": "local_llm_agent",
     "coordinator": "local_llm_agent",
