@@ -1,0 +1,22 @@
+{
+  "version": "local-cost-scenario-v1",
+  "date_local": "2026-12-02",
+  "status": "sensitivity_analysis_not_measured_cost",
+  "central_lifetime_active_hours": 6000,
+  "lifetime_active_hours_grid": [3000, 6000, 9000],
+  "central_power_watts": 20,
+  "power_watts_grid": [10, 20, 40],
+  "hardware_fraction": 1,
+  "residual_value_eur": 0,
+  "assumption_author": "Engineering assumptions introduced by Codex; not user observations or personal student approvals",
+  "lifetime_rationale": "Central scenario: 4 years times 1500 active hours/year. Alternatives are 3000 and 9000 total active hours, not calendar hours.",
+  "power_rationale": "Hypothetical whole-device AC loads for sensitivity only. Not sensor readings, manufacturer bounds, confidence intervals or estimates fitted to P1 quality.",
+  "allocation_rationale": "Allocate the entire device cost during the observed generation request window. Exclusive workload attribution has not been validated.",
+  "planning_token_unit": "ceil(prompt Unicode code points / 4) + frozen requested output maximum 512; same surrogate as router.py, not native or billed tokens",
+  "cost_boundary": "whole-device electricity scenario plus straight-line hardware amortization during the client-observed generator window, including load and HTTP overhead",
+  "excluded": ["analyst/coordinator time", "idle time outside each request", "labour", "network equipment", "other operating costs"],
+  "operational_local_assumptions_changed": false,
+  "measured_AC_cost_available": false,
+  "empirical_catalogue_activation_allowed": false,
+  "P2_P3_release_allowed": false
+}
