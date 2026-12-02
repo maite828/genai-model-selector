@@ -142,8 +142,8 @@ async def capture_next_phase(checks):
     parent=ROOT/'data/experiment/post-P1';journal=parent/'P2/capture-journal.jsonl'
     events=mistral_quality.capture.read_lines(journal)
     phase='P2' if sum(e['event']=='result' for e in events)<50 else 'P3'
-    process=await asyncio.create_subprocess_exec(sys.executable,str(ROOT/'evaluation/experiment/phase_capture.py'),phase,'--limit','10',
-                    cwd=ROOT,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE)
+    command=[sys.executable,'-m','evaluation.experiment.p3_capture','capture','--limit','10'] if phase=='P3' else [sys.executable,str(ROOT/'evaluation/experiment/phase_capture.py'),phase,'--limit','10']
+    process=await asyncio.create_subprocess_exec(*command,cwd=ROOT,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE)
     try:out,err=await process.communicate()
     except asyncio.CancelledError:
         if process.returncode is None:process.terminate()
