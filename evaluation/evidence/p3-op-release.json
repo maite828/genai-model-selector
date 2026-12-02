@@ -1,0 +1,32 @@
+{
+  "version": "P3-op-fixed-release-v1",
+  "created_at": "2026-12-02T19:13:56.629055+00:00",
+  "source_commit": "3af76f9d4e480cd7642a2970e08014bb28c80b47",
+  "source_sha256": {
+    "evaluation/experiment/p3_operational.py": "39d6f6fed41936ab7392d291bc1c277a6f880b08143791af6b6badd020f4af31",
+    "evaluation/experiment/P3_OP.md": "03abf372d8a24de478508788093cc486fe89ed9d749b477f063862f8845fc6ab",
+    "data/experiment/post-P1/P2-adjustment.json": "16ece65d941728ec460951501885074dc05c441e41e7c84cbdd36ddb80496e9f",
+    "data/experiment/post-P1/P3/decisions.json": "2dd8b1b8de94d691c3864d2e0797cab4e24a162229e35eb9a5eec78d5fcf98e0",
+    "data/experiment/post-P1/P3/capture-journal.jsonl": "ad9e7bbccef71e4597cb4f961e981cc9f008639fa705fd5f68e1cb712eaf2c42",
+    "data/experiment/current/p3-op.plan.json": "3b7c7dfef1cf63f1c4e8d762f57c9c9be4ba37a52e93a4bc1a446dd767dd927e",
+    "evaluation/evidence/p3-quality.json": "532f03ccdd6053daf9135bfe2efd7b3e22850479fa3483c0be2acee7f8767c12",
+    "evaluation/evidence/p3-comparison.json": "83b2b785be29c7538bc77904ccb353f1188c16047d77e8a48896c7ecc098bbc3"
+  },
+  "requests_sha256": "ae29e8d3a7a104c5c5a43a34ac3859a0d5f39f7e96a21bd6748841ac6f3c5439",
+  "planned_records": 30,
+  "expected_abstentions": 12,
+  "maximum_generator_calls": 18,
+  "generator_calls_at_release": 0,
+  "order": "Cases lexical; strategies rotated WSM/B1/B2 by case index modulo three.",
+  "generation": "Inherited original local protocol; one attempt; no warmup, response cache, fallback, repair or replay.",
+  "prior_P3_results_exposed": true,
+  "sample_committed_before_formal_P1_capture": true,
+  "scope": "Experimental fixed-policy LangGraph and direct local provider dispatch; excludes optional LLM analyst and coordinators, HTTP UI, persistence of ordinary history and semantic grading.",
+  "limitations": [
+    "Operational repetition is not an independent quality test or a variability estimate.",
+    "No whole-device AC energy, comparable emissions, measured monetary cost or global network audit.",
+    "Timing includes local graph and metadata probes, with uncontrolled background load; graph compilation and inter-record auditing excluded.",
+    "Semantic quality of new responses remains unknown; original matrix grades are never copied."
+  ],
+  "private_release_sha256": "609b3e9b6c304b6ac1e039ff54f7a0fe03e723f97267af6f7453f238e003b6c6"
+}
