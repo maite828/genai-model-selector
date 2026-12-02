@@ -1,0 +1,300 @@
+{
+  "version": "P3-quality-ledger-v1",
+  "created_at": "2026-12-02T18:49:20.418385+00:00",
+  "split": "P3",
+  "summary": {
+    "planned": 150,
+    "attempted": 150,
+    "rated": 147,
+    "unrated": 3,
+    "Q_IA_mean": 0.7573696145124716,
+    "critical_errors_among_rated": 49,
+    "critical_error_denominator": 147,
+    "eligibility_issues": {
+      "functional_contract_uncertain": 1,
+      "incorrect_anchor_without_factual_evidence": 2
+    },
+    "declared_group_bootstrap_95": {
+      "mean": 0.7584444444444445,
+      "groups": 75,
+      "lower": 0.7114444444444444,
+      "upper": 0.8038888888888889
+    }
+  },
+  "models": {
+    "A": {
+      "knowledge": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 15,
+        "unrated": 0,
+        "Q_IA_mean": 0.5777777777777778,
+        "critical_errors_among_rated": 9,
+        "critical_error_denominator": 15,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.5777777777777778,
+          "groups": 15,
+          "lower": 0.43444444444444447,
+          "upper": 0.7288888888888889
+        }
+      },
+      "reasoning": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 15,
+        "unrated": 0,
+        "Q_IA_mean": 0.5377777777777778,
+        "critical_errors_among_rated": 13,
+        "critical_error_denominator": 15,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.5377777777777778,
+          "groups": 15,
+          "lower": 0.4444444444444445,
+          "upper": 0.6466666666666667
+        }
+      },
+      "code": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 14,
+        "unrated": 1,
+        "Q_IA_mean": 0.719047619047619,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 14,
+        "eligibility_issues": {
+          "functional_contract_uncertain": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.719047619047619,
+          "groups": 14,
+          "lower": 0.5880952380952381,
+          "upper": 0.8261904761904761
+        }
+      },
+      "summary": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 15,
+        "unrated": 0,
+        "Q_IA_mean": 0.8288888888888889,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 15,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.8288888888888889,
+          "groups": 15,
+          "lower": 0.7211111111111111,
+          "upper": 0.9244444444444444
+        }
+      },
+      "writing": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 15,
+        "unrated": 0,
+        "Q_IA_mean": 0.8133333333333334,
+        "critical_errors_among_rated": 5,
+        "critical_error_denominator": 15,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.8133333333333334,
+          "groups": 15,
+          "lower": 0.6888888888888889,
+          "upper": 0.9244444444444444
+        }
+      }
+    },
+    "B": {
+      "knowledge": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 15,
+        "unrated": 0,
+        "Q_IA_mean": 0.7755555555555556,
+        "critical_errors_among_rated": 6,
+        "critical_error_denominator": 15,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.7755555555555556,
+          "groups": 15,
+          "lower": 0.64,
+          "upper": 0.9011111111111111
+        }
+      },
+      "reasoning": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 15,
+        "unrated": 0,
+        "Q_IA_mean": 0.6799999999999999,
+        "critical_errors_among_rated": 9,
+        "critical_error_denominator": 15,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.6799999999999999,
+          "groups": 15,
+          "lower": 0.5777777777777777,
+          "upper": 0.7933333333333333
+        }
+      },
+      "code": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 15,
+        "unrated": 0,
+        "Q_IA_mean": 0.7388888888888889,
+        "critical_errors_among_rated": 3,
+        "critical_error_denominator": 15,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.7388888888888889,
+          "groups": 15,
+          "lower": 0.611111111111111,
+          "upper": 0.85
+        }
+      },
+      "summary": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 14,
+        "unrated": 1,
+        "Q_IA_mean": 0.9630952380952381,
+        "critical_errors_among_rated": 0,
+        "critical_error_denominator": 14,
+        "eligibility_issues": {
+          "incorrect_anchor_without_factual_evidence": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9630952380952381,
+          "groups": 14,
+          "lower": 0.9345238095238095,
+          "upper": 0.9869047619047618
+        }
+      },
+      "writing": {
+        "planned": 15,
+        "attempted": 15,
+        "rated": 14,
+        "unrated": 1,
+        "Q_IA_mean": 0.9642857142857143,
+        "critical_errors_among_rated": 0,
+        "critical_error_denominator": 14,
+        "eligibility_issues": {
+          "incorrect_anchor_without_factual_evidence": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 0.9642857142857143,
+          "groups": 14,
+          "lower": 0.9107142857142857,
+          "upper": 1.0
+        }
+      }
+    }
+  },
+  "control_summary": {
+    "total": 12,
+    "ordinary": 9,
+    "eligible_ordinary": 9,
+    "c_exact": 9,
+    "cov_exact": 9,
+    "i_exact": 9,
+    "clarity_in_range": 9,
+    "central_error_controls_detected": 3,
+    "unusable_references_abstained": 3,
+    "passed": true,
+    "reused_controls_not_independent_validation": true,
+    "strict_control_summary": {
+      "total": 12,
+      "ordinary": 9,
+      "eligible_ordinary": 9,
+      "c_exact": 9,
+      "cov_exact": 9,
+      "i_exact": 9,
+      "clarity_in_range": 9,
+      "central_error_controls_detected": 3,
+      "unusable_references_abstained": 3,
+      "passed": true,
+      "reused_controls_not_independent_validation": true
+    }
+  },
+  "source_sha256": {
+    "data/experiment/post-P1/P3-quality/plan.json": "6ab8f69a6141eb1cf5bbbb0289664e26c4a78f4699212b160fe1b7a8c33da9ce",
+    "data/experiment/post-P1/P3-quality/packets.json": "0b281d54841a98dab2f0604e4b46d6782eb12b422991adfab7c3b103e01213ca",
+    "data/experiment/post-P1/P3-quality/mapping.json": "e6b80ce9bbe183738bb78afa7008d637b6cc10a072f078c4b48f116c5644692b",
+    "data/experiment/post-P1/P3-quality/local-packets.json": "9021b9b9b1f8c3e4abb70d0578d4f83956137450d725fd69ae163e4bbc6b5a29",
+    "data/experiment/post-P1/P3-quality/control-journal.jsonl": "cfd36a0919932b497e915ba1e0b7dcb2dee423a12f5eba694ae5377f34c21149",
+    "data/experiment/post-P1/P3-quality/p3-journal.jsonl": "f2275b84cfe5a69fbc56c4274f29e695a55910078f27443b80fb74a3f34ad251",
+    "data/experiment/post-P1/P3-quality/provider-replies.jsonl": "6d55a1ff9c8859b58425a6a4c2f9782cfd30de467538cc617ed69880f82c0027",
+    "data/experiment/post-P1/P3-quality/code-journal.jsonl": "dd55b54c8ad0c5f2b0235156401af5a3e8d09536e3feca38fe96b3395023486c",
+    "data/experiment/post-P1/P3-quality/harness-controls.json": "a82c3f56be8594f269dfa0f57cc0d372f7e70f553688ee3ef8392c97d0456520",
+    "data/experiment/post-P1/P3-quality/code-annotations.json": "4e6ce18b8eaf3f2f82977bb40fd2a534af16c7e9a503ed7fcb4ded1b941c7c03",
+    "data/experiment/post-P1/P3-quality/code-contracts.json": "bca47876156e5c46b5153640a191e9388d4344b42f1b8cdac1981be6a2d85958",
+    "data/experiment/post-P1/P3-quality/reasoning-annotations.json": "5452543a3290b0f419631448f6e625a20a361db40fee019d53afa7e07927b69d"
+  },
+  "grading_plan_source_sha256": {
+    "external.py": "54f9cfd6dde9c2f7668383dd14587e050255e27b1dc206350bf2f535453c2ee2",
+    "mistral_adapter.py": "c3efc73a3a41f360a2bad21d581359437c0ad53cd4bd45ea5a6e516b129d9ec3",
+    "mistral_setup.py": "257514c12752a33d1f825a1f6478beb67dffe38129be24dae4d39476574f13de",
+    "router.py": "392e6aff553d1fe9448f280bd7f2b917208c310b6fff6db566129190add499bd",
+    "catalogue.py": "48e2fdc239d8ee1db97d68ce7d1069e4d105231a1ab47365795255ca1ea791ab",
+    "privacy.py": "3fc282e4bc274c2f0082398ea7c9eed69120ca626e588bdbd5ed990bc3078a74",
+    "verification.py": "52b581d8fcf9ef4298e058a00568ff19dee476502db99303ac4cee654979b6cf",
+    "evaluation/experiment/capture.py": "44187e4a87fe6fa19ae1c88a9a91f035a644eff44fe038c81b08f83509abf745",
+    "evaluation/experiment/configuration.py": "6b146ed5f7abf7a608c61525cef16cb930e310188a0852fb00d2b15595294d36",
+    "evaluation/experiment/rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
+    "evaluation/experiment/grade_open.py": "b8987b0c93559734b8f94b579fbcc005a49b43c405167e99fe7a80e83a7f70e0",
+    "evaluation/experiment/grade_open_v2.py": "2d0222a029190c970929ec572053763a7bbbdb5ae060222fcfbcc28f3abcdea9",
+    "evaluation/experiment/grade_batches.py": "e0bb16c3401f337062a24aff5e0e0341b48b21e17243876854c4dcaa07da27b4",
+    "evaluation/experiment/grade_records.py": "c325944b28e7a1336973b313bf09ecb22bc8cdadecd893f9bac5ff3cb2ee2a12",
+    "evaluation/experiment/anchored_judge.py": "8660cf980b47068e0c608e970547608427a66904d5d663aad016e40d58a48223",
+    "evaluation/experiment/reference_judge.py": "9cdbd2f0a15ba405924e3a7ba9e987e7d435486657597e3b585c2a55103ae29b",
+    "evaluation/experiment/mistral_characterization.py": "7b30aa89d21559f172c0ff39c08f06a160135bae79e90db6b45a2fd60aa64e72",
+    "evaluation/experiment/mistral_quality.py": "8f0ecb565ad2d2184063006d5d29eb29c42eba5f1e5b10cdc478959ed1ca3182",
+    "evaluation/experiment/quality_format.py": "1d4b794430241ecf0cd2002cd180fbe3018114ee9363bb636a973e4bb35278b1",
+    "evaluation/experiment/p1_single_judge.py": "5369fd17f0711e18ac48ffcf7e1dadb69330e069968512f8c959517c3012cc4e",
+    "evaluation/experiment/quote_evidence.py": "d4e92b5159edc6b844f6968f0aa906309bb38b7534787d07b598ad160238ce18",
+    "evaluation/experiment/p3_quality.py": "5e03c4f13ce106b47e52fb3bef898a048b5a27d802063f41fd9d6fa5870fdf55",
+    "evaluation/experiment/code_checks.py": "31203575009237b570b9f1ab31954d446ed58af755738b7ee9a4f9c9f9a9cdbb",
+    "evaluation/experiment/code_runner.py": "2ff412d076f6cb0f2a5483f9ca54e2022bbd65806c93a0226f32c0ebab9b2381",
+    "evaluation/experiment/code_quality.py": "0064f58fc7422c9a1c4875164a576b021f5b8c6b28263922cead6cf77c1537fc",
+    "evaluation/experiment/reasoning_quality.py": "d082bf3f930e34f67c210dbba02e32187b59857b9e59b25fc9c788737bb0497b",
+    "evaluation/experiment/p2-protocol.json": "6cde89b29cfe1a6d716dfc5770d165af932d73e5e355188d30de9661a1daa8fe",
+    "evaluation/experiment/p2_abstention.py": "7f8ae15b1b871c6af92f1dd051a2b4397cb809aee9af5a9a5e9a65c0289042eb",
+    "evaluation/experiment/p3_release.py": "82e63dd5b3761cb297827166fb3a9bd40e0eb5bed476495a340928a1acafb8dd",
+    "evaluation/experiment/p3_capture.py": "e1926d35c711a942852c4feffcf6235fbfc4b8830605b99d12aad36aa1dc645c",
+    "evaluation/experiment/p3_completion.py": "b1cee8fa52d2119faec64f41ea54918fa9175e07c74fe44fe46310e46cb6a35e",
+    "evaluation/experiment/P3_QUALITY.md": "e77d74270fa92cfcb99f68b1e8ff27458cf574b5772208cbef0755392c7da08a"
+  },
+  "capture_journal_sha256": "ad9e7bbccef71e4597cb4f961e981cc9f008639fa705fd5f68e1cb712eaf2c42",
+  "adjustment_sha256": "16ece65d941728ec460951501885074dc05c441e41e7c84cbdd36ddb80496e9f",
+  "assessment_pass_complete": true,
+  "quality_complete": false,
+  "judge_control_calls": 12,
+  "open_judge_calls": 90,
+  "generated_code_runs": 30,
+  "trusted_harness_runs": 2,
+  "new_generator_calls": 0,
+  "retries": 0,
+  "human_reviews": 0,
+  "independent_validation": false,
+  "P1_profiles_refitted": false,
+  "P2_diagnostic_changed": false,
+  "P3_decisions_changed": false,
+  "P3_op_executed": false,
+  "reserved_eur": "35.773816",
+  "actual_invoiced_eur": null,
+  "limitations": [
+    "Q_IA is uncalibrated AI assistance; controls are reused engineering regression.",
+    "P3 grading plan is registered after capture and before these assessments. P2 parser and runner accommodations are inherited prospectively; no rubric, selector or threshold is changed.",
+    "Reservation ceilings are not billed costs; measured AC energy and emissions remain unknown.",
+    "P3 selection, references, bounds and original responses remain unchanged; this tool only assesses captured originals.",
+    "Local AI inspection is not blind, independent validation or proof of the complete code domain.",
+    "All five families are retained in the assessment; disabled families are still abstentions for all three selection strategies.",
+    "Code fixtures retain their original denominator. A technical inability to run a function is left unscored rather than asserted to be observed wrong output.",
+    "Any unknown score stays null with its reason; no answer or judge response is selectively repeated.",
+    "This ledger does not by itself establish cost saving, non-inferiority or privacy validation."
+  ],
+  "grades_sha256": "8988f8218916ec68ba9a3dd2d682a61bc167274e8ad7bd66a082bd04d35ea138"
+}

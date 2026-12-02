@@ -2,7 +2,7 @@
   "date": "2026-12-02",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "fd7a16a5e3b7a1c40d2aac95a06f8efe3ac7d2dd165b74d33f972b530969b7d6",
+  "source_document_sha256": "030bc86bdc7de1e252acd9a9b9c7da25e2a6b2df13414e8113c0956c12c31bc7",
   "core": {
     "generators": 2,
     "families": 5,
@@ -29,15 +29,18 @@
     ],
     "P2_normalization_bounds_registered": true,
     "P3_captured_results": 150,
-    "P3_quality_scored": 0,
-    "P3_quality_pending": 150,
+    "P3_quality_scored": 147,
+    "P3_quality_pending": 0,
     "core_remaining_planned_positions": 30,
     "P3_op_planned_positions": 30,
     "P3_op_expected_abstentions": 12,
     "P3_op_expected_generator_calls": 18,
     "planned_total_positions": 430,
     "maximum_effective_generator_calls": 418,
-    "planning_note": "The original maximum is 430 planned slots. Under the fixed P2 exclusions, P3-op retains 30 records: 12 abstentions without generation and 18 admissible calls. The effective generator ceiling is 418; failures can lower completions."
+    "planning_note": "The original maximum is 430 planned slots. Under the fixed P2 exclusions, P3-op retains 30 records: 12 abstentions without generation and 18 admissible calls. The effective generator ceiling is 418; failures can lower completions.",
+    "P3_quality_unrated": 3,
+    "P3_assessment_pass_complete": true,
+    "P3_matrix_comparison_complete": true
   },
   "blocks": [
     {
@@ -51,7 +54,7 @@
         "RNF-03"
       ],
       "status": "local_P1_capture_and_quality_complete_operational_analyst_validation_pending",
-      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 examinada (50), 49 notas y una desconocida; P3: 150 respuestas originales capturadas, calidad pendiente; versiones y digests originales conservados.",
+      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 examinada (50), 49 notas y una desconocida; P3: 150 originales examinados, 147 notas y 3 desconocidas; versiones y digests originales conservados.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -65,7 +68,7 @@
         "RP-05"
       ],
       "status": "references_checked_P1_quality_consolidated_AI_method",
-      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 examinada (50), 49 notas y una desconocida; P3: 150 respuestas originales capturadas, calidad pendiente; versiones y digests originales conservados.",
+      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 examinada (50), 49 notas y una desconocida; P3: 150 originales examinados, 147 notas y 3 desconocidas; versiones y digests originales conservados.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },
@@ -77,7 +80,7 @@
         "OE6"
       ],
       "status": "P3_separate_release_verified_matrix_capture_complete",
-      "evidence": "Se conservan los recibos históricos P1/P2. Recibo separado P3 publicado en 764392d antes de abrir la partición; código 41d8ce1 y política con hashes verificados. Las 75 decisiones de WSM/B1/B2 se guardaron antes de generar. P3: 150 respuestas completas, sin truncamientos o reintentos; calidad pendiente. P3-op no liberada. No se atribuye aprobación humana.",
+      "evidence": "Se conservan los recibos históricos P1/P2. Recibo separado P3 publicado en 764392d antes de abrir la partición; código 41d8ce1 y política con hashes verificados. Las 75 decisiones de WSM/B1/B2 se guardaron antes de generar. P3: 150 respuestas completas, sin truncamientos o reintentos; 147 notas y 3 desconocidas. P3-op no liberada. No se atribuye aprobación humana.",
       "deliverable": "Asignación por grupos semánticos antes de inferir; P3 sellado y fuera de los comandos de ajuste; submuestra P3-op fijada antes de resultados.",
       "acceptance": "Fuentes, variantes y plantillas pertenecen a una sola partición; sin selección posterior de casos favorables."
     },
@@ -89,7 +92,7 @@
         "RF-05"
       ],
       "status": "P1_quality_consolidated_AI_method_academic_acceptance_not_claimed",
-      "evidence": "200 originales valorados: código 40/40, razonamiento 40/40 y abiertas 120/120; veinte por modelo/familia. Doce controles v4 estrictos superados y 121 intentos y 120 valoraciones individuales; el HTTP 520 sin contenido y su recuperación acotada se conservan. Reanálisis uniforme sin llamadas nuevas: R17 y alineación de evidencia declarados. Rechazos estrictos y pasadas anteriores conservados, sin mezcla ni imputación. Cero revisiones humanas o validaciones independientes. Reserva Mistral 24,420808 €, factura desconocida. Catálogo y costes estimados activos. P2 examinada: 49 notas y una desconocida; ajuste aplicado y matriz P3 capturada; valoración pendiente.",
+      "evidence": "200 originales valorados: código 40/40, razonamiento 40/40 y abiertas 120/120; veinte por modelo/familia. Doce controles v4 estrictos superados y 121 intentos y 120 valoraciones individuales; el HTTP 520 sin contenido y su recuperación acotada se conservan. Reanálisis uniforme sin llamadas nuevas: R17 y alineación de evidencia declarados. Rechazos estrictos y pasadas anteriores conservados, sin mezcla ni imputación. Cero revisiones humanas o validaciones independientes. Reserva Mistral acumulada actual 35,773816 €, incluida la valoración P3; factura desconocida. Catálogo y costes estimados activos. P2 examinada: 49 notas y una desconocida; ajuste aplicado y matriz P3 capturada; valoración y comparación completadas, P3-op pendiente.",
       "deliverable": "200 respuestas P1, comprobaciones objetivas, Q_IA y registro de evidencia, incertidumbres y discrepancias.",
       "acceptance": "Veinte observaciones previstas por modelo/familia; n real, ausencias, fallos y origen de cada puntuación. No se declara revisión humana o acuerdo inexistentes."
     },
@@ -185,8 +188,8 @@
         "RNF-01",
         "RNF-08"
       ],
-      "status": "fixed_decisions_complete_quality_and_final_analysis_pending",
-      "evidence": "Las 75 decisiones de las tres estrategias preceden a la primera generación. Admisibilidad compartida, referencias P1 y límites P2 sin reajuste. WSM y B1 coinciden en todos los destinos; no cabe atribuir ahorro a un cambio de selección. Matriz de 150 respuestas capturada; valoración, análisis emparejado y sensibilidad retrospectiva pendientes.",
+      "status": "P3_paired_matrix_analysis_complete_operational_validation_pending",
+      "evidence": "Comparación fijada de 75 solicitudes y tres estrategias: 45 selecciones y 30 abstenciones por estrategia. WSM y B1 coinciden en todos los destinos; diferencias cero por reutilización de las mismas respuestas. WSM menos B2: diferencia Q_IA 0.120543, n=43, intervalo exploratorio [0.031395, 0.212016]. Bootstrap por grupos semánticos declarados: 5000 remuestreos, semilla 4204. Nueve escenarios de coste con destinos fijos. Sin ahorro medido, no inferioridad o validación de emisiones. P3-op pendiente. Evidencia: evaluation/evidence/p3-comparison.json.",
       "deliverable": "B1 usa orden por familia de P1; B2 menor coste estimado entre los mismos admisibles. Perfil y límites congelados; diferencias emparejadas y sensibilidad retrospectiva.",
       "acceptance": "Mismas restricciones en las tres estrategias; fallos, abstenciones y cobertura incluidos; sin elegir comparador mirando P3. B2 sintético se identifica si falta coste defendible."
     },
@@ -198,8 +201,8 @@
         "OE6",
         "OE7"
       ],
-      "status": "P3_matrix_capture_complete_quality_and_P3_op_pending",
-      "evidence": "P2: 50 respuestas, 49 notas y una desconocida. P3: 150/150 respuestas completas, todas válidas en formato, sin truncamientos, reintentos o resultados inciertos. Calidad semántica pendiente (150). P3-op mantiene treinta posiciones prefijadas: doce abstenciones y dieciocho llamadas admisibles; necesita recibo propio. Los tiempos no acreditan aislamiento de carga ni consumo AC. Evidencia: evaluation/evidence/p3-progress.json.",
+      "status": "P3_assessment_and_matrix_comparison_complete_P3_op_pending",
+      "evidence": "P3: 150 respuestas originales completas, 147 notas y 3 desconocidas; 12 controles, 90 valoraciones abiertas y 30 comprobaciones aisladas de código. Dos controles del entorno fuera del denominador. Un programa con bin queda sin Q porque el entorno no admite ese builtin. Sin regenerar respuestas, cambiar fixtures o repetir valoraciones recibidas. Comparación emparejada registrada. P3-op conserva treinta posiciones: doce abstenciones y dieciocho llamadas admisibles; necesita recibo propio. Evidencias: p3-quality.json, p3-objective-checks.json y p3-comparison.json.",
       "deliverable": "150 respuestas P3 con valoración y análisis; treinta registros operativos P3-op del selector/B1/B2, incluidas abstenciones sin generar.",
       "acceptance": "Solo tras congelar catálogo, política, comparadores, perfil y materiales; sin reintentos selectivos ni cambios tras abrir resultados."
     },
@@ -221,7 +224,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "Corte 7a3d55c: 412 pruebas superadas (180 aplicación/utilidades, 220 evaluación, 12 interfaz), compilación y CI satisfactoria. Vista Evaluación comprobada en navegador: P3 150/150 capturadas, cero capturas pendientes y calidad 0/150 valoradas; ajuste verificado. P2 conserva 49 notas, una desconocida y dos familias excluidas. Consulta sin nuevas inferencias. El indicador general muestra evaluación en curso. Controles de copia, exportación y 390 px conservados; no son SUS. Cobertura atribuida a su corte histórico.",
+      "evidence": "Código 950f2c6, 422 pruebas superadas (180 aplicación/utilidades, 230 evaluación y 12 interfaz), compilación y CI satisfactoria. Vista Evaluación comprobada en navegador: P3 150 capturadas, cero capturas pendientes, 147 con nota y 3 sin nota; pasada completa. P2 mantiene 49 notas y una desconocida. Consulta sin nuevas inferencias. Controles de copia, exportación y 390 px conservados; no son SUS. Cobertura atribuida a su corte histórico.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -240,7 +243,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 88 páginas y 96 entradas de índices verificadas: 400 respuestas del núcleo capturadas (200 P1, 50 P2, 150 P3); 150 notas P3 y treinta registros P3-op pendientes. Código 7a3d55c, 412 pruebas y CI satisfactoria. Conservados estilos UNIR, márgenes, secciones, campos y marcadores; 20 páginas modificadas revisadas y 68 idénticas a una base revisada. Valoración P3, P3-op y privacidad independiente pendientes.",
+      "evidence": "Memoria de 89 páginas, 27 tablas físicas (26 numeradas), nueve figuras y 98 entradas de índices verificadas. Añadidas calidad P3 por familia y comparación de estrategias. 147 notas y 3 desconocidas, decisiones y referencias congeladas conservadas. Código 950f2c6 y 422 pruebas. Estilos UNIR, márgenes y campos originales preservados; render completo revisado. P3-op, privacidad independiente, aceptación sistemática y cierre final pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -315,7 +318,7 @@
     "evidence": "evaluation/evidence/mistral-reasoning.json",
     "P1_inferences": 20,
     "P2_P3_inferences": 0,
-    "reserved_project_total_eur": "24.420808",
+    "reserved_project_total_eur": "35.773816",
     "actual_invoiced_eur": null,
     "quality_evidence": "evaluation/evidence/p1-open-quality.json",
     "previous_budget_eur": "5",
@@ -336,7 +339,7 @@
       "C04: calidad P1 completa con procedencia y ausencias explícitas; no activar notas de controles fallidos",
       "C05/C06: catálogo, frontera económica y perfil defendibles",
       "C07/C08/C11: privacidad y flujos reales del prototipo",
-      "C09/C10: valorar P3 y ejecutar P3-op sin cambios sobre prueba",
+      "C09/C10: ejecutar P3-op con el recibo operativo propio, sin cambios sobre prueba",
       "C12: memoria y paquete final trazables al commit"
     ],
     "qwen3_disposition": "Candidato exploratorio separado; se cierra el lote actual, sin sustituir el núcleo ni ampliar familias."

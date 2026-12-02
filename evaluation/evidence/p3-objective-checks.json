@@ -1,0 +1,56 @@
+{
+  "version": "P3-objective-local-checks-v1",
+  "created_at": "2026-12-02T18:40:37.457798+00:00",
+  "code": {
+    "A": {
+      "functions": 15,
+      "executed": 15,
+      "original_fixtures_passed": 74,
+      "original_fixtures_declared": 90,
+      "all_original_fixtures_passed_functions": 11
+    },
+    "B": {
+      "functions": 15,
+      "executed": 15,
+      "original_fixtures_passed": 79,
+      "original_fixtures_declared": 90,
+      "all_original_fixtures_passed_functions": 12
+    }
+  },
+  "reasoning": {
+    "A": {
+      "originals": 15,
+      "full_typed_reference_matches": 2
+    },
+    "B": {
+      "originals": 15,
+      "full_typed_reference_matches": 4
+    }
+  },
+  "code_AI_contract_unknown": {
+    "P3-C07-A": "Original program uses the legitimate bin builtin; the fixed harness omits it. Six NameError fixture results are not attributed to an observed model defect; Q remains null without replay."
+  },
+  "additional_AI_contract_defect_despite_all_original_fixtures_passing": {
+    "P3-C09-A": "exponent=0 and modulus=1 return 1, but the explicit contract requires 1%1=0. Static AI inspection only; no new fixture or execution."
+  },
+  "original_fixture_denominators_changed": false,
+  "new_generator_calls": 0,
+  "generated_code_runs": 30,
+  "trusted_harness_runs": 2,
+  "human_reviews": 0,
+  "source_sha256": {
+    "data/experiment/post-P1/P3-quality/plan.json": "6ab8f69a6141eb1cf5bbbb0289664e26c4a78f4699212b160fe1b7a8c33da9ce",
+    "data/experiment/post-P1/P3-quality/local-packets.json": "9021b9b9b1f8c3e4abb70d0578d4f83956137450d725fd69ae163e4bbc6b5a29",
+    "data/experiment/post-P1/P3-quality/code-journal.jsonl": "dd55b54c8ad0c5f2b0235156401af5a3e8d09536e3feca38fe96b3395023486c",
+    "data/experiment/post-P1/P3-quality/harness-controls.json": "a82c3f56be8594f269dfa0f57cc0d372f7e70f553688ee3ef8392c97d0456520",
+    "data/experiment/post-P1/P3-quality/code-annotations.json": "4e6ce18b8eaf3f2f82977bb40fd2a534af16c7e9a503ed7fcb4ded1b941c7c03",
+    "data/experiment/post-P1/P3-quality/code-contracts.json": "bca47876156e5c46b5153640a191e9388d4344b42f1b8cdac1981be6a2d85958",
+    "data/experiment/post-P1/P3-quality/reasoning-annotations.json": "5452543a3290b0f419631448f6e625a20a361db40fee019d53afa7e07927b69d",
+    "evaluation/experiment/summarize.py": "b0f888d6613cc62302ec832be1606ce600eb586a6f7d9eb24a68b73ade524c53"
+  },
+  "limitations": [
+    "Typed reference matching is separate from semantic Q_IA and may reject a semantically equivalent representation.",
+    "Original fixture successes do not prove the full contract; AI static inspection is neither independent validation nor proof of the complete domain.",
+    "Raw fixture totals include the six harness-induced NameError outcomes, which must not be reported as six demonstrated program errors."
+  ]
+}
