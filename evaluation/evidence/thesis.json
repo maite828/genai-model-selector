@@ -2,10 +2,10 @@
   "date_local": "2026-12-02",
   "timezone": "Europe/Madrid",
   "document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "document_sha256": "0c491fd8c037a3c52d9da697e4d2d6a78b0bcc262af230089978d814b528bf8d",
-  "retained_source_sha256": "c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1",
-  "code_cut": "9190e1f21acf5ae540b66cb4a74308e41e3451cb",
-  "pages": 87,
+  "document_sha256": "3f60c477eeb1985b6d27088249ccb3b20bb27feceb179f6ae0fa1deef15f5a1a",
+  "retained_source_sha256": "0c491fd8c037a3c52d9da697e4d2d6a78b0bcc262af230089978d814b528bf8d",
+  "code_cut": "dec478440c2109a8d0f93f7a6e5d94cd01280cac",
+  "pages": 88,
   "index_entries": 96,
   "tables": 25,
   "figures": 9,
@@ -14,11 +14,11 @@
   "fields_and_bookmarks_preserved": true,
   "test_counts": {
     "application_and_utilities": 180,
-    "experiment": 198,
+    "experiment": 210,
     "javascript": 12,
-    "total": 390
+    "total": 402
   },
-  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46889117225",
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46897338021",
   "coverage": {
     "files": 23,
     "covered_lines": 1738,
@@ -51,7 +51,7 @@
     "reasoning_tokens": 43,
     "answer_tokens_derived": 9,
     "project_budget_eur": null,
-    "reserved_eur": "19.74604",
+    "reserved_eur": "24.420808",
     "actual_invoiced_eur": null,
     "formal_characterization": "P1 public reasoning captured; complete Q_IA and P2/P3 pending",
     "public_reasoning_P1_results": 20,
@@ -306,9 +306,9 @@
     "approach": "Removed resolved editorial notes, obsolete state descriptions and repeated revision history; retained experimental provenance, assumptions, limitations and unexecuted phases.",
     "current_test_table": {
       "application_and_utilities": 180,
-      "evaluation": 198,
+      "evaluation": 210,
       "interface": 12,
-      "total": 390
+      "total": 402
     },
     "scientific_results_changed": false,
     "new_model_calls": 0
@@ -342,12 +342,175 @@
     "attempted": 50,
     "completed": 50,
     "truncated": 0,
-    "quality_scored": 0,
-    "quality_pending": 50,
     "P3_released": false,
     "new_local_generator_calls": 50,
     "new_remote_calls": 0,
     "human_reviews": 0,
-    "thesis_paragraphs_updated": 26
+    "thesis_paragraphs_updated": 26,
+    "quality_evidence": "evaluation/evidence/p2-quality.json"
+  },
+  "P2_quality": {
+    "evidence": "evaluation/evidence/p2-quality.json",
+    "assessment_pass_complete": true,
+    "examined": 50,
+    "rated": 49,
+    "unrated": 1,
+    "unrated_reason": "incorrect_anchor_without_factual_evidence",
+    "retries": 0,
+    "control_judge_calls": 12,
+    "open_judge_calls": 30,
+    "objective_and_AI_local_assessments": 20,
+    "human_reviews": 0,
+    "independent_validation": false,
+    "schema_amendment": "P2-null-abstention-v1; empty unscored conflict/missing can carry null clarity; strict result retained",
+    "code_fixtures_passed": {
+      "A": 28,
+      "B": 28
+    },
+    "code_fixtures_per_model": 30,
+    "generated_code_runs": 10,
+    "trusted_harness_runs": 2,
+    "disabled_families": [
+      "reasoning",
+      "writing"
+    ],
+    "diagnostic": {
+      "knowledge": {
+        "enabled_for_P3": true,
+        "reasons": [],
+        "models": {
+          "A": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.6716666666666666,
+            "P2_mean": 0.68,
+            "difference": 0.008333333333333415,
+            "issues": []
+          },
+          "B": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.8375,
+            "P2_mean": 0.7633333333333333,
+            "difference": -0.07416666666666671,
+            "issues": []
+          }
+        }
+      },
+      "reasoning": {
+        "enabled_for_P3": false,
+        "reasons": [
+          "A:absolute_difference_over_0.15",
+          "B:absolute_difference_over_0.15"
+        ],
+        "models": {
+          "A": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.515,
+            "P2_mean": 0.74,
+            "difference": 0.22499999999999998,
+            "issues": [
+              "absolute_difference_over_0.15"
+            ]
+          },
+          "B": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.5666666666666667,
+            "P2_mean": 0.8333333333333334,
+            "difference": 0.2666666666666667,
+            "issues": [
+              "absolute_difference_over_0.15"
+            ]
+          }
+        }
+      },
+      "code": {
+        "enabled_for_P3": true,
+        "reasons": [],
+        "models": {
+          "A": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.7625,
+            "P2_mean": 0.7166666666666667,
+            "difference": -0.04583333333333328,
+            "issues": []
+          },
+          "B": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.8458333333333333,
+            "P2_mean": 0.7466666666666667,
+            "difference": -0.09916666666666663,
+            "issues": []
+          }
+        }
+      },
+      "summary": {
+        "enabled_for_P3": true,
+        "reasons": [],
+        "models": {
+          "A": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.9066666666666666,
+            "P2_mean": 0.8833333333333333,
+            "difference": -0.023333333333333317,
+            "issues": []
+          },
+          "B": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.9349999999999999,
+            "P2_mean": 0.9633333333333333,
+            "difference": 0.02833333333333332,
+            "issues": []
+          }
+        }
+      },
+      "writing": {
+        "enabled_for_P3": false,
+        "reasons": [
+          "A:absolute_difference_over_0.15",
+          "B:fewer_than_five_scored"
+        ],
+        "models": {
+          "A": {
+            "P1_n": 20,
+            "P2_n": 5,
+            "P1_mean": 0.91,
+            "P2_mean": 0.7333333333333333,
+            "difference": -0.17666666666666675,
+            "issues": [
+              "absolute_difference_over_0.15"
+            ]
+          },
+          "B": {
+            "P1_n": 20,
+            "P2_n": 4,
+            "P1_mean": 0.9566666666666667,
+            "P2_mean": 1.0,
+            "difference": 0.043333333333333335,
+            "issues": [
+              "fewer_than_five_scored"
+            ]
+          }
+        }
+      }
+    },
+    "normalization_bounds_registered": true,
+    "P1_profiles_refitted": false,
+    "executor_integration_pending": true,
+    "P3_released": false,
+    "thesis_modified_paragraphs": 27,
+    "thesis_added_paragraphs": 4,
+    "layout_QA": {
+      "pages": 88,
+      "index_entries": 96,
+      "modified_native_pages_visually_reviewed": 38,
+      "pixel_identical_previously_reviewed_pages": 50
+    }
   }
 }

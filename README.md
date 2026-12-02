@@ -30,7 +30,7 @@ Tres roles locales sobre Qwen2.5, con contextos separados: analista, coordinador
 
 Mistral Large 4 y Groq Free están integrados. Mistral está **sin límite total configurado** desde el 01/12/2026 por autorización expresa. Las reservas previas (4,894032 € al cambiar la política) y el mismo contador se conservan; el coste facturado es desconocido. [Registro del cambio](evaluation/evidence/mistral-budget-policy.json). Groq conserva presupuesto 0 €. [Protocolo del juez y resultados](evaluation/experiment/MISTRAL_QUALITY.md). No se reinician cuotas ni se repiten llamadas selectivamente.
 
-Calidad P1 consolidada. Catálogo operativo y costes aproximados integrados. Pendientes: valoración y diagnóstico P2, ajuste final, privacidad independiente y comparación P3. P2 se capturó bajo [protocolo previo](evaluation/experiment/P2.md): [50/50 respuestas completas, sin truncamientos](evaluation/evidence/p2-capture.json), todavía sin valorar. P3 sigue sin liberar. El núcleo original sigue en 430 inferencias (250 realizadas, 180 pendientes). El sensor estima CPU/GPU/ANE; no mide electricidad de enchufe ni acredita emisiones comparables.
+Calidad P1 consolidada. Catálogo operativo y costes aproximados integrados. Pendientes: aplicar el ajuste P2 al ejecutor, privacidad independiente y comparación P3. P2 se capturó bajo [protocolo previo](evaluation/experiment/P2.md): [50/50 respuestas completas, sin truncamientos](evaluation/evidence/p2-capture.json), con 49 notas válidas y una desconocida. El [diagnóstico y límites registrados](evaluation/evidence/p2-quality.json) excluyen razonamiento y redacción antes de P3; las referencias P1 no se reajustan. P3 sigue sin liberar. El núcleo original sigue en 430 inferencias (250 realizadas, 180 pendientes). El sensor estima CPU/GPU/ANE; no mide electricidad de enchufe ni acredita emisiones comparables.
 
 ## Documentación necesaria
 
@@ -66,7 +66,7 @@ Calidad P1 consolidada. Catálogo operativo y costes aproximados integrados. Pen
 
 **Probar modelo:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
 
-**Evaluación:** muestra los recuentos al abrirla sin ejecutar modelos. Revisar y avanzar audita hashes y registros: código 40/40, razonamiento 40/40 y abiertas 120/120. La calidad seleccionada se consulta sin repetir llamadas de pago. La captura por fases exige costes defendibles, catálogo empírico y protocolo final congelado; P2 ya tiene 50 respuestas capturadas y 50 pendientes de valorar; P3 sigue bloqueada. [Evidencia y captura actual](evaluation/evidence/evaluation-agent.json).
+**Evaluación:** muestra los recuentos al abrirla sin ejecutar modelos. Revisar y avanzar audita hashes y registros: código 40/40, razonamiento 40/40 y abiertas 120/120. La calidad seleccionada se consulta sin repetir llamadas de pago. La captura por fases exige costes defendibles, catálogo empírico y protocolo final congelado; P2 tiene 50 respuestas examinadas, 49 notas y una desconocida; muestra las dos familias excluidas y los límites registrados. P3 sigue bloqueada hasta verificar y aplicar el ajuste. [Evidencia y captura actual](evaluation/evidence/evaluation-agent.json).
 
 ## Comprobar y reproducir
 
@@ -77,11 +77,11 @@ node --test tests/*.test.js
 npm run build
 ```
 
-**390 pruebas locales superadas**: 180 Python de aplicación/utilidades, 198 Python de evaluación y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 9190e1f](https://github.com/maite828/genai-model-selector/actions/runs/46889117225).
+**402 pruebas locales superadas**: 180 Python de aplicación/utilidades, 210 Python de evaluación y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código dec4784](https://github.com/maite828/genai-model-selector/actions/runs/46897338021).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
-[Memoria actualizada](evaluation/evidence/thesis.json): 87 páginas, estilos UNIR conservados y 96 entradas de índices contrastadas. El Word, claves, respuestas, bases y materiales completos P2/P3 son privados y permanecen fuera de Git.
+[Memoria actualizada](evaluation/evidence/thesis.json): 88 páginas, estilos UNIR conservados y 96 entradas de índices contrastadas. El Word, claves, respuestas, bases y materiales completos P2/P3 son privados y permanecen fuera de Git.
 
 La [configuración P1](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente), el [método](evaluation/experiment/METHOD.md) y la [valoración](evaluation/experiment/GRADING.md) describen preparación y procedencia. Por defecto, las herramientas comprueban preparación sin red; generar exige activación expresa. No se debe repetir el P1 ya capturado. Las extensiones [Mistral](evaluation/experiment/MISTRAL.md) y [Qwen3](evaluation/experiment/QWEN3.md) permanecen separadas del núcleo; no se adoptan por una comparación desigual de cómputo.
 

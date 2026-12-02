@@ -1,0 +1,518 @@
+{
+  "version": "P2-quality-diagnostic-v1",
+  "created_at": "2026-12-02T14:00:57.485052+00:00",
+  "split": "P2",
+  "summary": {
+    "planned": 50,
+    "attempted": 50,
+    "rated": 49,
+    "unrated": 1,
+    "Q_IA_mean": 0.8020408163265306,
+    "critical_errors_among_rated": 15,
+    "critical_error_denominator": 49,
+    "eligibility_issues": {
+      "incorrect_anchor_without_factual_evidence": 1
+    },
+    "declared_group_bootstrap_95": {
+      "mean": 0.8043333333333333,
+      "groups": 25,
+      "lower": 0.7296666666666667,
+      "upper": 0.876
+    }
+  },
+  "models": {
+    "A": {
+      "knowledge": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.68,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.68,
+          "groups": 5,
+          "lower": 0.3766666666666667,
+          "upper": 0.95
+        }
+      },
+      "reasoning": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.74,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.74,
+          "groups": 5,
+          "lower": 0.42000000000000004,
+          "upper": 1.0
+        }
+      },
+      "code": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.7166666666666667,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.7166666666666667,
+          "groups": 5,
+          "lower": 0.5833333333333334,
+          "upper": 0.85
+        }
+      },
+      "summary": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.8833333333333333,
+        "critical_errors_among_rated": 1,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.8833333333333333,
+          "groups": 5,
+          "lower": 0.7333333333333334,
+          "upper": 0.9833333333333333
+        }
+      },
+      "writing": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.7333333333333333,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.7333333333333333,
+          "groups": 5,
+          "lower": 0.48333333333333334,
+          "upper": 0.9833333333333333
+        }
+      }
+    },
+    "B": {
+      "knowledge": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.7633333333333333,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.7633333333333333,
+          "groups": 5,
+          "lower": 0.5066666666666666,
+          "upper": 0.99
+        }
+      },
+      "reasoning": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.8333333333333334,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.8333333333333334,
+          "groups": 5,
+          "lower": 0.6333333333333333,
+          "upper": 1.0
+        }
+      },
+      "code": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.7466666666666667,
+        "critical_errors_among_rated": 2,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.7466666666666667,
+          "groups": 5,
+          "lower": 0.5833333333333334,
+          "upper": 0.91
+        }
+      },
+      "summary": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 5,
+        "unrated": 0,
+        "Q_IA_mean": 0.9633333333333333,
+        "critical_errors_among_rated": 0,
+        "critical_error_denominator": 5,
+        "eligibility_issues": {},
+        "declared_group_bootstrap_95": {
+          "mean": 0.9633333333333333,
+          "groups": 5,
+          "lower": 0.9366666666666665,
+          "upper": 0.99
+        }
+      },
+      "writing": {
+        "planned": 5,
+        "attempted": 5,
+        "rated": 4,
+        "unrated": 1,
+        "Q_IA_mean": 1.0,
+        "critical_errors_among_rated": 0,
+        "critical_error_denominator": 4,
+        "eligibility_issues": {
+          "incorrect_anchor_without_factual_evidence": 1
+        },
+        "declared_group_bootstrap_95": {
+          "mean": 1.0,
+          "groups": 4,
+          "lower": 1.0,
+          "upper": 1.0
+        }
+      }
+    }
+  },
+  "diagnostic": {
+    "knowledge": {
+      "enabled_for_P3": true,
+      "reasons": [],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.6716666666666666,
+          "P2_mean": 0.68,
+          "difference": 0.008333333333333415,
+          "issues": []
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.8375,
+          "P2_mean": 0.7633333333333333,
+          "difference": -0.07416666666666671,
+          "issues": []
+        }
+      }
+    },
+    "reasoning": {
+      "enabled_for_P3": false,
+      "reasons": [
+        "A:absolute_difference_over_0.15",
+        "B:absolute_difference_over_0.15"
+      ],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.515,
+          "P2_mean": 0.74,
+          "difference": 0.22499999999999998,
+          "issues": [
+            "absolute_difference_over_0.15"
+          ]
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.5666666666666667,
+          "P2_mean": 0.8333333333333334,
+          "difference": 0.2666666666666667,
+          "issues": [
+            "absolute_difference_over_0.15"
+          ]
+        }
+      }
+    },
+    "code": {
+      "enabled_for_P3": true,
+      "reasons": [],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.7625,
+          "P2_mean": 0.7166666666666667,
+          "difference": -0.04583333333333328,
+          "issues": []
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.8458333333333333,
+          "P2_mean": 0.7466666666666667,
+          "difference": -0.09916666666666663,
+          "issues": []
+        }
+      }
+    },
+    "summary": {
+      "enabled_for_P3": true,
+      "reasons": [],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.9066666666666666,
+          "P2_mean": 0.8833333333333333,
+          "difference": -0.023333333333333317,
+          "issues": []
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.9349999999999999,
+          "P2_mean": 0.9633333333333333,
+          "difference": 0.02833333333333332,
+          "issues": []
+        }
+      }
+    },
+    "writing": {
+      "enabled_for_P3": false,
+      "reasons": [
+        "A:absolute_difference_over_0.15",
+        "B:fewer_than_five_scored"
+      ],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.91,
+          "P2_mean": 0.7333333333333333,
+          "difference": -0.17666666666666675,
+          "issues": [
+            "absolute_difference_over_0.15"
+          ]
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 4,
+          "P1_mean": 0.9566666666666667,
+          "P2_mean": 1.0,
+          "difference": 0.043333333333333335,
+          "issues": [
+            "fewer_than_five_scored"
+          ]
+        }
+      }
+    }
+  },
+  "normalization": {
+    "knowledge": {
+      "quality": {
+        "min": 0.6716666666666666,
+        "max": 0.8375,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0011689341169108182,
+        "max": 0.005157154882914278,
+        "n": 10
+      }
+    },
+    "reasoning": {
+      "quality": {
+        "min": 0.515,
+        "max": 0.5666666666666667,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0011771660473115988,
+        "max": 0.0052554715271292815,
+        "n": 10
+      }
+    },
+    "code": {
+      "quality": {
+        "min": 0.7625,
+        "max": 0.8458333333333333,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0012059778037143303,
+        "max": 0.005496794199293381,
+        "n": 10
+      }
+    },
+    "summary": {
+      "quality": {
+        "min": 0.9066666666666666,
+        "max": 0.9349999999999999,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0012121517515149155,
+        "max": 0.005452104815559288,
+        "n": 10
+      }
+    },
+    "writing": {
+      "quality": {
+        "min": 0.91,
+        "max": 0.9566666666666667,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0012142097341151107,
+        "max": 0.005371663924837922,
+        "n": 10
+      }
+    }
+  },
+  "normalization_method": {
+    "method": "min-max per family over both generators and all five P2 requests, including ineligible rows",
+    "quality_values": "frozen P1 reference means, repeated for each P2 request; not observed P2 or P3 answer quality",
+    "cost_values": "activated estimated rate times (max(1, ceil(prompt Unicode characters/4)) + 512)/1000",
+    "directions": {
+      "quality": "higher",
+      "cost": "lower"
+    },
+    "outside_P2_bounds": "clip utility to [0,1] and record boundary exceedance",
+    "constant_metric": "utility 1 for every known value",
+    "missing_metric": "exclude candidate; never impute zero",
+    "P3_bounds_recomputed": false
+  },
+  "frozen_rules": {
+    "main_profile": {
+      "quality": 0.5,
+      "cost": 0.5,
+      "emissions": 0
+    },
+    "minimum_reference_quality": 0.6,
+    "request_budget_eur": 0.02,
+    "comparators_for_later_P3": {
+      "common_admissibility": "same privacy, family diagnostic gate, reference quality >=0.6 and estimated cost <=0.02 EUR; no relaxation",
+      "WSM": "descending weighted utility; tie: ascending estimated cost, then model id",
+      "B1": "descending original P1 Q_IA within family among admissible models; tie: ascending estimated cost, then model id",
+      "B2": "ascending estimated cost among the same admissible models; tie: model id",
+      "empty_set": "abstain; retain in denominator"
+    },
+    "hypotheses": {
+      "H1": "exploratory paired estimated-scenario cost difference WSM minus B1; no measured saving claim",
+      "H2": "not evaluable without comparable emissions; unknown remains null",
+      "H3": "descriptive paired quality difference WSM minus B1 by family, coverage, critical errors and effective quality; no non-inferiority claim",
+      "H4": "separate independent detector, policy and actual network validation; public quality cases do not test privacy"
+    }
+  },
+  "control_summary": {
+    "total": 12,
+    "ordinary": 9,
+    "eligible_ordinary": 9,
+    "c_exact": 9,
+    "cov_exact": 9,
+    "i_exact": 9,
+    "clarity_in_range": 9,
+    "central_error_controls_detected": 3,
+    "unusable_references_abstained": 3,
+    "passed": true,
+    "reused_controls_not_independent_validation": true
+  },
+  "strict_control_summary": {
+    "total": 12,
+    "ordinary": 9,
+    "eligible_ordinary": 9,
+    "c_exact": 9,
+    "cov_exact": 9,
+    "i_exact": 9,
+    "clarity_in_range": 9,
+    "central_error_controls_detected": 3,
+    "unusable_references_abstained": 2,
+    "passed": false,
+    "reused_controls_not_independent_validation": true
+  },
+  "source_sha256": {
+    "data/experiment/post-P1/P2-quality/plan.json": "ea0e7561d8d61250add88b54dea74884b00a5af1bdc7ec33f3f8d13fac325077",
+    "data/experiment/post-P1/P2-quality/abstention-amendment.json": "87a0d772e1df85f45131a838fdeb44acadfe5a19eb0d2f759cf91c3d73e07143",
+    "data/experiment/post-P1/P2-quality/packets.json": "9ff2b2bad21c581d0d701f687bfd7725df38bf31f83e6e2b3d861facff465509",
+    "data/experiment/post-P1/P2-quality/mapping.json": "f1c98ae62fbab3cf242b380f7b999b21286fcdf00d1bfad232828b89c1b7a467",
+    "data/experiment/post-P1/P2-quality/local-packets.json": "73a6744165a364d296f372a5ed025c3706e7580d4664d36f354c8e831cc42e55",
+    "data/experiment/post-P1/P2-quality/control-journal.jsonl": "9e47bc835395b44e92ff66aa34dd1b5e605fe93a01c4ff971b3573e66aa4a9b0",
+    "data/experiment/post-P1/P2-quality/p2-journal.jsonl": "d0e5e21db293c45031d2dfe985a9f32ab7e6d855d3e5f8d22610b53e77f3618d",
+    "data/experiment/post-P1/P2-quality/provider-replies.jsonl": "e12165e4c9f62653c3c1a35075faa8acf43b1edfee1a5857b97026e0f8c9c72d",
+    "data/experiment/post-P1/P2-quality/code-journal.jsonl": "060300dbbd37e75717b8dfdfb17e34b78768e7fa74b9a3a0fed0da607615b6aa",
+    "data/experiment/post-P1/P2-quality/harness-controls.json": "6cc3eeacbdba7bea1f5fd9485980650fa8dae754ade0116b792890b259953be7",
+    "data/experiment/post-P1/P2-quality/code-annotations.json": "cad42f68aa49e63213fc155d43a59fe687768644cbb7bd1cb3cc7fb7eb338564",
+    "data/experiment/post-P1/P2-quality/code-contracts.json": "890a992ed6f4c0f7f9fb86b1692bd9f0f13118d8998e54d366efb1f7b7a85f1b",
+    "data/experiment/post-P1/P2-quality/reasoning-annotations.json": "04eee32161f6d385be0cdefec1490b9307b41cc07db2320d0dec977d123fb301",
+    "evaluation/experiment/p2_completion.py": "d720424463d8a324add93ed5a28f0fedac50488b5268ac3ff9905842aaaab8ce",
+    "evaluation/experiment/p2_abstention.py": "7f8ae15b1b871c6af92f1dd051a2b4397cb809aee9af5a9a5e9a65c0289042eb",
+    "config/catalogue.empirical.json": "e3fb3f81ca2def0a2faca5c97f1c7d445505a174ff9551d351549401436c9753",
+    "evaluation/experiment/p2-protocol.json": "6cde89b29cfe1a6d716dfc5770d165af932d73e5e355188d30de9661a1daa8fe",
+    "data/experiment/current/p2.cases.json": "fc9dab677e4c48af81b513e70163c7307590851008edc41eb60f85e90c95efd7",
+    "data/experiment/post-P1/P2/capture-journal.jsonl": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7"
+  },
+  "grading_plan_source_sha256": {
+    "external.py": "54f9cfd6dde9c2f7668383dd14587e050255e27b1dc206350bf2f535453c2ee2",
+    "mistral_adapter.py": "c3efc73a3a41f360a2bad21d581359437c0ad53cd4bd45ea5a6e516b129d9ec3",
+    "mistral_setup.py": "257514c12752a33d1f825a1f6478beb67dffe38129be24dae4d39476574f13de",
+    "router.py": "392e6aff553d1fe9448f280bd7f2b917208c310b6fff6db566129190add499bd",
+    "catalogue.py": "48e2fdc239d8ee1db97d68ce7d1069e4d105231a1ab47365795255ca1ea791ab",
+    "privacy.py": "3fc282e4bc274c2f0082398ea7c9eed69120ca626e588bdbd5ed990bc3078a74",
+    "verification.py": "52b581d8fcf9ef4298e058a00568ff19dee476502db99303ac4cee654979b6cf",
+    "evaluation/experiment/capture.py": "44187e4a87fe6fa19ae1c88a9a91f035a644eff44fe038c81b08f83509abf745",
+    "evaluation/experiment/configuration.py": "6b146ed5f7abf7a608c61525cef16cb930e310188a0852fb00d2b15595294d36",
+    "evaluation/experiment/rubric.py": "ace13cc6a705f1922f3240fb6e110cf2bc455b0e4a4b3f682926454875d96164",
+    "evaluation/experiment/grade_open.py": "b8987b0c93559734b8f94b579fbcc005a49b43c405167e99fe7a80e83a7f70e0",
+    "evaluation/experiment/grade_open_v2.py": "2d0222a029190c970929ec572053763a7bbbdb5ae060222fcfbcc28f3abcdea9",
+    "evaluation/experiment/grade_batches.py": "e0bb16c3401f337062a24aff5e0e0341b48b21e17243876854c4dcaa07da27b4",
+    "evaluation/experiment/grade_records.py": "c325944b28e7a1336973b313bf09ecb22bc8cdadecd893f9bac5ff3cb2ee2a12",
+    "evaluation/experiment/anchored_judge.py": "8660cf980b47068e0c608e970547608427a66904d5d663aad016e40d58a48223",
+    "evaluation/experiment/reference_judge.py": "9cdbd2f0a15ba405924e3a7ba9e987e7d435486657597e3b585c2a55103ae29b",
+    "evaluation/experiment/mistral_characterization.py": "7b30aa89d21559f172c0ff39c08f06a160135bae79e90db6b45a2fd60aa64e72",
+    "evaluation/experiment/mistral_quality.py": "8f0ecb565ad2d2184063006d5d29eb29c42eba5f1e5b10cdc478959ed1ca3182",
+    "evaluation/experiment/quality_format.py": "1d4b794430241ecf0cd2002cd180fbe3018114ee9363bb636a973e4bb35278b1",
+    "evaluation/experiment/p1_single_judge.py": "5369fd17f0711e18ac48ffcf7e1dadb69330e069968512f8c959517c3012cc4e",
+    "evaluation/experiment/quote_evidence.py": "d4e92b5159edc6b844f6968f0aa906309bb38b7534787d07b598ad160238ce18",
+    "evaluation/experiment/p2_quality.py": "474125a00577637766cb8f340106e8fb9511a64b15f0f1c6b95ddfd2d6ec3813",
+    "evaluation/experiment/code_checks.py": "31203575009237b570b9f1ab31954d446ed58af755738b7ee9a4f9c9f9a9cdbb",
+    "evaluation/experiment/code_runner.py": "2ff412d076f6cb0f2a5483f9ca54e2022bbd65806c93a0226f32c0ebab9b2381",
+    "evaluation/experiment/code_quality.py": "0064f58fc7422c9a1c4875164a576b021f5b8c6b28263922cead6cf77c1537fc",
+    "evaluation/experiment/reasoning_quality.py": "d082bf3f930e34f67c210dbba02e32187b59857b9e59b25fc9c788737bb0497b",
+    "evaluation/experiment/p2-protocol.json": "6cde89b29cfe1a6d716dfc5770d165af932d73e5e355188d30de9661a1daa8fe"
+  },
+  "freeze_sha256": "c91a5accdb560e0c05155e86b2effc8200a1065f7d6cd6290fb983b68a42b196",
+  "capture_journal_sha256": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7",
+  "assessment_pass_complete": true,
+  "P2_quality_complete": false,
+  "aggregation_source_commit": "dec478440c2109a8d0f93f7a6e5d94cd01280cac",
+  "P1_profiles_refitted": false,
+  "new_generator_calls": 0,
+  "judge_control_calls": 12,
+  "open_judge_calls": 30,
+  "new_control_retries": 0,
+  "generated_code_runs": 10,
+  "trusted_harness_runs": 2,
+  "human_reviews": 0,
+  "P3_released": false,
+  "reserved_eur": "24.420808",
+  "actual_invoiced_eur": null,
+  "limitations": [
+    "Five cases per family are a conservative diagnostic, not precise calibration.",
+    "AI grading is not independent human validation; local inspection was not blind.",
+    "Control-011 null clarity schema accommodation is disclosed, with original strict result retained.",
+    "Code fixtures do not prove full-domain correctness; additional contract defects are AI static inspection.",
+    "P1 references are unchanged; improved as well as worsened absolute differences over 0.15 disable a family.",
+    "Bounds are computed as declared, including ineligible rows, without using observed P2 quality.",
+    "Quality min-max across two models can make equal-weight WSM coincide with B1; positive savings are not guaranteed.",
+    "Economic costs are scenario estimates, not measured AC electricity or comparable emissions.",
+    "P3 cases have not been opened and P3 remains blocked pending a separately verified release."
+  ],
+  "grades_sha256": "43dab684548d8f39838966114845fc6ac654de5e1d2af4bec1a59b24fd2b1e0c"
+}
