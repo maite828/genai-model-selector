@@ -1,0 +1,69 @@
+{
+  "version": "P2-local-diagnostic-v1",
+  "allowed_capture_phases": ["P2"],
+  "requests": 25,
+  "responses": 50,
+  "families": 5,
+  "requests_per_family": 5,
+  "generators": ["A", "B"],
+  "generation": "inherit unmodified local-protocol.json; one attempt; no fallback or selective replay",
+  "main_profile": {"quality": 0.5, "cost": 0.5, "emissions": 0},
+  "minimum_reference_quality": 0.6,
+  "request_budget_eur": 0.02,
+  "quality_scale": "Q_IA in [0,1] under RUBRIC.md v3; threshold precedes utility normalization",
+  "quality_assessment": {
+    "method": "objective checks and AI assistance, as disclosed for P1",
+    "rubric_weights": [0.5, 0.25, 0.15, 0.1],
+    "open_answers": "Mistral single-answer v4 with objective format checks and frozen literal-evidence preprocessing; no model identities or timings sent to judge",
+    "code": "predeclared case fixtures in isolated container; contract inspection explicitly AI-assisted",
+    "reasoning": "typed reference checks plus explicitly AI-assisted rubric inspection; retain representation discrepancies",
+    "human_validation_claimed": false,
+    "unknown_scores": "keep null with reason; never fabricate a grade or repair an answer"
+  },
+  "diagnostic": {
+    "absolute_family_mean_difference_limit": 0.15,
+    "comparison": "P2 mean Q_IA versus frozen P1 mean for the same model and family",
+    "rule": "disable the entire family before P3 if either model differs by more than 0.15, has fewer than five scored P2 responses, or lacks its original P1 profile",
+    "P1_profiles_refitted_using_P2": false,
+    "minimum_quality_retuned_using_P2": false,
+    "interpretation": "conservative exploratory gate, not precise calibration with n=5"
+  },
+  "normalization_for_later_P3": {
+    "method": "min-max per family over both generators and all five P2 requests, including ineligible rows",
+    "quality_values": "frozen P1 reference means, repeated for each P2 request; not observed P2 or P3 answer quality",
+    "cost_values": "activated estimated rate times (max(1, ceil(prompt Unicode characters/4)) + 512)/1000",
+    "directions": {"quality": "higher", "cost": "lower"},
+    "outside_P2_bounds": "clip utility to [0,1] and record boundary exceedance",
+    "constant_metric": "utility 1 for every known value",
+    "missing_metric": "exclude candidate; never impute zero",
+    "P3_bounds_recomputed": false
+  },
+  "comparators_for_later_P3": {
+    "common_admissibility": "same privacy, family diagnostic gate, reference quality >=0.6 and estimated cost <=0.02 EUR; no relaxation",
+    "WSM": "descending weighted utility; tie: ascending estimated cost, then model id",
+    "B1": "descending original P1 Q_IA within family among admissible models; tie: ascending estimated cost, then model id",
+    "B2": "ascending estimated cost among the same admissible models; tie: model id",
+    "empty_set": "abstain; retain in denominator"
+  },
+  "hypotheses": {
+    "H1": "exploratory paired estimated-scenario cost difference WSM minus B1; no measured saving claim",
+    "H2": "not evaluable without comparable emissions; unknown remains null",
+    "H3": "descriptive paired quality difference WSM minus B1 by family, coverage, critical errors and effective quality; no non-inferiority claim",
+    "H4": "separate independent detector, policy and actual network validation; public quality cases do not test privacy"
+  },
+  "analysis": {
+    "paired_bootstrap_resamples": 5000,
+    "seed": 4204,
+    "unit": "request or declared semantic group, never individual model response",
+    "missing_responses": "report attempted, completed, evaluable, scored, missing, truncated and unknown separately",
+    "effective_quality": "secondary measure with failures and abstentions as zero, identical treatment across strategies",
+    "sensitivity": "nine declared economic scenarios; retrospective profiles labelled separately"
+  },
+  "release_P3": false,
+  "limitations": [
+    "Rules fixed after P1 development and before P2 inference; not a preregistration before P1.",
+    "Cost assumes 20 W and 6000 active hours; whole-device AC consumption is not measured.",
+    "P1 quality below 0.6 may produce reasoning abstentions; do not lower the threshold to obtain successful selections.",
+    "P2 diagnostic, grading and a separately verified adjustment receipt are required before any P3 release."
+  ]
+}
