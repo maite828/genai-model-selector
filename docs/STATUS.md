@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `83622c6a07d6ee1bb5f6a364d72cc5f999c2c9b4d8702cf3d4ff167c56c0035e`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
+Fuente vigente: TFM actualizado, SHA-256 `c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -17,7 +17,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-02 | Analizar localmente sensibilidad por reglas y estimar longitud; conservar tarea declarada. — Núcleo — OE3, OE4 | Implementado; detector imperfecto | privacy.py; test_privacy.py; desarrollo v3: 0 FN/20 sensibles conocidos, 4 FP; no valida clases no cubiertas |
 | RF-03 | Clasificación avanzada y reclasificación con incertidumbre. — Ampliación — OE3 | Analista y coordinador locales implementados; validación independiente pendiente | agent.py; test_agent.py; evaluation/verify_agent.py |
 | RF-04 | Consultar catálogo versionado y declarar origen sintético o empírico. — Núcleo — OE2, OE4 | Implementado | catalogue.py; test_catalogue.py |
-| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo — OE2 | Calidad P1 consolidada; catálogo operativo pendiente de costes | 200 originales valorados: código 40/40, razonamiento 40/40 y abiertas 120/120; procedencia y enmiendas declaradas |
+| RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo — OE2 | Calidad P1 integrada con n, intervalos y digests; costes estimados activos | 200 originales valorados: código 40/40, razonamiento 40/40 y abiertas 120/120; procedencia y enmiendas declaradas |
 | RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad observada separada del modelo aproximado de electricidad y amortización; perfil estimado integrado; coste medido desconocido | costing.py; evaluation/experiment/COSTS.md; evaluation/evidence/local-cost-scenarios.json |
 | RF-07 | Excluir destinos prohibidos antes de ordenar; registrar motivos. — Núcleo — OE3 | Política probada; detector y red integral pendientes | privacy.py; router.py; test_external.py |
 | RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Sensor SoC operativo contrastado; cobertura aceptada en ambos bloques; energía AC y emisiones pendientes | energy.py; evaluation/evidence/energy-sustained.json; AC y emisiones desconocidas como null |
@@ -52,7 +52,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 
 ## Cierre vigente
 
-Catálogo operativo P1: **378 pruebas locales superadas** (180 aplicación/utilidades, 186 evaluación y 12 interfaz) y compilación. La CI del nuevo corte se registra por separado. La [cobertura histórica](../evaluation/evidence/python-coverage.json) corresponde exclusivamente a 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. No se atribuye al código posterior.
+Catálogo operativo P1: **378 pruebas locales superadas** (180 aplicación/utilidades, 186 evaluación y 12 interfaz) y compilación. [CI satisfactoria del código 19fffbc](https://github.com/maite828/genai-model-selector/actions/runs/46885371312). La [cobertura histórica](../evaluation/evidence/python-coverage.json) corresponde exclusivamente a 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. No se atribuye al código posterior.
 
 P1 conserva sus 200 respuestas originales y tiene **200 notas, cero ausencias y veinte por cada celda modelo/familia**. Código: 40/40; razonamiento: 40/40; abiertas: 120/120. El [registro seleccionado](../evaluation/evidence/p1-quality-ledger.json) vincula las fuentes y rechaza cambios posteriores. Son valoraciones objetivas y de IA, sin revisión humana independiente ni aprobación académica.
 

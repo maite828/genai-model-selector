@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "83622c6a07d6ee1bb5f6a364d72cc5f999c2c9b4d8702cf3d4ff167c56c0035e",
+  "source_document_sha256": "c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1",
   "core": {
     "generators": 2,
     "families": 5,
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 87 páginas y 96 entradas de índices contrastadas; estilos UNIR, secciones, campos y marcadores conservados. Código 98aabd9, 369 pruebas y CI satisfactoria. Documenta 200 notas, nueve escenarios económicos y aproximación de 20 W con sus límites; mantiene integración del catálogo, privacidad independiente y comparación final pendientes. Núcleo de 430 inferencias conservado. Limpieza editorial completada: notas resueltas y estados antiguos retirados, tabla de pruebas vigente e índices contrastados; resultados y limitaciones conservados. Alineación de índices, numeración y sangrías normalizada; contenido científico íntegro.",
+      "evidence": "Memoria de 87 páginas y 96 entradas de índices contrastadas. Veinticuatro párrafos actualizados para documentar el catálogo P1 operativo, los costes estimados, las versiones vinculadas, los intervalos descriptivos y las 378 pruebas del código 19fffbc con CI satisfactoria. Conservados estilos UNIR, márgenes, secciones, campos, numeración y marcadores. Catorce páginas cambiadas revisadas visualmente; 73 idénticas a la base revisada. P2/P3, protocolo final y privacidad independiente pendientes; no se atribuyen aprobaciones personales ni académicas.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
