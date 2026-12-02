@@ -1,0 +1,75 @@
+{
+  "version": "P3-technical-progress-v1",
+  "created_at": "2026-12-02T18:03:58.941785+00:00",
+  "ready": true,
+  "released": true,
+  "blockers": [],
+  "adjustment_sha256": "16ece65d941728ec460951501885074dc05c441e41e7c84cbdd36ddb80496e9f",
+  "enabled_families": [
+    "knowledge",
+    "code",
+    "summary"
+  ],
+  "disabled_families": [
+    "reasoning",
+    "writing"
+  ],
+  "planned": 150,
+  "attempted": 150,
+  "completed": 150,
+  "truncated": 0,
+  "remaining": 0,
+  "quality_pending": 150,
+  "quality_scored": 0,
+  "capture_journal_sha256": "ad9e7bbccef71e4597cb4f961e981cc9f008639fa705fd5f68e1cb712eaf2c42",
+  "plan_sha256": "8adb6c076c267611a913582052818ca8aa397dee57da9a579175f70e1d874ca9",
+  "decisions_sha256": "2dd8b1b8de94d691c3864d2e0797cab4e24a162229e35eb9a5eec78d5fcf98e0",
+  "release_evidence": "evaluation/evidence/p3-release.json",
+  "fixed_decisions": 75,
+  "strategy_counts": {
+    "WSM": {
+      "local-large": 45,
+      "abstain": 30
+    },
+    "B1": {
+      "local-large": 45,
+      "abstain": 30
+    },
+    "B2": {
+      "local-small": 45,
+      "abstain": 30
+    }
+  },
+  "WSM_B1_identical_destinations": 75,
+  "pre_generation_decision_count": 75,
+  "candidate_metric_boundary_exceedances": 30,
+  "quality_evaluated": false,
+  "human_reviews": 0,
+  "new_paid_calls": 0,
+  "new_generator_calls": 150,
+  "limitations": [
+    "Technical completion does not establish semantic correctness.",
+    "Pre-generation routing equality is not a measured energy or quality result.",
+    "P3 matrix capture is complete; its 150 quality assessments and P3-op remain pending.",
+    "Wall times are descriptive; background machine load was not isolated or controlled, and no whole-device AC electricity was measured."
+  ],
+  "format_valid": 150,
+  "unknown_outcomes": 0,
+  "replayed_assignments": 0,
+  "by_generator_slot": {
+    "A": 75,
+    "B": 75
+  },
+  "status_query_new_model_calls": 0,
+  "P3_generator_calls_total": 150,
+  "interface_verification": {
+    "date_local": "2026-12-02",
+    "source_code_cut": "7a3d55cc5b45193e079c346cfd64fb12a00f5095",
+    "method": "read-only browser observation",
+    "captured_displayed": 150,
+    "capture_remaining_displayed": 0,
+    "quality_scored_displayed": 0,
+    "adjustment_verified_displayed": true,
+    "new_inferences": 0
+  }
+}
