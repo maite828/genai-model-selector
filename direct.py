@@ -75,7 +75,7 @@ async def available_models(active):
             'purpose': 'Explicit trials; not automatic selection or experimental evaluation.'}
 
 
-async def execute_direct(body, ledger):
+async def execute_direct(body, ledger, *, local_binding=None):
     request = body.request
     privacy = inspect_privacy(request.prompt, request.privacy, request.allow_remote)
     record = {'id': str(uuid4()), 'created_at': datetime.now(timezone.utc).isoformat(),
@@ -95,6 +95,8 @@ async def execute_direct(body, ledger):
             return blocked('local_model_required')
         # Internal sort fields only; remove before persistence and presentation.
         candidate = {'id': identifier, 'name': model, 'location': 'local', 'eligible': True, 'score': 0, 'cost': 0}
+        if local_binding is not None:
+            candidate['local_binding'] = local_binding
         record['selected'] = candidate
         record['candidates'] = [candidate]
         try:

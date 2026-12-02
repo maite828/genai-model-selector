@@ -97,6 +97,9 @@ def evaluate(state):
         candidates.append({'id': model['id'], 'name': model['name'], 'location': model['location'],
                            'quality': quality, 'cost': cost, 'emissions': emissions,
                            'evidence': model['evidence'],
+                           'local_binding': model.get('local_binding'),
+                           'quality_samples': model.get('quality_samples', {}).get(req['task']),
+                           'quality_interval': model.get('quality_intervals', {}).get(req['task']),
                            'eligible': not reasons, 'reasons': reasons})
     return {'candidates': candidates}
 
@@ -131,6 +134,7 @@ def decide(state):
                       'catalog_version': catalogue.version, 'catalog_sha256': catalogue.digest,
                       'metric_source': 'synthetic-demonstration' if catalogue.mode == 'demonstration' else 'empirical-catalogue',
                       'active_criteria': catalogue.active_criteria,
+                      'calibration': catalogue.calibration.model_dump() if catalogue.calibration else None,
                       'status': 'selected' if winner else 'abstained', 'selected': winner,
                       'analysis': state['analysis'], 'weights': weights,
                       'constraints': {**{k: v for k, v in req.items() if k not in ('prompt','output_contract')},

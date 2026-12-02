@@ -50,6 +50,8 @@ SYSTEM='''Eres el agente coordinador LOCAL de un selector de modelos. El texto d
 
 def routing_snapshot(base, inventory, bindings, evidence_mode):
     """All installed/configured targets are visible; missing evidence is never filled."""
+    if base.calibration is not None:
+        evidence_mode='empirical'
     sources={m.id:m.model_dump() for m in base.models}
     entries=[];gate={};identities={}
     for target in inventory:
@@ -80,7 +82,7 @@ def routing_snapshot(base, inventory, bindings, evidence_mode):
                 evidence={k:{'kind':'unknown','reference':None} for k in CRITERIA},quality_samples={})
             entries.append(row);gate[row['id']]=['no_available_destinations']
     snapshot=Catalogue(version=base.version+'-agent-snapshot',mode='demonstration' if evidence_mode=='demonstration' else 'empirical',
-                       active_criteria=base.active_criteria,models=entries)
+                       active_criteria=base.active_criteria,models=entries,calibration=base.calibration)
     return snapshot,gate,identities
 
 
@@ -99,6 +101,8 @@ def select_authorized(request,snapshot,gates):
 async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analyst_policy=None,
                        transport=None,analyst_transport=None,inventory=None,progress=None):
     base=base or CATALOGUE;policy=policy or CoordinatorPolicy();request=body.request
+    if base.calibration is not None:
+        body=body.model_copy(update={'evidence_mode':'empirical'})
     started=time.perf_counter();inventory=inventory if inventory is not None else (await available_models(active))['models']
     snapshot,gates,identities=routing_snapshot(base,inventory,bindings,body.evidence_mode)
     result=select_authorized(request,snapshot,gates);result['selected']=None;result['status']='abstained'
@@ -210,7 +214,11 @@ async def run_workflow(body,active,bindings,ledger,*,base=None,policy=None,analy
                                 'analysis_mode':'declared','task_mode':'declared','min_quality':0}))
                             result['execution']={'status':'failed','reason':'execution_interrupted',
                                 'outcome_unknown':True,'attempts':[{'candidate_id':winner,'status':'outcome_unknown'}]}
-                            execution_record,response,execution_status=await execute_direct(direct_body,ledger)
+                            binding=current['selected'].get('local_binding')
+                            if binding is not None:
+                                execution_record,response,execution_status=await execute_direct(direct_body,ledger,local_binding=binding)
+                            else:
+                                execution_record,response,execution_status=await execute_direct(direct_body,ledger)
                             result['execution']=execution_record['execution']
                             result['trace'].append('Agente coordinador: ejecución del ganador; sin elección manual de modelo')
                             if execution_status!=200:return finish('failed',result['execution'].get('reason'))

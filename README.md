@@ -26,11 +26,11 @@ Para explorar solo selección e interfaz, sin generar respuestas:
 
 Tres roles locales sobre Qwen2.5, con contextos separados: analista, coordinador operativo y coordinador de evaluación. El modelo elige herramientas dentro de límites; WSM, privacidad, presupuesto y validación de formato son servicios deterministas. Historial y descarga conservan metadatos sin solicitud ni respuesta.
 
-**El catálogo activo es de demostración.** Las métricas sintéticas no son resultados empíricos. P1 conserva sus 200 respuestas originales y tiene [200 notas con procedencia](evaluation/evidence/p1-quality-ledger.json): código 40/40, razonamiento 40/40 y abiertas 120/120. Se declaran las enmiendas posteriores de representación y alineación de evidencia, sin validación humana independiente ni mezcla de pasadas históricas. La calidad consolidada no activa costes, catálogo ni P2/P3.
+**Los lanzadores oficiales activan el [catálogo operativo P1](config/catalogue.empirical.json).** Usa las [200 notas con procedencia](evaluation/evidence/p1-quality-ledger.json), veinte por familia y generador, con tamaños e intervalos descriptivos. Q_IA procede de comprobaciones y evaluación asistida por IA, sin revisión humana independiente. El coste es estimado con 20 W y 6.000 horas activas; las emisiones siguen desconocidas. El [recibo de activación](evaluation/evidence/catalogue-activation.json) vincula las fuentes y deja P2/P3 sin liberar. El arranque directo con uvicorn conserva el catálogo de demostración salvo que se indique TFM_CATALOG_PATH.
 
 Mistral Large 4 y Groq Free están integrados. Mistral está **sin límite total configurado** desde el 01/12/2026 por autorización expresa. Las reservas previas (4,894032 € al cambiar la política) y el mismo contador se conservan; el coste facturado es desconocido. [Registro del cambio](evaluation/evidence/mistral-budget-policy.json). Groq conserva presupuesto 0 €. [Protocolo del juez y resultados](evaluation/experiment/MISTRAL_QUALITY.md). No se reinician cuotas ni se repiten llamadas selectivamente.
 
-Calidad P1 consolidada. Pendientes: integración de los costes aproximados y catálogo operativo, privacidad independiente y comparación final. P2/P3 permanecen sellados y sin ejecutar. El núcleo original sigue en 430 inferencias (200 realizadas, 230 pendientes). El sensor estima CPU/GPU/ANE; no mide electricidad de enchufe ni acredita emisiones comparables.
+Calidad P1 consolidada. Catálogo operativo y costes aproximados integrados. Pendientes: protocolo final, privacidad independiente y comparación P2/P3. P2/P3 permanecen sellados y sin ejecutar. El núcleo original sigue en 430 inferencias (200 realizadas, 230 pendientes). El sensor estima CPU/GPU/ANE; no mide electricidad de enchufe ni acredita emisiones comparables.
 
 ## Documentación necesaria
 
@@ -77,7 +77,7 @@ node --test tests/*.test.js
 npm run build
 ```
 
-**369 pruebas superadas**: 171 Python de aplicación/utilidades, 186 Python de evaluación y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 98aabd9](https://github.com/maite828/genai-model-selector/actions/runs/46777861201).
+**378 pruebas locales superadas**: 180 Python de aplicación/utilidades, 186 Python de evaluación y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI del código 98aabd9](https://github.com/maite828/genai-model-selector/actions/runs/46777861201).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
@@ -89,4 +89,4 @@ Los diagnósticos y controles fallidos se conservan en [CORRECTIONS.md](evaluati
 
 [Corrección del límite interactivo](evaluation/evidence/output-limit-fix.json): el ejemplo que se cortó en 512 tokens terminó con 616 tras elevar la salida inicial a 2048. Acredita terminación y formato; no calidad semántica ni cumplimiento de toda instrucción de redacción.
 
-[Coste local aproximado](evaluation/experiment/COSTS.md): 20 W de referencia, 6.000 horas activas, precio declarado y tarifa histórica; nueve escenarios sobre los 200 tiempos originales sin nuevas inferencias. El catálogo propuesto vincula las 200 notas y las tasas estimadas; permanece separado del activo. [Resultado y límites](evaluation/evidence/local-cost-scenarios.json). No son consumo AC medido ni ahorro real confirmado.
+[Coste local aproximado](evaluation/experiment/COSTS.md): 20 W de referencia, 6.000 horas activas, precio declarado y tarifa histórica; nueve escenarios sobre los 200 tiempos originales sin nuevas inferencias. El catálogo operativo vincula las 200 notas y las tasas estimadas a los digests originales; una versión distinta se bloquea antes de generar. [Resultado y límites](evaluation/evidence/local-cost-scenarios.json). No son consumo AC medido ni ahorro real confirmado.

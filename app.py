@@ -74,6 +74,7 @@ def config():
     return {'token': TOKEN, 'catalog': CATALOG, 'version': VERSION,
             'weights': {name: effective_weights(value, CATALOGUE) for name, value in WEIGHTS.items()},
             'catalog_sha256': CATALOGUE.digest, 'catalog_mode': CATALOGUE.mode,
+            'calibration': CATALOGUE.calibration.model_dump() if CATALOGUE.calibration else None,
             'active_criteria': CATALOGUE.active_criteria,
             'execution_policy': EXECUTION_POLICY.model_dump(),
             'bindings': LOCAL_BINDINGS,

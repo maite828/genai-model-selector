@@ -109,6 +109,11 @@ async def execute_local(result, request, bindings, endpoint, policy):
                                 tags.raise_for_status()
                                 installed = tags.json().get('models', [])
                                 model = next((m for m in installed if m.get('name') == binding), None)
+                                expected = candidate.get('local_binding')
+                                if expected and (binding != expected['name'] or not model or model.get('digest') != expected['digest']):
+                                    current.update(status='blocked', reason='model_profile_mismatch')
+                                    last_code = 'model_profile_mismatch'
+                                    break
                                 if not model or model.get('remote_host') or model.get('remote_model') or 'cloud' in binding.lower():
                                     current.update(status='blocked', reason='local_model_required')
                                     last_code = 'local_model_required'
@@ -184,7 +189,7 @@ async def execute_local(result, request, bindings, endpoint, policy):
         execution['latency_ms'] = round((time.perf_counter()-started)*1000, 3)
         if execution['status'] != 'completed':
             execution['reason'] = last_code
-            execution['status'] = 'blocked' if last_code == 'local_model_required' and all(a['status']=='blocked' for a in attempts) else 'failed'
+            execution['status'] = 'blocked' if last_code in {'local_model_required', 'model_profile_mismatch'} and all(a['status']=='blocked' for a in attempts) else 'failed'
             result['selected'] = None
             result['status'] = 'abstained'
             result['trace'].append('Abstencion: ejecucion no completada; restricciones conservadas')

@@ -17,6 +17,22 @@ class Evidence(BaseModel):
     reference: str | None = None
 
 
+class LocalBinding(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    name: str = Field(min_length=1)
+    digest: str = Field(pattern=r'^[a-f0-9]{64}$')
+    reference_output_tokens: int = Field(default=512, gt=0)
+
+
+class Calibration(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    stage: Literal['P1_reference_pending_P2']
+    quality_kind: Literal['AI_estimated']
+    assumed_ac_watts: float = Field(gt=0)
+    lifetime_active_hours: float = Field(gt=0)
+    balanced_quality_weight: float = Field(default=.5, ge=0, le=1)
+
+
 class ModelEntry(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
     id: str = Field(min_length=1)
@@ -27,6 +43,8 @@ class ModelEntry(BaseModel):
     g_per_1k: float | None = Field(ge=0)
     evidence: dict[str, Evidence]
     quality_samples: dict[str, int] = Field(default_factory=dict)
+    local_binding: LocalBinding | None = None
+    quality_intervals: dict[str, tuple[float, float]] = Field(default_factory=dict)
 
     @model_validator(mode='after')
     def metrics(self):
@@ -38,6 +56,12 @@ class ModelEntry(BaseModel):
             raise ValueError('Evidence is required for each criterion.')
         if set(self.quality_samples) - set(TASKS) or any(n < 0 for n in self.quality_samples.values()):
             raise ValueError('Invalid quality sample sizes.')
+        if self.local_binding is not None and self.location != 'local':
+            raise ValueError('Local binding requires a local model.')
+        if set(self.quality_intervals) - set(TASKS) or any(
+            not 0 <= lo <= hi <= 1 for lo, hi in self.quality_intervals.values()
+        ):
+            raise ValueError('Invalid quality intervals.')
         return self
 
 
@@ -47,6 +71,7 @@ class Catalogue(BaseModel):
     mode: Literal['demonstration', 'empirical']
     active_criteria: list[Literal['quality', 'cost', 'emissions']]
     models: list[ModelEntry] = Field(min_length=1)
+    calibration: Calibration | None = None
 
     @model_validator(mode='after')
     def consistent(self):
@@ -56,6 +81,8 @@ class Catalogue(BaseModel):
             raise ValueError('Duplicate criteria.')
         if len({m.id for m in self.models}) != len(self.models):
             raise ValueError('Duplicate model identifiers.')
+        if self.calibration is not None and (self.mode != 'empirical' or self.active_criteria != ['quality', 'cost']):
+            raise ValueError('P1 reference calibration requires empirical quality and cost only.')
         for model in self.models:
             values = {'quality': any(v is not None for v in model.quality.values()),
                       'cost': model.eur_per_1k is not None, 'emissions': model.g_per_1k is not None}
@@ -73,7 +100,12 @@ class Catalogue(BaseModel):
 
     @property
     def digest(self):
-        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()
+        # Preserve historical receipts when the new optional fields are absent.
+        excluded = {'models': {i: {k for k in ('local_binding', 'quality_intervals') if not getattr(m, k)}
+                               for i, m in enumerate(self.models)}}
+        if self.calibration is None:
+            excluded['calibration'] = True
+        return hashlib.sha256(self.model_dump_json(exclude=excluded).encode()).hexdigest()
 
 
 def load_catalogue(path=None):
@@ -82,6 +114,9 @@ def load_catalogue(path=None):
 
 
 def effective_weights(weights, catalogue):
+    if catalogue.calibration is not None and list(weights) == [.34, .33, .33]:
+        q = catalogue.calibration.balanced_quality_weight
+        return [q, 1-q, 0]
     values = [w if key in catalogue.active_criteria else 0 for key, w in zip(CRITERIA, weights)]
     total = sum(values)
     return [w / total for w in values]

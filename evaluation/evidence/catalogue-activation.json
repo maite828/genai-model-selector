@@ -1,0 +1,82 @@
+{
+  "version": "P1-operational-activation-v1",
+  "catalogue_sha256": "bdbc31163f79e9a2479dd16293a4ebb95e8de3e0c3c0bf11b59d56893e320d35",
+  "source_sha256": {
+    "evaluation/experiment/local-protocol.json": "d4d8778c6859eb9e7a8d9410342754d301f5495bfd59d8f2dbc6fdcdeb5302fe",
+    "evaluation/evidence/p1-quality-ledger.json": "37e749f57845ad98991db554a8aa36eadf7f1d5ac1776ec8ebb611adbd14a375",
+    "evaluation/evidence/local-cost-scenarios.json": "78819acee7f9cd71c897c2c53ccd68189b754e665addf6fbd64896e9d9f8abdc"
+  },
+  "private_proposal_sha256": "f98bf0d1b2ee827701cb87c8d7c5b372d4a4afd21f166a4f70340b1eb0c3a71f",
+  "quality_selection_sha256": "20544c032b1a4b0524185139fad9c90e63f1b067b551c0d6c4148c57ee413d51",
+  "scenario_result_sha256": "39fe3ee311fa1feab9d2e344603aa2fe852018ce78bb04f9075cdfc615b3967c",
+  "catalogue_activated": true,
+  "cost_kind": "estimated_scenario",
+  "measured_AC_energy": false,
+  "human_reviews": 0,
+  "P2_P3_released": false,
+  "limitations": [
+    "Q_IA is an assisted assessment, not a probability of success or an independent personal review.",
+    "Bootstrap intervals describe the P1 sample; they do not establish calibration on future requests.",
+    "20 W and 6000 active hours are assumptions. No whole-device AC measurement is asserted.",
+    "Cost uses ceil(prompt characters / 4) + requested output budget, not native billing tokens.",
+    "Rates are a P1 scenario envelope, not a future cost guarantee; emissions remain unknown.",
+    "Balanced quality/cost weights are 0.5/0.5. Final P2/P3 protocol remains unfrozen."
+  ],
+  "verification": {
+    "test_counts": {
+      "application_and_utilities": 180,
+      "experiment": 186,
+      "javascript": 12,
+      "total": 378
+    },
+    "interface_built": true,
+    "real_local_workflow": {
+      "date_local": "2026-12-02",
+      "status": "completed",
+      "evidence_mode": "empirical",
+      "selected_model": "llama3.2:latest",
+      "selected_model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "selected_from": 8,
+      "admissible": 2,
+      "coordinator_steps": [
+        {
+          "turn": 1,
+          "tools": [
+            "analyze_request"
+          ]
+        },
+        {
+          "turn": 2,
+          "tools": [
+            "inspect_candidates"
+          ]
+        },
+        {
+          "turn": 3,
+          "tools": [
+            "rank_candidates"
+          ]
+        },
+        {
+          "turn": 4,
+          "tools": [
+            "execute_selection"
+          ]
+        },
+        {
+          "turn": 5,
+          "tools": [
+            "verify_result"
+          ]
+        }
+      ],
+      "latency_ms": 45522.686,
+      "generation_output_tokens": 47,
+      "done_reason": "stop",
+      "semantic_quality_verified": false,
+      "new_remote_calls": 0,
+      "formal_P1_P2_P3_calls": 0
+    },
+    "screenshot": "evaluation/evidence/catalogue-operational.jpg"
+  }
+}

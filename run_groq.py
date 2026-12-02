@@ -6,6 +6,8 @@ from external import ROOT
 from groq_setup import CONFIG_PATH, read_key
 
 
+from operational_catalogue import use_operational_catalogue
+
 if __name__ == '__main__':
     os.chdir(ROOT)
     if not CONFIG_PATH.is_file():
@@ -20,6 +22,5 @@ if __name__ == '__main__':
     os.environ['TFM_EXTERNAL_CONFIG'] = str(CONFIG_PATH)
     os.environ.setdefault('TFM_LOCAL_SMALL', 'llama3.2:latest')
     os.environ.setdefault('TFM_LOCAL_LARGE', 'qwen2.5:latest')
-    # Keep the demo catalogue until empirical characterization is complete.
-    # The fixed connection test is independent of WSM and synthetic quality values.
+    use_operational_catalogue()
     os.execv(sys.executable, [sys.executable, '-m', 'uvicorn', 'app:app', '--host', '127.0.0.1', '--port', '8765'])

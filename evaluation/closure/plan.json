@@ -85,8 +85,8 @@
         "RF-09",
         "RF-04"
       ],
-      "status": "estimated_cost_catalogue_proposed_pending_integration_and_freeze",
-      "evidence": "Calidad P1 seleccionada y vinculada por hashes: 200 notas, veinte por modelo/familia. Propuesta de catálogo preparada con costes estimated del escenario autorizado de 20 W/6000 horas, emisiones desconocidas y dos generadores originales; no se ha activado. Faltan integración operativa, normalización P2 y congelación final.",
+      "status": "P1_catalogue_active_estimated_cost_final_normalization_pending",
+      "evidence": "Catálogo P1 operativo activado con las 200 notas verificadas, n=20 por celda, intervalos descriptivos y costes estimados. Digests de los dos generadores vinculados y comprobados antes de generar. Perfil equilibrado calidad/coste 0,5/0,5; emisiones desconocidas. Flujo real de agentes completo desde la interfaz con Llama, sin llamadas remotas. La normalización y el protocolo de P2/P3 aún requieren congelación final. Evidencia: evaluation/evidence/catalogue-activation.json.",
       "deliverable": "Catálogo versionado con n, fuente, incertidumbre y clase observada/estimada/desconocida; límites obtenidos de P2 y congelados antes de P3.",
       "acceptance": "No números de demostración presentados como datos reales. Unidades/fronteras comparables, ausencia explícita y selección reproducible."
     },
@@ -101,8 +101,8 @@
         "H1",
         "H2"
       ],
-      "status": "economic_estimator_and_approximate_profile_prepared_AC_unmeasured",
-      "evidence": "Nueve escenarios reproducibles sobre los 200 tiempos originales; referencia aproximada autorizada de 20 W y 6000 horas activas, precio declarado 1400 € y tarifa histórica 0,1513517709704 €/kWh. Electricidad y amortización centrales: 0,031529 € por cien solicitudes Llama y 0,070293 € por cien Qwen. Perfil de coste estimado propuesto, sin nuevas inferencias. Sensor SoC no equivale a electricidad AC; coste medido y emisiones siguen desconocidos. H1/H2 no confirmadas. Evidencia: evaluation/evidence/local-cost-scenarios.json.",
+      "status": "estimated_cost_operational_AC_unmeasured",
+      "evidence": "Nueve escenarios reproducibles sobre los 200 tiempos originales; referencia aproximada autorizada de 20 W y 6000 horas activas, precio declarado 1400 € y tarifa histórica 0,1513517709704 €/kWh. Electricidad y amortización centrales: 0,031529 € por cien solicitudes Llama y 0,070293 € por cien Qwen. Perfil de coste estimado propuesto, sin nuevas inferencias. Sensor SoC no equivale a electricidad AC; coste medido y emisiones siguen desconocidos. H1/H2 no confirmadas. Evidencia: evaluation/evidence/local-cost-scenarios.json. Tasas estimadas ya integradas en el selector; no se atribuye medición AC.",
       "deliverable": "Energía CPU/GPU/ANE de ventanas experimentales con cobertura/incertidumbre, factores ambientales documentados y escenarios económicos explícitos.",
       "acceptance": "No convertir SoC en enchufe ni imputar desconocidos a cero. H1/H2 solo se evalúan con evidencia compatible; no evaluables se justifican, no se declaran confirmadas. Elegir perfil antes de P3 según la alternativa ya prevista en memoria."
     },
@@ -145,7 +145,7 @@
         "RT-02"
       ],
       "status": "implemented_partial_validation",
-      "evidence": "Tres roles LLM locales implementados con contextos separados: analista, coordinador operativo y coordinador de evaluación. Tres controles reales de navegador: aclaración, abstención empírica por ausencia de métricas y demostración local completa; ocho destinos inspeccionados y dos perfiles sintéticos admisibles. Un generador local ejecutado, sin llamadas remotas. WSM y políticas siguen como servicios deterministas; el verificador comprueba formato y terminación, no calidad semántica. Validación independiente y campaña integral de fallos pendientes.",
+      "evidence": "Tres roles LLM locales implementados con contextos separados: analista, coordinador operativo y coordinador de evaluación. Tres controles reales de navegador: aclaración, abstención empírica por ausencia de métricas y demostración local completa; ocho destinos inspeccionados y dos perfiles sintéticos admisibles. Un generador local ejecutado, sin llamadas remotas. WSM y políticas siguen como servicios deterministas; el verificador comprueba formato y terminación, no calidad semántica. Validación independiente y campaña integral de fallos pendientes. Verificación adicional con catálogo P1 operativo: cinco pasos del coordinador, dos de ocho destinos admisibles y respuesta local completada; formato comprobado, contenido no validado.",
       "deliverable": "Trazas reales de inspección, aclaración, selección, abstención y límites; campaña controlada de fallos locales y contrato de salidas.",
       "acceptance": "Se distingue autonomía de los tres roles LLM y servicios deterministas. No se atribuye calidad semántica al verificador de formato ni calibración empírica a la demostración. Exactitud general, fallos y límites deben evaluarse con sus propios denominadores."
     },
@@ -178,7 +178,7 @@
         "OE7"
       ],
       "status": "blocked_by_prerequisites_not_executed",
-      "evidence": "P2/P3 y P3-op sin ejecutar. Calidad P1 consolidada. Capturador acotado y probado con simulación; faltan integrar el perfil de coste estimado y el catálogo, fijar normalización y congelar el protocolo final. No se han hecho llamadas P2/P3 ni abierto sus contenidos para inferencia.",
+      "evidence": "P2/P3 y P3-op sin ejecutar. Calidad P1 consolidada. Capturador acotado y probado con simulación; el catálogo y los costes estimados ya están integrados; falta fijar normalización y congelar el protocolo final. No se han hecho llamadas P2/P3 ni abierto sus contenidos para inferencia.",
       "deliverable": "150 respuestas de P3 y 30 inferencias P3-op del selector/B1/B2 sobre diez solicitudes elegidas antes de resultados.",
       "acceptance": "Solo tras congelar catálogo, política, comparadores, perfil y materiales; sin reintentos selectivos ni cambios tras abrir resultados."
     },
@@ -200,7 +200,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "Corte 6bb2c7f: 335 pruebas superadas (169 aplicación/utilidades, 154 evaluación y 12 de interfaz), compilación y CI satisfactorias. Respuesta primero, formato de texto/código y copia comprobados en flujo agéntico y prueba directa. Trazas plegadas, progreso real por eventos y contenido no validado explícito. Pantalla de 390 px sin desbordamiento. Evidencia interface-usability.json; pruebas de ingeniería sin SUS ni validación independiente. La cobertura pública enlazada corresponde a su corte histórico explícito.",
+      "evidence": "Catálogo P1 operativo: 378 pruebas locales superadas (180 aplicación/utilidades, 186 evaluación y 12 interfaz) y compilación. Prueba real desde la interfaz: cinco pasos del coordinador, selección entre dos destinos con evidencia y generación Llama completada. Controles previos de copia, exportación y pantalla de 390 px conservados en interface-usability.json; no son SUS ni validación independiente. La cobertura pública corresponde a su corte histórico explícito.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
