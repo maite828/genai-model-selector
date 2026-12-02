@@ -24,3 +24,21 @@ class DiagnosticTests(unittest.TestCase):
   b=c.normalization(cases,cat)['code']
   self.assertEqual(b['quality'],{'min':.2,'max':.9,'n':10})
   self.assertAlmostEqual(b['cost']['min'],.1*513/1000);self.assertAlmostEqual(b['cost']['max'],.2*517/1000)
+
+
+class PublicReceiptTests(unittest.TestCase):
+ def test_changed_grade_or_public_count_cannot_be_displayed_as_verified(self):
+  import json,tempfile
+  from pathlib import Path
+  from evaluation.experiment.configuration import sha
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);private=root/'data/experiment/post-P1/P2-quality';public=root/'evaluation/evidence'
+   private.mkdir(parents=True);public.mkdir(parents=True)
+   grades=private/'grades.json';grades.write_text('[]')
+   value={'version':c.VERSION,'P3_released':False,'source_sha256':{},'grading_plan_source_sha256':{},
+          'grades_sha256':sha(grades),'summary':{'rated':50,'unrated':0},'diagnostic':{'reasoning':{'enabled_for_P3':False}}}
+   for p in (private/'result.json',public/'p2-quality.json'):p.write_text(json.dumps(value))
+   self.assertEqual(c.public_status(root=root)['rated'],50)
+   changed=copy.deepcopy(value);changed['summary']['rated']=49
+   (public/'p2-quality.json').write_text(json.dumps(changed));self.assertIsNone(c.public_status(root=root))
+   (public/'p2-quality.json').write_text(json.dumps(value));grades.write_text('[1]');self.assertIsNone(c.public_status(root=root))
