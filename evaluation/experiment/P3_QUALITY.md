@@ -1,0 +1,13 @@
+# Valoración de las respuestas originales P3
+
+La pasada conserva las 150 respuestas locales y las 75 decisiones de selección registradas antes de generarlas. No ejecuta generadores ni cambia referencias P1, diagnóstico P2, normalización, pesos o umbrales. Incluye las cinco familias aunque dos estén excluidas de la selección.
+
+Antes de la primera valoración se registra un plan privado con hashes de fuentes, materiales, respuestas, payloads, lector, entorno de código y configuración del juez. Es una implementación posterior a la captura, bajo la rúbrica v3 y el método objetivo/IA ya declarados. No se presenta como validación humana o independiente. Las comprobaciones de código y la inspección local IA no son ciegas; el juez remoto recibe IDs opacos, sin modelos o tiempos.
+
+Treinta funciones se comprueban con todas sus pruebas originales en la misma imagen Docker fijada, sin red, sin credenciales y con límites de recursos. Se hereda de P2 la admisión de chr/ord. Dos controles propios del entorno preceden a las funciones. No se amplía el denominador ni se repara una respuesta. Un fallo técnico de ejecución queda sin nota; la inspección IA del contrato, anclajes y claridad se conserva por separado. Treinta respuestas de razonamiento usan referencias JSON tipadas y la inspección IA ya declarada; las ambigüedades permanecen desconocidas.
+
+Mistral valora noventa respuestas abiertas públicas y sintéticas, una por solicitud, en orden mezclado con semilla 4203, dos peticiones concurrentes y un intento por identidad. Antes se realizan doce llamadas nuevas sobre los controles de ingeniería existentes. Se mantienen los umbrales v4. El lector hereda prospectivamente la regla P2 que acepta claridad null solo en una abstención explícita sin puntuación, con referencia inutilizable, explicación y listas vacías. Se conserva además el resultado estricto. Cualquier fallo de los controles impide enviar las noventa respuestas.
+
+Máximo: 102 llamadas del juez, reserva por intento 0,111304 € y reserva adicional máxima 11,353008 €. La factura es desconocida; no se presenta la reserva como gasto real. Se usa el contador compartido y la autorización vigente sin tope acumulado. Los errores y notas desconocidas se conservan; una respuesta recibida no se repite para obtener una nota elegible. Un desenlace incierto o una alteración de fuentes bloquea nuevos envíos.
+
+El exportador reúne las 150 identidades, informa n válido y ausencias por modelo y familia, y vincula los registros por hashes. No convierte una nota desconocida en cero. Las abstenciones de selección se conservan para el análisis secundario de calidad efectiva. La valoración no confirma por sí sola ahorro, no inferioridad, emisiones o privacidad. P3-op requiere liberación propia.
