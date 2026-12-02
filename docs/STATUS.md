@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `70c3caa0b867ac1e9217fe759489cd96070b244b78b935c97482d77c59289181`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
+Fuente vigente: TFM actualizado, SHA-256 `c2a1e890e4e104f570801d469d7f9e7c4cb4c52312bd0ab8e741ef0d6a6dd507`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -62,7 +62,7 @@ Reserva contable acumulada Mistral al corte: **19,74604 €**; factura desconoci
 
 Tres roles LLM locales con contextos separados: analista, coordinador operativo y coordinador de evaluación. [Flujo real](../evaluation/evidence/agent-workflow.json) y [auditoría actual](../evaluation/evidence/evaluation-agent.json). La interfaz muestra 40/40, 40/40 y 120/120 y mantiene los requisitos pendientes. La auditoría sin pago no repite el juez. El catálogo continúa siendo de demostración; no hay costes ni emisiones inventados.
 
-La [memoria vigente](../evaluation/evidence/thesis.json) tiene 87 páginas, 96 entradas de índices contrastadas y estilos oficiales conservados. Se actualizaron resumen, abstract, presupuesto, interfaz, resultados, conclusiones y anexo de evidencia. El Word es local; claves, respuestas y materiales completos P2/P3 no se publican.
+La [memoria vigente](../evaluation/evidence/thesis.json) tiene 86 páginas, 96 entradas de índices contrastadas y estilos oficiales conservados. Se actualizaron resumen, abstract, presupuesto, interfaz, resultados, conclusiones y anexo de evidencia. El Word es local; claves, respuestas y materiales completos P2/P3 no se publican.
 
 ## Pendientes que bloquean el cierre
 

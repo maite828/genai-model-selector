@@ -81,7 +81,7 @@ npm run build
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
-[Memoria actualizada](evaluation/evidence/thesis.json): 87 páginas, estilos UNIR conservados y 96 entradas de índices contrastadas. El Word, claves, respuestas, bases y materiales completos P2/P3 son privados y permanecen fuera de Git.
+[Memoria actualizada](evaluation/evidence/thesis.json): 86 páginas, estilos UNIR conservados y 96 entradas de índices contrastadas. El Word, claves, respuestas, bases y materiales completos P2/P3 son privados y permanecen fuera de Git.
 
 La [configuración P1](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente), el [método](evaluation/experiment/METHOD.md) y la [valoración](evaluation/experiment/GRADING.md) describen preparación y procedencia. Por defecto, las herramientas comprueban preparación sin red; generar exige activación expresa. No se debe repetir el P1 ya capturado. Las extensiones [Mistral](evaluation/experiment/MISTRAL.md) y [Qwen3](evaluation/experiment/QWEN3.md) permanecen separadas del núcleo; no se adoptan por una comparación desigual de cómputo.
 
