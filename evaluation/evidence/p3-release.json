@@ -1,0 +1,259 @@
+{
+  "version": "P3-fixed-local-release-v1",
+  "created_at": "2026-12-02T14:15:09.167909+00:00",
+  "source_commit": "41d8ce10da46f2b82759dd9ae4c5bd6222746921",
+  "source_sha256": {
+    "evaluation/experiment/p3_policy.py": "8779d30f4f30788fffa4930452520daeeb9858f17d3585b08847b10319139c3d",
+    "evaluation/experiment/p3_release.py": "82e63dd5b3761cb297827166fb3a9bd40e0eb5bed476495a340928a1acafb8dd",
+    "evaluation/experiment/p3_capture.py": "e1926d35c711a942852c4feffcf6235fbfc4b8830605b99d12aad36aa1dc645c",
+    "evaluation/experiment/p2_completion.py": "d720424463d8a324add93ed5a28f0fedac50488b5268ac3ff9905842aaaab8ce",
+    "evaluation_agent.py": "cc898c03330f30ad02c42f87ca2c3afdd3d6339b51b6371f8e47b3efb9b5176d"
+  },
+  "P2_quality_sha256": "450fac7da083e011bc137f722997e9f2119a765cd43d2469c359e0a46aa91888",
+  "P2_journal_sha256": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7",
+  "freeze_sha256": "c91a5accdb560e0c05155e86b2effc8200a1065f7d6cd6290fb983b68a42b196",
+  "catalogue_sha256": "e3fb3f81ca2def0a2faca5c97f1c7d445505a174ff9551d351549401436c9753",
+  "partition_commitment_sha256": "354ea191aa1325a36b0c9856f64bb803e81c3bd8e345113c4b223342e8798ec3",
+  "sealed_file_sha256": {
+    "RUBRIC.md": "a0cb63daab9af55f90ad8c4df55544287af09c3894a9c28fe623aaa9853ae473",
+    "p1.cases.json": "009b2922b677f36a9b8c017b3c9153f5c39df283dd31ccf27b290e0543af3c86",
+    "p2.cases.json": "fc9dab677e4c48af81b513e70163c7307590851008edc41eb60f85e90c95efd7",
+    "p3-op.plan.json": "3b7c7dfef1cf63f1c4e8d762f57c9c9be4ba37a52e93a4bc1a446dd767dd927e",
+    "p3.cases.json": "7c2c5f75c42ae5c65122e5720ab17d107bb43348898113fb74cf7b1c49934cf7",
+    "requests.P2.only.jsonl": "8e48999a6c9adc12020acac57b46e317acd246caec3ca3f5ded448d57cd95ce8",
+    "semantic-clusters.json": "499c123db2dd398dcde0e41e9e31bfa9bf8dfe09dbb1336bf55ad468521ea44e",
+    "revision-log.json": "d74e9ed3ed094ff8a8c1d8725396e406a7a5a9816525012a57f88b1e3bfc2fbb"
+  },
+  "allowed_phases": [
+    "P3"
+  ],
+  "P3_inferences_at_release": 0,
+  "diagnostic": {
+    "knowledge": {
+      "enabled_for_P3": true,
+      "reasons": [],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.6716666666666666,
+          "P2_mean": 0.68,
+          "difference": 0.008333333333333415,
+          "issues": []
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.8375,
+          "P2_mean": 0.7633333333333333,
+          "difference": -0.07416666666666671,
+          "issues": []
+        }
+      }
+    },
+    "reasoning": {
+      "enabled_for_P3": false,
+      "reasons": [
+        "A:absolute_difference_over_0.15",
+        "B:absolute_difference_over_0.15"
+      ],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.515,
+          "P2_mean": 0.74,
+          "difference": 0.22499999999999998,
+          "issues": [
+            "absolute_difference_over_0.15"
+          ]
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.5666666666666667,
+          "P2_mean": 0.8333333333333334,
+          "difference": 0.2666666666666667,
+          "issues": [
+            "absolute_difference_over_0.15"
+          ]
+        }
+      }
+    },
+    "code": {
+      "enabled_for_P3": true,
+      "reasons": [],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.7625,
+          "P2_mean": 0.7166666666666667,
+          "difference": -0.04583333333333328,
+          "issues": []
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.8458333333333333,
+          "P2_mean": 0.7466666666666667,
+          "difference": -0.09916666666666663,
+          "issues": []
+        }
+      }
+    },
+    "summary": {
+      "enabled_for_P3": true,
+      "reasons": [],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.9066666666666666,
+          "P2_mean": 0.8833333333333333,
+          "difference": -0.023333333333333317,
+          "issues": []
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.9349999999999999,
+          "P2_mean": 0.9633333333333333,
+          "difference": 0.02833333333333332,
+          "issues": []
+        }
+      }
+    },
+    "writing": {
+      "enabled_for_P3": false,
+      "reasons": [
+        "A:absolute_difference_over_0.15",
+        "B:fewer_than_five_scored"
+      ],
+      "models": {
+        "A": {
+          "P1_n": 20,
+          "P2_n": 5,
+          "P1_mean": 0.91,
+          "P2_mean": 0.7333333333333333,
+          "difference": -0.17666666666666675,
+          "issues": [
+            "absolute_difference_over_0.15"
+          ]
+        },
+        "B": {
+          "P1_n": 20,
+          "P2_n": 4,
+          "P1_mean": 0.9566666666666667,
+          "P2_mean": 1.0,
+          "difference": 0.043333333333333335,
+          "issues": [
+            "fewer_than_five_scored"
+          ]
+        }
+      }
+    }
+  },
+  "normalization": {
+    "knowledge": {
+      "quality": {
+        "min": 0.6716666666666666,
+        "max": 0.8375,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0011689341169108182,
+        "max": 0.005157154882914278,
+        "n": 10
+      }
+    },
+    "reasoning": {
+      "quality": {
+        "min": 0.515,
+        "max": 0.5666666666666667,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0011771660473115988,
+        "max": 0.0052554715271292815,
+        "n": 10
+      }
+    },
+    "code": {
+      "quality": {
+        "min": 0.7625,
+        "max": 0.8458333333333333,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0012059778037143303,
+        "max": 0.005496794199293381,
+        "n": 10
+      }
+    },
+    "summary": {
+      "quality": {
+        "min": 0.9066666666666666,
+        "max": 0.9349999999999999,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0012121517515149155,
+        "max": 0.005452104815559288,
+        "n": 10
+      }
+    },
+    "writing": {
+      "quality": {
+        "min": 0.91,
+        "max": 0.9566666666666667,
+        "n": 10
+      },
+      "cost": {
+        "min": 0.0012142097341151107,
+        "max": 0.005371663924837922,
+        "n": 10
+      }
+    }
+  },
+  "frozen_rules": {
+    "main_profile": {
+      "quality": 0.5,
+      "cost": 0.5,
+      "emissions": 0
+    },
+    "minimum_reference_quality": 0.6,
+    "request_budget_eur": 0.02,
+    "comparators_for_later_P3": {
+      "common_admissibility": "same privacy, family diagnostic gate, reference quality >=0.6 and estimated cost <=0.02 EUR; no relaxation",
+      "WSM": "descending weighted utility; tie: ascending estimated cost, then model id",
+      "B1": "descending original P1 Q_IA within family among admissible models; tie: ascending estimated cost, then model id",
+      "B2": "ascending estimated cost among the same admissible models; tie: model id",
+      "empty_set": "abstain; retain in denominator"
+    },
+    "hypotheses": {
+      "H1": "exploratory paired estimated-scenario cost difference WSM minus B1; no measured saving claim",
+      "H2": "not evaluable without comparable emissions; unknown remains null",
+      "H3": "descriptive paired quality difference WSM minus B1 by family, coverage, critical errors and effective quality; no non-inferiority claim",
+      "H4": "separate independent detector, policy and actual network validation; public quality cases do not test privacy"
+    }
+  },
+  "cost_kind": "estimated_scenario",
+  "measured_AC_energy": false,
+  "human_reviews": 0,
+  "capture_assignments": 150,
+  "capture_all_families_including_disabled": true,
+  "decisions": "All 75 WSM/B1/B2 decisions stored before first generator call, using prompts/families and P1 references only.",
+  "P3_op_rule": "First two case IDs in lexical order per family, all three strategies; planned slots include abstentions, which invoke no generator. Separate operational release required.",
+  "P3_op_released": false,
+  "generation_policy": "Original local P1 configuration, one attempt, 120 seconds, max 512 output tokens; no fallback or answer repair.",
+  "limitations": [
+    "P3 release is a technical integrity check, not human or academic approval.",
+    "Costs are hypothetical scenario estimates; no measured electricity saving or emissions hypothesis is confirmed.",
+    "The fixed P2 min-max rule with two generators may make WSM and B1 identical; retain that result.",
+    "430 is the planned maximum number of core generator slots; abstentions do not trigger inference."
+  ],
+  "adjustment_sha256": "16ece65d941728ec460951501885074dc05c441e41e7c84cbdd36ddb80496e9f",
+  "P3_released": true,
+  "sealed_content_parsed": false
+}
