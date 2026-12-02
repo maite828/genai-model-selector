@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `1a2ea4620ed0b3b7fce84acd3fa9821ad396d8090352edbe1c022d1d73b81032`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
+Fuente vigente: TFM actualizado, SHA-256 `70c3caa0b867ac1e9217fe759489cd96070b244b78b935c97482d77c59289181`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -18,7 +18,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-03 | Clasificación avanzada y reclasificación con incertidumbre. — Ampliación — OE3 | Analista y coordinador locales implementados; validación independiente pendiente | agent.py; test_agent.py; evaluation/verify_agent.py |
 | RF-04 | Consultar catálogo versionado y declarar origen sintético o empírico. — Núcleo — OE2, OE4 | Implementado | catalogue.py; test_catalogue.py |
 | RF-05 | Cargar calidad empírica por modelo y familia, con tamaño y evidencia. — Núcleo — OE2 | Calidad P1 consolidada; catálogo operativo pendiente de costes | 200 originales valorados: código 40/40, razonamiento 40/40 y abiertas 120/120; procedencia y enmiendas declaradas |
-| RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad integrada en ejecución; supuestos privados de tarifa y compra registrados; energía AC y amortización pendientes | resources.py; costing.py; test_resources.py; test_costing.py |
+| RF-06 | Distinguir coste marginal y completo con supuestos documentados. — Núcleo pendiente — OE2 | Contabilidad observada separada del modelo aproximado de electricidad y amortización; integración del perfil pendiente | costing.py; evaluation/experiment/COSTS.md; evaluation/evidence/local-cost-scenarios.json |
 | RF-07 | Excluir destinos prohibidos antes de ordenar; registrar motivos. — Núcleo — OE3 | Política probada; detector y red integral pendientes | privacy.py; router.py; test_external.py |
 | RF-08 | Registrar energía/emisiones o no estimable; no imputar cero. — Núcleo pendiente — OE2 | Sensor SoC operativo contrastado; cobertura aceptada en ambos bloques; energía AC y emisiones pendientes | energy.py; evaluation/evidence/energy-sustained.json; AC y emisiones desconocidas como null |
 | RF-09 | Aplicar restricciones, WSM y desempate estable. — Núcleo — OE4, OE7 | Implementado y probado | router.py; test_router.py |
@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 290 pruebas superadas; cobertura Python 86,24 % líneas y 71,15 % ramas | 161 aplicación/utilidades + 129 materiales/evaluación; [CI 16298df satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46545382928) |
+| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 369 pruebas superadas; cobertura histórica identificada por separado | 171 aplicación/utilidades + 186 evaluación + 12 interfaz; [CI 98aabd9 satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46777861201) |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Flujos principales comprobados en navegador; revisión exhaustiva y SUS pendientes | Selección, abstención, generación local con recuperación, privacidad, historial y descarga JSON: [evidencia](../evaluation/evidence/interface-acceptance.json) |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -52,7 +52,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 
 ## Cierre vigente
 
-Corte `d5289eb`: **361 pruebas superadas** (171 aplicación/utilidades, 178 evaluación y 12 interfaz), compilación y [CI satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46711667589). La [cobertura histórica](../evaluation/evidence/python-coverage.json) corresponde exclusivamente a 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. No se atribuye al código posterior.
+Corte `98aabd9`: **369 pruebas superadas** (171 aplicación/utilidades, 186 evaluación y 12 interfaz), compilación y [CI satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46777861201). La [cobertura histórica](../evaluation/evidence/python-coverage.json) corresponde exclusivamente a 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. No se atribuye al código posterior.
 
 P1 conserva sus 200 respuestas originales y tiene **200 notas, cero ausencias y veinte por cada celda modelo/familia**. Código: 40/40; razonamiento: 40/40; abiertas: 120/120. El [registro seleccionado](../evaluation/evidence/p1-quality-ledger.json) vincula las fuentes y rechaza cambios posteriores. Son valoraciones objetivas y de IA, sin revisión humana independiente ni aprobación académica.
 
@@ -80,3 +80,9 @@ La respuesta se presenta antes de los detalles técnicos, con listas, negritas, 
 Las comprobaciones de ese corte incluyen un flujo agéntico local, una prueba directa local, copias al portapapeles, exportaciones sin contenido y pantalla de 390 px sin desbordamiento. No son SUS ni validación independiente. La salida inicial interactiva es 2048 tokens; las capturas experimentales conservan 512. La [corrección del corte de salida](../evaluation/evidence/output-limit-fix.json) conserva el fallo original.
 
 Los protocolos fallidos y las enmiendas son evidencia metodológica conservada en sus registros y en Git; las versiones previas no se presentan como estado vigente.
+
+## Modelo económico aproximado
+
+Se completó el cálculo reproducible sobre los 200 tiempos P1 y nueve escenarios. Referencia autorizada: 20 W, 6.000 horas activas y asignación del 100 % del equipo durante cada solicitud. El coste de escenario central suma 0,031529 € por 100 solicitudes Llama y 0,070293 € por 100 Qwen. Las mediciones AC siguen ausentes; H1/H2 no se confirman. [Método y límites](../evaluation/experiment/COSTS.md).
+
+La propuesta de catálogo incluye las 200 notas y tasas estimadas conservadoras, con emisiones desconocidas. Integración y congelación final pendientes; el catálogo activo sigue siendo de demostración. La falta de consumo medido no se encubre ni se imputa a cero. No se repiten generadores ni jueces.

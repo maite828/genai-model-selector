@@ -39,3 +39,9 @@ La carpeta de salida debe ser nueva; la copia vigente ya existe después de ejec
 Los escenarios se definieron después de observar P1 y antes de abrir P2/P3. No se presentan como hipótesis registradas antes de P1. Usar la misma potencia y amortización en ambos modelos hace que las diferencias dependan del tiempo: la estabilidad de esa ordenación no valida consumos reales distintos entre modelos. El análisis no confirma H1 ni H2.
 
 Para cerrar el coste empírico falta energía total asociada a las ventanas de ejecución, o adoptar expresamente otro estimador y justificar su error. El sensor actual solo cubre parte del sistema. Hasta entonces permanecen desconocidos el coste medido y las emisiones comparables; P2/P3 conservan sus requisitos de costes, catálogo y congelación final.
+
+## Aproximación adoptada y propuesta de catálogo
+
+El 2/12 el usuario autorizó incorporar un consumo aproximado. Se adopta la referencia de 20 W y se conserva la sensibilidad. `cost_profile.py` prepara un catálogo propuesto con las 200 notas P1 vinculadas y costes de clase `estimated`; no modifica el catálogo activo ni abre P2/P3. Para planificación utiliza el máximo observado del coste de escenario por unidad presupuestada en P1: 0,002058 €/1.000 unidades para Llama y 0,008938 €/1.000 para Qwen. Son tasas conservadoras ajustadas a P1, distintas del coste medio y sin garantía fuera de esa muestra.
+
+La propuesta se guarda en `data/experiment/p1_cost_scenarios/catalogue.proposed.json`, junto a un recibo que vincula la selección de calidad y el resultado económico. Sus emisiones quedan desconocidas y el criterio ambiental desactivado. La incorporación operativa exige fijar esta base de estimación, sus límites y el protocolo final; no requiere presentar el consumo supuesto como medido.

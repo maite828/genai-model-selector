@@ -1,0 +1,549 @@
+{
+  "version": "P1-cost-sensitivity-v1",
+  "created_at": "2026-12-02T00:14:03.124142+00:00",
+  "record_count": 200,
+  "scenarios": [
+    {
+      "id": "H3000-W10",
+      "central": false,
+      "lifetime_active_hours": 3000,
+      "assumed_AC_watts": 10,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.00020189304096073909,
+          "scenario_amortization_eur_sum": 0.06225018170865736,
+          "scenario_complete_eur_sum": 0.06245207474961809,
+          "scenario_complete_eur_mean": 0.0006245207474961809,
+          "pooled_eur_per_1k_planning_tokens": 0.001051912998982956,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.004076430741274731
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0004501138061676968,
+          "scenario_amortization_eur_sum": 0.13878470545680333,
+          "scenario_complete_eur_sum": 0.13923481926297102,
+          "scenario_complete_eur_mean": 0.0013923481926297102,
+          "pooled_eur_per_1k_planning_tokens": 0.00234520497326884,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.017704054217465896
+        }
+      }
+    },
+    {
+      "id": "H3000-W20",
+      "central": false,
+      "lifetime_active_hours": 3000,
+      "assumed_AC_watts": 20,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.00040378608192147817,
+          "scenario_amortization_eur_sum": 0.06225018170865736,
+          "scenario_complete_eur_sum": 0.06265396779057883,
+          "scenario_complete_eur_mean": 0.0006265396779057883,
+          "pooled_eur_per_1k_planning_tokens": 0.0010553135891962074,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.004089608894313222
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0009002276123353936,
+          "scenario_amortization_eur_sum": 0.13878470545680333,
+          "scenario_complete_eur_sum": 0.1396849330691387,
+          "scenario_complete_eur_mean": 0.001396849330691387,
+          "pooled_eur_per_1k_planning_tokens": 0.002352786475815036,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.017761287309522932
+        }
+      }
+    },
+    {
+      "id": "H3000-W40",
+      "central": false,
+      "lifetime_active_hours": 3000,
+      "assumed_AC_watts": 40,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.0008075721638429563,
+          "scenario_amortization_eur_sum": 0.06225018170865736,
+          "scenario_complete_eur_sum": 0.06305775387250032,
+          "scenario_complete_eur_mean": 0.0006305775387250032,
+          "pooled_eur_per_1k_planning_tokens": 0.0010621147696227102,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.004115965200390205
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0018004552246707873,
+          "scenario_amortization_eur_sum": 0.13878470545680333,
+          "scenario_complete_eur_sum": 0.1405851606814741,
+          "scenario_complete_eur_mean": 0.0014058516068147409,
+          "pooled_eur_per_1k_planning_tokens": 0.0023679494809074296,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.01787575349363701
+        }
+      }
+    },
+    {
+      "id": "H6000-W10",
+      "central": false,
+      "lifetime_active_hours": 6000,
+      "assumed_AC_watts": 10,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.00020189304096073909,
+          "scenario_amortization_eur_sum": 0.03112509085432868,
+          "scenario_complete_eur_sum": 0.031326983895289415,
+          "scenario_complete_eur_mean": 0.00031326983895289416,
+          "pooled_eur_per_1k_planning_tokens": 0.0005276567945981037,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.002044804447156611
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0004501138061676968,
+          "scenario_amortization_eur_sum": 0.06939235272840166,
+          "scenario_complete_eur_sum": 0.06984246653456935,
+          "scenario_complete_eur_mean": 0.0006984246653456935,
+          "pooled_eur_per_1k_planning_tokens": 0.001176393237907518,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.008880643654761466
+        }
+      }
+    },
+    {
+      "id": "H6000-W20",
+      "central": true,
+      "lifetime_active_hours": 6000,
+      "assumed_AC_watts": 20,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.00040378608192147817,
+          "scenario_amortization_eur_sum": 0.03112509085432868,
+          "scenario_complete_eur_sum": 0.03152887693625016,
+          "scenario_complete_eur_mean": 0.0003152887693625016,
+          "pooled_eur_per_1k_planning_tokens": 0.0005310573848113551,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.0020579826001951027
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0009002276123353936,
+          "scenario_amortization_eur_sum": 0.06939235272840166,
+          "scenario_complete_eur_sum": 0.07029258034073704,
+          "scenario_complete_eur_mean": 0.0007029258034073704,
+          "pooled_eur_per_1k_planning_tokens": 0.0011839747404537148,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.008937876746818505
+        }
+      }
+    },
+    {
+      "id": "H6000-W40",
+      "central": false,
+      "lifetime_active_hours": 6000,
+      "assumed_AC_watts": 40,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.0008075721638429563,
+          "scenario_amortization_eur_sum": 0.03112509085432868,
+          "scenario_complete_eur_sum": 0.03193266301817163,
+          "scenario_complete_eur_mean": 0.0003193266301817163,
+          "pooled_eur_per_1k_planning_tokens": 0.000537858565237858,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.0020843389062720863
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0018004552246707873,
+          "scenario_amortization_eur_sum": 0.06939235272840166,
+          "scenario_complete_eur_sum": 0.07119280795307244,
+          "scenario_complete_eur_mean": 0.0007119280795307244,
+          "pooled_eur_per_1k_planning_tokens": 0.001199137745546108,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.009052342930932582
+        }
+      }
+    },
+    {
+      "id": "H9000-W10",
+      "central": false,
+      "lifetime_active_hours": 9000,
+      "assumed_AC_watts": 10,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.00020189304096073909,
+          "scenario_amortization_eur_sum": 0.02075006056955245,
+          "scenario_complete_eur_sum": 0.02095195361051319,
+          "scenario_complete_eur_mean": 0.0002095195361051319,
+          "pooled_eur_per_1k_planning_tokens": 0.0003529047264698196,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.0013675956824505714
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0004501138061676968,
+          "scenario_amortization_eur_sum": 0.046261568485601104,
+          "scenario_complete_eur_sum": 0.0467116822917688,
+          "scenario_complete_eur_mean": 0.000467116822917688,
+          "pooled_eur_per_1k_planning_tokens": 0.000786789326120411,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.005939506800526658
+        }
+      }
+    },
+    {
+      "id": "H9000-W20",
+      "central": false,
+      "lifetime_active_hours": 9000,
+      "assumed_AC_watts": 20,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.00040378608192147817,
+          "scenario_amortization_eur_sum": 0.02075006056955245,
+          "scenario_complete_eur_sum": 0.02115384665147393,
+          "scenario_complete_eur_mean": 0.00021153846651473932,
+          "pooled_eur_per_1k_planning_tokens": 0.0003563053166830711,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.0013807738354890632
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0009002276123353936,
+          "scenario_amortization_eur_sum": 0.046261568485601104,
+          "scenario_complete_eur_sum": 0.0471617960979365,
+          "scenario_complete_eur_mean": 0.000471617960979365,
+          "pooled_eur_per_1k_planning_tokens": 0.0007943708286666076,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.005996739892583696
+        }
+      }
+    },
+    {
+      "id": "H9000-W40",
+      "central": false,
+      "lifetime_active_hours": 9000,
+      "assumed_AC_watts": 40,
+      "models": {
+        "A": {
+          "n": 100,
+          "wall_seconds_sum": 480.2156874667853,
+          "wall_seconds_median": 3.8134384588338435,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 10971,
+          "native_output_tokens_sum": 8411,
+          "scenario_electricity_eur_sum": 0.0008075721638429563,
+          "scenario_amortization_eur_sum": 0.02075006056955245,
+          "scenario_complete_eur_sum": 0.021557632733395407,
+          "scenario_complete_eur_mean": 0.00021557632733395406,
+          "pooled_eur_per_1k_planning_tokens": 0.000363106497109574,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.0014071301415660466
+        },
+        "B": {
+          "n": 100,
+          "wall_seconds_sum": 1070.6248706667684,
+          "wall_seconds_median": 7.378957541892305,
+          "planning_tokens_sum": 59370,
+          "native_input_tokens_sum": 11531,
+          "native_output_tokens_sum": 7937,
+          "scenario_electricity_eur_sum": 0.0018004552246707873,
+          "scenario_amortization_eur_sum": 0.046261568485601104,
+          "scenario_complete_eur_sum": 0.04806202371027189,
+          "scenario_complete_eur_mean": 0.00048062023710271893,
+          "pooled_eur_per_1k_planning_tokens": 0.000809533833759001,
+          "in_sample_envelope_eur_per_1k_planning_tokens": 0.006111206076697774
+        }
+      }
+    }
+  ],
+  "central_id": "H6000-W20",
+  "central_families": {
+    "A": {
+      "knowledge": {
+        "n": 20,
+        "wall_seconds_sum": 158.08023287542164,
+        "wall_seconds_median": 5.825156145496294,
+        "planning_tokens_sum": 11762,
+        "native_input_tokens_sum": 1980,
+        "native_output_tokens_sum": 2932,
+        "scenario_electricity_eur_sum": 0.00013292068445060174,
+        "scenario_amortization_eur_sum": 0.010245941019703254,
+        "scenario_complete_eur_sum": 0.010378861704153856,
+        "scenario_complete_eur_mean": 0.0005189430852076928,
+        "pooled_eur_per_1k_planning_tokens": 0.0008824061982786819,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.0020579826001951027
+      },
+      "reasoning": {
+        "n": 20,
+        "wall_seconds_sum": 53.15698595903814,
+        "wall_seconds_median": 2.7681924162898213,
+        "planning_tokens_sum": 11686,
+        "native_input_tokens_sum": 2111,
+        "native_output_tokens_sum": 518,
+        "scenario_electricity_eur_sum": 4.4696688690828385e-05,
+        "scenario_amortization_eur_sum": 0.003445360201048768,
+        "scenario_complete_eur_sum": 0.0034900568897395967,
+        "scenario_complete_eur_mean": 0.00017450284448697985,
+        "pooled_eur_per_1k_planning_tokens": 0.00029865282301382826,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.0004699138959495066
+      },
+      "code": {
+        "n": 20,
+        "wall_seconds_sum": 52.072044456377625,
+        "wall_seconds_median": 2.9360666249413043,
+        "planning_tokens_sum": 11754,
+        "native_input_tokens_sum": 1943,
+        "native_output_tokens_sum": 930,
+        "scenario_electricity_eur_sum": 4.378442303623418e-05,
+        "scenario_amortization_eur_sum": 0.00337503991846892,
+        "scenario_complete_eur_sum": 0.0034188243415051544,
+        "scenario_complete_eur_mean": 0.00017094121707525773,
+        "pooled_eur_per_1k_planning_tokens": 0.0002908647559558579,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.0004564308376884525
+      },
+      "summary": {
+        "n": 20,
+        "wall_seconds_sum": 109.13589133694768,
+        "wall_seconds_median": 4.2333969585597515,
+        "planning_tokens_sum": 12157,
+        "native_input_tokens_sum": 2582,
+        "native_output_tokens_sum": 1506,
+        "scenario_electricity_eur_sum": 9.176616905711203e-05,
+        "scenario_amortization_eur_sum": 0.007073622586654016,
+        "scenario_complete_eur_sum": 0.007165388755711128,
+        "scenario_complete_eur_mean": 0.00035826943778555643,
+        "pooled_eur_per_1k_planning_tokens": 0.000589404355985122,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.001264960945299142
+      },
+      "writing": {
+        "n": 20,
+        "wall_seconds_sum": 107.77053283900023,
+        "wall_seconds_median": 5.481859771767631,
+        "planning_tokens_sum": 12011,
+        "native_input_tokens_sum": 2355,
+        "native_output_tokens_sum": 2525,
+        "scenario_electricity_eur_sum": 9.061811668670185e-05,
+        "scenario_amortization_eur_sum": 0.006985127128453718,
+        "scenario_complete_eur_sum": 0.007075745245140421,
+        "scenario_complete_eur_mean": 0.00035378726225702105,
+        "pooled_eur_per_1k_planning_tokens": 0.0005891054237898943,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.0009820557184679745
+      }
+    },
+    "B": {
+      "knowledge": {
+        "n": 20,
+        "wall_seconds_sum": 425.7192432493903,
+        "wall_seconds_median": 22.281369500095025,
+        "planning_tokens_sum": 11762,
+        "native_input_tokens_sum": 2064,
+        "native_output_tokens_sum": 3687,
+        "scenario_electricity_eur_sum": 0.00035796311889985403,
+        "scenario_amortization_eur_sum": 0.027592913914312334,
+        "scenario_complete_eur_sum": 0.027950877033212185,
+        "scenario_complete_eur_mean": 0.0013975438516606092,
+        "pooled_eur_per_1k_planning_tokens": 0.002376371113179067,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.004007767233783264
+      },
+      "reasoning": {
+        "n": 20,
+        "wall_seconds_sum": 119.9394225012511,
+        "wall_seconds_median": 5.859468375099823,
+        "planning_tokens_sum": 11686,
+        "native_input_tokens_sum": 2213,
+        "native_output_tokens_sum": 583,
+        "scenario_electricity_eur_sum": 0.00010085024447072998,
+        "scenario_amortization_eur_sum": 0.007773851458414423,
+        "scenario_complete_eur_sum": 0.007874701702885152,
+        "scenario_complete_eur_mean": 0.0003937350851442576,
+        "pooled_eur_per_1k_planning_tokens": 0.0006738577531135677,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.001044303590116902
+      },
+      "code": {
+        "n": 20,
+        "wall_seconds_sum": 94.82134433183819,
+        "wall_seconds_median": 4.9101537289097905,
+        "planning_tokens_sum": 11754,
+        "native_input_tokens_sum": 2020,
+        "native_output_tokens_sum": 914,
+        "scenario_electricity_eur_sum": 7.972987994676561e-05,
+        "scenario_amortization_eur_sum": 0.006145827873359883,
+        "scenario_complete_eur_sum": 0.0062255577533066484,
+        "scenario_complete_eur_mean": 0.0003112778876653324,
+        "pooled_eur_per_1k_planning_tokens": 0.0005296543945300875,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.0009098757036763648
+      },
+      "summary": {
+        "n": 20,
+        "wall_seconds_sum": 269.41335783340037,
+        "wall_seconds_median": 7.766308832913637,
+        "planning_tokens_sum": 12157,
+        "native_input_tokens_sum": 2732,
+        "native_output_tokens_sum": 1193,
+        "scenario_electricity_eur_sum": 0.0002265343823953735,
+        "scenario_amortization_eur_sum": 0.017461976896609284,
+        "scenario_complete_eur_sum": 0.017688511279004657,
+        "scenario_complete_eur_mean": 0.0008844255639502329,
+        "pooled_eur_per_1k_planning_tokens": 0.0014550062744924453,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.008937876746818505
+      },
+      "writing": {
+        "n": 20,
+        "wall_seconds_sum": 160.73150275088847,
+        "wall_seconds_median": 7.569430146133527,
+        "planning_tokens_sum": 12011,
+        "native_input_tokens_sum": 2502,
+        "native_output_tokens_sum": 1560,
+        "scenario_electricity_eur_sum": 0.0001351499866226705,
+        "scenario_amortization_eur_sum": 0.010417782585705734,
+        "scenario_complete_eur_sum": 0.010552932572328404,
+        "scenario_complete_eur_mean": 0.0005276466286164202,
+        "pooled_eur_per_1k_planning_tokens": 0.0008786056591731249,
+        "in_sample_envelope_eur_per_1k_planning_tokens": 0.0015773271860893693
+      }
+    }
+  },
+  "assumptions": {
+    "hardware_eur_user_declared": 1400.0,
+    "historical_electricity_eur_kwh_invoice_derived": 0.1513517709704,
+    "lifetime_active_hours": 6000,
+    "hardware_fraction": 1,
+    "residual_value_eur": 0,
+    "assumed_AC_watts": 20,
+    "lifetime_and_power_are_analyst_scenarios_not_observations": true
+  },
+  "measured_marginal_eur": null,
+  "measured_complete_eur": null,
+  "full_TCO_measured": false,
+  "cost_profiles_complete": false,
+  "complete_cost_profiles_accepted": false,
+  "catalogue_activated": false,
+  "P2_P3_released": false,
+  "new_model_calls": 0,
+  "P2_P3_content_parsed": false,
+  "energy_sensor_data_joined_to_P1": false,
+  "limitations": [
+    "Hypothetical AC power, lifetime and whole-device allocation; no actual power measurement or empirical cost-saving claim.",
+    "P1 request wall time includes loading and transport, but excludes analyst/coordinator work and other operating costs.",
+    "Historical invoice tariff is not verified for the experiment date; hardware price is user-declared, not invoice-verified.",
+    "Planning tokens are a common input/output-budget surrogate, not native tokenizer counts or billed tokens.",
+    "Maximum per-planning-token rate is an envelope fitted to P1 only, not a future budget guarantee or confidence interval.",
+    "All sensitivity points use the same constant power/lifetime across models; ranking stability under these common assumptions cannot validate real model-dependent power.",
+    "No SoC feasibility-pilot energy is extrapolated to P1, and no emissions factor is adopted."
+  ],
+  "source_commit": "e0e2ba1b20a9c36acfd49d6892367a32fd91d385",
+  "source_sha256": {
+    "data/experiment/p1_prepared/capture-journal.jsonl": "b4a79aba1ae8a4e17ec77e3f183ca33d13348e4874039122d4ff0a353f3e05d0",
+    "data/experiment/p1_prepared/p1.cases.json": "009b2922b677f36a9b8c017b3c9153f5c39df283dd31ccf27b290e0543af3c86",
+    "evaluation/evidence/p1-capture.json": "8b780e8e45cd017f14679ffdc4375836a518c1a4babe9eb82a5b4eccb8c827af",
+    "evaluation/experiment/cost-scenario.json": "28488b090fd4e8df26335e3eacdfe01b916ea820e5ddb10b7abb065455625be8",
+    "data/local_cost_assumptions.json": "f20bcff922cb5ff6ee62ba296f5640fe4af1f69ee61acff3948b25bf12a9ad92",
+    "evaluation/experiment/local-protocol.json": "d4d8778c6859eb9e7a8d9410342754d301f5495bfd59d8f2dbc6fdcdeb5302fe",
+    "evaluation/experiment/cost_scenarios.py": "a979132ddcd487d12f7a76b32bc3bb3b51596aa2f27b5ed84312a739a24fe869",
+    "costing.py": "106927186721069ed23b7a0b05499331bbeb8dcafd274bdfe712935f412ddebf"
+  },
+  "plan_sha256": "4d64f7033ea1a1aa71651760848c5c3fa667cd5c8caacef132fdf7137b9b279e",
+  "preprocessed_sha256": "556e4c6c32418c261b84adb2e1bed0a2bb118e7f5d37e78895c6f5b36153977e",
+  "baseline_sha256": "3a7b2e2899e089b054952f7dd569ff8950e15745c47965d9c98536a96bb2f419",
+  "host_observation": {
+    "date_local": "2026-12-02",
+    "source": "system_profiler SPHardwareDataType; explicit allowlist only",
+    "machine_name": "MacBook Air",
+    "machine_model": "Mac16,12",
+    "chip_type": "Apple M4",
+    "memory_gib": 16,
+    "serial_or_personal_identifiers_retained": false
+  },
+  "operational_assumptions_changed": false,
+  "adopted_approximation": {
+    "version": "approximate-local-cost-adoption-v1",
+    "created_at": "2026-12-02T00:19:42.824001+00:00",
+    "authorization": "User requested an approximate consumption/cost on 2026-12-02; no measured consumption or personal review is asserted.",
+    "central_assumed_AC_watts": 20,
+    "central_lifetime_active_hours": 6000,
+    "rate_policy": "maximum observed P1 scenario cost / planning-token budget, times 1000; not a future guarantee",
+    "eur_per_1k_planning_tokens": {
+      "local-small": 0.0020579826001951027,
+      "local-large": 0.008937876746818505
+    },
+    "scenario_result_sha256": "39fe3ee311fa1feab9d2e344603aa2fe852018ce78bb04f9075cdfc615b3967c",
+    "quality_selection_sha256": "20544c032b1a4b0524185139fad9c90e63f1b067b551c0d6c4148c57ee413d51",
+    "proposal_sha256": "f98bf0d1b2ee827701cb87c8d7c5b372d4a4afd21f166a4f70340b1eb0c3a71f",
+    "source_sha256": "b61d6adccd8290b7d3cb96fb0031ad8b97a6548b662a9376aea7314a70718508",
+    "observed_cost_claimed": false,
+    "catalogue_activated": false,
+    "P2_P3_released": false
+  }
+}

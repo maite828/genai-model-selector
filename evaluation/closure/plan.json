@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "1a2ea4620ed0b3b7fce84acd3fa9821ad396d8090352edbe1c022d1d73b81032",
+  "source_document_sha256": "70c3caa0b867ac1e9217fe759489cd96070b244b78b935c97482d77c59289181",
   "core": {
     "generators": 2,
     "families": 5,
@@ -85,8 +85,8 @@
         "RF-09",
         "RF-04"
       ],
-      "status": "blocked_by_cost_catalogue_and_final_freeze",
-      "evidence": "Calidad P1 seleccionada y vinculada por hashes: 200 notas, veinte por modelo/familia. Coste defendible y normalización P2 pendientes; catálogo activo de demostración. Ninguna selección automática del perfil de calidad activa un catálogo ni libera P2/P3.",
+      "status": "estimated_cost_catalogue_proposed_pending_integration_and_freeze",
+      "evidence": "Calidad P1 seleccionada y vinculada por hashes: 200 notas, veinte por modelo/familia. Propuesta de catálogo preparada con costes estimated del escenario autorizado de 20 W/6000 horas, emisiones desconocidas y dos generadores originales; no se ha activado. Faltan integración operativa, normalización P2 y congelación final.",
       "deliverable": "Catálogo versionado con n, fuente, incertidumbre y clase observada/estimada/desconocida; límites obtenidos de P2 y congelados antes de P3.",
       "acceptance": "No números de demostración presentados como datos reales. Unidades/fronteras comparables, ausencia explícita y selección reproducible."
     },
@@ -101,8 +101,8 @@
         "H1",
         "H2"
       ],
-      "status": "measurement_limit",
-      "evidence": "Sensor SoC operativo; usuario dispone solo de ese sensor, sin medidor AC. Precio y tarifa conocidos; vida útil y fracción asignada pendientes.",
+      "status": "economic_estimator_and_approximate_profile_prepared_AC_unmeasured",
+      "evidence": "Nueve escenarios reproducibles sobre los 200 tiempos originales; referencia aproximada autorizada de 20 W y 6000 horas activas, precio declarado 1400 € y tarifa histórica 0,1513517709704 €/kWh. Electricidad y amortización centrales: 0,031529 € por cien solicitudes Llama y 0,070293 € por cien Qwen. Perfil de coste estimado propuesto, sin nuevas inferencias. Sensor SoC no equivale a electricidad AC; coste medido y emisiones siguen desconocidos. H1/H2 no confirmadas. Evidencia: evaluation/evidence/local-cost-scenarios.json.",
       "deliverable": "Energía CPU/GPU/ANE de ventanas experimentales con cobertura/incertidumbre, factores ambientales documentados y escenarios económicos explícitos.",
       "acceptance": "No convertir SoC en enchufe ni imputar desconocidos a cero. H1/H2 solo se evalúan con evidencia compatible; no evaluables se justifican, no se declaran confirmadas. Elegir perfil antes de P3 según la alternativa ya prevista en memoria."
     },
@@ -178,7 +178,7 @@
         "OE7"
       ],
       "status": "blocked_by_prerequisites_not_executed",
-      "evidence": "P2/P3 y P3-op sin ejecutar. Capturador acotado y probado con simulación; las auditorías reales se bloquean por calidad, costes, catálogo y congelación pendientes, sin llamadas a generadores P2/P3 ni apertura de sus contenidos sellados.",
+      "evidence": "P2/P3 y P3-op sin ejecutar. Calidad P1 consolidada. Capturador acotado y probado con simulación; faltan integrar el perfil de coste estimado y el catálogo, fijar normalización y congelar el protocolo final. No se han hecho llamadas P2/P3 ni abierto sus contenidos para inferencia.",
       "deliverable": "150 respuestas de P3 y 30 inferencias P3-op del selector/B1/B2 sobre diez solicitudes elegidas antes de resultados.",
       "acceptance": "Solo tras congelar catálogo, política, comparadores, perfil y materiales; sin reintentos selectivos ni cambios tras abrir resultados."
     },
@@ -219,7 +219,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 87 páginas e índices contrastados; estilos UNIR, secciones, campos y marcadores conservados. Código d5289eb, 361 pruebas y CI satisfactoria. Documenta 200 notas, enmiendas y presupuesto real autorizado; mantiene costes, catálogo, privacidad independiente y comparación final pendientes. Núcleo de 430 inferencias conservado.",
+      "evidence": "Memoria de 87 páginas y 96 entradas de índices contrastadas; estilos UNIR, secciones, campos y marcadores conservados. Código 98aabd9, 369 pruebas y CI satisfactoria. Documenta 200 notas, nueve escenarios económicos y aproximación de 20 W con sus límites; mantiene integración del catálogo, privacidad independiente y comparación final pendientes. Núcleo de 430 inferencias conservado.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -272,7 +272,7 @@
     "start_P3": "P1/P2 completed; evaluation provenance accepted; catalogue, bounds, profile, B1/B2, hypotheses and materials frozen.",
     "deliver": "Experimental results or explicit non-evaluability supported; software acceptance evidence and complete coherent memory checked."
   },
-  "last_updated": "2026-12-01",
+  "last_updated": "2026-12-02",
   "prospective_extension": {
     "reasoning_only_remote": true,
     "additional_P1": 20,
@@ -366,5 +366,21 @@
     "evidence": "evaluation/evidence/p1-quality-ledger.json"
   },
   "interface_usability_evidence": "evaluation/evidence/interface-usability.json",
-  "interactive_output_fix_evidence": "evaluation/evidence/output-limit-fix.json"
+  "interactive_output_fix_evidence": "evaluation/evidence/output-limit-fix.json",
+  "cost_model": {
+    "evidence": "evaluation/evidence/local-cost-scenarios.json",
+    "central_assumed_AC_watts": 20,
+    "central_lifetime_active_hours": 6000,
+    "hardware_fraction": 1,
+    "hardware_eur": 1400,
+    "tariff_eur_per_kwh": 0.1513517709704,
+    "original_P1_timings": 200,
+    "scenarios": 9,
+    "approximation_authorized": true,
+    "profile_proposed": true,
+    "catalogue_activated": false,
+    "measured_cost_available": false,
+    "comparable_emissions_available": false,
+    "new_inferences": 0
+  }
 }

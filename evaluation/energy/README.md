@@ -19,7 +19,7 @@ La [captura sostenida](../evidence/energy-sustained.json) conserva 240 muestras 
 
 ## Costes
 
-`costing.py` lee `data/local_cost_assumptions.json` y mantiene separadas electricidad, amortización y suma. La tarifa y el precio de compra no bastan para calcularlo todo: faltan energía del equipo completo, vida útil activa y fracción de hardware asignada. No se inventan supuestos faltantes ni se modifica el catálogo de selección al leerlos.
+`costing.py` lee `data/local_cost_assumptions.json` y mantiene separadas electricidad, amortización y suma. La tarifa y el precio de compra no bastan para calcularlo todo: faltan energía del equipo completo, vida útil activa y fracción de hardware asignada. La contabilidad observada no completa supuestos faltantes ni modifica el catálogo al leerlos. El [análisis económico separado](../experiment/COSTS.md) utiliza ahora una aproximación autorizada de 20 W y una vida útil de referencia de 6.000 horas; no cambia el coste medido desconocido.
 
 El cálculo de electricidad exige frontera `whole_device_ac`, procedencia, unidad y ventana compatibles. La duración contabilizada de generación puede incluir intentos, pero no el analizador ni tiempos fuera de esa ventana. Un archivo privado inválido deja motivo fijo y valores desconocidos, sin copiar su contenido a la traza. La aplicación no acepta lecturas energéticas arbitrarias por formulario ni transforma latencia en kWh.
 
