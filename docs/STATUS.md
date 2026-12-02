@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
+Fuente vigente: TFM actualizado, SHA-256 `0c491fd8c037a3c52d9da697e4d2d6a78b0bcc262af230089978d814b528bf8d`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
@@ -26,7 +26,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RF-11 | Abstenerse con conjunto vacío sin relajar restricciones. — Núcleo — OE4 | Implementado y probado | test_router.py; test_agent.py |
 | RF-12 | Mostrar justificación basada en campos de la traza. — Núcleo — OE3 | Implementado; auditoría sistemática pendiente | src/main.js; traza estructurada |
 | RF-13 | Guardar decisión y métricas sin prompt ni respuesta. — Núcleo — OE3, OE4 | Implementado y probado | app.py; test_router.py; test_agent.py |
-| RF-14 | Comparar WSM, B1 y B2 sobre matriz congelada. — Núcleo pendiente — OE6 | Pendiente de matriz congelada y perfiles válidos | P2/P3 redactados y registrados por hash, sin ejecutar |
+| RF-14 | Comparar WSM, B1 y B2 sobre matriz congelada. — Núcleo pendiente — OE6 | Pendiente de matriz congelada y perfiles válidos | P2 capturada (50), valoración y ajuste pendientes; P3 sin ejecutar |
 | RF-15 | Ofrecer interfaz de solicitud, selección, ejecución y consulta. — Núcleo — OE8 | Implementado; comprobación parcial de interfaz | index.html; src/main.js |
 | RF-16 | Medir la sobrecarga del grafo frente a las mismas funciones directas. — Núcleo pendiente — OE6 | Medido en catálogo de demostración | evaluation/benchmark_overhead.py; 1000 pares, igualdad comprobada |
 | RF-17 | AHP/TOPSIS y autonomía avanzada; adaptador externo disponible con evaluación pendiente. — Ampliación — OE7 | Adaptador externo implementado; AHP/TOPSIS y evaluación pendientes | external.py; test_external.py; test_groq.py |
@@ -34,7 +34,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 | RNF-02 | Ejecución — Política local: 90 s por intento y 180 s de pared; reintento acotado. HTTP cancelado no garantiza cancelación de inferencia. | Políticas probadas; cancelación física no acreditada | test_execution.py; test_agent.py |
 | RNF-03 | Reproducibilidad — Misma entrada y versiones: mismo destino y puntuaciones. UUID, fecha y texto generado pueden cambiar. | Decisor estable; agente no garantizado determinista | test_router.py; comparación de 1000 pares |
 | RNF-04 | Extensibilidad — Añadir criterio exige sentido, unidad, normalización, peso, ausencia y servicio; el prototipo puede requerir adaptar código. | Revisión pendiente | Sin evidencia suficiente para cerrar |
-| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 378 pruebas locales superadas; cobertura histórica identificada por separado | 180 aplicación/utilidades + 186 evaluación + 12 interfaz; [CI 98aabd9 satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46777861201) |
+| RNF-05 | Pruebas — Batería de privacidad, abstención, empates, ausencias, proveedor y trazabilidad. | 390 pruebas locales superadas; cobertura histórica identificada por separado | 180 aplicación/utilidades + 198 evaluación + 12 interfaz; [CI 98aabd9 satisfactoria](https://github.com/maite828/genai-model-selector/actions/runs/46777861201) |
 | RNF-06 | Portabilidad — macOS documentado; Docker solo para código generado. Instalación limpia y otros sistemas pendientes. | macOS comprobado; instalación limpia y pruebas simuladas en Linux superadas; inferencia Linux pendiente | requirements.lock; package-lock.json |
 | RNF-07 | Interfaz — Comprobar flujos y legibilidad; SUS opcional. | Flujos principales comprobados en navegador; revisión exhaustiva y SUS pendientes | Selección, abstención, generación local con recuperación, privacidad, historial y descarga JSON: [evidencia](../evaluation/evidence/interface-acceptance.json) |
 | RNF-08 | Observabilidad — Tiempos por nodo, selección e intentos implementados; estudio comparado de sobrecarga pendiente. | Tiempos implementados y sobrecarga medida | router.py; execution.py; resources.py |
@@ -52,7 +52,7 @@ Las descripciones se conservan de la memoria. El estado es una revisión técnic
 
 ## Cierre vigente
 
-Catálogo operativo P1: **378 pruebas locales superadas** (180 aplicación/utilidades, 186 evaluación y 12 interfaz) y compilación. [CI satisfactoria del código 19fffbc](https://github.com/maite828/genai-model-selector/actions/runs/46885371312). La [cobertura histórica](../evaluation/evidence/python-coverage.json) corresponde exclusivamente a 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. No se atribuye al código posterior.
+Catálogo operativo P1: **390 pruebas locales superadas** (180 aplicación/utilidades, 198 evaluación y 12 interfaz) y compilación. [CI satisfactoria del código 9190e1f](https://github.com/maite828/genai-model-selector/actions/runs/46889117225). La [cobertura histórica](../evaluation/evidence/python-coverage.json) corresponde exclusivamente a 50d6d91: 1738/2024 líneas y 527/746 ramas en 23 módulos. No se atribuye al código posterior.
 
 P1 conserva sus 200 respuestas originales y tiene **200 notas, cero ausencias y veinte por cada celda modelo/familia**. Código: 40/40; razonamiento: 40/40; abiertas: 120/120. El [registro seleccionado](../evaluation/evidence/p1-quality-ledger.json) vincula las fuentes y rechaza cambios posteriores. Son valoraciones objetivas y de IA, sin revisión humana independiente ni aprobación académica.
 
@@ -67,7 +67,7 @@ La [memoria vigente](../evaluation/evidence/thesis.json) tiene 87 páginas, 96 e
 ## Pendientes que bloquean el cierre
 
 1. Cerrar coste marginal/completo, supuestos económicos y perfil ambiental. Solo hay sensor CPU/GPU/ANE, sin medición AC; las emisiones comparables siguen desconocidas.
-2. Congelar normalización, comparadores e hipótesis del catálogo operativo; ejecutar P2/P3 y P3-op. El núcleo sigue siendo 430 inferencias: 200 realizadas y 230 pendientes. Mistral/Qwen3 permanecen separados y no adoptados.
+2. Congelar normalización, comparadores e hipótesis del catálogo operativo; valorar P2 y ejecutar P3/P3-op. El núcleo sigue siendo 430 inferencias: 250 realizadas y 180 pendientes. Mistral/Qwen3 permanecen separados y no adoptados.
 3. Validar privacidad y fallos con evidencia independiente del desarrollo. La regresión v3 de 36 casos obtuvo 20 TP, 4 FP, 12 TN y 0 FN; no cubre todas las clases ni la red global.
 4. Completar análisis final, aceptación sistemática y entrega. El método objetivo/IA y sus enmiendas requieren contraste académico; no hay hipótesis confirmadas ni aprobaciones atribuidas.
 
@@ -85,4 +85,6 @@ Los protocolos fallidos y las enmiendas son evidencia metodológica conservada e
 
 Se completó el cálculo reproducible sobre los 200 tiempos P1 y nueve escenarios. Referencia autorizada: 20 W, 6.000 horas activas y asignación del 100 % del equipo durante cada solicitud. El coste de escenario central suma 0,031529 € por 100 solicitudes Llama y 0,070293 € por 100 Qwen. Las mediciones AC siguen ausentes; H1/H2 no se confirman. [Método y límites](../evaluation/experiment/COSTS.md).
 
-Catálogo operativo P1 activado con las 200 notas, tasas estimadas conservadoras, n e intervalos descriptivos y digests originales vinculados. Un flujo real completo desde la interfaz terminó con Llama, sin uso remoto ni inferencias formales adicionales. La activación no libera P2/P3 ni acredita calidad general o consumo medido. [Recibo y comprobación](../evaluation/evidence/catalogue-activation.json).
+Catálogo operativo P1 activado con las 200 notas, tasas estimadas conservadoras, n e intervalos descriptivos y digests originales vinculados. Un flujo real completo desde la interfaz terminó con Llama, sin uso remoto ni inferencias formales adicionales. La activación del catálogo no acredita calidad general o consumo medido. P2 se habilitó después mediante su protocolo propio; P3 sigue sin liberar. [Recibo y comprobación](../evaluation/evidence/catalogue-activation.json).
+
+P2: **50/50 respuestas capturadas, completas y con formato válido, cero truncamientos; cinco por modelo/familia**. Protocolo congelado antes de inferir, un intento por asignación y sin repetición selectiva. Calidad: 0/50 valoradas; faltan diagnóstico y límites. No se hicieron llamadas remotas ni se liberó P3. [Protocolo](../evaluation/experiment/P2.md) · [Congelación](../evaluation/evidence/p2-freeze.json) · [Captura verificada](../evaluation/evidence/p2-capture.json).

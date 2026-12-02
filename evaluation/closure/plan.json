@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1",
+  "source_document_sha256": "0c491fd8c037a3c52d9da697e4d2d6a78b0bcc262af230089978d814b528bf8d",
   "core": {
     "generators": 2,
     "families": 5,
@@ -16,7 +16,11 @@
     "P3_op_inferences": 30,
     "planned_total_inferences": 430,
     "final_experiment_executed": false,
-    "P1_captured_results": 200
+    "P1_captured_results": 200,
+    "P2_captured_results": 50,
+    "P2_quality_scored": 0,
+    "core_captured_inferences": 250,
+    "core_remaining_inferences": 180
   },
   "blocks": [
     {
@@ -30,7 +34,7 @@
         "RNF-03"
       ],
       "status": "local_P1_capture_and_quality_complete_operational_analyst_validation_pending",
-      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2/P3 sin inferencias; versiones y digests originales conservados.",
+      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 capturada (50), sin valorar; P3 sin inferencias; versiones y digests originales conservados.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -44,7 +48,7 @@
         "RP-05"
       ],
       "status": "references_checked_P1_quality_consolidated_AI_method",
-      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2/P3 sin inferencias; versiones y digests originales conservados.",
+      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 capturada (50), sin valorar; P3 sin inferencias; versiones y digests originales conservados.",
       "deliverable": "100 solicitudes, veinte por familia; enunciados, soluciones, rúbrica y grupos semánticos revisados, versiones y exclusiones registradas.",
       "acceptance": "100 casos válidos; ninguna respuesta de desarrollo usada como prueba final; todas las referencias fuera del prompt al generador."
     },
@@ -55,8 +59,8 @@
         "OE5",
         "OE6"
       ],
-      "status": "draft_materials_hash_committed_pending_review_and_final_freeze",
-      "evidence": "30/11: 25 casos P2 y 75 P3 redactados; seis sustituidos en la revisión técnica por proximidad a otros mecanismos. Copia vigente current registrada por hashes, con rúbrica v3 y 194 grupos propuestos para 200 solicitudes. Submuestra operativa conserva sus diez IDs. Separación declarada comprobada, sin validación semántica humana ni inferencias formales.",
+      "status": "P2_protocol_frozen_and_capture_complete_P3_not_released",
+      "evidence": "Se conservan los hashes originales de materiales. Protocolo P2 registrado en aed0aa7 y recibo publicado antes de inferir: pesos 0,50/0,50, umbral 0,60, diagnóstico 0,15 y procedimiento de normalización y comparadores. P2: 50/50 respuestas capturadas; P3 bloqueada sin cargar casos. No se atribuye aprobación humana.",
       "deliverable": "Asignación por grupos semánticos antes de inferir; P3 sellado y fuera de los comandos de ajuste; submuestra P3-op fijada antes de resultados.",
       "acceptance": "Fuentes, variantes y plantillas pertenecen a una sola partición; sin selección posterior de casos favorables."
     },
@@ -85,8 +89,8 @@
         "RF-09",
         "RF-04"
       ],
-      "status": "P1_catalogue_active_estimated_cost_final_normalization_pending",
-      "evidence": "Catálogo P1 operativo activado con las 200 notas verificadas, n=20 por celda, intervalos descriptivos y costes estimados. Digests de los dos generadores vinculados y comprobados antes de generar. Perfil equilibrado calidad/coste 0,5/0,5; emisiones desconocidas. Flujo real de agentes completo desde la interfaz con Llama, sin llamadas remotas. La normalización y el protocolo de P2/P3 aún requieren congelación final. Evidencia: evaluation/evidence/catalogue-activation.json.",
+      "status": "P1_catalogue_active_P2_rules_frozen_P2_grading_and_bounds_pending",
+      "evidence": "Catálogo P1 operativo activado con las 200 notas verificadas, n=20 por celda, intervalos descriptivos y costes estimados. Digests de los dos generadores vinculados y comprobados antes de generar. Perfil equilibrado calidad/coste 0,5/0,5; emisiones desconocidas. Flujo real de agentes completo desde la interfaz con Llama, sin llamadas remotas. La normalización y el protocolo de P2/P3 aún requieren congelación final. Evidencia: evaluation/evidence/catalogue-activation.json. P2 capturada con protocolo previo; falta valorar sus 50 respuestas, aplicar diagnóstico y calcular límites antes de P3.",
       "deliverable": "Catálogo versionado con n, fuente, incertidumbre y clase observada/estimada/desconocida; límites obtenidos de P2 y congelados antes de P3.",
       "acceptance": "No números de demostración presentados como datos reales. Unidades/fronteras comparables, ausencia explícita y selección reproducible."
     },
@@ -177,8 +181,8 @@
         "OE6",
         "OE7"
       ],
-      "status": "blocked_by_prerequisites_not_executed",
-      "evidence": "P2/P3 y P3-op sin ejecutar. Calidad P1 consolidada. Capturador acotado y probado con simulación; el catálogo y los costes estimados ya están integrados; falta fijar normalización y congelar el protocolo final. No se han hecho llamadas P2/P3 ni abierto sus contenidos para inferencia.",
+      "status": "P2_capture_complete_grading_and_P3_pending",
+      "evidence": "P2 reúne 50/50 respuestas completas y de formato válido, cero truncamientos y cinco por modelo/familia. Quedan 50 notas, diagnóstico, límites y verificación del ajuste. P3 y P3-op sin ejecutar ni liberar; la guarda P3 se comprobó sin cargar sus casos. Reanudar P2 produce cero llamadas nuevas. Evidencias p2-freeze.json y p2-capture.json.",
       "deliverable": "150 respuestas de P3 y 30 inferencias P3-op del selector/B1/B2 sobre diez solicitudes elegidas antes de resultados.",
       "acceptance": "Solo tras congelar catálogo, política, comparadores, perfil y materiales; sin reintentos selectivos ni cambios tras abrir resultados."
     },
@@ -200,7 +204,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "Catálogo P1 operativo: 378 pruebas locales superadas (180 aplicación/utilidades, 186 evaluación y 12 interfaz) y compilación. Prueba real desde la interfaz: cinco pasos del coordinador, selección entre dos destinos con evidencia y generación Llama completada. Controles previos de copia, exportación y pantalla de 390 px conservados en interface-usability.json; no son SUS ni validación independiente. La cobertura pública corresponde a su corte histórico explícito.",
+      "evidence": "Corte 9190e1f: 390 pruebas superadas (180 aplicación/utilidades, 198 evaluación, 12 interfaz), compilación y CI satisfactoria. La interfaz muestra 50 respuestas P2 capturadas y 50 pendientes de valorar. Controles anteriores de copia, exportación y pantalla de 390 px se conservan en interface-usability.json; no son SUS ni validación independiente. La cobertura pública corresponde a su corte histórico explícito.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -219,7 +223,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 87 páginas y 96 entradas de índices contrastadas. Veinticuatro párrafos actualizados para documentar el catálogo P1 operativo, los costes estimados, las versiones vinculadas, los intervalos descriptivos y las 378 pruebas del código 19fffbc con CI satisfactoria. Conservados estilos UNIR, márgenes, secciones, campos, numeración y marcadores. Catorce páginas cambiadas revisadas visualmente; 73 idénticas a la base revisada. P2/P3, protocolo final y privacidad independiente pendientes; no se atribuyen aprobaciones personales ni académicas.",
+      "evidence": "Memoria de 87 páginas y 96 entradas de índices verificadas, con 26 párrafos actualizados para distinguir P1 valorada, captura P2 completada (50) y valoración P2 pendiente (50). Núcleo: 250 inferencias capturadas y 180 pendientes. Código 9190e1f, 390 pruebas y CI satisfactoria. Conservados estilos UNIR, márgenes, secciones, campos, numeración y marcadores; 20 páginas modificadas revisadas y 67 idénticas a la base. P3 y privacidad independiente pendientes; no se atribuyen aprobaciones personales ni académicas.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -315,7 +319,7 @@
       "C04: calidad P1 completa con procedencia y ausencias explícitas; no activar notas de controles fallidos",
       "C05/C06: catálogo, frontera económica y perfil defendibles",
       "C07/C08/C11: privacidad y flujos reales del prototipo",
-      "C09/C10: congelar comparadores y ejecutar P2/P3 sin ajustes sobre prueba",
+      "C09/C10: valorar P2, verificar ajuste y ejecutar P3 sin ajustes sobre prueba",
       "C12: memoria y paquete final trazables al commit"
     ],
     "qwen3_disposition": "Candidato exploratorio separado; se cierra el lote actual, sin sustituir el núcleo ni ampliar familias."

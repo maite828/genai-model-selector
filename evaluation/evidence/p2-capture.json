@@ -1,0 +1,113 @@
+{
+  "planned": 50,
+  "attempted": 50,
+  "remaining": 0,
+  "completed": 50,
+  "truncated": 0,
+  "format_valid": 50,
+  "quality_scored": 0,
+  "quality_pending": 50,
+  "by_model_family": {
+    "A": {
+      "knowledge": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "reasoning": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "code": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "summary": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "writing": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      }
+    },
+    "B": {
+      "knowledge": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "reasoning": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "code": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "summary": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      },
+      "writing": {
+        "attempted": 5,
+        "completed": 5,
+        "truncated": 0,
+        "evaluable_text": 5,
+        "format_valid": 5,
+        "quality_scored": 0
+      }
+    }
+  },
+  "version": "P2-technical-capture-v1",
+  "created_at": "2026-12-02T13:13:11.690883+00:00",
+  "freeze_sha256": "c91a5accdb560e0c05155e86b2effc8200a1065f7d6cd6290fb983b68a42b196",
+  "journal_sha256": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7",
+  "plan_sha256": "5f213a2263a26c346ffd5fd32b77e4bba5b6adffca65f74c4ce593347d501120",
+  "material_sha256": "fc9dab677e4c48af81b513e70163c7307590851008edc41eb60f85e90c95efd7",
+  "new_model_calls": 0,
+  "P3_released": false,
+  "human_reviews": 0,
+  "measured_AC_energy": false,
+  "quality_evaluated": false,
+  "limitations": [
+    "Completion and format do not establish answer correctness.",
+    "P2 quality grading, family diagnostic and frozen normalization remain pending.",
+    "Failures and truncations are retained; no selective replacement.",
+    "Cost is scenario-estimated; no measured AC consumption or comparable emissions."
+  ]
+}

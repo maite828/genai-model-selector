@@ -2,9 +2,9 @@
   "date_local": "2026-12-02",
   "timezone": "Europe/Madrid",
   "document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "document_sha256": "c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1",
-  "retained_source_sha256": "83622c6a07d6ee1bb5f6a364d72cc5f999c2c9b4d8702cf3d4ff167c56c0035e",
-  "code_cut": "19fffbc52d9da6ce42e95bb412ae1766e95b19c0",
+  "document_sha256": "0c491fd8c037a3c52d9da697e4d2d6a78b0bcc262af230089978d814b528bf8d",
+  "retained_source_sha256": "c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1",
+  "code_cut": "9190e1f21acf5ae540b66cb4a74308e41e3451cb",
   "pages": 87,
   "index_entries": 96,
   "tables": 25,
@@ -14,11 +14,11 @@
   "fields_and_bookmarks_preserved": true,
   "test_counts": {
     "application_and_utilities": 180,
-    "experiment": 186,
+    "experiment": 198,
     "javascript": 12,
-    "total": 378
+    "total": 390
   },
-  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46885371312",
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46889117225",
   "coverage": {
     "files": 23,
     "covered_lines": 1738,
@@ -37,7 +37,7 @@
   "academic_approval_claimed": false,
   "formal_P1_inferences": 200,
   "core_planned_inferences": 430,
-  "core_remaining": 230,
+  "core_remaining": 180,
   "quality_consolidated": true,
   "empirical_catalogue_activated": true,
   "mistral": {
@@ -88,11 +88,15 @@
   },
   "visual_qa": {
     "pages": 87,
-    "native_png_review": true,
     "native_pages_inspected": [
       2,
       3,
-      40,
+      36,
+      44,
+      45,
+      46,
+      47,
+      49,
       52,
       55,
       57,
@@ -102,6 +106,7 @@
       68,
       70,
       75,
+      76,
       77,
       87
     ],
@@ -139,19 +144,14 @@
       33,
       34,
       35,
-      36,
       37,
       38,
       39,
+      40,
       41,
       42,
       43,
-      44,
-      45,
-      46,
-      47,
       48,
-      49,
       50,
       51,
       53,
@@ -169,7 +169,6 @@
       72,
       73,
       74,
-      76,
       78,
       79,
       80,
@@ -180,10 +179,13 @@
       85,
       86
     ],
-    "baseline_document_sha256": "83622c6a07d6ee1bb5f6a364d72cc5f999c2c9b4d8702cf3d4ff167c56c0035e",
-    "document_sha256": "c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1",
+    "baseline_document_sha256": "c58012f29dbf8a6f5df67a4cc880213bdfaaddd99793936f2472ed74edd88fd1",
+    "document_sha256": "0c491fd8c037a3c52d9da697e4d2d6a78b0bcc262af230089978d814b528bf8d",
     "index_entries_verified": 96,
-    "approach": "All 87 rendered pages compared; 14 changed pages inspected at native size, 73 pixel-identical to the reviewed baseline."
+    "styles_numbering_geometry_fields_bookmarks_headers_footers_and_relationships_preserved": true,
+    "comments_remaining": 0,
+    "tracked_changes_remaining": 0,
+    "approach": "All 87 rendered pages compared: 20 changed pages inspected at native size, 67 pixel-identical to reviewed baseline; 96 index entries verified."
   },
   "scope": [
     "Preserved the 200 original local P1 responses and 430-inference core.",
@@ -196,11 +198,12 @@
     "Activated the verified P1 catalogue with estimated cost, unknown emissions, original model digests, sample sizes and descriptive quality intervals.",
     "Removed editorial revision notes and redundant correction history; aligned the abstract, implementation, current test tables, assumptions, limitations and annex.",
     "Preserved all 25 tables, nine numbered figures, official fonts/colors, field instructions and bookmarks; verified 96 index entries and 87 rendered pages.",
-    "Aligned contents, figure and table indexes; normalized heading numbers, list labels, hanging indents and bullet glyphs; adjusted chapter 2 conclusion pagination without changing scientific content."
+    "Aligned contents, figure and table indexes; normalized heading numbers, list labels, hanging indents and bullet glyphs; adjusted chapter 2 conclusion pagination without changing scientific content.",
+    "Froze P2-only protocol before inference; captured exactly 50 original local responses, all completed and format-valid without truncation; no grades, replay, remote calls or P3 release."
   ],
   "limitations": [
     "This remains a progress document, not a completed experimental thesis.",
-    "P2/P3 inference and final experimental freeze remain pending. The operational cost is explicitly scenario-estimated, not measured.",
+    "P2 capture is complete but all 50 quality scores, the family diagnostic and bounds remain pending. P3 and P3-op are not executed or released. Cost remains scenario-estimated, not measured.",
     "AI quality ratings and post-capture amendments are disclosed; no independent human calibration or academic approval is claimed.",
     "SoC sensor estimates do not measure whole-device AC electricity; comparable emissions remain unknown."
   ],
@@ -303,9 +306,9 @@
     "approach": "Removed resolved editorial notes, obsolete state descriptions and repeated revision history; retained experimental provenance, assumptions, limitations and unexecuted phases.",
     "current_test_table": {
       "application_and_utilities": 180,
-      "evaluation": 186,
+      "evaluation": 198,
       "interface": 12,
-      "total": 378
+      "total": 390
     },
     "scientific_results_changed": false,
     "new_model_calls": 0
@@ -331,5 +334,20 @@
     "P2_P3_released": false,
     "changes_to_thesis_paragraphs": 24,
     "legacy_P1_quality_and_cost_sources_reverified": true
+  },
+  "formal_P2_local_inferences": 50,
+  "P2_capture": {
+    "evidence": "evaluation/evidence/p2-capture.json",
+    "freeze_evidence": "evaluation/evidence/p2-freeze.json",
+    "attempted": 50,
+    "completed": 50,
+    "truncated": 0,
+    "quality_scored": 0,
+    "quality_pending": 50,
+    "P3_released": false,
+    "new_local_generator_calls": 50,
+    "new_remote_calls": 0,
+    "human_reviews": 0,
+    "thesis_paragraphs_updated": 26
   }
 }
