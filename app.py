@@ -91,14 +91,21 @@ def evaluation_status():
     from evaluation.experiment.p2_report import public_status
     from evaluation.experiment.p2_completion import public_status as quality_status
     from evaluation.experiment.p3_capture import public_status as p3_status
+    from evaluation.experiment.p3_completion import public_status as p3_quality_status
     try:
         state=quality_state()
+        p3=p3_status(root=ROOT)
+        p3_quality=p3_quality_status(root=ROOT)
+        if p3_quality:
+            p3={**p3,'quality_scored':p3_quality['rated'],'quality_unrated':p3_quality['unrated'],
+                'quality_pending':0,'assessment_pass_complete':True}
         return {'components':state['components'],
                 'accounted':state.get('all_original_answers_accounted',0),
                 'quality_consolidated':state['full_quality_profile_consolidated'],
                 'P2':public_status(root=ROOT),
                 'P2_quality':quality_status(root=ROOT),
-                'P3':p3_status(root=ROOT),
+                'P3':p3,
+                'P3_quality':p3_quality,
                 'new_api_calls':0}
     except (OSError,ValueError,KeyError,subprocess.SubprocessError):
         raise HTTPException(409,'Los registros de calidad requieren revisión; no se han realizado inferencias.') from None

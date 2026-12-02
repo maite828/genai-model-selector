@@ -1,0 +1,16 @@
+{
+  "version": "P3-fixed-paired-analysis-v1",
+  "created_at": "2026-12-02T18:31:52.526435+00:00",
+  "source_sha256": {
+    "evaluation/experiment/p3_analysis.py": "20de22d5ca880e0d5ceba1406139296ecf1652bd8f272fc96e9cad8bd54e409f",
+    "evaluation/experiment/p2-protocol.json": "6cde89b29cfe1a6d716dfc5770d165af932d73e5e355188d30de9661a1daa8fe",
+    "evaluation/evidence/p3-quality-plan.json": "47a1ab603047955a1736e968505a1cad67d83dac4afd490b6e78bfb79c1f2614",
+    "data/experiment/post-P1/P3/decisions.json": "2dd8b1b8de94d691c3864d2e0797cab4e24a162229e35eb9a5eec78d5fcf98e0",
+    "evaluation/evidence/local-cost-scenarios.json": "78819acee7f9cd71c897c2c53ccd68189b754e665addf6fbd64896e9d9f8abdc"
+  },
+  "analysis": "Paired request differences, clustered on declared semantic groups; 5000 percentile bootstrap draws, seed 4204. Cost and coverage retain all requests and abstentions. Unknown quality remains null, paired quality uses known pairs with explicit n. Effective quality sets abstentions/failures to zero, never unscored successful responses.",
+  "scope": "Fixed P3 decisions and nine previously declared economic scenarios; sensitivity holds destinations fixed. No parameter tuning, confirmatory non-inferiority, emissions imputation or additional inference.",
+  "plan_sha256": "30ef4155f4a75459bca7f079fb28ca676477f3a043a7c4d954005ff19430fd52",
+  "registered_before_P3_open_assessment_complete": true,
+  "local_AI_assessment_previously_exposed": true
+}
