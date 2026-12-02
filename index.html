@@ -67,6 +67,7 @@
       <section id="evaluation" class="view" hidden>
         <h2>Estado del experimento</h2><p class="view-intro">Consulta el progreso y revisa qué falta para pasar a la siguiente fase.</p>
         <div id="evaluation-summary" class="evaluation-summary" aria-live="polite">Cargando estado…</div>
+        <p id="post-p1-status" class="view-intro" aria-live="polite">P2: comprobando el estado de captura. P3 sin liberar.</p>
         <button id="eval-run" type="button" class="primary">Revisar y avanzar evaluación</button>
         <p class="field-note">El agente comprueba evidencias. Solo ejecuta una fase nueva cuando sus requisitos y su protocolo están completos.</p>
         <details class="disclosure"><summary>Opciones de evaluación</summary><label for="eval-paid" class="toggle-row"><span>Permitir valoración con Mistral (API de pago)</span><input id="eval-paid" type="checkbox"></label><p class="field-note">Sin tope total de proyecto configurado. Cada protocolo mantiene su número máximo de llamadas y su registro de intentos. Una pasada terminada se consulta sin repetir llamadas; los fallos no se reintentan automáticamente.</p></details>

@@ -324,7 +324,7 @@ $('eval-run').addEventListener('click',async()=>{
     const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
     const counts=Object.entries(components).map(([key,v])=>`<li>${escape(labels[key] || key)}: ${Number(v.rated)} de ${Number(v.planned)} respuestas con nota · ${Number(v.unrated)} sin nota</li>`).join('');
     await refreshEvaluationSummary();
-    $('eval-report').innerHTML=`${counts?`<h3>Valoración de P1</h3><ul>${counts}</ul>`:''}<h3>${result.status==='blocked'?'Requisitos pendientes':'Estado de la evaluación'}</h3><ul>${(gates?.blockers || []).map(x=>`<li>${escape(evaluationBlocker(x))}</li>`).join('')}</ul><p class="field-note">Particiones P2/P3 sin abrir. El informe no equivale a aprobación académica ni a calidad validada por personas.</p>`;
+    $('eval-report').innerHTML=`${counts?`<h3>Valoración de P1</h3><ul>${counts}</ul>`:''}<h3>${result.status==='blocked'?'Requisitos pendientes':'Estado de la evaluación'}</h3><ul>${(gates?.blockers || []).map(x=>`<li>${escape(evaluationBlocker(x))}</li>`).join('')}</ul><p class="field-note">Consulta arriba el estado de captura de P2. P3 no se libera sin validar su ajuste. El informe no equivale a aprobación académica ni a calidad validada por personas.</p>`;
     $('eval-export').disabled=false;
   }catch(err){$('eval-progress').textContent='La evaluación no se ha completado. No se reintentará automáticamente.';$('eval-report').textContent=err.message;}
   finally{clearInterval(poll);setBusy(false);$('eval-paid').disabled=false;}
@@ -333,6 +333,7 @@ $('eval-run').addEventListener('click',async()=>{
 async function refreshEvaluationSummary(){
   try{
     const state=await api('evaluation/status');
+    $('post-p1-status').textContent=state.P2?`P2: ${Number(state.P2.attempted)}/50 respuestas capturadas · ${Number(state.P2.completed)} completadas · ${Number(state.P2.truncated)} truncadas · ${Number(state.P2.quality_pending)} pendientes de valorar. P3 sin liberar.`:'P2: resumen técnico pendiente de verificación. P3 sin liberar.';
     const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
     $('evaluation-summary').innerHTML=Object.entries(state.components).map(([key,v])=>`<article><strong>${Number(v.rated)}<small> / ${Number(v.planned)}</small></strong><span>${escape(labels[key] || key)}</span><small>${Number(v.unrated)} sin nota</small></article>`).join('');
   }catch{ $('evaluation-summary').textContent='No se ha podido verificar el resumen. Usa Revisar y avanzar evaluación para obtener el diagnóstico.'; }
