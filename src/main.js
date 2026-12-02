@@ -217,7 +217,7 @@ async function initialize(){try{
   }
   if(config.calibration){
     $('catalog-state').textContent='Referencias P1 activadas';
-    $('catalog-evidence').textContent='Calidad asistida por IA · Coste aproximado · Emisiones sin datos · P2/P3 pendientes';
+    $('catalog-evidence').textContent='Calidad asistida por IA · Coste aproximado · Emisiones sin datos · Evaluación experimental en curso';
     $('agent-demo').checked=false;
     $('agent-demo').closest('label').hidden=true;
     $('demo-help').textContent='El selector usa Llama y Qwen caracterizados en P1 (20 respuestas por familia y modelo, salida máxima de referencia: 512 tokens). Coste bajo supuestos de 20 W y 6.000 horas de uso; no es una medición ni una garantía. Los demás modelos siguen disponibles en Ejecución directa.';
@@ -334,7 +334,7 @@ async function refreshEvaluationSummary(){
   try{
     const state=await api('evaluation/status');
     const p2Quality=state.P2_quality;
-    const p3Text=state.P3?.released?`P3: ${Number(state.P3.attempted||0)}/150 capturadas · ${Number(state.P3.remaining??150)} pendientes. ${state.P3.ready?'Ajuste verificado.':'Registro pendiente de inspección.'}`:'P3 sin liberar.';
+    const p3Text=state.P3?.released?`P3: ${Number(state.P3.attempted||0)}/150 capturadas · ${Number(state.P3.remaining??150)} capturas pendientes · Calidad: ${Number(state.P3.quality_scored||0)}/150 valoradas. ${state.P3.ready?'Ajuste verificado.':'Registro pendiente de inspección.'}`:'P3 sin liberar.';
     $('post-p1-status').textContent=state.P2?`P2: ${Number(state.P2.attempted)}/50 respuestas capturadas · ${Number(state.P2.completed)} completadas · ${Number(state.P2.truncated)} truncadas. ${p2Quality?`${Number(p2Quality.rated)}/50 valoradas; ${Number(p2Quality.unrated)} sin nota. Familias excluidas del siguiente experimento: ${p2Quality.disabled_families.map(t=>({knowledge:'conocimiento',reasoning:'razonamiento',code:'código',summary:'resumen',writing:'redacción'})[t]||t).join(', ')||'ninguna'}. Límites de normalización fijados.`:`${Number(state.P2.quality_pending)} pendientes de valorar.`} ${p3Text}`:`P2: resumen técnico pendiente de verificación. ${p3Text}`;
     const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
     $('evaluation-summary').innerHTML=Object.entries(state.components).map(([key,v])=>`<article><strong>${Number(v.rated)}<small> / ${Number(v.planned)}</small></strong><span>${escape(labels[key] || key)}</span><small>${Number(v.unrated)} sin nota</small></article>`).join('');
