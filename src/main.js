@@ -333,7 +333,8 @@ $('eval-run').addEventListener('click',async()=>{
 async function refreshEvaluationSummary(){
   try{
     const state=await api('evaluation/status');
-    $('post-p1-status').textContent=state.P2?`P2: ${Number(state.P2.attempted)}/50 respuestas capturadas · ${Number(state.P2.completed)} completadas · ${Number(state.P2.truncated)} truncadas · ${Number(state.P2.quality_pending)} pendientes de valorar. P3 sin liberar.`:'P2: resumen técnico pendiente de verificación. P3 sin liberar.';
+    const p2Quality=state.P2_quality;
+    $('post-p1-status').textContent=state.P2?`P2: ${Number(state.P2.attempted)}/50 respuestas capturadas · ${Number(state.P2.completed)} completadas · ${Number(state.P2.truncated)} truncadas. ${p2Quality?`${Number(p2Quality.rated)}/50 valoradas; ${Number(p2Quality.unrated)} sin nota. Familias excluidas del siguiente experimento: ${p2Quality.disabled_families.map(t=>({knowledge:'conocimiento',reasoning:'razonamiento',code:'código',summary:'resumen',writing:'redacción'})[t]||t).join(', ')||'ninguna'}. Límites de normalización fijados.`:`${Number(state.P2.quality_pending)} pendientes de valorar.`} P3 sin liberar.`:'P2: resumen técnico pendiente de verificación. P3 sin liberar.';
     const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
     $('evaluation-summary').innerHTML=Object.entries(state.components).map(([key,v])=>`<article><strong>${Number(v.rated)}<small> / ${Number(v.planned)}</small></strong><span>${escape(labels[key] || key)}</span><small>${Number(v.unrated)} sin nota</small></article>`).join('');
   }catch{ $('evaluation-summary').textContent='No se ha podido verificar el resumen. Usa Revisar y avanzar evaluación para obtener el diagnóstico.'; }

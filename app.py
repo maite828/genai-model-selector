@@ -89,12 +89,14 @@ def config():
 def evaluation_status():
     from evaluation_agent import quality_state
     from evaluation.experiment.p2_report import public_status
+    from evaluation.experiment.p2_completion import public_status as quality_status
     try:
         state=quality_state()
         return {'components':state['components'],
                 'accounted':state.get('all_original_answers_accounted',0),
                 'quality_consolidated':state['full_quality_profile_consolidated'],
                 'P2':public_status(root=ROOT),
+                'P2_quality':quality_status(root=ROOT),
                 'new_api_calls':0}
     except (OSError,ValueError,KeyError,subprocess.SubprocessError):
         raise HTTPException(409,'Los registros de calidad requieren revisión; no se han realizado inferencias.') from None
