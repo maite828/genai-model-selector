@@ -50,7 +50,7 @@
   "limitations": [
     "Technical completion does not establish semantic correctness.",
     "Pre-generation routing equality is not a measured energy or quality result.",
-    "P3 assessment pass is complete: 147 rated and 3 unknown. P3-op and independent privacy validation remain pending.",
+    "P3 assessment pass is complete: 147 rated and 3 unknown. P3-op technical pass is complete; independent privacy validation remains pending. New operational answers have no semantic grades.",
     "Wall times are descriptive; background machine load was not isolated or controlled, and no whole-device AC electricity was measured."
   ],
   "format_valid": 150,
@@ -64,7 +64,7 @@
   "P3_generator_calls_total": 150,
   "interface_verification": {
     "date_local": "2026-12-02",
-    "source_code_cut": "950f2c6944d1ca4a42ba789c65de9a0f72cdc53b",
+    "source_code_cut": "3af76f9d4e480cd7642a2970e08014bb28c80b47",
     "method": "read-only browser observation",
     "captured_displayed": 150,
     "capture_remaining_displayed": 0,
@@ -72,11 +72,28 @@
     "adjustment_verified_displayed": true,
     "new_inferences": 0,
     "quality_unrated_displayed": 3,
-    "assessment_pass_complete_displayed": true
+    "assessment_pass_complete_displayed": true,
+    "P3_op_records_displayed": 30,
+    "P3_op_abstentions_displayed": 12,
+    "P3_op_completed_displayed": 18,
+    "P3_op_truncated_displayed": 0
   },
   "quality_unrated": 3,
   "assessment_pass_complete": true,
   "quality_evidence": "evaluation/evidence/p3-quality.json",
   "comparison_evidence": "evaluation/evidence/p3-comparison.json",
-  "call_count_scope": "new_paid_calls and new_generator_calls describe original P3 matrix capture only; quality assessment is recorded separately in p3-quality.json (12 controls and 90 open judge calls)."
+  "call_count_scope": "new_paid_calls and new_generator_calls describe original P3 matrix capture only; quality assessment is recorded separately in p3-quality.json (12 controls and 90 open judge calls).",
+  "P3_op": {
+    "evidence": "evaluation/evidence/p3-op.json",
+    "planned": 30,
+    "recorded": 30,
+    "remaining": 0,
+    "complete": true,
+    "abstentions": 12,
+    "generator_calls": 18,
+    "completed": 18,
+    "truncated": 0,
+    "quality_scored": 0,
+    "semantic_quality_unknown": 18
+  }
 }
