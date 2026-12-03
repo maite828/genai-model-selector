@@ -1,0 +1,82 @@
+{
+  "plan": {
+    "source_commit": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
+    "scope": "Fresh public clone and dependencies on this Mac; loopback server port changed from 8765 to 8766 only by intercepting launcher exec. No inference or paid API calls.",
+    "new_model_calls_authorized": false,
+    "readme_sha256": "32a2cd7231febc2ad9f0c6092f7e204c4fd4b0108af8e661c5a00787955f4bf0"
+  },
+  "commands": [
+    {
+      "program": "<source-repo>/.venv/bin/python",
+      "arguments": [
+        "-m",
+        "venv",
+        "<clean-clone>/.venv"
+      ],
+      "returncode": 0
+    },
+    {
+      "program": "<clean-clone>/.venv/bin/python",
+      "arguments": [
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements.lock"
+      ],
+      "returncode": 0
+    },
+    {
+      "program": "<clean-clone>/.venv/bin/python",
+      "arguments": [
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0
+    },
+    {
+      "program": "npm",
+      "arguments": [
+        "ci"
+      ],
+      "returncode": 0
+    },
+    {
+      "program": "npm",
+      "arguments": [
+        "run",
+        "build"
+      ],
+      "returncode": 0
+    }
+  ],
+  "checks": {
+    "built_asset": true,
+    "empirical_catalogue": true,
+    "local_bindings": true,
+    "wrong_session_blocked": true,
+    "selection_without_inference": true,
+    "unknown_emissions_preserved": true,
+    "history_matches": true,
+    "missing_private_evidence_reported": false
+  },
+  "human_reviewers": 0,
+  "versions": {
+    "python": "Python 3.14.5",
+    "node": "v24.5.0",
+    "npm": "11.5.1"
+  },
+  "private_evaluation_http_status": 200,
+  "passed": false,
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "log_sha256": "8bad1862cd846201bbd415bbbaebabccdb14028958278ecb1ffc0ff9b9a02f3c",
+  "limitations": [
+    "Same physical Mac; no second-machine or Linux inference validation.",
+    "Ollama installation and model downloads not performed; ordinary model server shared only if queried.",
+    "Missing private original responses deliberately prevent experimental status verification in public clone.",
+    "Model-call zero describes invoked paths, not a global operating-system network audit."
+  ],
+  "private_original_sha256": "dc1e2cb65361a7524beb1e04ba37fe73cc555bd3599cb509cf6bd06ac1eddea6"
+}

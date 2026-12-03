@@ -1,0 +1,66 @@
+{
+  "version": "clean-install-followup-v1",
+  "plan": {
+    "version": "clean-install-followup-plan-v1",
+    "source_commit": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
+    "reason": "Original harness expected HTTP 409 for missing private originals. Actual API returns HTTP 200 with incomplete/zero verified progress. The original false result is retained; follow-up checks semantics rather than assuming an HTTP code.",
+    "expected": "HTTP 200; no consolidated quality, zero verified P1 grades and no validated P2/P3/P3-op without private originals.",
+    "new_model_calls_authorized": false
+  },
+  "prior_strict_result_passed": false,
+  "installation_checks_passed": true,
+  "prior_environment_and_dependencies_reused": true,
+  "checks": {
+    "HTTP_200": true,
+    "quality_not_consolidated": true,
+    "no_verified_P1_grades": true,
+    "no_verified_P2": true,
+    "no_verified_P3_release": true,
+    "no_verified_P3_op": true,
+    "no_private_capture_journals": true
+  },
+  "observed_evaluation": {
+    "http_status": 200,
+    "state": {
+      "components": {
+        "code": {
+          "planned": 40,
+          "rated": 0,
+          "unrated": 40
+        },
+        "reasoning": {
+          "planned": 40,
+          "rated": 0,
+          "unrated": 40
+        },
+        "open": {
+          "planned": 120,
+          "rated": 0,
+          "unrated": 120
+        }
+      },
+      "accounted": 0,
+      "quality_consolidated": false,
+      "P2": null,
+      "P2_quality": null,
+      "P3": {
+        "ready": false,
+        "released": false,
+        "blockers": [
+          "P3_adjustment_missing_or_invalid"
+        ],
+        "planned": 150,
+        "attempted": 0,
+        "completed": 0,
+        "remaining": 150
+      },
+      "P3_quality": null,
+      "P3_op": null,
+      "new_api_calls": 0
+    }
+  },
+  "passed": true,
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "private_original_result_sha256": "dc1e2cb65361a7524beb1e04ba37fe73cc555bd3599cb509cf6bd06ac1eddea6"
+}

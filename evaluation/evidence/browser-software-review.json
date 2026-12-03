@@ -1,0 +1,47 @@
+{
+  "version": "browser-software-review-v1",
+  "source_commit": "fc58211",
+  "date_local": "2026-12-03",
+  "ordinary_server_port": 8765,
+  "checks": {
+    "declared_selection_without_generation": true,
+    "JSON_download_equals_SQLite": true,
+    "internal_disables_remote_authorization": true,
+    "zero_budget_abstains_without_generation": true,
+    "clarification_distinct_in_history": true,
+    "evaluation_existing_counts_displayed": true,
+    "quality_original_scale_not_probability": true,
+    "mobile_375px_document_has_no_horizontal_overflow": true
+  },
+  "download_record_id": "5c39c246-15d5-4b89-baf9-1678d59db374",
+  "download_sha256": "c7d431e0c79a0688edf418a9fdaa7e5646a080b84bb190def66c609e0d1bc2bc",
+  "download_quality_values": [
+    0.7625,
+    0.8458333333333333
+  ],
+  "download_scores": [
+    0.5,
+    0.5
+  ],
+  "download_estimated_costs": [
+    0.004260023982403862,
+    0.018501404865914305
+  ],
+  "mobile": {
+    "viewport_width": 375,
+    "document_width": 375,
+    "form_width": 339,
+    "comparison_client_width": 305,
+    "comparison_scroll_width": 601,
+    "viewport_reset": true
+  },
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "human_participants": 0,
+  "limitations": [
+    "Engineering walkthrough through native browser controls; not SUS or user validation.",
+    "375px form/navigation and horizontally scrollable comparison checked; not exhaustive device or accessibility certification.",
+    "Two new declared comparisons; no agent, generation or evaluation action executed."
+  ],
+  "passed": true
+}
