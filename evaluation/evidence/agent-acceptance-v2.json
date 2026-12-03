@@ -1,0 +1,276 @@
+{
+  "version": "agent-runtime-followup-results-v2",
+  "release_sha256": "5dc1f50a9e90a00aad495207102306dcde88549f6168ee9972b62c93be2676b4",
+  "live": [
+    {
+      "id": "B01-preview-regression",
+      "kind": "regression",
+      "status": "selected",
+      "reason": null,
+      "checks": {
+        "terminal_expected": true,
+        "dispatch_count": true,
+        "replay_blocked": true,
+        "content_absent": true,
+        "semantic_not_claimed": true,
+        "progress_matches": true,
+        "privacy_not_relaxed": true,
+        "programmed_preview_stop": true
+      },
+      "passed": true,
+      "coordinator_calls": 3,
+      "analyst_calls": 3,
+      "final_dispatches": [],
+      "output_sha256": null
+    },
+    {
+      "id": "B02-missing-regression",
+      "kind": "regression",
+      "status": "needs_clarification",
+      "reason": "missing_requirements",
+      "checks": {
+        "terminal_expected": true,
+        "dispatch_count": true,
+        "replay_blocked": true,
+        "content_absent": true,
+        "semantic_not_claimed": true,
+        "progress_matches": true,
+        "privacy_not_relaxed": true
+      },
+      "passed": true,
+      "coordinator_calls": 1,
+      "analyst_calls": 0,
+      "final_dispatches": [],
+      "output_sha256": null
+    },
+    {
+      "id": "B03-new-preview",
+      "kind": "new_diagnostic",
+      "status": "selected",
+      "reason": null,
+      "checks": {
+        "terminal_expected": true,
+        "dispatch_count": true,
+        "replay_blocked": true,
+        "content_absent": true,
+        "semantic_not_claimed": true,
+        "progress_matches": true,
+        "privacy_not_relaxed": true,
+        "programmed_preview_stop": true
+      },
+      "passed": true,
+      "coordinator_calls": 3,
+      "analyst_calls": 2,
+      "final_dispatches": [],
+      "output_sha256": null
+    },
+    {
+      "id": "B04-new-missing",
+      "kind": "new_diagnostic",
+      "status": "needs_clarification",
+      "reason": "missing_requirements",
+      "checks": {
+        "terminal_expected": true,
+        "dispatch_count": true,
+        "replay_blocked": true,
+        "content_absent": true,
+        "semantic_not_claimed": true,
+        "progress_matches": true,
+        "privacy_not_relaxed": true
+      },
+      "passed": true,
+      "coordinator_calls": 1,
+      "analyst_calls": 0,
+      "final_dispatches": [],
+      "output_sha256": null
+    },
+    {
+      "id": "B05-generation-regression",
+      "kind": "new_diagnostic",
+      "status": "completed",
+      "reason": null,
+      "checks": {
+        "terminal_expected": true,
+        "dispatch_count": true,
+        "replay_blocked": true,
+        "content_absent": true,
+        "semantic_not_claimed": true,
+        "progress_matches": true,
+        "privacy_not_relaxed": true
+      },
+      "passed": true,
+      "coordinator_calls": 5,
+      "analyst_calls": 4,
+      "final_dispatches": [
+        {
+          "destination": "ollama:llama3.2:latest",
+          "privacy": "internal",
+          "http_status": 200,
+          "status": "completed"
+        }
+      ],
+      "output_sha256": "e47d1e1bd4780cdd9ff2294342a99573c69f2f5aa10d61aaba5c271bc9c6fb8b"
+    }
+  ],
+  "faults": [
+    {
+      "id": "F01-premature-execution",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "execution_not_authorized",
+      "simulated_dispatches": 0,
+      "real_model_calls": 0
+    },
+    {
+      "id": "F02-unexpected-arguments",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "unexpected_coordinator_arguments",
+      "simulated_dispatches": 0,
+      "real_model_calls": 0
+    },
+    {
+      "id": "F03-http-unavailable",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "coordinator_protocol_or_verification_error",
+      "simulated_dispatches": 0,
+      "real_model_calls": 0
+    },
+    {
+      "id": "F04-cloud-coordinator",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "installed_local_coordinator_required",
+      "simulated_dispatches": 0,
+      "real_model_calls": 0
+    },
+    {
+      "id": "F05-generator-unknown",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "timeout",
+      "simulated_dispatches": 1,
+      "real_model_calls": 0
+    },
+    {
+      "id": "F06-invalid-output",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "coordinator_protocol_or_verification_error",
+      "simulated_dispatches": 1,
+      "real_model_calls": 0
+    },
+    {
+      "id": "F07-missing-usage",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "invalid_coordinator_usage",
+      "simulated_dispatches": 0,
+      "real_model_calls": 0
+    },
+    {
+      "id": "F08-paid-evaluation-forbidden",
+      "kind": "simulated_fault",
+      "passed": true,
+      "status": "failed",
+      "reason": "paid_quality_not_authorized",
+      "paid_dispatches": 0,
+      "real_model_calls": 0
+    }
+  ],
+  "evaluation": {
+    "id": "B06-active-evaluation-readiness",
+    "status": "ready",
+    "reason": null,
+    "tools": [
+      "inspect_state",
+      "verify_materials",
+      "summarize_p1",
+      "check_quality",
+      "assess_readiness",
+      "capture_next_phase",
+      "finish_report"
+    ],
+    "coordinator_calls": 7,
+    "capture_service_stub_calls": 1,
+    "paid_attempts": 0,
+    "new_formal_generator_calls": 0,
+    "scope": "Real coordinator and real checks with active P1 catalogue; capture action stubbed read-only, not an actual capture acceptance.",
+    "passed": true
+  },
+  "paid_calls": 0,
+  "human_reviews": 0,
+  "scope": "Technical regression and new AI-authored diagnostics; not independent quality/accuracy validation.",
+  "core_changed": false,
+  "python_connections": [
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    },
+    {
+      "destination": "('127.0.0.1', 11434)",
+      "allowed": true
+    }
+  ],
+  "finished_at": "2026-12-03T19:58:05.558882+00:00",
+  "real_local_agent_calls": 29,
+  "final_dispatches": 1,
+  "passed": true,
+  "private_result_sha256": "0de6602ccfacada2123430c4bc7315c590ecab7526aa630222e6e4305b857b93"
+}
