@@ -78,7 +78,7 @@ node --test tests/*.test.js
 npm run build
 ```
 
-**452 pruebas locales superadas** en 74b2872: 190 Python de aplicación/utilidades, 242 experimentales, ocho del arnés de privacidad y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI histórica del código 950f2c6, anterior al adaptador P3-op](https://github.com/maite828/genai-model-selector/actions/runs/46941883768).
+**452 pruebas locales superadas** en 74b2872: 190 Python de aplicación/utilidades, 242 experimentales, ocho del arnés de privacidad y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI satisfactoria del código 74b2872](https://github.com/maite828/genai-model-selector/actions/runs/47161284728).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 

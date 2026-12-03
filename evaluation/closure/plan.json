@@ -2,7 +2,7 @@
   "date": "2026-12-02",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "550ea26c60de02a48b997c692b11891ee91a2d8be4466856bbc1b8a022843f38",
+  "source_document_sha256": "63f8816fc2379903d89826d300b86ad402c38c1e146514d515ecb08d8b8120da",
   "core": {
     "generators": 2,
     "families": 5,
@@ -236,9 +236,10 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "Código 74b2872: 452 pruebas locales (190 aplicación/utilidades, 242 experimentales, ocho del arnés de privacidad y 12 de interfaz) y compilación correcta. CI histórica 950f2c6 y cobertura 50d6d91 conservan su propio corte. P3-op sigue 30/30 registros, 12 abstenciones y 18 ejecuciones. API v4 activa, bloqueo de una prueba remota ficticia verificado en navegador antes de proveedor. Aceptación integral y CI de entrega pendientes.",
+      "evidence": "Código 74b2872: 452 pruebas locales (190 aplicación/utilidades, 242 experimentales, ocho del arnés de privacidad y 12 de interfaz) y compilación correcta. CI 74b2872 verificada (452 pruebas y compilación); cobertura 50d6d91 identificada como histórica. P3-op sigue 30/30 registros, 12 abstenciones y 18 ejecuciones. API v4 activa, bloqueo de una prueba remota ficticia verificado en navegador antes de proveedor. Aceptación integral pendiente.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
-      "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
+      "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega.",
+      "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47161284728"
     },
     {
       "id": "C12",
