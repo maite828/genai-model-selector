@@ -1,0 +1,60 @@
+{
+  "version": "TFM-delivery-package-verification-v1",
+  "source_commit": "7b9775888cce970b0c7bb0f07200180e5e1c9724",
+  "functional_code_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
+  "document_sha256": "7572426ca6d3ee78b52945705dd2a3210dae3ca439e6c5bf3c006c84bfbcb477",
+  "document_pages": 91,
+  "archive_name": "TFM_Echeverry_Torres_paquete_entrega.zip",
+  "archive_sha256": "39519bedf23f74ad541ca76a66d7794d50185f00daf2bf03ec1613d02275606c",
+  "archive_bytes": 6453289,
+  "manifest_sha256": "9eb775f2cdbcf6fa68e3f84f5cb0bc2573f0687c64850285eb2c0e158d95d8d0",
+  "manifest_files": 366,
+  "archive_entries": 367,
+  "archive_CRC_and_all_file_sha256_verified": true,
+  "bundle_verified": true,
+  "restored_in_fresh_directory": true,
+  "restore_checks": {
+    "evidence_verified": true,
+    "P1_rated": 200,
+    "P2_rated": 49,
+    "P3_rated": 147,
+    "P3_unrated": 3,
+    "P3_operational": {
+      "planned": 30,
+      "recorded": 30,
+      "remaining": 0,
+      "complete": true,
+      "abstentions": 12,
+      "generator_calls": 18,
+      "completed": 18,
+      "truncated": 0,
+      "format_valid": 18,
+      "quality_scored": 0,
+      "semantic_quality_unknown": 18
+    },
+    "agent_receipts_verified": true,
+    "posthoc_grid_reproduced": true,
+    "core_journals_unchanged": true,
+    "new_model_calls": 0,
+    "new_paid_calls": 0
+  },
+  "environment": "Same Mac and existing Python 3.14.5 project dependencies; not a new dependency installation or a second machine.",
+  "initial_packaging_issues_retained": [
+    "External harness accidentally resolved the venv interpreter symlink to base Python; corrected invocation, no environment change.",
+    "First data allowlist omitted hash-bound cost assumptions and Mistral grading records; added and rescanned before sealing."
+  ],
+  "secret_prefix_scan_possible_matches": 0,
+  "keys_or_model_weights_included": false,
+  "originals_uploaded_to_GitHub": false,
+  "new_paid_calls": 0,
+  "human_reviews": 0,
+  "academic_approval_claimed": false,
+  "limitations": [
+    "Q_IA without independent human calibration.",
+    "Independent privacy and global transport validation remain open.",
+    "Whole-device AC consumption and comparable emissions unknown; local costs estimated.",
+    "Optional SUS not performed.",
+    "Bundle code cut precedes this final packaging receipt; functional source is unchanged."
+  ],
+  "secret_scan_scope": "Known API-key prefix patterns and file allowlist; not a claim of exhaustive secret detection."
+}

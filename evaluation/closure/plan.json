@@ -255,8 +255,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "memory_references_reviewed_package_verification_pending",
-      "evidence": "Memoria revisada de 91 páginas: 72 referencias, 98 entradas de índices, estilos/campos/márgenes preservados. Sensibilidad post hoc de pesos registrada sin inferencias nuevas ni cambios P3. 44 páginas modificadas inspeccionadas; 47 idénticas a la revisión anterior. Paquete pendiente de restauración verificada; privacidad externa y medición ambiental comparable continúan como límites declarados.",
+      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
+      "evidence": "Memoria de 91 páginas: 72 referencias, 98 entradas de índices, estilos/campos/márgenes preservados. 44 páginas modificadas inspeccionadas y 47 idénticas a la revisión anterior. Sensibilidad post hoc registrada sin nuevas inferencias. ZIP privado de 366 ficheros manifestados más manifiesto, bundle Git y originales: restauración en carpeta nueva y recibos P1/P2/P3/P3-op verificados; sin pago. Lectura e interpretación final de los autores/director y depósito no atribuidos. Privacidad externa, medición ambiental comparable y calibración humana siguen abiertas.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -538,5 +538,6 @@
       "Independent privacy validation and global transport observation remain open.",
       "No second-machine, Linux inference, exhaustive accessibility or human usability study claimed."
     ]
-  }
+  },
+  "delivery_package_evidence": "evaluation/evidence/delivery-package.json"
 }

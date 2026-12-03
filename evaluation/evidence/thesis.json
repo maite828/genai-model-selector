@@ -892,7 +892,15 @@
     "posthoc_hypothetical_decisions": 825,
     "new_model_calls": 0,
     "new_paid_calls": 0,
-    "package": "pending_restore_verification",
+    "package": "restored_and_integrity_verified_private_delivery_package",
     "academic_approval_claimed": false
+  },
+  "delivery_package": {
+    "evidence": "evaluation/evidence/delivery-package.json",
+    "archive_name": "TFM_Echeverry_Torres_paquete_entrega.zip",
+    "archive_sha256": "39519bedf23f74ad541ca76a66d7794d50185f00daf2bf03ec1613d02275606c",
+    "source_commit": "7b9775888cce970b0c7bb0f07200180e5e1c9724",
+    "source_cut_precedes_final_packaging_receipt": true,
+    "public_upload": false
   }
 }
