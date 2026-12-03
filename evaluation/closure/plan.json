@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "6a2589a435ad7a6ba99985020a82b2fffd023eb317d4fe8e51a94498f6e22bd3",
+  "source_document_sha256": "7572426ca6d3ee78b52945705dd2a3210dae3ca439e6c5bf3c006c84bfbcb477",
   "core": {
     "generators": 2,
     "families": 5,
@@ -255,8 +255,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "pending_final_evidence",
-      "evidence": "Memoria actualizada y revisada: 90 páginas, 27 tablas físicas, nueve figuras y 98 entradas de índices. Incluye instalación, 360 decisiones, doce trazas, ocho controles de navegador y cobertura actual; 468 pruebas con CI f221b28 verificada. Se conservaron estilos UNIR, campos y márgenes. Quedan coherencia final, referencias y paquete de entrega; privacidad externa y red global continúan como límites declarados.",
+      "status": "memory_references_reviewed_package_verification_pending",
+      "evidence": "Memoria revisada de 91 páginas: 72 referencias, 98 entradas de índices, estilos/campos/márgenes preservados. Sensibilidad post hoc de pesos registrada sin inferencias nuevas ni cambios P3. 44 páginas modificadas inspeccionadas; 47 idénticas a la revisión anterior. Paquete pendiente de restauración verificada; privacidad externa y medición ambiental comparable continúan como límites declarados.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }

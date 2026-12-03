@@ -1,0 +1,336 @@
+{
+  "version": "posthoc-weight-sensitivity-v1",
+  "source_commit": "07f1f148f5bdfe0ce8d5ce0d30c4e9cc082d077a",
+  "release_sha256": "9a744c474eaf25f6e8e034ad2d2f9066592dbee2dbcc8708eb054c94463e4986",
+  "created_at": "2026-12-03T22:46:52.780127+00:00",
+  "decisions_sha256": "2dd8b1b8de94d691c3864d2e0797cab4e24a162229e35eb9a5eec78d5fcf98e0",
+  "original_P3_positions": 75,
+  "hypothetical_decisions": 825,
+  "grid": [
+    {
+      "quality_weight": 0.0,
+      "cost_weight": 1.0,
+      "positions": 75,
+      "selected_local_small": 45,
+      "selected_local_large": 0,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 45,
+      "selected_estimated_cost_sum_eur": 0.05462091619177824,
+      "minimum_score_margin": 0.9000148120322006,
+      "by_family": {
+        "code": {
+          "local-small": 15
+        },
+        "knowledge": {
+          "local-small": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-small": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.1,
+      "cost_weight": 0.9,
+      "positions": 75,
+      "selected_local_small": 45,
+      "selected_local_large": 0,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 45,
+      "selected_estimated_cost_sum_eur": 0.05462091619177824,
+      "minimum_score_margin": 0.7100133308289805,
+      "by_family": {
+        "code": {
+          "local-small": 15
+        },
+        "knowledge": {
+          "local-small": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-small": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.2,
+      "cost_weight": 0.8,
+      "positions": 75,
+      "selected_local_small": 45,
+      "selected_local_large": 0,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 45,
+      "selected_estimated_cost_sum_eur": 0.05462091619177824,
+      "minimum_score_margin": 0.5200118496257604,
+      "by_family": {
+        "code": {
+          "local-small": 15
+        },
+        "knowledge": {
+          "local-small": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-small": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.3,
+      "cost_weight": 0.7,
+      "positions": 75,
+      "selected_local_small": 45,
+      "selected_local_large": 0,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 45,
+      "selected_estimated_cost_sum_eur": 0.05462091619177824,
+      "minimum_score_margin": 0.3300103684225404,
+      "by_family": {
+        "code": {
+          "local-small": 15
+        },
+        "knowledge": {
+          "local-small": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-small": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.4,
+      "cost_weight": 0.6,
+      "positions": 75,
+      "selected_local_small": 45,
+      "selected_local_large": 0,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 45,
+      "selected_estimated_cost_sum_eur": 0.05462091619177824,
+      "minimum_score_margin": 0.1400088872193203,
+      "by_family": {
+        "code": {
+          "local-small": 15
+        },
+        "knowledge": {
+          "local-small": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-small": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.5,
+      "cost_weight": 0.5,
+      "positions": 75,
+      "selected_local_small": 0,
+      "selected_local_large": 45,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 0,
+      "selected_estimated_cost_sum_eur": 0.23722018673730996,
+      "minimum_score_margin": 0.002322068472192018,
+      "by_family": {
+        "code": {
+          "local-large": 15
+        },
+        "knowledge": {
+          "local-large": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-large": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.6,
+      "cost_weight": 0.4,
+      "positions": 75,
+      "selected_local_small": 0,
+      "selected_local_large": 45,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 0,
+      "selected_estimated_cost_sum_eur": 0.23722018673730996,
+      "minimum_score_margin": 0.20185765477775358,
+      "by_family": {
+        "code": {
+          "local-large": 15
+        },
+        "knowledge": {
+          "local-large": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-large": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.7,
+      "cost_weight": 0.30000000000000004,
+      "positions": 75,
+      "selected_local_small": 0,
+      "selected_local_large": 45,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 0,
+      "selected_estimated_cost_sum_eur": 0.23722018673730996,
+      "minimum_score_margin": 0.40139324108331514,
+      "by_family": {
+        "code": {
+          "local-large": 15
+        },
+        "knowledge": {
+          "local-large": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-large": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.8,
+      "cost_weight": 0.19999999999999996,
+      "positions": 75,
+      "selected_local_small": 0,
+      "selected_local_large": 45,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 0,
+      "selected_estimated_cost_sum_eur": 0.23722018673730996,
+      "minimum_score_margin": 0.6009288273888769,
+      "by_family": {
+        "code": {
+          "local-large": 15
+        },
+        "knowledge": {
+          "local-large": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-large": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 0.9,
+      "cost_weight": 0.09999999999999998,
+      "positions": 75,
+      "selected_local_small": 0,
+      "selected_local_large": 45,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 0,
+      "selected_estimated_cost_sum_eur": 0.23722018673730996,
+      "minimum_score_margin": 0.8004644136944384,
+      "by_family": {
+        "code": {
+          "local-large": 15
+        },
+        "knowledge": {
+          "local-large": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-large": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "quality_weight": 1.0,
+      "cost_weight": 0.0,
+      "positions": 75,
+      "selected_local_small": 0,
+      "selected_local_large": 45,
+      "abstentions": 30,
+      "changed_vs_frozen_WSM": 0,
+      "selected_estimated_cost_sum_eur": 0.23722018673730996,
+      "minimum_score_margin": 1.0,
+      "by_family": {
+        "code": {
+          "local-large": 15
+        },
+        "knowledge": {
+          "local-large": 15
+        },
+        "reasoning": {
+          "abstained": 15
+        },
+        "summary": {
+          "local-large": 15
+        },
+        "writing": {
+          "abstained": 15
+        }
+      }
+    }
+  ],
+  "baseline_reproduced_exactly": true,
+  "core_unchanged": true,
+  "original_quality_cost_weights": [
+    0.5,
+    0.5
+  ],
+  "policy_adoption": false,
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "human_reviews": 0,
+  "limitations": [
+    "Post-hoc descriptive sensitivity on already observed P3 inputs; not a new held-out or confirmatory experiment.",
+    "Admissibility and clipped P2 utilities remain fixed. Other weights do not validate or improve the estimators.",
+    "Cost is the same P1 estimated scenario, excludes agents, and is not measured expenditure. Unknown emissions are not scored.",
+    "No alternative weight is selected or adopted from these outcomes. No additional quality significance tests."
+  ],
+  "private_result_sha256": "5a91c0e75f5def34ecddfefc763f117bd5fc5a22497e846f24b6ce7618665359"
+}

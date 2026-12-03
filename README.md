@@ -84,7 +84,7 @@ npm run build
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
-[Memoria actualizada](evaluation/evidence/thesis.json): 90 páginas, estilos UNIR conservados y 98 entradas de índices contrastadas. El Word, claves, respuestas, bases y materiales completos P2/P3 son privados y permanecen fuera de Git.
+[Memoria actualizada](evaluation/evidence/thesis.json): 91 páginas, estilos UNIR conservados y 98 entradas de índices contrastadas. El Word, claves, respuestas, bases y materiales completos P2/P3 son privados y permanecen fuera de Git.
 
 La [configuración P1](evaluation/experiment/CONFIGURATION.md#capturador-p1-vigente), el [método](evaluation/experiment/METHOD.md) y la [valoración](evaluation/experiment/GRADING.md) describen preparación y procedencia. Por defecto, las herramientas comprueban preparación sin red; generar exige activación expresa. No se debe repetir el P1 ya capturado. Las extensiones [Mistral](evaluation/experiment/MISTRAL.md) y [Qwen3](evaluation/experiment/QWEN3.md) permanecen separadas del núcleo; no se adoptan por una comparación desigual de cómputo.
 
@@ -109,3 +109,5 @@ Revisión técnica actual: [360 decisiones y doce trazas](evaluation/evidence/so
 ## Datos locales y conservación
 
 La aplicación sirve únicamente en loopback y exige el token de sesión para escribir. El historial conserva metadatos de decisiones en SQLite, sin solicitud ni respuesta; muestra las últimas 100 entradas, pero ese límite no borra filas antiguas. No hay caducidad automática: se conservan hasta que se usa «Borrar historial». Esa acción elimina las decisiones de la tabla, sin prometer borrado seguro del disco; mantiene el registro de UUID que evita repetir ejecuciones. Los contadores de presupuesto, las claves locales y los originales experimentales se guardan aparte y no se borran desde el historial. No se añaden al repositorio público. La ausencia de texto no garantiza anonimización de los metadatos.
+
+[Sensibilidad de pesos posterior a P3](evaluation/evidence/posthoc-weights.json): once pesos y 825 decisiones hipotéticas sobre las 75 solicitudes originales. El perfil 0,5/0,5 reproduce todas las decisiones; en la malla cambia el ganador entre 0,4 y 0,5 de calidad. Treinta abstenciones permanecen. Sin nuevas inferencias, reajuste de calidad ni adopción de otro perfil. [Alcance](evaluation/acceptance/POSTHOC_WEIGHTS.md).
