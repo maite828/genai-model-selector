@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "757d0b3bd6b198d4619af996a39d33cc475b30e16c78a51f0d27e66c5d8a0e32",
+  "source_document_sha256": "6a2589a435ad7a6ba99985020a82b2fffd023eb317d4fe8e51a94498f6e22bd3",
   "core": {
     "generators": 2,
     "families": 5,
@@ -235,11 +235,11 @@
         "RF-12",
         "RF-15"
       ],
-      "status": "bounded_acceptance_verified_installation_usability_and_trace_audit_remaining",
-      "evidence": "460 pruebas (198 aplicación, 242 experimentales, ocho privacidad y 12 interfaz) y compilación correctas; CI 6373dc4 satisfactoria. Campañas de agentes v1/v2 con fallos originales retenidos. Dos controles de navegador: aclaración sin generar; mensajes corregidos verificables en SQLite. Auditoría exhaustiva de interfaz/explicaciones e instalación final pendientes.",
+      "status": "engineering_review_and_clean_installation_verified_with_declared_scope",
+      "evidence": "360 decisiones ASGI y doce trazas históricas sin discrepancias en las invariantes. Ocho controles de navegador; descarga JSON igual a SQLite, aclaración diferenciada y formulario de 375 px sin desbordamiento. Clon público nuevo: instalación, pip check, build y arranque correctos; rechazo inicial del arnés por expectativa HTTP conservado y seguimiento semántico correcto. Cobertura f221b28: 2006/2362 líneas y 605/882 ramas en 26 módulos. 468 pruebas y CI correctas. Sin modelos/pago nuevos, sin SUS, segunda máquina ni auditoría exhaustiva de accesibilidad.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega.",
-      "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47191187421"
+      "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47217091086"
     },
     {
       "id": "C12",
@@ -256,7 +256,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria actualizada y revisada: 90 páginas, 27 tablas físicas, nueve figuras y 98 entradas de índices contrastadas. Registra fallos v1 y aceptación acotada v2, código 6373dc4 y 460 pruebas con CI verificada. Estilos UNIR, geometría, campos y marcadores preservados. Validación externa de privacidad y revisión final de instalación/usabilidad y paquete pendientes.",
+      "evidence": "Memoria actualizada y revisada: 90 páginas, 27 tablas físicas, nueve figuras y 98 entradas de índices. Incluye instalación, 360 decisiones, doce trazas, ocho controles de navegador y cobertura actual; 468 pruebas con CI f221b28 verificada. Se conservaron estilos UNIR, campos y márgenes. Quedan coherencia final, referencias y paquete de entrega; privacidad externa y red global continúan como límites declarados.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -516,5 +516,27 @@
     "counted_in_core": false,
     "external_validation_complete": false,
     "current_api_evolution": "Only coordinator import changed after 74b2872; guard and three entry points unchanged, verified against historical Git blobs by acceptance followup receipt."
+  },
+  "software_review": {
+    "source_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
+    "trace_evidence": "evaluation/evidence/software-review.json",
+    "trace_matrix_positions": 360,
+    "historical_agent_traces": 12,
+    "trace_discrepancies": 0,
+    "browser_evidence": "evaluation/evidence/browser-software-review.json",
+    "browser_checks": 8,
+    "mobile_width_px": 375,
+    "installation_evidence": "evaluation/evidence/clean-install.json",
+    "installation_followup": "evaluation/evidence/clean-install-followup.json",
+    "initial_harness_rejection_retained": true,
+    "installation_verified_scope": "New public clone and dependencies on same Mac, launcher port substitution only; seven build/runtime checks passed. Follow-up verified incomplete experimental progress without private originals, correcting original HTTP 409 expectation. No repeated installation or inference.",
+    "new_model_calls": 0,
+    "new_paid_calls": 0,
+    "human_participants": 0,
+    "core_changed": false,
+    "remaining_scope": [
+      "Independent privacy validation and global transport observation remain open.",
+      "No second-machine, Linux inference, exhaustive accessibility or human usability study claimed."
+    ]
   }
 }

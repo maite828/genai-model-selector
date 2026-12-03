@@ -2,9 +2,9 @@
   "date_local": "2026-12-03",
   "timezone": "Europe/Madrid",
   "document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "document_sha256": "757d0b3bd6b198d4619af996a39d33cc475b30e16c78a51f0d27e66c5d8a0e32",
-  "retained_source_sha256": "63f8816fc2379903d89826d300b86ad402c38c1e146514d515ecb08d8b8120da",
-  "code_cut": "6373dc49b55ccebfb6854644fcefdae2808be201",
+  "document_sha256": "6a2589a435ad7a6ba99985020a82b2fffd023eb317d4fe8e51a94498f6e22bd3",
+  "retained_source_sha256": "757d0b3bd6b198d4619af996a39d33cc475b30e16c78a51f0d27e66c5d8a0e32",
+  "code_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
   "pages": 90,
   "index_entries": 98,
   "tables": 27,
@@ -16,22 +16,22 @@
     "application_and_utilities": 198,
     "experiment": 242,
     "privacy_harness": 8,
-    "javascript": 12,
-    "total": 460
+    "javascript": 20,
+    "total": 468
   },
-  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47191187421",
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47217091086",
   "coverage": {
-    "files": 23,
-    "covered_lines": 1738,
-    "statements": 2024,
-    "line_percent": 85.8695652173913,
-    "covered_branches": 527,
-    "branches": 746,
-    "branch_percent": 70.64343163538874,
-    "plan_sha256": "30feba30ef8d49591943429e4f959cbfca4a9109f684e6137281d7a901d8552d",
-    "report_sha256": "513a877226c928c2a6fbbce6444408a3f133a9bc1c35df94fe3683611ec656e6",
-    "measurement_code_cut": "50d6d917e4087c3c3eabfd584fde7cb5b49c88de",
-    "evidence": "evaluation/evidence/python-coverage.json"
+    "files": 26,
+    "covered_lines": 2006,
+    "statements": 2362,
+    "line_percent": 84.92802709568163,
+    "covered_branches": 605,
+    "branches": 882,
+    "branch_percent": 68.59410430839003,
+    "plan_sha256": "abf01badcd6df1f1229668a94177461190c146f7eee6070a8c84af58074486e8",
+    "report_sha256": "c746d163df0ec4f8764047efe9e1d787f2c44bfa90f6e042ab8fe321bfe71b83",
+    "measurement_code_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
+    "evidence": "evaluation/evidence/python-coverage-runtime.json"
   },
   "evaluation_method": "objective-ai-v1",
   "human_reviews": 0,
@@ -831,5 +831,48 @@
     "render_QA_private_sha256": "5e86ad19c835ea38c3dbb626d55260c80bc35541c29c1743c42b4b27567e81b5",
     "prior_word_sha256": "63f8816fc2379903d89826d300b86ad402c38c1e146514d515ecb08d8b8120da",
     "proof_browser_private_sha256": "f35a839914734afd692ffc13ab716c82627ca8cef0f6bfd289ee07838b115860"
+  },
+  "historical_coverage": {
+    "files": 23,
+    "covered_lines": 1738,
+    "statements": 2024,
+    "line_percent": 85.8695652173913,
+    "covered_branches": 527,
+    "branches": 746,
+    "branch_percent": 70.64343163538874,
+    "plan_sha256": "30feba30ef8d49591943429e4f959cbfca4a9109f684e6137281d7a901d8552d",
+    "report_sha256": "513a877226c928c2a6fbbce6444408a3f133a9bc1c35df94fe3683611ec656e6",
+    "measurement_code_cut": "50d6d917e4087c3c3eabfd584fde7cb5b49c88de",
+    "evidence": "evaluation/evidence/python-coverage.json"
+  },
+  "software_review": {
+    "source_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
+    "trace_evidence": "evaluation/evidence/software-review.json",
+    "trace_matrix_positions": 360,
+    "historical_agent_traces": 12,
+    "trace_discrepancies": 0,
+    "browser_evidence": "evaluation/evidence/browser-software-review.json",
+    "browser_checks": 8,
+    "mobile_width_px": 375,
+    "installation_evidence": "evaluation/evidence/clean-install.json",
+    "installation_followup": "evaluation/evidence/clean-install-followup.json",
+    "initial_harness_rejection_retained": true,
+    "installation_verified_scope": "New public clone and dependencies on same Mac, launcher port substitution only; seven build/runtime checks passed. Follow-up verified incomplete experimental progress without private originals, correcting original HTTP 409 expectation. No repeated installation or inference.",
+    "new_model_calls": 0,
+    "new_paid_calls": 0,
+    "human_participants": 0,
+    "core_changed": false,
+    "remaining_scope": [
+      "Independent privacy validation and global transport observation remain open.",
+      "No second-machine, Linux inference, exhaustive accessibility or human usability study claimed."
+    ]
+  },
+  "software_review_document_update": {
+    "source_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
+    "pages_reviewed": 90,
+    "render_QA_private_sha256": "67d42371f718067d07eb6696921828e69a4223cb4fd0ecb5cbec42af38a670df",
+    "prior_word_sha256": "757d0b3bd6b198d4619af996a39d33cc475b30e16c78a51f0d27e66c5d8a0e32",
+    "styles_fields_bookmarks_geometry_preserved": true,
+    "new_model_calls": 0
   }
 }

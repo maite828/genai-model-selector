@@ -1,6 +1,6 @@
 # Compromisos de la memoria y cierre al 7 de diciembre de 2026
 
-Fuente vigente: TFM actualizado, SHA-256 `0c491fd8c037a3c52d9da697e4d2d6a78b0bcc262af230089978d814b528bf8d`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
+Fuente vigente: TFM actualizado, SHA-256 `6a2589a435ad7a6ba99985020a82b2fffd023eb317d4fe8e51a94498f6e22bd3`. La matriz resume compromisos y estados; los protocolos y el historial de Git conservan la procedencia.
 Las descripciones se conservan de la memoria. El estado es una revisión técnica; no una aprobación del director ni una validación de los autores.
 
 | ID | Compromiso de la memoria | Estado técnico | Evidencia o carencia |
