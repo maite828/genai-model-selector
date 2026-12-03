@@ -1,0 +1,48 @@
+{
+  "version": "runtime-privacy-release-v4",
+  "created_at": "2026-12-03T17:20:36.650074+00:00",
+  "source_commit": "74b2872674a19327603212ae060ab2e3a1b8be30",
+  "source_sha256": {
+    "runtime_privacy.py": "850a0ecdaf2556bb08ac480418e0db43623e8672f944eeb43bdc9085f4b72da6",
+    "app.py": "d76be2ec97201b7e0b4b5797d82ddd6e2848472c0d7f247be4cae23f606c6f66",
+    "test_runtime_privacy.py": "31e77250546660f2db4a0aa29b42ec224486b860e2dc6dea19808064fc42c488",
+    "evaluation/privacy/runtime_check.py": "46a8c6b22691aa209609b856b16d0a336ae488d112f8c04f25181d51c36e6c50",
+    "evaluation/privacy/RUNTIME.md": "03c108622698699f852dda338011bd4cb1e44cf725916656c92509c0e85e0f5f",
+    "evaluation/privacy/fresh-v4.json": "9ca25dd6f2b6992beba6e4bf1beb569e8217fc657456bc681d0109e713df33ba",
+    "catalogue.py": "48e2fdc239d8ee1db97d68ce7d1069e4d105231a1ab47365795255ca1ea791ab",
+    "config/catalogue.demo.json": "ef532f949a1ac8b92b25a320c2ed43a1327b974a800ef927d3856e83973e66de",
+    "privacy.py": "3fc282e4bc274c2f0082398ea7c9eed69120ca626e588bdbd5ed990bc3078a74",
+    "router.py": "392e6aff553d1fe9448f280bd7f2b917208c310b6fff6db566129190add499bd",
+    "direct.py": "2e8ae5f954c125e784e34695e876dd5fcf8e8cb70bca0b2dbf3b98fc35c8ddb5",
+    "external.py": "54f9cfd6dde9c2f7668383dd14587e050255e27b1dc206350bf2f535453c2ee2",
+    "agent.py": "a1e5eb99f28f9b9fba674e856ca0557595d3380ffbcda2e863abb0d526dc784d",
+    "agent_workflow.py": "a65635d59493d1dde56e3293d9fad1ffb8a46b34d7d5378d2fd7a12e40903717"
+  },
+  "guard_version": "runtime-privacy-guard-v4",
+  "guard_sha256": "8da92b8cc676c5b6e9aa546afda0192668811354a9cae28c4a70eba007a32ada",
+  "fresh_cases": 32,
+  "fresh_protected_labels": 16,
+  "fresh_negative_labels": 16,
+  "API_policy_positions": 768,
+  "API_direct_positions": 384,
+  "new_generator_calls": 0,
+  "new_paid_calls": 0,
+  "retroactive_development_set": "challenge-v1 was used to design v4; its result is not held-out v4 accuracy.",
+  "fresh_authorship": {
+    "origin": "synthetic_AI_assisted",
+    "human_reviewed": false,
+    "externally_independent": false,
+    "author_exposed_to_guard_source": true,
+    "used_to_tune_rules": false
+  },
+  "acceptance": "Report all labels and outputs. Diagnostic zero false negatives is a target, not a population guarantee. All protected public cases should be restricted before the real dispatcher; explicit labels and no opt-in must block. No tuning on fresh-v4.",
+  "scope": "ASGI HTTP handlers for route and direct execution, synthetic otherwise-admissible catalogue; credentials gate intercepted before keys. Agent propagation is verified separately by unit tests, not an actual LLM run.",
+  "historical_services_unchanged": true,
+  "historical_v3_sha256": "3fc282e4bc274c2f0082398ea7c9eed69120ca626e588bdbd5ed990bc3078a74",
+  "limitations": [
+    "AI-authored post-development diagnostics; no independent external/human accuracy validation.",
+    "ASGI in-process HTTP does not observe all operating-system traffic or real provider transport. The separately reported contained v3 transport experiment retains its own scope.",
+    "Only API entry points activate v4. Historical experiment CLIs and low-level v3 services retain their original semantics."
+  ],
+  "private_release_sha256": "103001762e6d8d84c5324131632c074e9322fcc0ad90ca0fd0f33b950afc24a8"
+}
