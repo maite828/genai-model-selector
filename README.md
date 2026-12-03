@@ -73,11 +73,12 @@ Calidad P1 consolidada. Catálogo operativo y costes aproximados integrados. Pen
 ```sh
 .venv/bin/python -m unittest -q
 .venv/bin/python -m unittest discover -s evaluation/experiment -q
+.venv/bin/python -m unittest discover -s evaluation/privacy -q
 node --test tests/*.test.js
 npm run build
 ```
 
-**434 pruebas locales superadas** en 3af76f9: 180 Python de aplicación/utilidades, 242 Python de evaluación y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI histórica del código 950f2c6, anterior al adaptador P3-op](https://github.com/maite828/genai-model-selector/actions/runs/46941883768).
+**452 pruebas locales superadas** en 74b2872: 190 Python de aplicación/utilidades, 242 experimentales, ocho del arnés de privacidad y 12 de interfaz; interfaz compilada. Las pruebas no ejecutan inferencias reales. [CI histórica del código 950f2c6, anterior al adaptador P3-op](https://github.com/maite828/genai-model-selector/actions/runs/46941883768).
 
 [Cobertura del corte histórico 50d6d91](evaluation/evidence/python-coverage.json): 1738/2024 líneas (85,87 %) y 527/746 ramas (70,64 %) en 23 módulos de raíz. Excluye navegador, herramientas de evaluación e inferencia real; no mide suficiencia de las aserciones. Para repetir, instalar `requirements.qa.txt` y ejecutar `python evaluation/measure_coverage.py --output data/qa/nueva-medicion`.
 
@@ -94,3 +95,5 @@ Los diagnósticos y controles fallidos se conservan en [CORRECTIONS.md](evaluati
 P3: [valoración objetivo/IA](evaluation/evidence/p3-quality.json) y [comparación emparejada](evaluation/evidence/p3-comparison.json), sin regeneraciones. WSM/B1 coinciden en 45 destinos Qwen y 30 abstenciones; no hay ahorro por selección frente a B1. Un caso de código permanece sin nota por la falta de bin en el entorno fijado. Las notas desconocidas no se imputan a cero. [Procedimiento](evaluation/experiment/P3_QUALITY.md).
 
 [P3-op](evaluation/evidence/p3-op.json): 30 registros, 12 abstenciones sin generar y 18 ejecuciones locales completas, formato válido y cero truncamientos o reintentos. [Procedimiento y alcance](evaluation/experiment/P3_OP.md): adaptador experimental LangGraph sobre selección fijada y despacho local; excluye roles LLM opcionales y recorrido HTTP. Las 18 respuestas nuevas no heredan notas de P3. La vista Evaluación muestra los recuentos sin generar. Sin caché de respuestas en el adaptador; la caché interna de Ollama no se controla. Núcleo registrado: 418 respuestas y 12 abstenciones.
+
+[Protección de entrada v4](evaluation/privacy/RUNTIME.md): aplicada en las API de selección, ejecución directa y coordinación; eleva a sensible una etiqueta pública ante señales protegidas y distingue ambas etiquetas en la traza. La [batería nueva v3](evaluation/evidence/privacy-prospective.json) conservó 16 FN/32 positivos; la [prueba nueva v4](evaluation/evidence/privacy-runtime.json) obtuvo 16 TP, 0 FN, 2 FP y 14 TN. No son validación humana/externa ni exactitud general. Las fuentes y resultados del núcleo conservan v3. La contención de red acreditada pertenece a un Ollama hijo de prueba; no al servidor ordinario ni a todo el Mac.

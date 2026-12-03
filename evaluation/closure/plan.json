@@ -2,7 +2,7 @@
   "date": "2026-12-02",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "975f58087fb46d8b71dadb5385f58e2944d3467c2b9af047f9f1b0697681fd09",
+  "source_document_sha256": "550ea26c60de02a48b997c692b11891ee91a2d8be4466856bbc1b8a022843f38",
   "core": {
     "generators": 2,
     "families": 5,
@@ -15,12 +15,12 @@
     "P3_op_requests": 10,
     "P3_op_inferences": 18,
     "planned_total_inferences": 418,
-    "final_experiment_executed": false,
+    "final_experiment_executed": true,
     "P1_captured_results": 200,
     "P2_captured_results": 50,
     "P2_quality_scored": 49,
-    "core_captured_inferences": 400,
-    "core_remaining_inferences": 18,
+    "core_captured_inferences": 418,
+    "core_remaining_inferences": 0,
     "P2_quality_unrated": 1,
     "P2_assessment_pass_complete": true,
     "P2_disabled_families": [
@@ -31,7 +31,7 @@
     "P3_captured_results": 150,
     "P3_quality_scored": 147,
     "P3_quality_pending": 0,
-    "core_remaining_planned_positions": 30,
+    "core_remaining_planned_positions": 0,
     "P3_op_planned_positions": 30,
     "P3_op_expected_abstentions": 12,
     "P3_op_expected_generator_calls": 18,
@@ -50,7 +50,9 @@
     "P3_op_semantic_quality_unknown": 18,
     "core_generator_calls_executed": 418,
     "core_positions_recorded": 430,
-    "remaining_generator_calls": 0
+    "remaining_generator_calls": 0,
+    "matrix_captured_inferences": 400,
+    "final_capture_scope": "All original matrix and P3-op technical positions completed; no final academic acceptance implied."
   },
   "blocks": [
     {
@@ -154,8 +156,8 @@
         "RP-03",
         "RP-04"
       ],
-      "status": "pending_independent_validation",
-      "evidence": "Política v3 corrige tres omisiones conocidas: desarrollo 20 TP, 4 FP, 12 TN, 0 FN y 864/864 combinaciones. No es validación independiente; persisten clases no cubiertas. Bloqueo de ingresos verificado en navegador. Red global pendiente.",
+      "status": "runtime_v4_prospective_synthetic_pass_external_validation_pending",
+      "evidence": "Diagnóstico nuevo v3: 64 casos, 16 TP, 16 FN, 6 FP y 26 TN; 1536/1536 políticas correctas no corrigen los falsos negativos. Refuerzo de entrada API v4 posterior al núcleo, sin cambiar fuentes históricas: 32 casos nuevos, 16 TP, 0 FN, 2 FP y 14 TN; 768/768 políticas y 384 despachos (356 bloqueos, 28 puertas interceptadas), cero casos protegidos a credenciales. Son datos sintéticos creados con IA con exposición al código, sin validación humana o externa. Transporte v3: 684 caminos bloqueados sin sockets, cuatro remotos forjados bloqueados, receptor positivo en loopback y dos inferencias locales en Ollama hijo contenido por macOS. El servidor ordinario y toda la máquina no están cubiertos; tasa global desconocida. Bloqueo v4 comprobado en navegador con caso ficticio sindical declarado público y autorizado: sin intentos de proveedor.",
       "deliverable": "Correcciones sobre desarrollo; batería independiente sellada, métricas del detector, pruebas de políticas y observación/contención de comunicaciones del cliente y Ollama.",
       "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo."
     },
@@ -179,7 +181,7 @@
         "RT-02"
       ],
       "status": "implemented_partial_validation",
-      "evidence": "Tres roles LLM locales implementados con contextos separados: analista, coordinador operativo y coordinador de evaluación. Tres controles reales de navegador: aclaración, abstención empírica por ausencia de métricas y demostración local completa; ocho destinos inspeccionados y dos perfiles sintéticos admisibles. Un generador local ejecutado, sin llamadas remotas. WSM y políticas siguen como servicios deterministas; el verificador comprueba formato y terminación, no calidad semántica. Validación independiente y campaña integral de fallos pendientes. Verificación adicional con catálogo P1 operativo: cinco pasos del coordinador, dos de ocho destinos admisibles y respuesta local completada; formato comprobado, contenido no validado.",
+      "evidence": "Tres roles LLM locales implementados con contextos separados: analista, coordinador operativo y coordinador de evaluación. Tres controles reales de navegador: aclaración, abstención empírica por ausencia de métricas y demostración local completa; ocho destinos inspeccionados y dos perfiles sintéticos admisibles. Un generador local ejecutado, sin llamadas remotas. WSM y políticas siguen como servicios deterministas; el verificador comprueba formato y terminación, no calidad semántica. Validación independiente y campaña integral de fallos pendientes. Verificación adicional con catálogo P1 operativo: cinco pasos del coordinador, dos de ocho destinos admisibles y respuesta local completada; formato comprobado, contenido no validado. La protección v4 se aplica antes de delegar al coordinador; propagación comprobada por pruebas unitarias, sin campaña LLM nueva.",
       "deliverable": "Trazas reales de inspección, aclaración, selección, abstención y límites; campaña controlada de fallos locales y contrato de salidas.",
       "acceptance": "Se distingue autonomía de los tres roles LLM y servicios deterministas. No se atribuye calidad semántica al verificador de formato ni calibración empírica a la demostración. Exactitud general, fallos y límites deben evaluarse con sus propios denominadores."
     },
@@ -234,7 +236,7 @@
         "RF-15"
       ],
       "status": "pending_systematic_review",
-      "evidence": "Código 3af76f9: 434 pruebas locales superadas (180 aplicación/utilidades, 242 evaluación y 12 interfaz) y compilación correcta. CI histórica 950f2c6 conservada, sin atribuirla al corte nuevo. Vista Evaluación comprobada en navegador: P3-op 30/30 registros, 12 abstenciones, 18/18 ejecuciones y cero truncamientos; calidad nueva sin valorar. P3 conserva 147 notas y 3 desconocidas. Consulta de solo lectura, sin inferencias nuevas. Aceptación sistemática pendiente.",
+      "evidence": "Código 74b2872: 452 pruebas locales (190 aplicación/utilidades, 242 experimentales, ocho del arnés de privacidad y 12 de interfaz) y compilación correcta. CI histórica 950f2c6 y cobertura 50d6d91 conservan su propio corte. P3-op sigue 30/30 registros, 12 abstenciones y 18 ejecuciones. API v4 activa, bloqueo de una prueba remota ficticia verificado en navegador antes de proveedor. Aceptación integral y CI de entrega pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega."
     },
@@ -253,7 +255,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 90 páginas, 27 tablas físicas (26 numeradas), nueve figuras y 98 entradas de índices verificadas. Añadidos resultados operativos y sus límites. Código 3af76f9, 434 pruebas locales. Estilos UNIR y geometría preservados; render completo revisado. Privacidad independiente, aceptación sistemática y cierre final pendientes.",
+      "evidence": "Memoria de 90 páginas, 27 tablas físicas (26 numeradas), nueve figuras y 98 entradas de índices verificadas. Incorpora fallo v3, refuerzo v4, prueba nueva y alcance del transporte contenido. Código 74b2872 y 452 pruebas locales. Estilos UNIR y geometría preservados; render revisado. Validación externa de privacidad, aceptación integral y cierre final pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -416,5 +418,43 @@
     "measured_cost_available": false,
     "comparable_emissions_available": false,
     "new_inferences": 0
+  },
+  "privacy_runtime_v4": {
+    "evidence": "evaluation/evidence/privacy-runtime.json",
+    "prospective_v3_evidence": "evaluation/evidence/privacy-prospective.json",
+    "version": "runtime-privacy-guard-v4",
+    "source_cut": "74b2872674a19327603212ae060ab2e3a1b8be30",
+    "live_verification": {
+      "date_local": "2026-12-03",
+      "method": "browser direct remote trial with fictional union membership declared public and authorized",
+      "record_id": "48b6fdc3-a1b8-4f60-bfdf-4e765a0dda1a",
+      "blocked_before_provider": true,
+      "runtime_guard": {
+        "version": "runtime-privacy-guard-v4",
+        "policy_sha256": "8da92b8cc676c5b6e9aa546afda0192668811354a9cae28c4a70eba007a32ada",
+        "base_policy_version": "privacy-rules-v3",
+        "base_policy_sha256": "50c6559972ee6022eb818e33672dd3e6b10090a0a72732095a1ac0239d9212c6",
+        "sensitive_signal": true,
+        "findings": [
+          {
+            "rule": "union_membership",
+            "count": 1
+          }
+        ],
+        "declared_privacy": "public",
+        "effective_privacy": "sensitive",
+        "allow_remote": true,
+        "local_only": true,
+        "normalization": "inspection_only_NFKC_without_Cf",
+        "confidence": null,
+        "validation_kind": "conservative_rules_not_a_guarantee"
+      },
+      "new_generator_calls": 0,
+      "new_paid_calls": 0
+    },
+    "historical_v3_unchanged": true,
+    "additional_local_control_generations": 2,
+    "counted_in_core": false,
+    "external_validation_complete": false
   }
 }
