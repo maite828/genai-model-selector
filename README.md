@@ -4,9 +4,11 @@ Prototipo del TFM grupal de Luz Maite Echeverry y Arturo Torres: selección de m
 
 ## Ejecutar
 
-Requisitos: Python 3.11 o posterior y Node.js. El entorno verificado utiliza Python 3.14.5.
+Requisitos: Git, Python 3.14 y Node.js 22 con npm. El entorno local verificado utiliza Python 3.14.5; otras versiones no se dan por comprobadas.
 
 ```sh
+git clone https://github.com/maite828/genai-model-selector.git
+cd genai-model-selector
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.lock
 npm ci
@@ -49,7 +51,7 @@ Calidad P1 consolidada. Catálogo operativo y costes aproximados integrados. Pen
 | --- | --- |
 | `app.py`, `router.py`, `agent.py` | API, selección y analizador local |
 | `direct.py`, `connections.py` | Ejecución directa e inventario de proveedores |
-| `agent_workflow.py`, `evaluation_agent.py` | Coordinadores locales con herramientas y barreras de evidencia |
+| `agent_workflow_runtime.py`, `evaluation_agent.py` | Coordinadores actuales; `agent_workflow.py` conserva la fuente histórica del experimento |
 | `execution.py`, `external.py`, `privacy.py` | Ejecución y controles |
 | `catalogue.py`, `resources.py`, `costing.py`, `energy.py`, `verification.py` | Catálogo, métricas y validación de salidas |
 | `src/`, `index.html` | Interfaz |
@@ -62,7 +64,7 @@ Calidad P1 consolidada. Catálogo operativo y costes aproximados integrados. Pen
 
 ## Usar la interfaz
 
-**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. La salida inicial de la interfaz es 2048 tokens y se muestra antes de ejecutar; puede ajustarse sin cambiar los protocolos experimentales. Un corte de salida se muestra como respuesta incompleta, con su causa y el intento registrado. El modo empírico se abstiene si faltan métricas admisibles. Para probar generación ahora, activar «Usar demostración local» en el recuadro verde situado encima de la solicitud: utiliza los dos perfiles sintéticos disponibles. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. La respuesta aparece arriba, con listas, negritas, código y «Copiar respuesta». La selección y las trazas quedan plegadas; el progreso muestra etapas reales. «Generación terminada» acredita terminación y formato, con «Contenido no validado» explícito. [Comprobación de interfaz](evaluation/evidence/interface-usability.json) · [Flujo agéntico](evaluation/evidence/agent-workflow.json).
+**Resolver:** introducir la solicitud y pulsar «Resolver con agentes». Las preferencias y la comparación sin generar quedan en Opciones avanzadas. La salida inicial de la interfaz es 2048 tokens y se muestra antes de ejecutar; puede ajustarse sin cambiar los protocolos experimentales. Un corte de salida se muestra como respuesta incompleta, con su causa y el intento registrado. El modo empírico se abstiene si faltan métricas admisibles. Con el lanzador oficial se usan las referencias P1 sin activar una demostración. La opción de demostración solo aparece cuando el catálogo activo permite perfiles sintéticos. Los otros destinos se inspeccionan, pero no reciben puntuaciones ficticias para incorporarlos. Q_IA se muestra entre 0 y 1 y no representa una probabilidad de acierto. La respuesta aparece arriba, con listas, negritas, código y «Copiar respuesta». La selección y las trazas quedan plegadas; el progreso muestra etapas reales. «Generación terminada» acredita terminación y formato, con «Contenido no validado» explícito. [Comprobación de interfaz](evaluation/evidence/interface-usability.json) · [Flujo agéntico](evaluation/evidence/agent-workflow.json).
 
 **Probar modelo:** elegir proveedor y modelo y pulsar «Ejecutar modelo elegido». Seis locales instalados: Qwen3 8B, Gemma3, Llama3.2, Mistral, Qwen2.5 y Llama3.1; remotos GPT-OSS 120B en Groq Free y Mistral Large 4. Para remotos, marcar datos públicos y autorizar envío; siguen aplicándose las reglas locales de privacidad. Los perfiles privados se leen por proveedor, sin cambiar el perfil WSM. Ocho controles previos acreditan integración, no calidad. [Evidencia](evaluation/evidence/direct-execution.json).
 
@@ -99,3 +101,5 @@ P3: [valoración objetivo/IA](evaluation/evidence/p3-quality.json) y [comparaci�
 [Protección de entrada v4](evaluation/privacy/RUNTIME.md): aplicada en las API de selección, ejecución directa y coordinación; eleva a sensible una etiqueta pública ante señales protegidas y distingue ambas etiquetas en la traza. La [batería nueva v3](evaluation/evidence/privacy-prospective.json) conservó 16 FN/32 positivos; la [prueba nueva v4](evaluation/evidence/privacy-runtime.json) obtuvo 16 TP, 0 FN, 2 FP y 14 TN. No son validación humana/externa ni exactitud general. Las fuentes y resultados del núcleo conservan v3. La contención de red acreditada pertenece a un Ollama hijo de prueba; no al servidor ordinario ni a todo el Mac.
 
 Aceptación técnica de agentes: [pasada v1](evaluation/evidence/agent-acceptance.json) con 5/7 recorridos y dos fallos retenidos; [runtime v2](evaluation/evidence/agent-acceptance-v2.json) con 5/5 recorridos tras salvaguardas de vista previa y fuente ausente. Ocho fallos simulados superados en cada versión. Coordinador de evaluación real con P1: ready; acción de captura sustituida por lectura sin efectos. Sin pago ni cambios del núcleo. [Método y límites](evaluation/acceptance/FOLLOWUP.md). La comprobación de requisitos se identifica como regla programada, sin inferencia del analista. Precisión general, validación independiente, usabilidad con personas y captura real en ese control no acreditadas.
+
+En una copia pública nueva no están los diarios privados P1/P2/P3: la vista Evaluación informará de que no puede verificar el resumen. Eso no impide usar el catálogo P1 público y el selector. La disponibilidad de modelos requiere Ollama y los digests originales; otras versiones no heredan la caracterización. El comando de instalación no descarga modelos ni utiliza claves.

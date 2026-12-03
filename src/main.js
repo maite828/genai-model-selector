@@ -2,6 +2,7 @@ import {createIcons, Workflow, SlidersHorizontal, Database, History, GitBranch, 
 import './style.css';
 import {executionFailure} from './execution-feedback.js';
 import {formatResponse} from './response-format.js';
+import {decisionPresentation,rankingObserved,qualityReference,sampleLabel} from './decision-presentation.js';
 
 const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck};
 const $ = (id) => document.getElementById(id);
@@ -71,7 +72,8 @@ function updateForm() {
   $('allow-remote').disabled=$('privacy').value!=='public';
   if($('allow-remote').disabled)$('allow-remote').checked=false;
   $('char-count').textContent=$('prompt').value.length.toLocaleString('es-ES')+' / 20.000';
-  $('quality-value').textContent=$('min-quality').value+'%';
+  $('quality-value').textContent=qualityReference(Number($('min-quality').value)/100);
+  $('min-quality').setAttribute('aria-valuetext',$('quality-value').textContent+' en escala de 0 a 1');
   $('output-budget-note').textContent='Salida máxima: '+fmt(Number($('tokens').value),0)+' tokens · Ajustable en opciones avanzadas.';
   document.querySelectorAll('[data-profile="emissions"]').forEach(button=>button.disabled=busy || (config && !config.active_criteria.includes('emissions')));
 }
@@ -84,26 +86,27 @@ function invalidate() {
 }
 function renderTable() {
   const candidates=current?.candidates || config?.catalog || [];
+  const compared=current && rankingObserved(current);
   $('comparison-body').innerHTML=candidates.map(c=>`<tr class="${current?.selected?.id===c.id?'selected':''}">
     <td>${escape(c.name)}${configuredTarget(c)?`<small>${escape(configuredTarget(c))}</small>`:''}${c.reasons?.length?`<small>${escape([...new Set(c.reasons.map(exclusionName))].join(' · '))}</small>`:''}</td>
     <td><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span></td>
-    <td>${current?(c.quality==null?'N/D':fmt(c.quality*100,0)+'%'):'—'}</td><td>${current?fmt(c.cost,5)+' €':'—'}</td>
-    <td>${current?fmt(c.emissions,3)+' gCO₂e':'—'}</td>
-    <td>${current?(c.eligible?`<div class="score-cell"><span class="score-bar"><b style="width:${c.score*100}%"></b></span>${fmt(c.score,3)}</div>`:'Excluido'):'Sin evaluar'}</td></tr>`).join('');
+    <td>${compared?qualityReference(c.quality):'—'}</td><td>${compared?fmt(c.cost,5)+' €':'—'}</td>
+    <td>${compared?fmt(c.emissions,3)+' gCO₂e':'—'}</td>
+    <td>${compared?(c.eligible?`<div class="score-cell"><span class="score-bar"><b style="width:${c.score*100}%"></b></span>${fmt(c.score,3)}</div>`:'Excluido'):'Sin evaluar'}</td></tr>`).join('');
 }
 function renderDecision() {
-  const r=current, c=r.selected, failure=executionFailure(r);
-  $('decision-status').textContent=failure?failure.badge:r.execution?.status==='completed'?'Generación terminada':c?'Modelo seleccionado':'Abstención';
+  const r=current, c=r.selected, failure=executionFailure(r), presentation=decisionPresentation(r), ranked=rankingObserved(r);
+  $('decision-status').textContent=failure?failure.badge:presentation.badge;
   $('decision-details').open=!!failure || !!r.clarification || r.agent?.status==='failed';
   $('decision-status').className='badge '+(c && !failure?'success':'warning');
   const allowed=r.candidates.filter(x=>x.eligible).length;
-  $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${failure?failure.eyebrow:c?'RESULTADO DE LA SELECCIÓN':r.agent?.status==='needs_clarification'?'ACLARACIÓN NECESARIA':r.agent?.status==='failed'?'ANÁLISIS NO COMPLETADO':'SIN CANDIDATOS ADMISIBLES'}</p>
-    <h3>${failure?failure.title:c?escape(c.name):'Abstención'}</h3><p>${failure?escape(failure.message):c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.clarification?escape(r.clarification.message):r.agent?.status==='failed'?'El agente local no ha podido completar el análisis. Puedes declarar el tipo de tarea y desactivar el agente.':r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha ejecutado un modelo generador.'}</p></div>
+  $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${failure?failure.eyebrow:c?'RESULTADO DE LA SELECCIÓN':presentation.eyebrow}</p>
+    <h3>${failure?failure.title:c?escape(c.name):escape(presentation.title)}</h3><p>${failure?escape(failure.message):c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.clarification?escape(r.clarification.message):r.agent?.status==='failed'?'El agente local no ha podido completar el análisis. Puedes declarar el tipo de tarea y desactivar el agente.':r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha ejecutado un modelo generador.'}</p></div>
     ${c?`<div class="decision-metrics"><div><span>Puntuación WSM</span><strong>${fmt(c.score)}</strong><small>Utilidad normalizada</small></div><div><span>Coste estimado</span><strong>${fmt(c.cost,4)} €</strong><small>${evidenceName(c.evidence?.cost)}</small></div><div><span>Emisiones estimadas</span><strong>${fmt(c.emissions,3)}</strong><small>gCO₂e · ${evidenceName(c.evidence?.emissions)}</small></div></div>`:''}
     <ol class="trace"><li><span class="step">1</span><div><strong>Comprobación local de restricciones</strong><small>${r.analysis.input_tokens_estimated} tokens de entrada estimados · ${r.analysis.task_source==='agent'?'Tarea analizada por agente local':'Tarea declarada'}</small></div></li>
     <li><span class="step">2</span><div><strong>${r.analysis.local_only?'Privacidad: solo modelos locales':'Candidatos locales y remotos permitidos'}</strong><small>${r.analysis.sensitive_signal||r.runtime_privacy?.sensitive_signal?'Las reglas locales han detectado contenido sensible.':'Política aplicada antes de la comparación.'}</small></div></li>
-    <li><span class="step">3</span><div><strong>${allowed} candidatos admisibles</strong><small>Filtro de privacidad, coste y calidad mínima</small></div></li>
-    <li><span class="step">4</span><div><strong>${failure?'Fallo registrado':c?'Decisión registrada':'Abstención registrada'}</strong><small>${escape(r.catalog_version)} · Sin guardar el contenido</small></div></li></ol>`;
+    <li><span class="step">3</span><div><strong>${ranked?allowed+' candidatos admisibles':'Comparación no finalizada'}</strong><small>Filtro de privacidad, coste y calidad mínima</small></div></li>
+    <li><span class="step">4</span><div><strong>${failure?'Fallo registrado':presentation.kind==='clarification'?'Aclaración registrada':c?'Decisión registrada':'Abstención registrada'}</strong><small>${escape(r.catalog_version)} · Sin guardar el contenido</small></div></li></ol>`;
   $('export').disabled=false;
   $('execution').hidden=!c || r.execution?.status==='completed';
   if(c){
@@ -169,7 +172,7 @@ $('execute-btn').addEventListener('click',async()=>{
 });
 async function showHistory(){
   const rows=await api('history');
-  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.purpose==='agent_workflow'?'Flujo agéntico · '+(r.execution?.model || r.selected?.name || 'Abstención'):r.purpose==='direct_trial'?'Prueba directa · '+(r.execution?.model || r.execution?.requested_model || r.selected?.name || 'Sin completar'):r.purpose?'Prueba de conexión Groq':r.selected?.name||'Abstención')} <span class="badge neutral">${executionNames[r.execution?.status]||(r.status==='abstained'?'Abstención':'Selección')}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Sin decisiones registradas</h3></div>';
+  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.purpose==='agent_workflow'?'Flujo agéntico · '+(r.execution?.model || r.selected?.name || decisionPresentation(r).badge):r.purpose==='direct_trial'?'Prueba directa · '+(r.execution?.model || r.execution?.requested_model || r.selected?.name || 'Sin completar'):r.purpose?'Prueba de conexión Groq':r.selected?.name||'Abstención')} <span class="badge neutral">${decisionPresentation(r).badge}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Sin decisiones registradas</h3></div>';
   document.querySelectorAll('.history-download').forEach(btn=>btn.addEventListener('click',()=>download(rows.find(r=>r.id===btn.dataset.id))));createIcons({icons});
 }
 async function checkHealth(){
@@ -218,14 +221,14 @@ async function initialize(){try{
   }
   if(config.calibration){
     $('catalog-state').textContent='Referencias P1 activadas';
-    $('catalog-evidence').textContent='Calidad asistida por IA · Coste aproximado · Emisiones sin datos · Evaluación experimental en curso';
+    $('catalog-evidence').textContent='Calidad asistida por IA · Coste aproximado · Emisiones sin datos · Resultados en Evaluación';
     $('agent-demo').checked=false;
     $('agent-demo').closest('label').hidden=true;
     $('demo-help').textContent='El selector usa Llama y Qwen caracterizados en P1 (20 respuestas por familia y modelo, salida máxima de referencia: 512 tokens). Coste bajo supuestos de 20 W y 6.000 horas de uso; no es una medición ni una garantía. Los demás modelos siguen disponibles en Ejecución directa.';
     $('quality-method').textContent='Q_IA media de P1, con 20 valoraciones por familia y modelo e intervalos bootstrap descriptivos. Evaluación asistida por IA, sin revisión humana independiente. No es una probabilidad de acierto.';
     $('cost-method').textContent='Coste estimado con 20 W y 6.000 horas activas, electricidad y amortización. Entrada aproximada por caracteres y salida máxima solicitada; no son tokens facturados ni consumo medido. Emisiones desconocidas y excluidas del cálculo.';
   }
-  $('catalog-list').innerHTML=config.catalog.map(c=>{const q=Object.values(c.quality).filter(v=>v!=null);return `<div class="catalog-row"><div><h3>${escape(c.name)}</h3><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span><small class="catalog-binding">${escape(configuredTarget(c))}</small></div><div><small>Q_IA · ${evidenceName(c.evidence?.quality)}${Object.keys(c.quality_samples || {}).length?' · n=20/familia':''}</small><strong>${q.length?fmt(Math.min(...q)*100,0)+'–'+fmt(Math.max(...q)*100,0)+'%':'N/D'}</strong></div><div><small>€/1.000 unidades estimadas · ${evidenceName(c.evidence?.cost)}</small><strong>${fmt(c.eur_per_1k,3)}</strong></div><div><small>gCO₂e/1.000 tokens · ${evidenceName(c.evidence?.emissions)}</small><strong>${fmt(c.g_per_1k,2)}</strong></div></div>`;}).join('');
+  $('catalog-list').innerHTML=config.catalog.map(c=>{const q=Object.values(c.quality).filter(v=>v!=null);return `<div class="catalog-row"><div><h3>${escape(c.name)}</h3><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span><small class="catalog-binding">${escape(configuredTarget(c))}</small></div><div><small>Q_IA · ${evidenceName(c.evidence?.quality)} · ${sampleLabel(c)}</small><strong>${q.length?qualityReference(Math.min(...q))+'–'+qualityReference(Math.max(...q)):'N/D'}</strong></div><div><small>€/1.000 unidades estimadas · ${evidenceName(c.evidence?.cost)}</small><strong>${fmt(c.eur_per_1k,3)}</strong></div><div><small>gCO₂e/1.000 tokens · ${evidenceName(c.evidence?.emissions)}</small><strong>${fmt(c.g_per_1k,2)}</strong></div></div>`;}).join('');
   updateForm();if($('empty-summary'))$('empty-summary').textContent=`${config.catalog.length} candidatos · WSM`;
 }catch(err){showError(err);$('route-btn').disabled=true;}}
 initialize();
