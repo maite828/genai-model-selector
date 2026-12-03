@@ -2,9 +2,9 @@
   "date_local": "2026-12-03",
   "timezone": "Europe/Madrid",
   "document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "document_sha256": "63f8816fc2379903d89826d300b86ad402c38c1e146514d515ecb08d8b8120da",
-  "retained_source_sha256": "550ea26c60de02a48b997c692b11891ee91a2d8be4466856bbc1b8a022843f38",
-  "code_cut": "74b2872674a19327603212ae060ab2e3a1b8be30",
+  "document_sha256": "757d0b3bd6b198d4619af996a39d33cc475b30e16c78a51f0d27e66c5d8a0e32",
+  "retained_source_sha256": "63f8816fc2379903d89826d300b86ad402c38c1e146514d515ecb08d8b8120da",
+  "code_cut": "6373dc49b55ccebfb6854644fcefdae2808be201",
   "pages": 90,
   "index_entries": 98,
   "tables": 27,
@@ -13,13 +13,13 @@
   "section_geometry_preserved": true,
   "fields_and_bookmarks_preserved": true,
   "test_counts": {
-    "application_and_utilities": 190,
+    "application_and_utilities": 198,
     "experiment": 242,
     "privacy_harness": 8,
     "javascript": 12,
-    "total": 452
+    "total": 460
   },
-  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47161284728",
+  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47191187421",
   "coverage": {
     "files": 23,
     "covered_lines": 1738,
@@ -762,6 +762,74 @@
       },
       "new_generator_calls": 0,
       "new_paid_calls": 0
-    }
+    },
+    "source_cut": "74b2872674a19327603212ae060ab2e3a1b8be30",
+    "later_api_change": "Coordinator import only; historical receipt retained and blobs checked by followup."
+  },
+  "bounded_agent_acceptance": {
+    "evidence_v1": "evaluation/evidence/agent-acceptance.json",
+    "evidence_v2": "evaluation/evidence/agent-acceptance-v2.json",
+    "runtime_version": "local-coordinator-v2",
+    "runtime_source_cut": "79ffe9189539bd4c8de9e2e2f8975df1daa20376",
+    "source_cut": "6373dc49b55ccebfb6854644fcefdae2808be201",
+    "v1_live_passed": 5,
+    "v1_live_total": 7,
+    "v1_failures_retained": [
+      "preview attempted unauthorized execution; dispatch blocked",
+      "missing attachment generated instead of asking for source"
+    ],
+    "v2_live_passed": 5,
+    "v2_live_total": 5,
+    "simulated_faults_per_version": 8,
+    "local_agent_calls_in_campaigns": 91,
+    "final_local_dispatches_in_campaigns": 5,
+    "additional_browser_smokes": {
+      "date": "2026-12-03",
+      "method": "actual browser HTTP, ordinary server and SQLite; two bounded smoke controls before/after display correction",
+      "checks": [
+        {
+          "id": "1d36d2aa-5e9f-47e2-adb7-c81018a27666",
+          "workflow_version": "local-coordinator-v2",
+          "status": "needs_clarification",
+          "analyst_calls": 0,
+          "coordinator_calls": 1,
+          "generator_attempts": 0,
+          "paid_calls": 0,
+          "source_requirements": "deterministic_input_guard"
+        },
+        {
+          "id": "0804ed08-ed43-4b2c-81a4-d1b1327e2edb",
+          "workflow_version": "local-coordinator-v2",
+          "status": "needs_clarification",
+          "analyst_calls": 0,
+          "coordinator_calls": 1,
+          "generator_attempts": 0,
+          "paid_calls": 0,
+          "source_requirements": "deterministic_input_guard"
+        }
+      ],
+      "current_messages_verified": [
+        "Comprobación de requisitos",
+        "Sin inferencia del analista",
+        "Falta el documento o texto que se debe resumir."
+      ]
+    },
+    "paid_calls": 0,
+    "core_changed": false,
+    "evaluation_scope": "Real coordinator and checks with P1 active; capture action stubbed read-only, not acceptance of a new capture.",
+    "limitations": [
+      "AI-authored engineering controls after source exposure; no independent classification accuracy or quality evidence.",
+      "Missing-source rules are bounded patterns, not universal attachment or semantic detection.",
+      "Python loopback audit excludes Ollama and other host processes; no global network certification.",
+      "Cross-platform real inference, full usability study and comprehensive installation audit are not claimed."
+    ]
+  },
+  "agent_acceptance_document_update": {
+    "source_cut": "6373dc49b55ccebfb6854644fcefdae2808be201",
+    "native_fields_and_styles_preserved": true,
+    "pages_reviewed": 90,
+    "render_QA_private_sha256": "5e86ad19c835ea38c3dbb626d55260c80bc35541c29c1743c42b4b27567e81b5",
+    "prior_word_sha256": "63f8816fc2379903d89826d300b86ad402c38c1e146514d515ecb08d8b8120da",
+    "proof_browser_private_sha256": "f35a839914734afd692ffc13ab716c82627ca8cef0f6bfd289ee07838b115860"
   }
 }

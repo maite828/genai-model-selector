@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "63f8816fc2379903d89826d300b86ad402c38c1e146514d515ecb08d8b8120da",
+  "source_document_sha256": "757d0b3bd6b198d4619af996a39d33cc475b30e16c78a51f0d27e66c5d8a0e32",
   "core": {
     "generators": 2,
     "families": 5,
@@ -65,8 +65,8 @@
         "RF-03",
         "RNF-03"
       ],
-      "status": "local_P1_capture_and_quality_complete_operational_analyst_validation_pending",
-      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 examinada (50), 49 notas y una desconocida; P3: 150 originales examinados, 147 notas y 3 desconocidas; versiones y digests originales conservados.",
+      "status": "models_frozen_bounded_operational_acceptance_v2_complete_accuracy_not_claimed",
+      "evidence": "200/200 respuestas P1 originales completas técnicamente y sin truncar; un intento por asignación. Calidad consolidada: 200 notas con procedencia y enmiendas explícitas, sin revisiones humanas atribuidas. P2 examinada (50), 49 notas y una desconocida; P3: 150 originales examinados, 147 notas y 3 desconocidas; versiones y digests originales conservados. Aceptación técnica local v2: cinco recorridos y ocho fallos simulados; no mide exactitud general del analista.",
       "deliverable": "Manifest de dos generadores con digest, versión Ollama, opciones y configuración del analizador; política común antes de P1.",
       "acceptance": "Dos modelos reproducibles, sin cambios de versión o política durante cada partición; ninguna sustitución inducida por P3."
     },
@@ -180,8 +180,8 @@
         "RT-01",
         "RT-02"
       ],
-      "status": "implemented_partial_validation",
-      "evidence": "Tres roles LLM locales implementados con contextos separados: analista, coordinador operativo y coordinador de evaluación. Tres controles reales de navegador: aclaración, abstención empírica por ausencia de métricas y demostración local completa; ocho destinos inspeccionados y dos perfiles sintéticos admisibles. Un generador local ejecutado, sin llamadas remotas. WSM y políticas siguen como servicios deterministas; el verificador comprueba formato y terminación, no calidad semántica. Validación independiente y campaña integral de fallos pendientes. Verificación adicional con catálogo P1 operativo: cinco pasos del coordinador, dos de ocho destinos admisibles y respuesta local completada; formato comprobado, contenido no validado. La protección v4 se aplica antes de delegar al coordinador; propagación comprobada por pruebas unitarias, sin campaña LLM nueva.",
+      "status": "bounded_agent_acceptance_v2_passed_independent_accuracy_not_claimed",
+      "evidence": "Campaña prospectiva v1: 5/7 recorridos; dos fallos conservados. Runtime v2: cinco recorridos correctos, ocho fallos simulados y controles de UUID, privacidad, historial y trazas. Evaluación local real con catálogo P1: ready; captura sustituida por servicio de lectura sin efectos. Cero pago; diarios P2/P3/P3-op intactos. No se declaran exactitud general, validación independiente ni una nueva captura real.",
       "deliverable": "Trazas reales de inspección, aclaración, selección, abstención y límites; campaña controlada de fallos locales y contrato de salidas.",
       "acceptance": "Se distingue autonomía de los tres roles LLM y servicios deterministas. No se atribuye calidad semántica al verificador de formato ni calibración empírica a la demostración. Exactitud general, fallos y límites deben evaluarse con sus propios denominadores."
     },
@@ -235,11 +235,11 @@
         "RF-12",
         "RF-15"
       ],
-      "status": "pending_systematic_review",
-      "evidence": "Código 74b2872: 452 pruebas locales (190 aplicación/utilidades, 242 experimentales, ocho del arnés de privacidad y 12 de interfaz) y compilación correcta. CI 74b2872 verificada (452 pruebas y compilación); cobertura 50d6d91 identificada como histórica. P3-op sigue 30/30 registros, 12 abstenciones y 18 ejecuciones. API v4 activa, bloqueo de una prueba remota ficticia verificado en navegador antes de proveedor. Aceptación integral pendiente.",
+      "status": "bounded_acceptance_verified_installation_usability_and_trace_audit_remaining",
+      "evidence": "460 pruebas (198 aplicación, 242 experimentales, ocho privacidad y 12 interfaz) y compilación correctas; CI 6373dc4 satisfactoria. Campañas de agentes v1/v2 con fallos originales retenidos. Dos controles de navegador: aclaración sin generar; mensajes corregidos verificables en SQLite. Auditoría exhaustiva de interfaz/explicaciones e instalación final pendientes.",
       "deliverable": "Tabla de flujos end-to-end, capturas actuales, auditoría explicación-traza, cobertura medida, política de retención y guía de instalación/repetición.",
       "acceptance": "Cada afirmación de interfaz corresponde a un campo real; sin prompts o respuestas en historial habitual; pruebas de instalación y evidencia de CI del commit de entrega.",
-      "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47161284728"
+      "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/47191187421"
     },
     {
       "id": "C12",
@@ -256,7 +256,7 @@
         "RF-17"
       ],
       "status": "pending_final_evidence",
-      "evidence": "Memoria de 90 páginas, 27 tablas físicas (26 numeradas), nueve figuras y 98 entradas de índices verificadas. Incorpora fallo v3, refuerzo v4, prueba nueva y alcance del transporte contenido. Código 74b2872 y 452 pruebas locales. Estilos UNIR y geometría preservados; render revisado. Validación externa de privacidad, aceptación integral y cierre final pendientes.",
+      "evidence": "Memoria actualizada y revisada: 90 páginas, 27 tablas físicas, nueve figuras y 98 entradas de índices contrastadas. Registra fallos v1 y aceptación acotada v2, código 6373dc4 y 460 pruebas con CI verificada. Estilos UNIR, geometría, campos y marcadores preservados. Validación externa de privacidad y revisión final de instalación/usabilidad y paquete pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -392,7 +392,65 @@
     "verifier_scope": "format_and_termination_not_semantic_quality",
     "independent_quality_or_academic_approval_claimed": false,
     "evaluation_registered_runs": 6,
-    "latest_evaluation_browser_run": "39f0b2db-8603-4126-97fd-a13b0f0e9ea7"
+    "latest_evaluation_browser_run": "39f0b2db-8603-4126-97fd-a13b0f0e9ea7",
+    "bounded_acceptance": {
+      "evidence_v1": "evaluation/evidence/agent-acceptance.json",
+      "evidence_v2": "evaluation/evidence/agent-acceptance-v2.json",
+      "runtime_version": "local-coordinator-v2",
+      "runtime_source_cut": "79ffe9189539bd4c8de9e2e2f8975df1daa20376",
+      "source_cut": "6373dc49b55ccebfb6854644fcefdae2808be201",
+      "v1_live_passed": 5,
+      "v1_live_total": 7,
+      "v1_failures_retained": [
+        "preview attempted unauthorized execution; dispatch blocked",
+        "missing attachment generated instead of asking for source"
+      ],
+      "v2_live_passed": 5,
+      "v2_live_total": 5,
+      "simulated_faults_per_version": 8,
+      "local_agent_calls_in_campaigns": 91,
+      "final_local_dispatches_in_campaigns": 5,
+      "additional_browser_smokes": {
+        "date": "2026-12-03",
+        "method": "actual browser HTTP, ordinary server and SQLite; two bounded smoke controls before/after display correction",
+        "checks": [
+          {
+            "id": "1d36d2aa-5e9f-47e2-adb7-c81018a27666",
+            "workflow_version": "local-coordinator-v2",
+            "status": "needs_clarification",
+            "analyst_calls": 0,
+            "coordinator_calls": 1,
+            "generator_attempts": 0,
+            "paid_calls": 0,
+            "source_requirements": "deterministic_input_guard"
+          },
+          {
+            "id": "0804ed08-ed43-4b2c-81a4-d1b1327e2edb",
+            "workflow_version": "local-coordinator-v2",
+            "status": "needs_clarification",
+            "analyst_calls": 0,
+            "coordinator_calls": 1,
+            "generator_attempts": 0,
+            "paid_calls": 0,
+            "source_requirements": "deterministic_input_guard"
+          }
+        ],
+        "current_messages_verified": [
+          "Comprobación de requisitos",
+          "Sin inferencia del analista",
+          "Falta el documento o texto que se debe resumir."
+        ]
+      },
+      "paid_calls": 0,
+      "core_changed": false,
+      "evaluation_scope": "Real coordinator and checks with P1 active; capture action stubbed read-only, not acceptance of a new capture.",
+      "limitations": [
+        "AI-authored engineering controls after source exposure; no independent classification accuracy or quality evidence.",
+        "Missing-source rules are bounded patterns, not universal attachment or semantic detection.",
+        "Python loopback audit excludes Ollama and other host processes; no global network certification.",
+        "Cross-platform real inference, full usability study and comprehensive installation audit are not claimed."
+      ]
+    }
   },
   "P1_quality": {
     "accounted": 200,
@@ -456,6 +514,7 @@
     "historical_v3_unchanged": true,
     "additional_local_control_generations": 2,
     "counted_in_core": false,
-    "external_validation_complete": false
+    "external_validation_complete": false,
+    "current_api_evolution": "Only coordinator import changed after 74b2872; guard and three entry points unchanged, verified against historical Git blobs by acceptance followup receipt."
   }
 }
