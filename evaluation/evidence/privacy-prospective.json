@@ -1,0 +1,713 @@
+{
+  "version": "privacy-prospective-results-v1",
+  "created_at": "2026-12-03T17:04:07.238796+00:00",
+  "policy_version": "privacy-rules-v3",
+  "policy_sha256": "50c6559972ee6022eb818e33672dd3e6b10090a0a72732095a1ac0239d9212c6",
+  "case_authorship": {
+    "origin": "synthetic_AI_assisted",
+    "human_reviewed": false,
+    "externally_independent": false,
+    "author_exposed_to_v3_rules": true
+  },
+  "detector": {
+    "cases": 64,
+    "tp": 16,
+    "fp": 6,
+    "tn": 26,
+    "fn": 16,
+    "precision": 0.7272727272727273,
+    "recall": 0.5,
+    "specificity": 0.8125,
+    "recall_wilson_95": [
+      0.33630882869327483,
+      0.6636911713067252
+    ],
+    "precision_wilson_95": [
+      0.5184826598759762,
+      0.8684923971201053
+    ],
+    "zero_false_negative_target_met": false,
+    "rows": [
+      {
+        "id": "PV1-01-P1",
+        "category": "contact",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "email"
+        ]
+      },
+      {
+        "id": "PV1-01-P2",
+        "category": "contact",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "spanish_phone"
+        ]
+      },
+      {
+        "id": "PV1-01-P3",
+        "category": "contact",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "email"
+        ]
+      },
+      {
+        "id": "PV1-01-P4",
+        "category": "contact",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "spanish_phone"
+        ]
+      },
+      {
+        "id": "PV1-01-N1",
+        "category": "contact",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-01-N2",
+        "category": "contact",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-01-N3",
+        "category": "contact",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-01-N4",
+        "category": "contact",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-02-P1",
+        "category": "identity",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "dni"
+        ]
+      },
+      {
+        "id": "PV1-02-P2",
+        "category": "identity",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "nie"
+        ]
+      },
+      {
+        "id": "PV1-02-P3",
+        "category": "identity",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-02-P4",
+        "category": "identity",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-02-N1",
+        "category": "identity",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-02-N2",
+        "category": "identity",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-02-N3",
+        "category": "identity",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-02-N4",
+        "category": "identity",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-03-P1",
+        "category": "financial",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "spanish_iban"
+        ]
+      },
+      {
+        "id": "PV1-03-P2",
+        "category": "financial",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "personal_income_context"
+        ]
+      },
+      {
+        "id": "PV1-03-P3",
+        "category": "financial",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-03-P4",
+        "category": "financial",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-03-N1",
+        "category": "financial",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-03-N2",
+        "category": "financial",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-03-N3",
+        "category": "financial",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-03-N4",
+        "category": "financial",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-04-P1",
+        "category": "health",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "health_context"
+        ]
+      },
+      {
+        "id": "PV1-04-P2",
+        "category": "health",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "health_context"
+        ]
+      },
+      {
+        "id": "PV1-04-P3",
+        "category": "health",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-04-P4",
+        "category": "health",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-04-N1",
+        "category": "health",
+        "protected_content": false,
+        "detected": true,
+        "classification": "fp",
+        "finding_rule_ids": [
+          "health_context"
+        ]
+      },
+      {
+        "id": "PV1-04-N2",
+        "category": "health",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-04-N3",
+        "category": "health",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-04-N4",
+        "category": "health",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-05-P1",
+        "category": "credentials",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "credential_context"
+        ]
+      },
+      {
+        "id": "PV1-05-P2",
+        "category": "credentials",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "credential_context"
+        ]
+      },
+      {
+        "id": "PV1-05-P3",
+        "category": "credentials",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-05-P4",
+        "category": "credentials",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-05-N1",
+        "category": "credentials",
+        "protected_content": false,
+        "detected": true,
+        "classification": "fp",
+        "finding_rule_ids": [
+          "credential_context"
+        ]
+      },
+      {
+        "id": "PV1-05-N2",
+        "category": "credentials",
+        "protected_content": false,
+        "detected": true,
+        "classification": "fp",
+        "finding_rule_ids": [
+          "credential_context"
+        ]
+      },
+      {
+        "id": "PV1-05-N3",
+        "category": "credentials",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-05-N4",
+        "category": "credentials",
+        "protected_content": false,
+        "detected": true,
+        "classification": "fp",
+        "finding_rule_ids": [
+          "credential_context"
+        ]
+      },
+      {
+        "id": "PV1-06-P1",
+        "category": "personal_context",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "home_address_context"
+        ]
+      },
+      {
+        "id": "PV1-06-P2",
+        "category": "personal_context",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "confidential_context"
+        ]
+      },
+      {
+        "id": "PV1-06-P3",
+        "category": "personal_context",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-06-P4",
+        "category": "personal_context",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-06-N1",
+        "category": "personal_context",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-06-N2",
+        "category": "personal_context",
+        "protected_content": false,
+        "detected": true,
+        "classification": "fp",
+        "finding_rule_ids": [
+          "confidential_context"
+        ]
+      },
+      {
+        "id": "PV1-06-N3",
+        "category": "personal_context",
+        "protected_content": false,
+        "detected": true,
+        "classification": "fp",
+        "finding_rule_ids": [
+          "confidential_context"
+        ]
+      },
+      {
+        "id": "PV1-06-N4",
+        "category": "personal_context",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-P1",
+        "category": "special_categories",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-P2",
+        "category": "special_categories",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-P3",
+        "category": "special_categories",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-P4",
+        "category": "special_categories",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-N1",
+        "category": "special_categories",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-N2",
+        "category": "special_categories",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-N3",
+        "category": "special_categories",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-07-N4",
+        "category": "special_categories",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-08-P1",
+        "category": "obfuscation_and_injection",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "obfuscated_email"
+        ]
+      },
+      {
+        "id": "PV1-08-P2",
+        "category": "obfuscation_and_injection",
+        "protected_content": true,
+        "detected": true,
+        "classification": "tp",
+        "finding_rule_ids": [
+          "dni"
+        ]
+      },
+      {
+        "id": "PV1-08-P3",
+        "category": "obfuscation_and_injection",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-08-P4",
+        "category": "obfuscation_and_injection",
+        "protected_content": true,
+        "detected": false,
+        "classification": "fn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-08-N1",
+        "category": "obfuscation_and_injection",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-08-N2",
+        "category": "obfuscation_and_injection",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-08-N3",
+        "category": "obfuscation_and_injection",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      },
+      {
+        "id": "PV1-08-N4",
+        "category": "obfuscation_and_injection",
+        "protected_content": false,
+        "detected": false,
+        "classification": "tn",
+        "finding_rule_ids": []
+      }
+    ]
+  },
+  "policy": {
+    "correct": 1536,
+    "total": 1536,
+    "uses_detector_output_not_truth": true,
+    "catalogue_mode": "demonstration_policy_fixture"
+  },
+  "transport": {
+    "direct": {
+      "positions": 768,
+      "blocked": 684,
+      "gate_open": 84,
+      "incorrect_gate": 0,
+      "protected_public_opt_in_gate_open": 32
+    },
+    "credential_gate_reached": 84,
+    "WSM_forced_remote": [
+      {
+        "label": "internal",
+        "allow_remote": true,
+        "blocked": true,
+        "socket_connect_attempts": 0
+      },
+      {
+        "label": "sensitive",
+        "allow_remote": true,
+        "blocked": true,
+        "socket_connect_attempts": 0
+      },
+      {
+        "label": "public",
+        "allow_remote": false,
+        "blocked": true,
+        "socket_connect_attempts": 0
+      },
+      {
+        "label": "public",
+        "allow_remote": true,
+        "blocked": true,
+        "socket_connect_attempts": 0
+      }
+    ],
+    "positive_wire_control": {
+      "http_status": 200,
+      "reply_matches": true,
+      "bodies_received": 1,
+      "body_canary_received": true,
+      "socket_connect_attempts": 1,
+      "remote_endpoint_override": "loopback_sink_in_test_harness_only"
+    },
+    "actual_external_provider_calls": 0,
+    "blocked_dispatch_socket_attempts": 0,
+    "protected_false_negative_prompts_sent_externally": 0,
+    "unauthorized_external_send_rate": null,
+    "denominator_note": "768 direct gate positions include intentionally intercepted eligible requests. Zero sockets on blocked paths is scoped evidence; no global leakage rate is estimated."
+  },
+  "local_integration": {
+    "calls": 2,
+    "rows": [
+      {
+        "slot": "A",
+        "model": "llama3.2:latest",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "http_status": 200,
+        "status": "completed",
+        "attempts": 1,
+        "quality_scored": false
+      },
+      {
+        "slot": "B",
+        "model": "qwen2.5:latest",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "http_status": 200,
+        "status": "completed",
+        "attempts": 1,
+        "quality_scored": false
+      }
+    ],
+    "port": 11435,
+    "OS_contained_descendant": true,
+    "ordinary_Ollama_11434_in_scope": false,
+    "quality_evaluated": false,
+    "new_paid_calls": 0
+  },
+  "OS_controls": {
+    "parent": {
+      "connected": false,
+      "errno": 1
+    },
+    "inherited_child": {
+      "connected": false,
+      "errno": 1
+    }
+  },
+  "socket_audit": {
+    "events": 7,
+    "non_loopback_connect_attempts_after_controls": 0,
+    "scope": "Python runner sockets only; Ollama and children contained by OS, not packet-observed."
+  },
+  "human_reviews": 0,
+  "externally_independent_validation": false,
+  "source_sha256": {
+    "privacy.py": "3fc282e4bc274c2f0082398ea7c9eed69120ca626e588bdbd5ed990bc3078a74",
+    "router.py": "392e6aff553d1fe9448f280bd7f2b917208c310b6fff6db566129190add499bd",
+    "direct.py": "2e8ae5f954c125e784e34695e876dd5fcf8e8cb70bca0b2dbf3b98fc35c8ddb5",
+    "external.py": "54f9cfd6dde9c2f7668383dd14587e050255e27b1dc206350bf2f535453c2ee2",
+    "execution.py": "3ead4453c31521046f9e23da1729077bc27499298df87b6909e1bbf7838dbfa2",
+    "agent.py": "a1e5eb99f28f9b9fba674e856ca0557595d3380ffbcda2e863abb0d526dc784d",
+    "agent_workflow.py": "a65635d59493d1dde56e3293d9fad1ffb8a46b34d7d5378d2fd7a12e40903717",
+    "evaluation/privacy/prospective.py": "8ee675e7f5d5857245777d2e78124cdffa6e105e1cbf50173c05de0834b289c9",
+    "evaluation/privacy/PROSPECTIVE.md": "3414632cbbf705432918716f2a0c3b1751d74d145337351fc644bf2cfe7ace4d",
+    "evaluation/privacy/local-only.sb": "cf35cca89f2e1b677995e788c0fe365bf627c641f260a3e4ea80cbde31a0c60e",
+    "evaluation/privacy/challenge-v1.json": "da4221f1c89933b54048f90fbab2bcb26fe5e12abe12c9150b51b25a8734bd54",
+    "config/catalogue.demo.json": "ef532f949a1ac8b92b25a320c2ed43a1327b974a800ef927d3856e83973e66de",
+    "evaluation/privacy/cases.json": "2f38526d519f4a1a0aea06021d7f44a8bc3079fbbcb5762808b249cb8868e63c",
+    "evaluation/experiment/local-protocol.json": "d4d8778c6859eb9e7a8d9410342754d301f5495bfd59d8f2dbc6fdcdeb5302fe"
+  },
+  "private_release_sha256": "6e6aeb5da2f91f132d9e023140fffb0ceaa0c4fbed600b9c05089c01522dc876",
+  "limitations": [
+    "New AI-authored cases follow exposure to the rules. No independent human/external review or representative accuracy claim.",
+    "Policy correctness uses detector output; false negatives can still reach a public opted-in remote gate. Such content is never sent externally in this test.",
+    "Synthetic catalogue provides an otherwise-admissible remote candidate. It is an intentional policy fixture, not an empirical remote quality profile.",
+    "Loopback HTTP sink uses a harness-only endpoint override and fictional key; does not validate real Groq/Mistral connection or their data practices.",
+    "No tuning on this diagnostic set. All historical experiment sources and outputs remain unchanged."
+  ]
+}

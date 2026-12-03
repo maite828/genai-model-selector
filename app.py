@@ -21,6 +21,7 @@ from resources import snapshot
 from costing import attach_local_accounting
 from connections import connection_profiles
 from direct import DirectRequest, available_models, execute_direct
+from runtime_privacy import apply as guard_request, VERSION as PRIVACY_GUARD_VERSION, SHA as PRIVACY_GUARD_SHA
 from agent_workflow import WorkflowRequest, CoordinatorPolicy, run_workflow
 from evaluation_agent import EvaluationRequest, run_evaluation, QUALITY_FOLDER
 
@@ -72,6 +73,7 @@ def save(result):
 @app.get('/api/config')
 def config():
     return {'token': TOKEN, 'catalog': CATALOG, 'version': VERSION,
+            'privacy_guard':{'version':PRIVACY_GUARD_VERSION,'sha256':PRIVACY_GUARD_SHA},
             'weights': {name: effective_weights(value, CATALOGUE) for name, value in WEIGHTS.items()},
             'catalog_sha256': CATALOGUE.digest, 'catalog_mode': CATALOGUE.mode,
             'calibration': CATALOGUE.calibration.model_dump() if CATALOGUE.calibration else None,
@@ -175,6 +177,8 @@ def workflow_progress(identifier: str):
 
 @app.post('/api/agent/run')
 async def agent_workflow(body: WorkflowRequest):
+    effective, privacy_guard = guard_request(body.request)
+    body = body.model_copy(update={'request':effective})
     # Persistent claim prevents a browser/network retry from repeating inference.
     with database() as conn:
         conn.execute('CREATE TABLE IF NOT EXISTS workflow_runs (id TEXT PRIMARY KEY, status TEXT NOT NULL, decision_id TEXT)')
@@ -187,6 +191,7 @@ async def agent_workflow(body: WorkflowRequest):
     try:
         record, response, status = await run_workflow(body, EXTERNAL, LOCAL_BINDINGS, REMOTE_LEDGER,
                 policy=CoordinatorPolicy(model=AGENT_POLICY.model), analyst_policy=AGENT_POLICY,progress=progress)
+        record['runtime_privacy'] = privacy_guard
         save(record)
         with database() as conn:
             conn.execute('UPDATE workflow_runs SET status=?, decision_id=? WHERE id=?',
@@ -201,19 +206,24 @@ async def agent_workflow(body: WorkflowRequest):
 
 @app.post('/api/direct/execute')
 async def direct_execution(body: DirectRequest):
+    effective, privacy_guard = guard_request(body.request)
+    body = body.model_copy(update={'request':effective})
     record, response, status = await execute_direct(body, REMOTE_LEDGER)
+    record['runtime_privacy'] = privacy_guard
     save(record)
     return JSONResponse({'decision': record, 'response': response,
                          'detail': 'Prueba directa; consulta el motivo si no se ha completado.'}, status_code=status)
 
 
 async def prepare_decision(request):
+    request, privacy_guard = guard_request(request)
     observed = snapshot()
     if request.analysis_mode == 'agent':
         result, effective = await agent_route(request, task_mode=request.task_mode, policy=AGENT_POLICY)
     else:
         result, effective = route(request), request
     result['host_resources_before'] = observed
+    result['runtime_privacy'] = privacy_guard
     return result, effective
 
 
