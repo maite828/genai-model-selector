@@ -1,0 +1,13 @@
+# Corrección y comprobación técnica v2
+
+La pasada v1 se conserva completa: cinco de siete recorridos cumplieron; fallaron la vista previa y la referencia a un adjunto ausente. El bloqueo impidió generar en la vista previa, pero el segundo caso sí generó. No se convierte ninguno en éxito retroactivo.
+
+La versión actual agent_workflow_runtime.py conserva el algoritmo v1 y añade dos salvaguardas programadas: terminar una vista previa inmediatamente tras obtener un ganador autorizado y pedir el texto ante referencias simples a documentos/archivos ausentes. La segunda salvaguarda es una regla acotada, no un detector semántico universal. La traza identifica ambas intervenciones; no se atribuyen al modelo. El resto del analista original se conserva. app.py solo cambia la importación de run_workflow; la guardia v4 y sus tres entradas se mantienen idénticas. Los módulos de P2/P3 y sus diarios no cambian.
+
+La evidencia v4 corresponde a su fuente original 74b2872. Su verificador histórico rechaza correctamente app.py posterior. followup.verify verifica los blobs históricos contra sus commits y limita la diferencia de app.py a esa importación, además de fijar las fuentes actuales en un recibo nuevo. No se modifica un recibo histórico para hacerlo pasar por evidencia de otra versión.
+
+Antes de la nueva pasada se publican dos regresiones, dos casos adicionales (vista previa con fuente y adjunto ausente en inglés), una generación de código y los ocho fallos simulados originales sobre v2. Una sola pasada por caso y UUID; sin reintentos. Salida de generador 128; mismas políticas de agentes y digests. Se repite solo lo que las correcciones y la verificación de regresión justifican. Los casos nuevos también están escritos con IA con exposición al código; no son validación independiente.
+
+El coordinador de evaluación se comprueba con el catálogo P1 activo. Los controles y el modelo son reales; solo la acción de captura se sustituye por una respuesta de lectura, identificada como tal, sin ejecutar el experimento. El pago permanece desautorizado. No se presenta ese control como validación de la captura real ni como aprobación del director. En v1 el módulo se había importado con el catálogo de demostración y el informe blocked era correcto para ese contexto.
+
+Todos los resultados desfavorables se publican. Se conserva la separación entre pruebas unitarias, fallos simulados, llamadas locales reales y las 418 respuestas del núcleo. La inspección de conexiones solo cubre este proceso Python, no los procesos del equipo. No se declaran calidad semántica, exactitud general del analista ni usabilidad validada por personas. Tras publicar el recibo: `.venv/bin/python -m evaluation.acceptance.followup run`; verificar sin inferir con `verify`.

@@ -22,7 +22,8 @@ from costing import attach_local_accounting
 from connections import connection_profiles
 from direct import DirectRequest, available_models, execute_direct
 from runtime_privacy import apply as guard_request, VERSION as PRIVACY_GUARD_VERSION, SHA as PRIVACY_GUARD_SHA
-from agent_workflow import WorkflowRequest, CoordinatorPolicy, run_workflow
+from agent_workflow import WorkflowRequest, CoordinatorPolicy
+from agent_workflow_runtime import run_workflow
 from evaluation_agent import EvaluationRequest, run_evaluation, QUALITY_FOLDER
 
 ROOT = Path(__file__).resolve().parent
