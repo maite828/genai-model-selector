@@ -1,0 +1,7 @@
+# Sensibilidad retrospectiva a los pesos
+
+Análisis descriptivo posterior a conocer P3, preparado para cubrir explícitamente OE7. No se presenta como preinscrito antes de abrir la prueba. Se fija antes del cálculo una malla de once pesos de calidad: 0, 0,1, …, 1; el peso de coste es el complemento. Se conservan las 75 solicitudes, la admisibilidad, el umbral 0,60, las exclusiones P2, los costes previstos, las utilidades recortadas y el desempate por coste e identificador. Se reutilizan las decisiones originales sin leer ni generar respuestas nuevas.
+
+Se exige reproducir exactamente las 75 elecciones originales en 0,50/0,50. Los extremos se contrastan con B2 y B1. Se informa, por punto, destino, abstención, cambios respecto a WSM, suma de costes previstos y margen de puntuación; se mantienen las cinco familias. Las 825 decisiones hipotéticas no son inferencias ni observaciones independientes. No se calcula una nueva significación estadística ni se elige un peso favorable. El perfil original permanece intacto y los nueve escenarios de coste conservan su propio alcance.
+
+La estimación económica comparte supuestos P1 y excluye el coste de los agentes. Las emisiones continúan desconocidas. La malla no calibra el estimador ni mide exactitud o ahorro futuros. Se comparan antes/después los diarios P2, P3 y P3-op; si cambian, se detiene el análisis. Una sola pasada registrada; se conserva el resultado. Ejecutar prepare tras confirmar el código en Git, publicar el recibo y ejecutar run.
