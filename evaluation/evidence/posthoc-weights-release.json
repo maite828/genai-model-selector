@@ -1,0 +1,34 @@
+{
+  "version": "posthoc-weight-analysis-release-v1",
+  "source_commit": "07f1f148f5bdfe0ce8d5ce0d30c4e9cc082d077a",
+  "created_at": "2026-12-03T22:46:42.240719+00:00",
+  "source_sha256": {
+    "evaluation/acceptance/posthoc_weights.py": "feab95d6ea5f004e4c75a88b89b402bcb85aeca402b14ace5318cde91a2133d7",
+    "evaluation/acceptance/POSTHOC_WEIGHTS.md": "f1d1e7d7b42d6eaf44e046c4752b24182237d9c1962ffd5eacd525682f592cae"
+  },
+  "decisions_sha256": "2dd8b1b8de94d691c3864d2e0797cab4e24a162229e35eb9a5eec78d5fcf98e0",
+  "core_journal_sha256": {
+    "data/experiment/post-P1/P2/capture-journal.jsonl": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7",
+    "data/experiment/post-P1/P3/capture-journal.jsonl": "ad9e7bbccef71e4597cb4f961e981cc9f008639fa705fd5f68e1cb712eaf2c42",
+    "data/experiment/post-P1/P3-op/capture-journal.jsonl": "4d8ffe7698f364aaa039f75a99cb04998f613ea775209b78df75f76a997e4763"
+  },
+  "quality_weight_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "declared_after_P3_outcomes_known": true,
+  "confirmatory_analysis": false,
+  "original_policy_changed": false,
+  "model_calls_authorized": false,
+  "scope": "Use original admissibility, utilities, clipping and deterministic tie-break. Change only hypothetical weights. No quality refit, new generation, policy adoption, environmental imputation or superiority selection.",
+  "private_release_sha256": "14a073c022b058816b1c59ab508b55db7798a166c5d743ff22e077d53e878ca1"
+}
