@@ -1,0 +1,35 @@
+{
+  "version": "software-review-release-v1",
+  "source_commit": "fc58211626f5581b24f89ee6ffdc9d62a7367b17",
+  "source_sha256": {
+    "app.py": "b7ace0d5d48103d83303705d1bd89ecc7447e385a140206be5332bf9912a98d3",
+    "router.py": "392e6aff553d1fe9448f280bd7f2b917208c310b6fff6db566129190add499bd",
+    "catalogue.py": "48e2fdc239d8ee1db97d68ce7d1069e4d105231a1ab47365795255ca1ea791ab",
+    "runtime_privacy.py": "850a0ecdaf2556bb08ac480418e0db43623e8672f944eeb43bdc9085f4b72da6",
+    "agent_workflow_runtime.py": "bf4528683162c67080ee6f3f1734d78325d53d40b5b48c85abf3f4a8cab4706c",
+    "src/main.js": "3e7dc3cdbf56f80d87817f3594cb917ebb822d933a747514a7df42380540d369",
+    "src/decision-presentation.js": "93fc4eb2687af3c3456284e95d2bee5e32aa2f1bf2091da5d93daa5e937edee2",
+    "index.html": "3d1994db811de6856ac9bfa23e62faf81a847a5e3facb71127acc540bbf19166",
+    "tests/decision-presentation.test.js": "16cbdfb9b8a5cd16071fa14d70c908b60b76bd7595ad6c8da67fb616c06a53ae",
+    "README.md": "32a2cd7231febc2ad9f0c6092f7e204c4fd4b0108af8e661c5a00787955f4bf0",
+    "requirements.lock": "608e6cbcb84665472693a73e6960ae5641edea742f1616fc4932004f28d27f49",
+    "requirements.qa.txt": "5bf9fd411b972b398f274f4d3495c2dca9bf6742ff5386290a4b5b7b9821bcea",
+    "package-lock.json": "e52d6881cfb65de75cf6fe8d93ff0dbfef7549e83deb61b420a8caadb731d4b8",
+    "run_local.py": "11aa031f433beaaa46fbd08322ae79f2ea9798f1e5de90be3d7079f5d0b3689e",
+    "operational_catalogue.py": "42196180a6ed1ccbbe567c691799cffd96421984c0eb39a91ed6c655f81da436",
+    "evaluation/acceptance/software_review.py": "a89f58c9d91faf263a8e983303516743bcc3f467b5bc8e8fa350e9f2bc0c59df",
+    "evaluation/acceptance/SOFTWARE_REVIEW.md": "84e2bc9010190b762b3d0d575f82699c40c2628cb14f1daffa1f1e059011b82a"
+  },
+  "created_at": "2026-12-03T22:24:52.344602+00:00",
+  "core_journal_sha256": {
+    "data/experiment/post-P1/P2/capture-journal.jsonl": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7",
+    "data/experiment/post-P1/P3/capture-journal.jsonl": "ad9e7bbccef71e4597cb4f961e981cc9f008639fa705fd5f68e1cb712eaf2c42",
+    "data/experiment/post-P1/P3-op/capture-journal.jsonl": "4d8ffe7698f364aaa039f75a99cb04998f613ea775209b78df75f76a997e4763"
+  },
+  "matrix_positions": 360,
+  "historical_agent_records": 12,
+  "new_model_calls_authorized": false,
+  "new_paid_calls_authorized": false,
+  "scope": "evaluation/acceptance/SOFTWARE_REVIEW.md",
+  "private_release_sha256": "5f903342799313f09096e42151c8c8f3c55a8ee2887dcd1b274c9fc8723dadd0"
+}
