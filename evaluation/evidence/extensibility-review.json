@@ -1,0 +1,41 @@
+{
+  "version": "extensibility-review-v1",
+  "source_commit": "f6ce98138c334e1c28846337008f280d459778de",
+  "source_sha256": {
+    "catalogue.py": "48e2fdc239d8ee1db97d68ce7d1069e4d105231a1ab47365795255ca1ea791ab",
+    "router.py": "392e6aff553d1fe9448f280bd7f2b917208c310b6fff6db566129190add499bd",
+    "operational_catalogue.py": "42196180a6ed1ccbbe567c691799cffd96421984c0eb39a91ed6c655f81da436",
+    "resources.py": "d93ff7bb98b64608136646baf5787ae168260efa143386047ffd8db98f29ea71",
+    "src/main.js": "3e7dc3cdbf56f80d87817f3594cb917ebb822d933a747514a7df42380540d369",
+    "index.html": "3d1994db811de6856ac9bfa23e62faf81a847a5e3facb71127acc540bbf19166",
+    "test_catalogue.py": "efdc90f8a458ddcd1a1b0edf8a9f72115650e90233e77b0a87acfd7cbf407005",
+    "test_router.py": "e159ed071f9a3d64e79f6733f4f8abebb69cb30ed866efa58408597ebe8124cf"
+  },
+  "architectural_review_complete": true,
+  "new_criterion_implemented": false,
+  "dynamic_plugin_extension_claimed": false,
+  "existing_targeted_tests": 18,
+  "targeted_tests_passed": true,
+  "existing_supported_criteria": [
+    "quality",
+    "cost",
+    "emissions"
+  ],
+  "extension_points": {
+    "sense_unit_provenance": "ModelEntry fields and Evidence; metrics and active_criteria validators in catalogue.py",
+    "normalization": "router.decide min-max and hard-coded quality benefit vs other cost directions",
+    "weights": "CRITERIA and effective_weights plus fixed WEIGHTS vectors",
+    "missingness": "router.evaluate required metrics; active missing emissions exclude candidates, disabled emissions remain None",
+    "trace": "Candidate values, normalized map, contributions, score and bounds in router.py",
+    "interface": "Fixed profile names, weights chart, metric labels and comparison columns in src/main.js and index.html",
+    "empirical_activation": "Operational catalogue source binding and frozen experiment receipts must be versioned separately"
+  },
+  "scope": "Review and regression of existing extension points only; arbitrary criterion addition is not configuration-only and has not been demonstrated by an added criterion. Frozen experimental sources unchanged.",
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "independent_review_parser_controls": {
+    "valid_synthetic_payload": 1,
+    "invalid_payloads_rejected": 10,
+    "human_annotations_created": 0
+  }
+}

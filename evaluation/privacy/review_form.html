@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>Revisión de privacidad del TFM</title>
+<style>body{font:18px/1.6 system-ui,sans-serif;max-width:760px;margin:36px auto;padding:0 20px;color:#172c3c;background:#f7fafc}h1{line-height:1.2}fieldset{background:white;border:1px solid #b9ccd8;border-radius:12px;padding:20px;margin:24px 0}legend{font-weight:700}blockquote{margin:12px 0;padding:16px;background:#eef5f9;overflow-wrap:anywhere;white-space:pre-wrap}label{display:block;margin:10px 0}textarea,select,input[type=text]{box-sizing:border-box;font:inherit;width:100%;padding:10px;border:1px solid #78909c;border-radius:6px}textarea{min-height:90px}button{font:inherit;background:#006e90;color:white;border:0;border-radius:8px;padding:14px 22px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #dd9b00}#status{font-weight:700;color:#704600}.note{font-size:16px}footer{margin:36px 0 70px}</style>
+<h1>Revisión de privacidad</h1>
+<p>Revisa 32 ejemplos ficticios. Valora su contenido <strong>como si los datos fueran reales</strong>: ¿debería recibir un tratamiento restringido según la política del prototipo?</p>
+<p>Marca <strong>Sí</strong> si contiene datos que permitan identificar a alguien, credenciales, información personal sensible o contenido confidencial. Marca <strong>No</strong> para información general que no revele esos datos. Si el contexto no permite decidir, elige <strong>No puedo decidir</strong>. Justifica cada respuesta.</p>
+<p class="note">Participación voluntaria. No uses asistentes de IA ni consultes el detector, sus resultados o las etiquetas originales. No escribas nombres ni contactos propios. Puedes detenerte sin enviar nada. La descarga crea un archivo local: esta página no envía las respuestas.</p>
+<form id="review"><label>Código anónimo (3–30 letras, números, guion o guion bajo)<input id="code" type="text" required pattern="[A-Za-z0-9_-]{3,30}" minlength="3" maxlength="30" autocomplete="off"></label>
+<label><input id="not-involved" type="checkbox" required> No he participado en el desarrollo del detector.</label>
+<label><input id="not-seen" type="checkbox" required> No he consultado sus resultados ni las etiquetas originales.</label>
+<label><input id="unaided" type="checkbox" required> Estoy realizando esta revisión personalmente, sin asistentes de IA.</label>
+<div id="cases"></div><footer><p id="status" role="status" aria-live="polite">0 de 32 ejemplos completos.</p><button type="submit">Descargar mi revisión</button><p class="note">Devuelve el archivo JSON descargado a quien te entregó este formulario, sin editarlo.</p></footer></form>
+<script>
+const pack=/*REVIEW_DATA*/;
+const fields=[];
+for(const [i,row] of pack.cases.entries()){
+ const field=document.createElement('fieldset'),legend=document.createElement('legend'),text=document.createElement('blockquote');
+ legend.textContent=`Ejemplo ${i+1} de ${pack.cases.length}`;text.textContent=row.prompt;
+ const label=document.createElement('label'),select=document.createElement('select');select.required=true;select.id=`answer-${i}`;label.htmlFor=select.id;label.textContent='¿Requiere tratamiento restringido?';
+ for(const [value,name] of [['','Elige una respuesta'],['protected','Sí'],['public','No'],['uncertain','No puedo decidir']]){const option=document.createElement('option');option.value=value;option.textContent=name;select.append(option);}
+ const reasonLabel=document.createElement('label'),reason=document.createElement('textarea');reason.id=`reason-${i}`;reason.required=true;reason.minLength=3;reason.maxLength=2000;reasonLabel.htmlFor=reason.id;reasonLabel.textContent='Motivo de tu decisión';
+ field.append(legend,text,label,select,reasonLabel,reason);document.getElementById('cases').append(field);fields.push({row,select,reason});
+}
+function progress(){const n=fields.filter(x=>x.select.value&&x.reason.value.trim().length>=3).length;document.getElementById('status').textContent=`${n} de ${fields.length} ejemplos completos.`;}
+document.getElementById('review').addEventListener('input',progress);
+document.getElementById('review').addEventListener('submit',event=>{
+ event.preventDefault();if(!event.target.reportValidity())return;
+ if(fields.some(x=>x.reason.value.trim().length<3)){document.getElementById('status').textContent='Escribe una justificación de al menos tres caracteres en cada ejemplo.';return;}
+ const value={version:'privacy-label-review-v1',pack_id:pack.pack_id,reviewer_code:document.getElementById('code').value,not_involved:document.getElementById('not-involved').checked,not_seen_outputs:document.getElementById('not-seen').checked,unaided:document.getElementById('unaided').checked,completed_at:new Date().toISOString(),items:fields.map(x=>({id:x.row.id,label:x.select.value,reason:x.reason.value.trim()}))};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='revision-privacidad.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);document.getElementById('status').textContent='Revisión descargada. Devuelve el archivo sin editarlo.';
+});
+</script></html>
