@@ -159,7 +159,14 @@
       "status": "runtime_v4_prospective_synthetic_pass_external_validation_pending",
       "evidence": "Diagnóstico nuevo v3: 64 casos, 16 TP, 16 FN, 6 FP y 26 TN; 1536/1536 políticas correctas no corrigen los falsos negativos. Refuerzo de entrada API v4 posterior al núcleo, sin cambiar fuentes históricas: 32 casos nuevos, 16 TP, 0 FN, 2 FP y 14 TN; 768/768 políticas y 384 despachos (356 bloqueos, 28 puertas interceptadas), cero casos protegidos a credenciales. Son datos sintéticos creados con IA con exposición al código, sin validación humana o externa. Transporte v3: 684 caminos bloqueados sin sockets, cuatro remotos forjados bloqueados, receptor positivo en loopback y dos inferencias locales en Ollama hijo contenido por macOS. El servidor ordinario y toda la máquina no están cubiertos; tasa global desconocida. Bloqueo v4 comprobado en navegador con caso ficticio sindical declarado público y autorizado: sin intentos de proveedor.",
       "deliverable": "Correcciones sobre desarrollo; batería independiente sellada, métricas del detector, pruebas de políticas y observación/contención de comunicaciones del cliente y Ollama.",
-      "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo."
+      "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo.",
+      "packet_transport_preparation": {
+        "release": "evaluation/evidence/privacy-packet-release.json",
+        "preflight": "evaluation/evidence/privacy-packet-preflight.json",
+        "live_capture_executed": false,
+        "new_model_calls": 0,
+        "next_action": "User runs network_probe.command in Terminal and authorizes the native capture tool. Independent label review and global ordinary-runtime validation remain open."
+      }
     },
     {
       "id": "C08",

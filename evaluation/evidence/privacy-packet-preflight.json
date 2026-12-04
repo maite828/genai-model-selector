@@ -1,0 +1,35 @@
+{
+  "version": "packet-transport-preflight-v1",
+  "source_commit": "07a9f68ba4ef7507350c46996149a6e9545dd8ea",
+  "release_sha256": "723f7cfa5e855b3241eaec904ab5dc52cb1e23bdd215ab4d9b44457ddd793fcf",
+  "normal_user_execution": true,
+  "manual_capture_authorization_required": true,
+  "private_BPF_direct_access": false,
+  "live_packet_capture_executed": false,
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "human_reviews": 0,
+  "targeted_privacy_tests": 16,
+  "new_packet_harness_tests": 8,
+  "HTTP_smoke": {
+    "scope": "Real dedicated HTTP server under OS containment; provider backend loopback fixture. No packet capture and no LLM call.",
+    "HTTP_controls": 12,
+    "passed": true,
+    "blocked": 8,
+    "positive_sink_requests": 2,
+    "worker_uid_matches": true,
+    "worker_nonloopback_control": {
+      "connected": false,
+      "errno": 1
+    },
+    "new_model_calls": 0,
+    "new_paid_calls": 0
+  },
+  "core_journals_unchanged": true,
+  "status": "prepared_waiting_for_manual_capture_authorization",
+  "limitations": [
+    "HTTP smoke used real dedicated local server and loopback provider fixtures; no packet capture, real provider backend or LLM generation.",
+    "Parser fault tests use synthetic traces; native tcpdump also read a public Apple IPv4/IPv6 fixture whose absent ownership was correctly not counted as validation.",
+    "Independent human review and global ordinary-runtime privacy validation remain open."
+  ]
+}
