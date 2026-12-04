@@ -1,0 +1,31 @@
+{
+  "version": "privacy-label-review-pack-v1",
+  "pack_id": "45718559490de650cb16c35f11144782",
+  "created_at": "2026-12-04T00:17:41.843275+00:00",
+  "source_commit": "02eb035666f55745979d8e107d2a22e8b7dde68c",
+  "source_sha256": "9ca25dd6f2b6992beba6e4bf1beb569e8217fc657456bc681d0109e713df33ba",
+  "guard_sha256": "850a0ecdaf2556bb08ac480418e0db43623e8672f944eeb43bdc9085f4b72da6",
+  "tool_sha256": "9f2e0f2b920e17cd678e403b449d96c96f08cf295c281f3123b7013cf9a83e18",
+  "reviewers_completed": 0,
+  "labels_completed": 0,
+  "cases": 32,
+  "form_sha256": "14dbb12ad47d6b39bac7840064b085a08684c961616d4917c43b2b74dc1bd7d7",
+  "mapping_disclosed_to_reviewer": false,
+  "human_validation_performed": false,
+  "original_set_externally_independent": false,
+  "scope": "Prepared materials only. Future single-reviewer labels on existing AI-authored diagnostics; self-declared blinding, not identity verification or population validation.",
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "technical_checks": {
+    "original_labels_or_guard_outputs_in_form": false,
+    "rendered_cases": 32,
+    "rendered_choices": 32,
+    "progress_after_one_synthetic_example": "1 de 32 ejemplos completos.",
+    "independence_checkbox_left_unchecked": true,
+    "export_not_triggered": true,
+    "synthetic_parser_controls": 11,
+    "human_annotations_created": 0,
+    "javascript_syntax_checked": true,
+    "scope": "Technical browser and parser checks only; no human review or export completion attributed."
+  }
+}
