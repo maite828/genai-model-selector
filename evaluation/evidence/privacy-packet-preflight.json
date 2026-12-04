@@ -31,5 +31,12 @@
     "HTTP smoke used real dedicated local server and loopback provider fixtures; no packet capture, real provider backend or LLM generation.",
     "Parser fault tests use synthetic traces; native tcpdump also read a public Apple IPv4/IPv6 fixture whose absent ownership was correctly not counted as validation.",
     "Independent human review and global ordinary-runtime privacy validation remain open."
-  ]
+  ],
+  "verified_ci": {
+    "source_commit": "07a9f68ba4ef7507350c46996149a6e9545dd8ea",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/maite828/genai-model-selector/actions/runs/47376259030",
+    "scope": "Automatic tests/build of the preparation code; no administrator capture or live model inference."
+  }
 }
