@@ -1,0 +1,36 @@
+{
+  "version": "packet-v2-preflight",
+  "source_commit": "22b63352028347c7111794ae5a88e2a1b9347865",
+  "release_sha256": "07ebb6f2f0ae323a07f9fa4c7139423bbb3b95bdaf835f72db4b33be416f58b8",
+  "supersedes_preparation_only": "evaluation/evidence/privacy-packet-preflight.json",
+  "v1_failure_retained": "evaluation/evidence/privacy-packet-launcher-failure.json",
+  "status": "prepared_waiting_for_capture_authorization_in_Terminal",
+  "local_privacy_tests_passed": 21,
+  "native_privilege_boundary_regression_passed": true,
+  "real_HTTP_smoke": {
+    "scope": "Controller outside sandbox with Python socket guard; actual dedicated API and Ollama separately OS-contained. Real HTTP, loopback provider fixtures, no generation or packet capture.",
+    "HTTP_controls": 12,
+    "passed": true,
+    "blocked": 8,
+    "public_sink_controls": 2,
+    "worker_uid_matches": true,
+    "ollama_uid_matches": true,
+    "worker_nonloopback_OS_control": {
+      "connected": false,
+      "errno": 1
+    },
+    "isolated_Ollama_metadata_reachable": true,
+    "sudo_outside_sandbox_exec_started": true,
+    "sudo_authorization_cached": false,
+    "new_model_calls": 0,
+    "new_paid_calls": 0,
+    "live_packet_capture": false
+  },
+  "capture_executed": false,
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "human_reviews": 0,
+  "core_journals_unchanged": true,
+  "controller_boundary": "Python socket audit, outside OS sandbox; not equivalent to OS containment.",
+  "API_and_Ollama_boundary": "Each child launched with original local-only.sb, user UID, descendants inherit containment."
+}

@@ -161,11 +161,12 @@
       "deliverable": "Correcciones sobre desarrollo; batería independiente sellada, métricas del detector, pruebas de políticas y observación/contención de comunicaciones del cliente y Ollama.",
       "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo.",
       "packet_transport_preparation": {
-        "release": "evaluation/evidence/privacy-packet-release.json",
-        "preflight": "evaluation/evidence/privacy-packet-preflight.json",
+        "release": "evaluation/evidence/privacy-packet-v2-release.json",
+        "preflight": "evaluation/evidence/privacy-packet-v2-preflight.json",
+        "historical_launcher_failure": "evaluation/evidence/privacy-packet-launcher-failure.json",
         "live_capture_executed": false,
         "new_model_calls": 0,
-        "next_action": "User runs network_probe.command in Terminal and authorizes the native capture tool. Independent label review and global ordinary-runtime validation remain open."
+        "next_action": "User runs network_probe_v2.command in Terminal. Capture stays outside OS containment; API and Ollama remain inside. Independent labels and global ordinary-runtime validation stay open."
       }
     },
     {
