@@ -1,0 +1,15 @@
+{
+  "version": "packet-launcher-v1-failure",
+  "reported_on": "2026-12-05",
+  "source": "User-provided Terminal traceback plus local absence of started/services/capture artifacts.",
+  "release_sha256": "723f7cfa5e855b3241eaec904ab5dc52cb1e23bdd215ab4d9b44457ddd793fcf",
+  "source_commit": "07a9f68ba4ef7507350c46996149a6e9545dd8ea",
+  "stage": "authorization_check_before_started_marker",
+  "exception": "PermissionError: [Errno 1] Operation not permitted: /usr/bin/sudo",
+  "cause": "sudo was executed inside the OS containment profile.",
+  "live_capture_started": false,
+  "model_calls": 0,
+  "paid_calls": 0,
+  "core_journals_unchanged": true,
+  "record_replaced": false
+}
