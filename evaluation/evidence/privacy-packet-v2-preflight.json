@@ -32,5 +32,11 @@
   "human_reviews": 0,
   "core_journals_unchanged": true,
   "controller_boundary": "Python socket audit, outside OS sandbox; not equivalent to OS containment.",
-  "API_and_Ollama_boundary": "Each child launched with original local-only.sb, user UID, descendants inherit containment."
+  "API_and_Ollama_boundary": "Each child launched with original local-only.sb, user UID, descendants inherit containment.",
+  "verified_ci": {
+    "source_commit": "22b63352028347c7111794ae5a88e2a1b9347865",
+    "conclusion": "success",
+    "url": "https://github.com/maite828/genai-model-selector/actions/runs/47567510822",
+    "scope": "Automatic tests/build. Native macOS boundary tests separately passed locally; no real privileged capture or model inference."
+  }
 }
