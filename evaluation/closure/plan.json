@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "memory_verified_private_package_renewal_in_progress",
-      "evidence": "Memoria de 93 páginas, 72 referencias y 98 entradas de índices contrastadas. Veinte páginas con cambios de cuerpo inspeccionadas; 73 cuerpos idénticos a la revisión anterior. Estilos, campos y márgenes preservados. Captura PKTAP v2 incorporada sin cambiar el núcleo. Renovación del paquete privado en curso; revisión académica, validación independiente y medición ambiental comparable pendientes.",
+      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
+      "evidence": "Memoria de 93 páginas: 72 referencias y 98 entradas de índices contrastadas. Veinte páginas con cambios de cuerpo inspeccionadas; 73 cuerpos idénticos a la revisión anterior. Estilos, campos y márgenes preservados. Captura PKTAP v2 incorporada sin cambiar el núcleo. ZIP privado de 406 ficheros manifestados más manifiesto, bundle Git y originales: integridad y restauración en carpeta nueva verificadas, incluidos P1/P2/P3/P3-op, agentes y captura de paquetes. Sin nuevas inferencias ni pago durante la verificación. Revisión académica, validación independiente y medición ambiental comparable pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }

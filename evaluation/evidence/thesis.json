@@ -929,11 +929,11 @@
   "delivery_package": {
     "evidence": "evaluation/evidence/delivery-package.json",
     "archive_name": "TFM_Echeverry_Torres_paquete_entrega.zip",
-    "archive_sha256": "39519bedf23f74ad541ca76a66d7794d50185f00daf2bf03ec1613d02275606c",
-    "source_commit": "7b9775888cce970b0c7bb0f07200180e5e1c9724",
+    "archive_sha256": "e999de6d14dbbfe14cda3c9bb0ce08dba026bf34df041e0551c19454537251a9",
+    "source_commit": "c9e2761ac9501da08e1bdfa33d314a2788db8a48",
     "source_cut_precedes_final_packaging_receipt": true,
     "public_upload": false,
-    "status": "renewing_after_packet_capture"
+    "status": "restored_and_integrity_verified"
   },
   "packet_transport_v2": {
     "result": "evaluation/evidence/privacy-packet-v2-transport.json",
