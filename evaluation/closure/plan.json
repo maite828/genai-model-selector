@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "7572426ca6d3ee78b52945705dd2a3210dae3ca439e6c5bf3c006c84bfbcb477",
+  "source_document_sha256": "8f66d5848f69d9d79a7a01eacec4e21549c7133c6728daed571f409eb5a9904b",
   "core": {
     "generators": 2,
     "families": 5,
@@ -156,17 +156,19 @@
         "RP-03",
         "RP-04"
       ],
-      "status": "runtime_v4_prospective_synthetic_pass_external_validation_pending",
-      "evidence": "Diagnóstico nuevo v3: 64 casos, 16 TP, 16 FN, 6 FP y 26 TN; 1536/1536 políticas correctas no corrigen los falsos negativos. Refuerzo de entrada API v4 posterior al núcleo, sin cambiar fuentes históricas: 32 casos nuevos, 16 TP, 0 FN, 2 FP y 14 TN; 768/768 políticas y 384 despachos (356 bloqueos, 28 puertas interceptadas), cero casos protegidos a credenciales. Son datos sintéticos creados con IA con exposición al código, sin validación humana o externa. Transporte v3: 684 caminos bloqueados sin sockets, cuatro remotos forjados bloqueados, receptor positivo en loopback y dos inferencias locales en Ollama hijo contenido por macOS. El servidor ordinario y toda la máquina no están cubiertos; tasa global desconocida. Bloqueo v4 comprobado en navegador con caso ficticio sindical declarado público y autorizado: sin intentos de proveedor.",
+      "status": "runtime_v4_and_contained_packet_observation_verified_independent_detector_and_ordinary_runtime_pending",
+      "evidence": "Diagnóstico nuevo v3: 64 casos, 16 TP, 16 FN, 6 FP y 26 TN; 1536/1536 políticas correctas no corrigen los falsos negativos. Refuerzo de entrada API v4 posterior al núcleo, sin cambiar fuentes históricas: 32 casos nuevos, 16 TP, 0 FN, 2 FP y 14 TN; 768/768 políticas y 384 despachos (356 bloqueos, 28 puertas interceptadas), cero casos protegidos a credenciales. Son datos sintéticos creados con IA con exposición al código, sin validación humana o externa. Transporte v3: 684 caminos bloqueados sin sockets, cuatro remotos forjados bloqueados, receptor positivo en loopback y dos inferencias locales en Ollama hijo contenido por macOS. El servidor ordinario y toda la máquina no están cubiertos; tasa global desconocida. Bloqueo v4 comprobado en navegador con caso ficticio sindical declarado público y autorizado: sin intentos de proveedor. PKTAP v2 completado: 1.049 registros atribuidos loopback, cero descartes declarados, ocho bloqueos, dos controles públicos locales, dos selecciones y dos generaciones internas. Reconciliación de originales correcta; núcleo intacto y sin pago. Alcance contenido; no valida el detector ni todo el entorno ordinario.",
       "deliverable": "Correcciones sobre desarrollo; batería independiente sellada, métricas del detector, pruebas de políticas y observación/contención de comunicaciones del cliente y Ollama.",
       "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo.",
       "packet_transport_preparation": {
         "release": "evaluation/evidence/privacy-packet-v2-release.json",
         "preflight": "evaluation/evidence/privacy-packet-v2-preflight.json",
         "historical_launcher_failure": "evaluation/evidence/privacy-packet-launcher-failure.json",
-        "live_capture_executed": false,
-        "new_model_calls": 0,
-        "next_action": "User runs network_probe_v2.command in Terminal. Capture stays outside OS containment; API and Ollama remain inside. Independent labels and global ordinary-runtime validation stay open."
+        "live_capture_executed": true,
+        "new_model_calls": 2,
+        "next_action": "Independent human label review and global ordinary-runtime observation remain open; no replay of the completed contained protocol.",
+        "result": "evaluation/evidence/privacy-packet-v2-transport.json",
+        "audit": "evaluation/evidence/privacy-packet-v2-audit.json"
       }
     },
     {
@@ -263,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
-      "evidence": "Memoria de 91 páginas: 72 referencias, 98 entradas de índices, estilos/campos/márgenes preservados. 44 páginas modificadas inspeccionadas y 47 idénticas a la revisión anterior. Sensibilidad post hoc registrada sin nuevas inferencias. ZIP privado de 366 ficheros manifestados más manifiesto, bundle Git y originales: restauración en carpeta nueva y recibos P1/P2/P3/P3-op verificados; sin pago. Lectura e interpretación final de los autores/director y depósito no atribuidos. Privacidad externa, medición ambiental comparable y calibración humana siguen abiertas.",
+      "status": "memory_verified_private_package_renewal_in_progress",
+      "evidence": "Memoria de 93 páginas, 72 referencias y 98 entradas de índices contrastadas. Veinte páginas con cambios de cuerpo inspeccionadas; 73 cuerpos idénticos a la revisión anterior. Estilos, campos y márgenes preservados. Captura PKTAP v2 incorporada sin cambiar el núcleo. Renovación del paquete privado en curso; revisión académica, validación independiente y medición ambiental comparable pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -317,7 +319,7 @@
     "start_P3": "P1/P2 completed; evaluation provenance accepted; catalogue, bounds, profile, B1/B2, hypotheses and materials frozen.",
     "deliver": "Experimental results or explicit non-evaluability supported; software acceptance evidence and complete coherent memory checked."
   },
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-05",
   "prospective_extension": {
     "reasoning_only_remote": true,
     "additional_P1": 20,

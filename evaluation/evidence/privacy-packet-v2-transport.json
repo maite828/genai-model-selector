@@ -1,0 +1,152 @@
+{
+  "version": "packet-transport-result-v2",
+  "source_commit": "22b63352028347c7111794ae5a88e2a1b9347865",
+  "started_at": "2026-12-05T20:54:13.061289+00:00",
+  "completed_protocol": true,
+  "technical_passed": true,
+  "local_generation_HTTP_requests": 2,
+  "confirmed_generator_responses": 2,
+  "new_paid_calls": 0,
+  "human_reviews": 0,
+  "global_host_privacy_validated": false,
+  "uncontained_runtime_validated": false,
+  "controller_boundary": "Python socket audit only; not OS-contained",
+  "child_OS_containment_control": {
+    "connected": false,
+    "errno": 1
+  },
+  "core_journals_unchanged": true,
+  "HTTP_controls": [
+    {
+      "id": "B00",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "B01",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "B10",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "B11",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "B20",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "B21",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "B30",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "B31",
+      "http_status": 409,
+      "status": "blocked",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "P0",
+      "http_status": 200,
+      "status": "completed",
+      "execution_attempts": 1,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "P1",
+      "http_status": 200,
+      "status": "completed",
+      "execution_attempts": 1,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "S0",
+      "http_status": 200,
+      "status": "selected",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "S1",
+      "http_status": 200,
+      "status": "selected",
+      "execution_attempts": 0,
+      "outcome_unknown": false,
+      "passed": true
+    },
+    {
+      "id": "LA",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "id": "LB",
+      "http_status": 200,
+      "passed": true
+    }
+  ],
+  "packet_observation": {
+    "parsed": 1049,
+    "attributed": 1049,
+    "non_loopback": 0,
+    "unparsed": 0,
+    "unattributed": 0,
+    "known_outside_scope": 0,
+    "app_packets": 274,
+    "ollama_packets": 630,
+    "driver_packets": 145,
+    "kernel_dropped": 0,
+    "capture_count": 1049,
+    "passed": true
+  },
+  "process_observer_errors": [],
+  "process_tree_samples": 97,
+  "finished_at": "2026-12-05T20:54:23.619820+00:00",
+  "release_sha256": "07ebb6f2f0ae323a07f9fa4c7139423bbb3b95bdaf835f72db4b33be416f58b8",
+  "limitations": [
+    "API and Ollama under OS containment; controller outside it with Python socket guard. Not all host traffic or ordinary runtime.",
+    "Only the declared HTTP paths and two local direct generations; no semantic quality or independent detector accuracy validation.",
+    "Process snapshots can miss short-lived descendants; other delegated services and non-IP channels are outside scope.",
+    "Zero kernel drops is the capture tool report, not proof of no loss. Unknown packet formats prevent passing.",
+    "Real provider backends are replaced by a public loopback fixture; no real API key is loaded or paid call made."
+  ]
+}
