@@ -1,19 +1,20 @@
 {
-  "version": "TFM-delivery-package-verification-v2",
-  "source_commit": "c9e2761ac9501da08e1bdfa33d314a2788db8a48",
+  "version": "TFM-delivery-package-verification-v3",
+  "source_commit": "b91c7bd96078b47a011d199b550b13acdc2c05d2",
   "functional_code_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
-  "document_sha256": "8f66d5848f69d9d79a7a01eacec4e21549c7133c6728daed571f409eb5a9904b",
+  "document_sha256": "496c79d06bfe8f33a6b58c91e176d1439ee69e29d0b34800b785794ad11e50bb",
   "document_pages": 93,
   "archive_name": "TFM_Echeverry_Torres_paquete_entrega.zip",
-  "archive_sha256": "e999de6d14dbbfe14cda3c9bb0ce08dba026bf34df041e0551c19454537251a9",
-  "archive_bytes": 6583300,
-  "manifest_sha256": "6148a176d5d01e0e73f68634144f66175c4abbf2c2793b6430b0fcc052efdc4d",
-  "manifest_files": 406,
-  "archive_entries": 407,
+  "archive_sha256": "f9d74107a1fff37da0f4425689a959722821d5c50f620e128eb80456057c01b1",
+  "archive_bytes": 6818067,
+  "manifest_sha256": "1cbb2243b64a8aa7b9a0c47565d91abef1ea427522a7c0f93df970f75930d930",
+  "manifest_files": 523,
+  "archive_entries": 524,
   "archive_CRC_and_all_file_sha256_verified": true,
   "bundle_verified": true,
   "restored_in_fresh_directory": true,
   "restore_checks": {
+    "complementary_corpus_verified": true,
     "packet_raw_records_reconciled": true,
     "evidence_verified": true,
     "P1_rated": 200,
@@ -58,6 +59,8 @@
     "Bundle code cut precedes this final packaging receipt; functional source is unchanged."
   ],
   "secret_scan_scope": "Known API-key prefix patterns and file allowlist; not a claim of exhaustive secret detection.",
-  "packet_transport_audit": "evaluation/evidence/privacy-packet-v2-audit.json",
-  "packet_diagnostic_local_generations_outside_core": 2
+  "complementary_corpus_evidence": "evaluation/evidence/arturo-corpus.json",
+  "complementary_corpus_requests": 315,
+  "complementary_kappa_verified": false,
+  "new_model_calls_preparing_package": 0
 }

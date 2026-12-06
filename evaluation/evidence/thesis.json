@@ -944,11 +944,11 @@
   "delivery_package": {
     "evidence": "evaluation/evidence/delivery-package.json",
     "archive_name": "TFM_Echeverry_Torres_paquete_entrega.zip",
-    "archive_sha256": "e999de6d14dbbfe14cda3c9bb0ce08dba026bf34df041e0551c19454537251a9",
-    "source_commit": "c9e2761ac9501da08e1bdfa33d314a2788db8a48",
+    "archive_sha256": "f9d74107a1fff37da0f4425689a959722821d5c50f620e128eb80456057c01b1",
+    "source_commit": "b91c7bd96078b47a011d199b550b13acdc2c05d2",
     "source_cut_precedes_final_packaging_receipt": true,
     "public_upload": false,
-    "status": "renewing_after_complementary_integration"
+    "status": "restored_and_integrity_verified"
   },
   "packet_transport_v2": {
     "result": "evaluation/evidence/privacy-packet-v2-transport.json",
