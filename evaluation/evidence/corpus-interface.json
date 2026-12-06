@@ -1,0 +1,79 @@
+{
+  "version": "complementary-corpus-interface-v1",
+  "date_local": "2026-12-06",
+  "source_commit": "7545364545addb0cb790ff80d46200e909cc7830",
+  "source_files_sha256": {
+    "index.html": "bde96a042fe698db05c25b7c86a82a976bdb0529b6696bd11f73845ea7f5ecf0",
+    "src/main.js": "5e71a19a6d316f4567b027506a8faf6cc90fbc8e1cb684623da04746b03df51e",
+    "src/complementary-evidence.js": "01b48c7327944b08d906a2382761eb34babc9c2a5f7ef27f3d90c05c239df560",
+    "src/style.css": "36bc482e7eebe679d1e0cd25e24c4429c3f7df11312b7b6b55d63167658c8f0a",
+    "tests/complementary-evidence.test.js": "319bea322f8d3cad70beca14d6b10fec7147d9a40ddd65c070a9354f077badf3"
+  },
+  "evidence": "evaluation/evidence/arturo-corpus.json",
+  "summary_type": "Documented static receipt, separate from live core progress; opening it does not re-audit private originals.",
+  "javascript_tests": {
+    "passed": 25,
+    "failed": 0,
+    "suite_log_sha256": "c37d4e345f4a122c23a6bf1635ce326713b107cbe35ef83dd045ab479b6510d7"
+  },
+  "production_build_passed": true,
+  "browser_checks": {
+    "desktop": {
+      "viewport_px": 1280,
+      "document_px": 1280,
+      "corpus_width_px": 984
+    },
+    "mobile": {
+      "viewport_px": 375,
+      "document_px": 375,
+      "corpus_width_px": 339,
+      "download_width_px": 168.734375
+    },
+    "horizontal_overflow": false,
+    "personal_attributions_in_rendered_page": false,
+    "expand_collapse_methodology_passed": true,
+    "primary_counts": [
+      315,
+      120,
+      40
+    ],
+    "detector_counts": {
+      "TP": 60,
+      "FN": 0,
+      "FP": 4,
+      "TN": 56
+    },
+    "reference_assertions": 122,
+    "core_status_separately_visible": true,
+    "console_errors": [],
+    "download": {
+      "browser": "Chrome",
+      "filename": "corpus-complementario-resumen.json",
+      "download_sha256": "945432cf438dddaab2851f1a499a63683c2ebc90257733fc1915cce8415ed582",
+      "asset_sha256": "945432cf438dddaab2851f1a499a63683c2ebc90257733fc1915cce8415ed582",
+      "public_receipt_sha256": "945432cf438dddaab2851f1a499a63683c2ebc90257733fc1915cce8415ed582",
+      "parsed_json_equals_public_receipt": true,
+      "download_bytes_equal_served_asset": true
+    },
+    "browser_automation_limitations": [
+      "The in-app browser download event and downloadMedia instrumentation timed out; actual Chrome download and the saved file were then verified."
+    ]
+  },
+  "core_verification": {
+    "core_journal_hashes": {
+      "data/experiment/post-P1/P2/capture-journal.jsonl": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7",
+      "data/experiment/post-P1/P3/capture-journal.jsonl": "ad9e7bbccef71e4597cb4f961e981cc9f008639fa705fd5f68e1cb712eaf2c42",
+      "data/experiment/post-P1/P3-op/capture-journal.jsonl": "4d8ffe7698f364aaa039f75a99cb04998f613ea775209b78df75f76a997e4763"
+    },
+    "app_sha256": "b7ace0d5d48103d83303705d1bd89ecc7447e385a140206be5332bf9912a98d3",
+    "agent_followup_verified": true,
+    "corpus_audit_equals_receipt": true,
+    "new_model_calls": 0,
+    "new_paid_calls": 0
+  },
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "new_human_reviews": 0,
+  "SUS_performed": false,
+  "independent_validation_claimed": false
+}

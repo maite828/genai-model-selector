@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "496c79d06bfe8f33a6b58c91e176d1439ee69e29d0b34800b785794ad11e50bb",
+  "source_document_sha256": "6d1584bf60795539db994244d005e82e6c82f8c4c21f3e5f4afcf623b413ae57",
   "core": {
     "generators": 2,
     "families": 5,
@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
-      "evidence": "Memoria de 93 páginas: 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Corpus complementario de Arturo incorporado con procedencia, auditoría de 315 casos, diagnóstico del detector sobre 120 y calibración de 40 soluciones de referencia (122 comprobaciones). Sin alterar el núcleo. ZIP privado de 523 ficheros manifestados más manifiesto: integridad y restauración en carpeta nueva verificadas, incluidos los originales del corpus, P1/P2/P3/P3-op, agentes y captura de paquetes. Sin nuevas inferencias ni pago durante la integración. Revisión académica, validación independiente y medición ambiental comparable pendientes.",
+      "status": "memory_verified_private_package_renewal_in_progress",
+      "evidence": "Memoria de 93 páginas revisada: redacción académica, corpus genérico y panel de Evaluación documentado. 98 entradas de índices, estilos, campos y márgenes preservados. 25 comprobaciones JavaScript y build correctos; panel en escritorio y móvil, descarga JSON verificada en Chrome. Sin cambios en los resultados experimentales. Paquete privado en renovación.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
