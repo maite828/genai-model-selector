@@ -11,7 +11,7 @@ export function decisionPresentation(record) {
   if(workflow==='failed' || ['failed','blocked'].includes(record.execution?.status))return {kind:'failed',badge:'No completado',title:'Proceso no completado',eyebrow:'PROCESO NO COMPLETADO'};
   if(record.execution?.status==='completed')return {kind:'completed',badge:'Generación terminada',title:'Generación terminada',eyebrow:'GENERACIÓN TERMINADA'};
   if(record.selected)return {kind:'selected',badge:'Modelo seleccionado',title:'Modelo seleccionado',eyebrow:'RESULTADO DE LA SELECCIÓN'};
-  return {kind:'abstained',badge:'Abstención',title:'Abstención',eyebrow:'SIN CANDIDATOS ADMISIBLES'};
+  return {kind:'abstained',badge:'Sin modelo admisible',title:'No hay un modelo que cumpla las condiciones',eyebrow:'SIN CANDIDATOS ADMISIBLES'};
 }
 export function qualityReference(value) {
   return typeof value==='number' && Number.isFinite(value)?value.toLocaleString('es-ES',{minimumFractionDigits:3,maximumFractionDigits:3}):'N/D';

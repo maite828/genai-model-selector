@@ -1,5 +1,7 @@
 import {createIcons, Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck} from 'lucide';
 import './style.css';
+import './usability.css';
+import {phaseMarkup} from './evaluation-summary.js';
 import {executionFailure} from './execution-feedback.js';
 import {formatResponse} from './response-format.js';
 import {decisionPresentation,rankingObserved,qualityReference,sampleLabel} from './decision-presentation.js';
@@ -28,14 +30,14 @@ function configuredTarget(candidate){
 }
 function providerMarkup(){
   const local=Object.values(config.bindings).filter(Boolean);
-  let html=`<article class="provider-item"><h3>Ollama <span class="badge success">Local</span></h3><p>${escape(local.join(' · ') || 'Sin modelos vinculados')}</p><small>Destinos locales vinculados. Disponibilidad comprobable en Catálogo.</small></article>`;
+  let html=`<article class="provider-item"><h3>Ollama <span class="badge success">Local</span></h3><p>${escape(local.join(' · ') || 'Sin modelos vinculados')}</p><small>Destinos locales vinculados. Consulta su disponibilidad en «Modelos».</small></article>`;
   for(const entry of config.connection_profiles || []){
     if(!entry.providers.length && entry.state!=='invalid')continue;
     const models=entry.providers.map(p=>p.model).join(' · ');
     const executable=entry.active && entry.providers.some(p=>p.ready);
     const test=entry.active && entry.providers.some(p=>p.connection_test_ready);
     const state=entry.state==='invalid'?'Configuración no válida':!entry.active?'Perfil no activo':executable?'Ejecución habilitada':test?'Solo prueba de conexión':'Ejecución no habilitada';
-    const reason=entry.state==='invalid'?'Revisar la configuración local.':!entry.active?'Fuera del perfil WSM de esta sesión. Se puede probar desde Ejecución directa.':executable?'Sujeto a privacidad, presupuesto y restricciones.':entry.providers.some(p=>p.blockers.includes('empirical_catalogue_not_bound'))?'La selección remota requiere un catálogo empírico validado. Para probarlo, usa Ejecución directa.':'Revisar credenciales, plan y presupuesto de este perfil.';
+    const reason=entry.state==='invalid'?'Revisar la configuración local.':!entry.active?'Fuera del perfil WSM de esta sesión. Se puede probar desde «Probar modelo».':executable?'Sujeto a privacidad, presupuesto y restricciones.':entry.providers.some(p=>p.blockers.includes('empirical_catalogue_not_bound'))?'La selección remota requiere un catálogo empírico validado. Para probarlo, usa «Probar modelo».':'Revisar credenciales, plan y presupuesto de este perfil.';
     const budget=entry.state==='invalid'?'':entry.mode==='free_only'?'Plan gratuito · API: 0 €':entry.budget_eur==null?'Sin límite total configurado · API de pago':`Tope autorizado del proyecto: ${fmt(entry.budget_eur,2)} €; no indica saldo disponible.`;
     html+=`<article class="provider-item"><h3>${escape(entry.label)} <span class="badge ${executable?'success':'neutral'}">${state}</span></h3><p>${escape(models)}</p><small>${reason} ${budget}</small></article>`;
   }
@@ -77,11 +79,12 @@ function updateForm() {
   $('char-count').textContent=$('prompt').value.length.toLocaleString('es-ES')+' / 20.000';
   $('quality-value').textContent=qualityReference(Number($('min-quality').value)/100);
   $('min-quality').setAttribute('aria-valuetext',$('quality-value').textContent+' en escala de 0 a 1');
-  $('output-budget-note').textContent='Salida máxima: '+fmt(Number($('tokens').value),0)+' tokens · Ajustable en opciones avanzadas.';
+  $('output-budget-note').textContent='Salida máxima: '+fmt(Number($('tokens').value),0)+' tokens. Una respuesta larga puede alcanzar este límite.';
+  $('privacy-help').textContent=$('privacy').value==='public'?'Los destinos remotos requieren autorización en «Preferencias de selección».':'Los datos internos y sensibles se procesan solo con modelos locales.';
   document.querySelectorAll('[data-profile="emissions"]').forEach(button=>button.disabled=busy || (config && !config.active_criteria.includes('emissions')));
 }
 function invalidate() {
-  current=null;responseText='';$('answer-card').hidden=true;$('copy-status').textContent='';$('decision-details').open=false;$('run-progress').hidden=true;$('decision').innerHTML=emptyDecision;$('decision-status').textContent='Pendiente';
+  current=null;$('result-placeholder').hidden=false;responseText='';$('answer-card').hidden=true;$('copy-status').textContent='';$('decision-details').open=false;$('run-progress').hidden=true;$('decision').innerHTML=emptyDecision;$('decision-status').textContent='Pendiente';
   $('decision-status').className='badge neutral';$('export').disabled=true;
   $('execution').hidden=true;$('response').hidden=true;$('response').textContent='';$('error').hidden=true;
   updateForm();renderTable();
@@ -100,11 +103,12 @@ function renderTable() {
 function renderDecision() {
   const r=current, c=r.selected, failure=executionFailure(r), presentation=decisionPresentation(r), ranked=rankingObserved(r);
   $('decision-status').textContent=failure?failure.badge:presentation.badge;
-  $('decision-details').open=!!failure || !!r.clarification || r.agent?.status==='failed';
+  $('result-placeholder').hidden=true;
+  $('decision-details').open=!c || !r.execution || !!failure || !!r.clarification || r.agent?.status==='failed';
   $('decision-status').className='badge '+(c && !failure?'success':'warning');
   const allowed=r.candidates.filter(x=>x.eligible).length;
   $('decision').innerHTML=`<div class="winner"><p class="eyebrow">${failure?failure.eyebrow:c?'RESULTADO DE LA SELECCIÓN':presentation.eyebrow}</p>
-    <h3>${failure?failure.title:c?escape(c.name):escape(presentation.title)}</h3><p>${failure?escape(failure.message):c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.clarification?escape(r.clarification.message):r.agent?.status==='failed'?'El agente local no ha podido completar el análisis. Puedes declarar el tipo de tarea y desactivar el agente.':r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha ejecutado un modelo generador.'}</p></div>
+    <h3>${failure?failure.title:c?escape(c.name):escape(presentation.title)}</h3><p>${failure?escape(failure.message):c?`${r.execution?.fallback_used?'Alternativa local tras un intento fallido':'Mayor puntuación WSM con el perfil '+profileNames[r.constraints.profile].toLowerCase()}. ${allowed} de ${r.candidates.length} candidatos admisibles.`:r.clarification?escape(r.clarification.message):r.agent?.status==='failed'?'El agente local no ha podido completar el análisis. Puedes declarar el tipo de tarea y desactivar el agente.':r.execution?.attempts?.length?'No se ha obtenido una respuesta válida. Los intentos están registrados.':'Ningún candidato cumple todas las restricciones. No se ha ejecutado un modelo generador.'}</p>${!c && !failure && ranked?`<ul class="exclusion-reasons">${[...new Set(r.candidates.flatMap(x=>x.reasons || []))].map(reason=>`<li>${escape(exclusionName(reason))}</li>`).join('')}</ul>`:''}</div>
     ${c?`<div class="decision-metrics"><div><span>Puntuación WSM</span><strong>${fmt(c.score)}</strong><small>Utilidad normalizada</small></div><div><span>Coste estimado</span><strong>${fmt(c.cost,4)} €</strong><small>${evidenceName(c.evidence?.cost)}</small></div><div><span>Emisiones estimadas</span><strong>${fmt(c.emissions,3)}</strong><small>gCO₂e · ${evidenceName(c.evidence?.emissions)}</small></div></div>`:''}
     <ol class="trace"><li><span class="step">1</span><div><strong>Comprobación local de restricciones</strong><small>${r.analysis.input_tokens_estimated} tokens de entrada estimados · ${r.analysis.task_source==='agent'?'Tarea analizada por agente local':'Tarea declarada'}</small></div></li>
     <li><span class="step">2</span><div><strong>${r.analysis.local_only?'Privacidad: solo modelos locales':'Candidatos locales y remotos permitidos'}</strong><small>${r.analysis.sensitive_signal||r.runtime_privacy?.sensitive_signal?'Las reglas locales han detectado contenido sensible.':'Política aplicada antes de la comparación.'}</small></div></li>
@@ -130,7 +134,7 @@ function renderDecision() {
     const panel=document.createElement('div');panel.className='agent-result';
     const labels={analyze_request:r.agent?.network_scope==='no_model_call'?'Solicitó comprobar la información de entrada':'Delegó al analista local',inspect_candidates:'Consultó candidatos y evidencia',rank_candidates:'Solicitó la selección WSM',execute_selection:'Ejecutó el ganador autorizado',verify_result:'Comprobó formato y terminación',finish:'Finalizó'};
     const states={completed:'Completado',selected:'Seleccionado',abstained:'Abstención',needs_clarification:'Necesita aclaración',failed:'No completado'};
-    panel.innerHTML=`<h4>Agente coordinador · ${escape(states[r.workflow.status] || r.workflow.status)}</h4><p>${r.workflow.evidence_mode==='demonstration'?'Demostración local con métricas sintéticas; no es evaluación científica.':'Referencias P1 y coste estimado. Los destinos sin métricas quedan excluidos; la verificación comprueba formato y terminación.'}</p><small>${escape(r.workflow.coordinator_model)} · ${fmt(r.workflow.latency_ms/1000,2)} s</small><ol>${r.workflow.steps.map(step=>`<li>${step.tools.map(t=>escape(labels[t] || 'Herramienta autorizada')).join(' → ')}</li>`).join('')}</ol>${r.workflow.reason?`<p>Motivo: ${escape(({truncated_response:failure?.message || 'La respuesta alcanzó el límite de salida.',no_candidate_with_required_evidence:'No hay candidatos con la evidencia y restricciones necesarias.',coordinator_timeout:'Se agotó el tiempo del flujo; consulta si hay un intento con resultado desconocido.',coordinator_context_limit:'La solicitud y observaciones superan el límite del coordinador.',missing_requirements:'Falta el documento o texto que se debe resumir.'})[r.workflow.reason] || r.workflow.reason)}</p>`:''}`;
+    panel.innerHTML=`<h4>Agente coordinador · ${escape(states[r.workflow.status] || r.workflow.status)}</h4><p>${r.workflow.evidence_mode==='demonstration'?'Demostración local con métricas sintéticas; no es evaluación científica.':'Referencias P1 y coste estimado. Los destinos sin métricas quedan excluidos; la verificación comprueba formato y terminación.'}</p><small>${escape(r.workflow.coordinator_model)} · ${fmt(r.workflow.latency_ms/1000,2)} s</small><ol>${r.workflow.steps.map(step=>`<li>${step.tools.map(t=>escape(labels[t] || 'Herramienta autorizada')).join(' → ')}</li>`).join('')}</ol>${r.workflow.reason?`<p>Motivo: ${escape(({truncated_response:failure?.message || 'La respuesta alcanzó el límite de salida.',no_candidate_with_required_evidence:'No hay modelos que cumplan las restricciones y la evidencia requeridas.',coordinator_timeout:'Se agotó el tiempo del flujo; consulta si hay un intento con resultado desconocido.',coordinator_context_limit:'La solicitud y observaciones superan el límite del coordinador.',missing_requirements:'Falta el documento o texto que se debe resumir.'})[r.workflow.reason] || r.workflow.reason)}</p>`:''}`;
     $('decision').append(panel);
     $('execution-note').textContent='Selección y ejecución coordinadas por agentes locales. Calidad semántica no certificada.';
   }
@@ -141,6 +145,8 @@ function setBusy(value){
   $('route-btn').disabled=value;$('agent-run-btn').disabled=value;$('eval-run').disabled=value;
   $('request-form').setAttribute('aria-busy',String(value));
   $('route-btn').lastChild.textContent=value?'Procesando…':'Comparar sin generar';
+  $('agent-run-btn').textContent=value?'Procesando…':'Generar respuesta';
+  if(value)$('result-placeholder').hidden=true;
   document.querySelectorAll('#request-form input, #request-form textarea, #request-form select, #request-form .segmented button').forEach(el=>el.disabled=value);
   if(!value)updateForm();
 }
@@ -157,7 +163,7 @@ $('example').addEventListener('change',()=>{
   const kind=$('example').value;if(!kind)return;
   const samples={summary:'Resume en cinco puntos las ventajas y limitaciones del trabajo en equipo en un proyecto de investigación.',private:'Redacta un resumen de esta historia clínica ficticia de un paciente para una revisión interna. No hay datos reales.',code:'Escribe una función en Python que elimine duplicados de una lista conservando el orden.',abstain:'Explica en una frase qué es una red neuronal.'};
   $('prompt').value=samples[kind];$('task').value=kind==='code'?'code':kind==='abstain'?'knowledge':'summary';
-  $('privacy').value=kind==='private'?'sensitive':'public';$('allow-remote').checked=kind!=='private';
+  $('privacy').value=kind==='private'?'sensitive':'public';$('allow-remote').checked=false;
   $('budget').value=kind==='abstain'?'0':'0.02';$('min-quality').value='0';invalidate();
 });
 $('export').addEventListener('click',()=>download(current));
@@ -175,21 +181,26 @@ $('execute-btn').addEventListener('click',async()=>{
 });
 async function showHistory(){
   const rows=await api('history');
-  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.purpose==='agent_workflow'?'Flujo agéntico · '+(r.execution?.model || r.selected?.name || decisionPresentation(r).badge):r.purpose==='direct_trial'?'Prueba directa · '+(r.execution?.model || r.execution?.requested_model || r.selected?.name || 'Sin completar'):r.purpose?'Prueba de conexión Groq':r.selected?.name||'Abstención')} <span class="badge neutral">${decisionPresentation(r).badge}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Sin decisiones registradas</h3></div>';
+  $('history-list').innerHTML=rows.length?rows.map(r=>`<div class="history-row"><div><strong>${escape(r.purpose==='agent_workflow'?'Flujo agéntico · '+(r.execution?.model || r.selected?.name || decisionPresentation(r).badge):r.purpose==='direct_trial'?'Prueba directa · '+(r.execution?.model || r.execution?.requested_model || r.selected?.name || 'Sin completar'):r.purpose?'Prueba de conexión Groq':r.selected?.name||'Abstención')} <span class="badge neutral">${decisionPresentation(r).badge}</span></strong><small>${escape(new Date(r.created_at).toLocaleString('es-ES'))} · ${profileNames[r.constraints.profile]} · ${escape(r.id.slice(0,8))}</small></div><button class="icon-button history-download" data-id="${r.id}" title="Descargar decisión" aria-label="Descargar decisión ${r.id.slice(0,8)}"><i data-lucide="download"></i></button></div>`).join(''):'<div class="empty-decision"><h3>Aún no hay decisiones</h3><p>Compara modelos o genera una respuesta desde «Resolver» para crear un registro.</p></div>';
   document.querySelectorAll('.history-download').forEach(btn=>btn.addEventListener('click',()=>download(rows.find(r=>r.id===btn.dataset.id))));createIcons({icons});
 }
 async function checkHealth(){
   $('health').textContent='Comprobando conexión…';
   try{const h=await api('health');$('health').textContent=h.ollama?`Ollama disponible · ${h.models.length} modelos instalados${h.models.length?' · '+h.models.join(', '):''}`:'Ollama no está activo. La selección con el catálogo de demostración sigue disponible.';}catch(err){$('health').textContent=err.message;}
 }
-document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',async()=>{
-  const id=btn.dataset.view;
+const viewTitles={workspace:'Resolver una consulta',direct:'Probar un modelo',evaluation:'Evaluación y resultados',catalog:'Modelos y conexiones',history:'Historial de decisiones',method:'Guía de uso'};
+async function openView(id,focus=true){
+  if(!viewTitles[id])return;
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==id);
-  document.querySelectorAll('.nav').forEach(el=>el.classList.toggle('active',el===btn));
-  $('view-title').textContent={workspace:'Resolver con agentes',direct:'Probar un modelo',evaluation:'Evaluación del TFM',catalog:'Modelos y conexiones',history:'Historial',method:'Cómo funciona'}[id];
+  document.querySelectorAll('.nav').forEach(el=>{const active=el.dataset.view===id;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
+  $('view-title').textContent=viewTitles[id];document.title=viewTitles[id]+' | Selector';
+  if(focus)$('view-title').focus({preventScroll:false});
   if(id==='workspace')weights();if(id==='direct')await refreshDirect();if(id==='evaluation')await refreshEvaluationSummary();
   try{if(id==='history')await showHistory();if(id==='catalog')await checkHealth();}catch(err){const el=id==='history'?$('history-list'):$('health');el.textContent=err.message;}
-}));
+}
+document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>openView(btn.dataset.view)));
+document.querySelectorAll('[data-open-view]').forEach(btn=>btn.addEventListener('click',()=>openView(btn.dataset.openView)));
+document.querySelectorAll('.guide-links a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const detail=document.querySelector(link.getAttribute('href'));detail.open=true;detail.querySelector('summary').focus();detail.scrollIntoView({block:'start',behavior:'smooth'});}));
 $('clear-history').addEventListener('click',async()=>{if(confirm('¿Borrar todas las decisiones guardadas en este equipo?')){try{await api('history',undefined,'DELETE');await showHistory();}catch(err){$('history-list').textContent=err.message;}}});
 $('refresh-health').addEventListener('click',checkHealth);
 $('show-connections').addEventListener('click',()=>document.querySelector('[data-view="catalog"]').click());
@@ -227,7 +238,7 @@ async function initialize(){try{
     $('catalog-evidence').textContent='Calidad de referencia · Coste estimado · Emisiones sin datos · Resultados en Evaluación';
     $('agent-demo').checked=false;
     $('agent-demo').closest('label').hidden=true;
-    $('demo-help').textContent='El selector usa Llama y Qwen caracterizados en P1 (20 respuestas por familia y modelo, salida máxima de referencia: 512 tokens). Coste bajo supuestos de 20 W y 6.000 horas de uso; no es una medición ni una garantía. Los demás modelos siguen disponibles en Ejecución directa.';
+    $('demo-help').textContent='El selector usa Llama y Qwen caracterizados en P1 (20 respuestas por familia y modelo, salida máxima de referencia: 512 tokens). Coste bajo supuestos de 20 W y 6.000 horas de uso; no es una medición ni una garantía. Los demás modelos siguen disponibles en «Probar modelo».';
     $('quality-method').textContent='Q_IA media de P1: 20 valoraciones por familia y modelo, con intervalos bootstrap descriptivos. Combina comprobaciones objetivas y una rúbrica aplicada con modelos evaluadores, sin calibración humana independiente. La escala de 0 a 1 no representa una probabilidad de acierto.';
     $('cost-method').textContent='Coste estimado con 20 W y 6.000 horas activas, electricidad y amortización. Entrada aproximada por caracteres y salida máxima solicitada; no son tokens facturados ni consumo medido. Emisiones desconocidas y excluidas del cálculo.';
   }
@@ -245,7 +256,7 @@ function updateDirect(){
   if($('direct-privacy').value!=='public')$('direct-remote').checked=false;
   const blockedRemote=model?.location==='remote' && ($('direct-privacy').value!=='public' || !$('direct-remote').checked);
   $('direct-run').disabled=busy || !model?.ready || blockedRemote;
-  $('direct-status').textContent=!model?'Sin destino disponible.':!model.ready?model.blockers.map(directReason).join(' '):model.location==='local'?'Modelo local instalado. Un intento, sin cambiar de modelo.':'Solo solicitudes públicas autorizadas. Un intento; consumo registrado en el proyecto.';
+  $('direct-status').textContent=blockedRemote?'Para usar este modelo remoto, elige datos públicos y autoriza el envío de esta consulta.':!model?'Sin destino disponible.':!model.ready?model.blockers.map(directReason).join(' '):model.location==='local'?'Modelo local instalado. Un intento, sin cambiar de modelo.':'Solo solicitudes públicas autorizadas. Un intento; consumo registrado en el proyecto.';
 }
 async function refreshDirect(){
   if(busy)return;
@@ -305,7 +316,7 @@ $('agent-run-btn').addEventListener('click',async()=>{
     const result=await api('agent/run',body);current=result.decision;renderDecision();
     if(result.response!=null){showResponse(result.response);}
     showRunStage(current.workflow.status);
-    $('agent-progress').textContent=current.workflow.status==='completed'?'Generación terminada. Consulta la respuesta.':current.workflow.status==='abstained'?'Abstención: falta evidencia o no se cumplen las restricciones.':'Consulta la traza del coordinador.';
+    $('agent-progress').textContent=current.workflow.status==='completed'?'Respuesta generada. Puedes leerla y copiarla en el resultado.':current.workflow.status==='abstained'?'Abstención: falta evidencia o no se cumplen las restricciones.':'Consulta la traza del coordinador.';
   }catch(err){
     if(err.decision){current=err.decision;renderDecision();}
     showRunStage('failed');showError(err);$('agent-progress').textContent=err.decision?.execution?.reason==='truncated_response'?'Respuesta interrumpida por el límite de salida. Consulta el detalle de la decisión.':'Flujo no completado. Revisa la traza antes de iniciar otro.';
@@ -345,19 +356,16 @@ function renderComplementaryEvidence(){
 }
 renderComplementaryEvidence();
 
+$('eval-refresh').addEventListener('click',refreshEvaluationSummary);
 async function refreshEvaluationSummary(){
+  $('eval-refresh').disabled=true;
   try{
     const state=await api('evaluation/status');
-    const p2Quality=state.P2_quality;
-    const p3Quality=state.P3_quality;
-    const p3QualityText=p3Quality?`${Number(p3Quality.rated)}/150 con nota · ${Number(p3Quality.unrated)} sin nota. Pasada de valoración completa.`:'Valoración P3 pendiente.';
-    const op=state.P3_op;
-    const opText=op?` P3-op: ${Number(op.recorded)}/${Number(op.planned)} registros · ${Number(op.abstentions)} abstenciones sin generar · ${Number(op.completed)}/${Number(op.generator_calls)} ejecuciones completadas · ${Number(op.truncated)} truncadas. Calidad de las nuevas respuestas sin valorar.`:' P3-op pendiente.';
-    const p3Text=state.P3?.released?`P3: ${Number(state.P3.attempted||0)}/150 capturadas · ${Number(state.P3.remaining??150)} capturas pendientes · ${p3QualityText} ${state.P3.ready?'Ajuste verificado.':'Registro pendiente de inspección.'}`:'P3 sin liberar.';
-    $('post-p1-status').textContent=state.P2?`P2: ${Number(state.P2.attempted)}/50 respuestas capturadas · ${Number(state.P2.completed)} completadas · ${Number(state.P2.truncated)} truncadas. ${p2Quality?`${Number(p2Quality.rated)}/50 valoradas; ${Number(p2Quality.unrated)} sin nota. Familias excluidas del siguiente experimento: ${p2Quality.disabled_families.map(t=>({knowledge:'conocimiento',reasoning:'razonamiento',code:'código',summary:'resumen',writing:'redacción'})[t]||t).join(', ')||'ninguna'}. Límites de normalización fijados.`:`${Number(state.P2.quality_pending)} pendientes de valorar.`} ${p3Text}${opText}`:`P2: resumen técnico pendiente de verificación. ${p3Text}${opText}`;
+    $('post-p1-status').innerHTML=phaseMarkup(state);
     const labels={code:'Código',reasoning:'Razonamiento',open:'Conocimiento, resumen y redacción'};
     $('evaluation-summary').innerHTML=Object.entries(state.components).map(([key,v])=>`<article><strong>${Number(v.rated)}<small> / ${Number(v.planned)}</small></strong><span>${escape(labels[key] || key)}</span><small>${Number(v.unrated)} sin nota</small></article>`).join('');
-  }catch{ $('evaluation-summary').textContent='No se ha podido verificar el resumen. Usa Revisar y avanzar evaluación para obtener el diagnóstico.'; }
+  }catch{ $('evaluation-summary').textContent='No se han podido verificar los resultados. Pulsa «Actualizar resultados» para volver a consultar.';$('post-p1-status').textContent='Fases pendientes de verificar.'; }
+  finally{$('eval-refresh').disabled=false;}
 }
 for(const form of [$('request-form'),$('direct-form')])form.addEventListener('invalid',event=>{const panel=event.target.closest('details');if(panel)panel.open=true;},true);
 
