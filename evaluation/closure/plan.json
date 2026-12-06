@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "6d1584bf60795539db994244d005e82e6c82f8c4c21f3e5f4afcf623b413ae57",
+  "source_document_sha256": "f08f8662543197e77298cf3b8212625cca05813293ccd675a60f2739dd9069f5",
   "core": {
     "generators": 2,
     "families": 5,
@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
-      "evidence": "Memoria de 93 páginas revisada, 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Redacción académica y panel genérico Corpus complementario: 315 preguntas, diagnóstico del detector sobre 120 y calibración de 40 soluciones de referencia (122 comprobaciones). 25 comprobaciones JavaScript y build correctos; escritorio y móvil sin desbordamiento, descarga JSON verificada en Chrome. Sin alterar el núcleo. ZIP privado de 524 ficheros manifestados más manifiesto, con integridad y restauración en carpeta nueva verificadas. Sin nuevas inferencias ni pago durante esta revisión. Revisión académica, validación independiente y medición ambiental comparable pendientes.",
+      "status": "memory_verified_private_package_renewal_in_progress",
+      "evidence": "Memoria de 93 páginas y 98 entradas de índices comprobadas, capturas reales 7–9 actualizadas y sección 5.6 concordante. Interfaz con guía de uso por pestaña, acciones y títulos simplificados. 28 comprobaciones JavaScript y build correctos; navegador, móvil de 375 px y tableta de 768 px. Un control local de interfaz con respuesta de Llama y nueve rondas de coordinación, fuera del núcleo y sin pago. Paquete privado en renovación.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }

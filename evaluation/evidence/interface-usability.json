@@ -1,104 +1,313 @@
 {
-  "version": "interface-usability-v2",
-  "checked_at": "2026-12-01T16:41:21.779594+00:00",
-  "source_commit": "6bb2c7f85ec775ec3e51f45944e18cf2f3cd746b",
-  "prior_browser_evidence_commit": "6ca9d9b48a6421320627dccc4ba577ba0e87921d",
-  "verified_ci_run": "https://github.com/maite828/genai-model-selector/actions/runs/46693322292",
-  "tests": {
-    "python_application_and_utilities": 169,
-    "python_evaluation": 154,
-    "javascript": 12,
-    "total": 335,
-    "all_passed": true,
-    "inference_in_unit_tests": false
+  "version": "interface-usability-review-v1",
+  "date_local": "2026-12-06",
+  "source_commit": "bdb54b489fcb445c34291d8f3f6497dd77b97af9",
+  "initial_navigation_and_flow_cut": "5dd6756",
+  "final_feedback_fix_cut": "bdb54b4",
+  "source_sha256": {
+    "index.html": "bad85b5919fec83dfd194857cf979d25586e068ddbc650121cfad32da7fa58e8",
+    "src/main.js": "36bb08990103936146848de45699513fb36e0792d824fbd87191d3bbd9e10d3e",
+    "src/decision-presentation.js": "7893fba4c8ddb1401dcabae6ce5363efc91f3a283ae94c79d6d5c754e054b878",
+    "src/execution-feedback.js": "d0166ba78cac269821495322e924fbec5c8de51c245b7b0ccc785883a818dfeb",
+    "src/evaluation-summary.js": "345302b93efda9e9c757a4357e89a1af3714fb18abcb1c04316df04f978b0cf8",
+    "src/usability.css": "a40e46da90d46fa55e35866c5d44753c02d78db133ec337cf4553f8a35ccb91d",
+    "tests/evaluation-summary.test.js": "8506de2bfa782725cfefd3ac68c4f03fc7f37965933fc930b40a49523099da95"
   },
-  "interface_build_passed": true,
   "changes": [
-    "The formatted answer precedes model selection, traces and candidate metrics.",
-    "Technical details and candidate comparison are collapsed; failure and clarification open relevant details.",
-    "Locally rendered headings, lists, emphasis and code; all model-provided HTML escaped; no links or external media rendered.",
-    "Copy buttons use the complete original response in agent and direct modes, and clear stale content on new requests.",
-    "Actual server stages are polled; no simulated percentages or estimated completion.",
-    "Generation termination and structural format checks are distinguished from semantic quality validation."
+    "Consistent navigation and page titles with current-page and keyboard focus",
+    "Visible cost/output limits and separate generation and comparison actions",
+    "Empty-result guidance and visible abstention reasons",
+    "P2/P3/P3-op cards distinguish captures, unknown grades, executions and abstentions",
+    "Read-only result refresh separated from evaluation-agent actions",
+    "Five operational tab manuals, shortcuts, glossary and secondary technical explanation",
+    "Navigation labels retained on tablet; mobile targets at least 44 px",
+    "Example loading does not grant remote consent",
+    "Clear previous workflow progress when a query changes"
   ],
+  "javascript_tests": {
+    "passed": 28,
+    "failed": 0,
+    "log_sha256": "9c54f6fd15108774f218762a53d317ee9887d2dca3bb72d89b6bcf06cd7be343"
+  },
+  "production_build_passed": true,
   "browser_checks": {
-    "agent": {
-      "decision_id": "5704e49b-9dfb-4e0d-8672-b41fa15c88f4",
-      "run_id": "8621b0bf-d2d9-44cc-906f-8ce7d1ba8fcb",
-      "workflow_status": "completed",
-      "model": "llama3.2:latest",
-      "output_tokens": 83,
-      "attempts": 1,
-      "copy_confirmation_seen": true,
-      "clipboard_contains_original_markdown": true,
-      "copied_characters": 298,
-      "rendered_bold_elements": 2,
-      "rendered_code_blocks": 1,
-      "rendered_unsafe_elements": 0,
-      "answer_precedes_details": true,
-      "technical_details_closed": true,
-      "semantic_quality_claimed": false
+    "navigation": [
+      {
+        "activeNavigation": "Probar modelo",
+        "browserTitle": "Probar un modelo | Selector",
+        "title": "Probar un modelo",
+        "visibleViews": 1
+      },
+      {
+        "activeNavigation": "Modelos",
+        "browserTitle": "Modelos y conexiones | Selector",
+        "title": "Modelos y conexiones",
+        "visibleViews": 1
+      },
+      {
+        "activeNavigation": "Historial",
+        "browserTitle": "Historial de decisiones | Selector",
+        "title": "Historial de decisiones",
+        "visibleViews": 1
+      },
+      {
+        "activeNavigation": "Evaluación",
+        "browserTitle": "Evaluación y resultados | Selector",
+        "title": "Evaluación y resultados",
+        "visibleViews": 1
+      },
+      {
+        "activeNavigation": "Guía de uso",
+        "browserTitle": "Guía de uso | Selector",
+        "title": "Guía de uso",
+        "visibleViews": 1
+      }
+    ],
+    "mobile": [
+      {
+        "documentWidth": 375,
+        "navigationLabels": [
+          {
+            "height": 53.59375,
+            "label": "Resolver"
+          },
+          {
+            "height": 53.59375,
+            "label": "Probar modelo"
+          },
+          {
+            "height": 53.59375,
+            "label": "Modelos"
+          },
+          {
+            "height": 44,
+            "label": "Historial"
+          },
+          {
+            "height": 44,
+            "label": "Evaluación"
+          },
+          {
+            "height": 44,
+            "label": "Guía de uso"
+          }
+        ],
+        "title": "Resolver una consulta",
+        "viewport": 375
+      },
+      {
+        "documentWidth": 375,
+        "navigationLabels": [
+          {
+            "height": 53.59375,
+            "label": "Resolver"
+          },
+          {
+            "height": 53.59375,
+            "label": "Probar modelo"
+          },
+          {
+            "height": 53.59375,
+            "label": "Modelos"
+          },
+          {
+            "height": 44,
+            "label": "Historial"
+          },
+          {
+            "height": 44,
+            "label": "Evaluación"
+          },
+          {
+            "height": 44,
+            "label": "Guía de uso"
+          }
+        ],
+        "title": "Probar un modelo",
+        "viewport": 375
+      },
+      {
+        "documentWidth": 375,
+        "navigationLabels": [
+          {
+            "height": 53.59375,
+            "label": "Resolver"
+          },
+          {
+            "height": 53.59375,
+            "label": "Probar modelo"
+          },
+          {
+            "height": 53.59375,
+            "label": "Modelos"
+          },
+          {
+            "height": 44,
+            "label": "Historial"
+          },
+          {
+            "height": 44,
+            "label": "Evaluación"
+          },
+          {
+            "height": 44,
+            "label": "Guía de uso"
+          }
+        ],
+        "title": "Modelos y conexiones",
+        "viewport": 375
+      },
+      {
+        "documentWidth": 375,
+        "navigationLabels": [
+          {
+            "height": 53.59375,
+            "label": "Resolver"
+          },
+          {
+            "height": 53.59375,
+            "label": "Probar modelo"
+          },
+          {
+            "height": 53.59375,
+            "label": "Modelos"
+          },
+          {
+            "height": 44,
+            "label": "Historial"
+          },
+          {
+            "height": 44,
+            "label": "Evaluación"
+          },
+          {
+            "height": 44,
+            "label": "Guía de uso"
+          }
+        ],
+        "title": "Historial de decisiones",
+        "viewport": 375
+      },
+      {
+        "documentWidth": 375,
+        "navigationLabels": [
+          {
+            "height": 53.59375,
+            "label": "Resolver"
+          },
+          {
+            "height": 53.59375,
+            "label": "Probar modelo"
+          },
+          {
+            "height": 53.59375,
+            "label": "Modelos"
+          },
+          {
+            "height": 44,
+            "label": "Historial"
+          },
+          {
+            "height": 44,
+            "label": "Evaluación"
+          },
+          {
+            "height": 44,
+            "label": "Guía de uso"
+          }
+        ],
+        "title": "Evaluación y resultados",
+        "viewport": 375
+      },
+      {
+        "documentWidth": 375,
+        "navigationLabels": [
+          {
+            "height": 53.59375,
+            "label": "Resolver"
+          },
+          {
+            "height": 53.59375,
+            "label": "Probar modelo"
+          },
+          {
+            "height": 53.59375,
+            "label": "Modelos"
+          },
+          {
+            "height": 44,
+            "label": "Historial"
+          },
+          {
+            "height": 44,
+            "label": "Evaluación"
+          },
+          {
+            "height": 44,
+            "label": "Guía de uso"
+          }
+        ],
+        "title": "Guía de uso",
+        "viewport": 375
+      }
+    ],
+    "tablet": {
+      "viewport": 768,
+      "documentWidth": 768,
+      "navigationFont": "12px"
     },
-    "direct": {
-      "decision_id": "c40a3b53-b23f-4316-be2d-87754d9c1460",
-      "model": "llama3.2:latest",
-      "status": "completed",
-      "clipboard_json_matches_literal_control": true
+    "remote_execution_without_consent_disabled": true,
+    "example_did_not_enable_remote": true,
+    "clipboard_matches_response": true,
+    "model_options": {
+      "local": 6,
+      "remote": 2
     },
-    "progress": {
-      "run_id": "8621b0bf-d2d9-44cc-906f-8ce7d1ba8fcb",
-      "observations": [
-        {
-          "observed_at": 1796143062.322272,
-          "status": "selecting"
-        },
-        {
-          "observed_at": 1796143064.339222,
-          "status": "generating"
-        },
-        {
-          "observed_at": 1796143082.536463,
-          "status": "completed"
-        }
-      ]
-    },
-    "exports_without_content": true,
-    "mobile": {
-      "viewport_css_px": 390,
-      "document_width_css_px": 390,
-      "answer_precedes_details": true,
-      "details_closed": true,
-      "copy_button_usable": true,
-      "override_reset": true,
-      "desktop_restored_width_css_px": 1388
-    },
-    "browser_console_errors_or_warnings": []
+    "one_local_workflow_completed": true,
+    "read_only_evaluation_refresh_verified": true,
+    "console_errors": []
   },
-  "sources_sha256": {
-    "src/main.js": "e312b3473acbc3b0aec09019f3e56c9309ab0bddc8a91941d45f1fcf476e1e59",
-    "src/style.css": "7f84ec9bc6bc250629317993aeaaea7cf3f8306490a2d8d11baec6657a79a519",
-    "src/response-format.js": "e1c5019a0f0af4d344d33d859c0ed03de05e87660c37ff0e5ae3433cdc6a25d1",
-    "index.html": "09cc34e8ae200b47b0019dd70329ec6c672ad73a1b6a12b4696b3ab0445cb577",
-    "app.py": "7fe67b1db79509bc912395a0014c604f08f5f6fc188646bb5d95a6ceacccf774",
-    "agent_workflow.py": "23e91f4a1850516a22a789de02f0b992a7cf17717ce2e01c7ef6b33b21dcbf2e"
+  "additional_final_checks": {
+    "empty_required_prompt_rejected_before_dispatch": true,
+    "all_five_manual_panels_open_from_shortcuts": true,
+    "final_abstention_has_empty_old_workflow_progress": true,
+    "abstention_reason_budget_visible": true
   },
-  "export_sha256": {
-    "agent": "ceb95f00d2b83ae88fe74c1bdf083ff4b9e8f61ae9417261a8dc32edb7db9fde",
-    "direct": "f536c15b31c5298396b363031711bdbba23711b3226fdb898d0e22dc31bc4849"
+  "local_control": {
+    "decision_sha256": "d64a49ebae907afcb5d4822a481b696b7fa6d4b4ca75c32e77cc59d4d8d80045",
+    "download_equals_SQLite": true,
+    "coordinator_rounds": 5,
+    "analyst_rounds": 4,
+    "generator_attempts": 1,
+    "generator_model": "llama3.2:latest",
+    "generator_output_tokens": 39,
+    "generator_status": "completed",
+    "fallback_used": false,
+    "semantic_quality_scored": false,
+    "outside_formal_core": true
   },
-  "screenshot": {
-    "path": "evaluation/evidence/interface-current.jpg",
-    "sha256": "07752bea78d70bcd2db74ba93250406b2313aca0d2afdb5aea39bc0b377cef08"
+  "screenshots": {
+    "consulta-local.png": "56ebec585279c105aaad602b987e430fa5f8cf305ac7a607927e41e310d0b5df",
+    "abstencion.png": "c861cd7a8372d6f77a7bc3d59d0dc72a3170f6b67c16ba4e5789f0f2c9636725",
+    "evaluacion.png": "fdb1f530619d0209cae01afb5be9ef9c9e151e0a6016c0c937692b206bf35460",
+    "guia-de-uso.png": "b92bc2ae7080ee44411f0b14884fdec395918c477a4357536e167127d0d40c91"
   },
-  "new_paid_api_calls": 0,
-  "new_local_generator_calls": 2,
-  "P1_P2_P3_model_calls": 0,
-  "project_budget_policy_changed": false,
-  "limitations": [
-    "Engineering checks by the assistant on controlled examples, not an independent usability study or SUS.",
-    "Markdown support is an intentionally small subset; links, HTML and embedded media are displayed as text.",
-    "The model changed some requested sample wording/code; this proves display/copy and normal completion, not exact instruction compliance.",
-    "Live progress sampling observed selecting, generating and completed; tests verify all emitted stages.",
-    "The empirical catalogue and remaining experimental gates are unchanged."
+  "screenshots_initial_flow_cut": "5dd6756",
+  "abstention_screenshot_final_fix_cut": "bdb54b4",
+  "core_hashes_verified_unchanged": {
+    "data/experiment/post-P1/P2/capture-journal.jsonl": "1896a2c199f60d4375e1c39283e58cd69e899dea6f5caeda8ed2d9864304c7e7",
+    "data/experiment/post-P1/P3/capture-journal.jsonl": "ad9e7bbccef71e4597cb4f961e981cc9f008639fa705fd5f68e1cb712eaf2c42",
+    "data/experiment/post-P1/P3-op/capture-journal.jsonl": "4d8ffe7698f364aaa039f75a99cb04998f613ea775209b78df75f76a997e4763"
+  },
+  "app_sha256_unchanged": "b7ace0d5d48103d83303705d1bd89ecc7447e385a140206be5332bf9912a98d3",
+  "new_local_generator_responses": 1,
+  "new_local_coordination_rounds": 9,
+  "new_paid_calls": 0,
+  "new_formal_core_responses": 0,
+  "SUS_performed": false,
+  "independent_usability_participants": 0,
+  "observed_issues_fixed": [
+    "Workflow progress from a completed generation remained after loading a new example; invalidate now clears it.",
+    "Feedback referred to advanced options after output limits were moved into the visible form; location wording corrected."
   ]
 }
