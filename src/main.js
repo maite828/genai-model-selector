@@ -5,7 +5,7 @@ import {formatResponse} from './response-format.js';
 import {decisionPresentation,rankingObserved,qualityReference,sampleLabel} from './decision-presentation.js';
 import {complementarySummary,complementaryMarkup} from './complementary-evidence.js';
 import complementaryReceipt from '../evaluation/evidence/arturo-corpus.json';
-import complementaryReceiptUrl from '../evaluation/evidence/arturo-corpus.json?url';
+import complementaryReceiptUrl from '../evaluation/evidence/arturo-corpus.json?url&no-inline';
 
 const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck};
 const $ = (id) => document.getElementById(id);
