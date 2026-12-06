@@ -3,6 +3,9 @@ import './style.css';
 import {executionFailure} from './execution-feedback.js';
 import {formatResponse} from './response-format.js';
 import {decisionPresentation,rankingObserved,qualityReference,sampleLabel} from './decision-presentation.js';
+import {complementarySummary,complementaryMarkup} from './complementary-evidence.js';
+import complementaryReceipt from '../evaluation/evidence/arturo-corpus.json';
+import complementaryReceiptUrl from '../evaluation/evidence/arturo-corpus.json?url';
 
 const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskConical, LockKeyhole, Cloud, ArrowRight, GitPullRequestArrow, Play, Download, RefreshCw, Trash2, ShieldCheck};
 const $ = (id) => document.getElementById(id);
@@ -333,6 +336,14 @@ $('eval-run').addEventListener('click',async()=>{
   }catch(err){$('eval-progress').textContent='La evaluación no se ha completado. No se reintentará automáticamente.';$('eval-report').textContent=err.message;}
   finally{clearInterval(poll);setBusy(false);$('eval-paid').disabled=false;}
 });
+
+function renderComplementaryEvidence(){
+  const summary=complementarySummary(complementaryReceipt);
+  $('complementary-summary').innerHTML=complementaryMarkup(summary);
+  $('complementary-export').hidden=!summary;
+  if(summary)$('complementary-export').href=complementaryReceiptUrl;
+}
+renderComplementaryEvidence();
 
 async function refreshEvaluationSummary(){
   try{
