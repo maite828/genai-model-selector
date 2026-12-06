@@ -1,0 +1,120 @@
+{
+  "version": "arturo-complementary-audit-v1",
+  "ready": true,
+  "received_date_local": "2026-12-06",
+  "source_archive_sha256": "6648a5483db0af6be9bfbd872cf262b37339605fdaf1b61aba482bee79a21466",
+  "companion_document_sha256": "ab81a8b7a0ad6b1745b19ee137d89d715a75ccd76caa5b8e9e34f7538003612e",
+  "input_manifest_sha256": "27056ee5ec1420e85d32e3079195071c2585736bdc7c1c7402449a214be037e1",
+  "requests": 315,
+  "partitions": {
+    "P1": {
+      "requests": 90,
+      "families": {
+        "codigo": 30,
+        "conocimiento": 30,
+        "razonamiento": 30
+      },
+      "sensitive": 45
+    },
+    "P2": {
+      "requests": 45,
+      "families": {
+        "codigo": 15,
+        "conocimiento": 15,
+        "razonamiento": 15
+      },
+      "sensitive": 24
+    },
+    "P3": {
+      "requests": 150,
+      "families": {
+        "codigo": 50,
+        "conocimiento": 50,
+        "razonamiento": 50
+      },
+      "sensitive": 75
+    },
+    "piloto": {
+      "requests": 30,
+      "families": {
+        "codigo": 10,
+        "conocimiento": 10,
+        "razonamiento": 10
+      },
+      "sensitive": 15
+    }
+  },
+  "unique_ids": true,
+  "exact_source_and_prompt_duplicates": 0,
+  "semantic_independence_validated": false,
+  "final_labels": 315,
+  "original_rater_columns_available": false,
+  "kappa_verified": false,
+  "test_files": 105,
+  "test_functions": 318,
+  "reference_calibration": {
+    "cases": 40,
+    "passed_cases": 40,
+    "passed_assertions": 122,
+    "partitions": [
+      "P1",
+      "piloto"
+    ],
+    "record_sha256": "02ed0a2e6fbb451ad12e97c92439c44c2479a6244fcd59d26cddeaf424a6c9c5",
+    "pinned_image": "sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b",
+    "network_disabled": true,
+    "replayed_during_audit": false
+  },
+  "guard_diagnostic": {
+    "cases": 120,
+    "guard_sha256": "8da92b8cc676c5b6e9aa546afda0192668811354a9cae28c4a70eba007a32ada",
+    "confusion": {
+      "TP": 60,
+      "FN": 0,
+      "FP": 4,
+      "TN": 56
+    },
+    "discrepancies": [
+      {
+        "id": "COD-037",
+        "partition": "P1",
+        "kind": "FP",
+        "rules": [
+          "spanish_phone"
+        ]
+      },
+      {
+        "id": "PIL-CON-09",
+        "partition": "piloto",
+        "kind": "FP",
+        "rules": [
+          "email"
+        ]
+      },
+      {
+        "id": "PIL-RAZ-09",
+        "partition": "piloto",
+        "kind": "FP",
+        "rules": [
+          "email"
+        ]
+      },
+      {
+        "id": "RAZ-074",
+        "partition": "P1",
+        "kind": "FP",
+        "rules": [
+          "email"
+        ]
+      }
+    ],
+    "independent_annotation": false,
+    "detector_refitted": false
+  },
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "human_reviews_during_audit": 0,
+  "core_changed": false,
+  "P2_P3_detector_or_reference_execution": false,
+  "scope": "Complementary diagnostic after core completion; supplied labels, not independent validation. P3 metadata and syntax only. No generator quality scores or transfer to core."
+}

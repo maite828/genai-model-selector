@@ -1,0 +1,30 @@
+{
+  "version": "arturo-integration-v1",
+  "date_local": "2026-12-06",
+  "source_docx_sha256": "ab81a8b7a0ad6b1745b19ee137d89d715a75ccd76caa5b8e9e34f7538003612e",
+  "previous_thesis_sha256": "8f66d5848f69d9d79a7a01eacec4e21549c7133c6728daed571f409eb5a9904b",
+  "current_thesis_sha256": "496c79d06bfe8f33a6b58c91e176d1439ee69e29d0b34800b785794ad11e50bb",
+  "pages": 93,
+  "references": 75,
+  "index_entries": 98,
+  "document_changes": [
+    "H4a detector, H4b policy and H4c actual transport distinguished",
+    "Fixed-matrix comparison separated from operational execution",
+    "Public complementary corpus provenance and scope",
+    "Reference-calibration and detector diagnostic retained with limitations",
+    "Three APA dataset references and corpus auditor added"
+  ],
+  "controls": [
+    "missing originals reported unavailable",
+    "received-file tampering rejected",
+    "duplicate IDs rejected even with refreshed file manifest"
+  ],
+  "controls_passed": true,
+  "core_journals_unchanged": true,
+  "detector_refitted": false,
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "human_reviews_during_audit": 0,
+  "public_corpus_texts_included": false,
+  "source_protocol_and_models_adopted": false
+}

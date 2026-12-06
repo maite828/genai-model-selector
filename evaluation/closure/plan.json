@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "8f66d5848f69d9d79a7a01eacec4e21549c7133c6728daed571f409eb5a9904b",
+  "source_document_sha256": "496c79d06bfe8f33a6b58c91e176d1439ee69e29d0b34800b785794ad11e50bb",
   "core": {
     "generators": 2,
     "families": 5,
@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
-      "evidence": "Memoria de 93 páginas: 72 referencias y 98 entradas de índices contrastadas. Veinte páginas con cambios de cuerpo inspeccionadas; 73 cuerpos idénticos a la revisión anterior. Estilos, campos y márgenes preservados. Captura PKTAP v2 incorporada sin cambiar el núcleo. ZIP privado de 406 ficheros manifestados más manifiesto, bundle Git y originales: integridad y restauración en carpeta nueva verificadas, incluidos P1/P2/P3/P3-op, agentes y captura de paquetes. Sin nuevas inferencias ni pago durante la verificación. Revisión académica, validación independiente y medición ambiental comparable pendientes.",
+      "status": "memory_verified_private_package_renewal_in_progress",
+      "evidence": "Memoria de 93 páginas, 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Corpus complementario de Arturo incorporado con auditoría y diagnóstico, sin alterar el núcleo. Paquete privado en renovación; revisión académica, validación independiente y medición ambiental comparable pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -319,7 +319,7 @@
     "start_P3": "P1/P2 completed; evaluation provenance accepted; catalogue, bounds, profile, B1/B2, hypotheses and materials frozen.",
     "deliver": "Experimental results or explicit non-evaluability supported; software acceptance evidence and complete coherent memory checked."
   },
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-06",
   "prospective_extension": {
     "reasoning_only_remote": true,
     "additional_P1": 20,
@@ -549,5 +549,17 @@
       "No second-machine, Linux inference, exhaustive accessibility or human usability study claimed."
     ]
   },
-  "delivery_package_evidence": "evaluation/evidence/delivery-package.json"
+  "delivery_package_evidence": "evaluation/evidence/delivery-package.json",
+  "complementary_corpus": {
+    "status": "audited_separately_from_completed_core",
+    "evidence": "evaluation/evidence/arturo-corpus.json",
+    "requests": 315,
+    "guard_diagnostic_cases": 120,
+    "reference_calibration_cases": 40,
+    "reference_assertions_passed": 122,
+    "independent_annotation": false,
+    "original_kappa_verified": false,
+    "new_model_calls": 0,
+    "core_changed": false
+  }
 }
