@@ -13,7 +13,7 @@ const icons = {Workflow, SlidersHorizontal, Database, History, GitBranch, FlaskC
 const $ = (id) => document.getElementById(id);
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (value, digits=3) => value == null || !Number.isFinite(Number(value)) ? 'N/D' : Number(value).toLocaleString('es-ES', {minimumFractionDigits:digits, maximumFractionDigits:digits});
-const exclusionName=(s)=>({empirical_catalogue_required:'Catálogo empírico pendiente',metrics_missing:'Perfil de métricas pendiente',empirical_provider_binding_required:'Proveedor sin vinculación empírica validada',provider_specific_metrics_missing:'Métricas de este proveedor pendientes',destination_not_configured:'Destino sin configurar',no_available_destinations:'No hay destinos disponibles'})[s] || s;
+const exclusionName=(s)=>({empirical_catalogue_required:'Catálogo empírico pendiente',metrics_missing:'Perfil de métricas pendiente',empirical_provider_binding_required:'Proveedor sin vinculación empírica validada',provider_specific_metrics_missing:'Métricas de este proveedor pendientes',free_plan_confirmation_required:'Plan gratuito pendiente de confirmar',credentials_missing:'Credenciales locales pendientes',destination_not_configured:'Destino sin configurar',no_available_destinations:'No hay destinos disponibles'})[s] || s;
 const evidenceName = (entry) => ({synthetic:'Sintético',observed:'Observado',estimated:'Estimado',unknown:'Sin evidencia'}[entry?.kind] || 'Sin evidencia');
 const profileNames = {balanced:'Equilibrio', quality:'Calidad', cost:'Coste', emissions:'Emisiones'};
 const executionNames = {completed:'Generación terminada', failed:'Ejecución fallida', blocked:'Ejecución bloqueada'};
@@ -84,7 +84,7 @@ function updateForm() {
   document.querySelectorAll('[data-profile="emissions"]').forEach(button=>button.disabled=busy || (config && !config.active_criteria.includes('emissions')));
 }
 function invalidate() {
-  current=null;$('result-placeholder').hidden=false;responseText='';$('answer-card').hidden=true;$('copy-status').textContent='';$('decision-details').open=false;$('run-progress').hidden=true;$('decision').innerHTML=emptyDecision;$('decision-status').textContent='Pendiente';
+  current=null;$('agent-progress').textContent='';$('result-placeholder').hidden=false;responseText='';$('answer-card').hidden=true;$('copy-status').textContent='';$('decision-details').open=false;$('run-progress').hidden=true;$('decision').innerHTML=emptyDecision;$('decision-status').textContent='Pendiente';
   $('decision-status').className='badge neutral';$('export').disabled=true;
   $('execution').hidden=true;$('response').hidden=true;$('response').textContent='';$('error').hidden=true;
   updateForm();renderTable();
