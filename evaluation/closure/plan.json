@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "memory_verified_private_package_renewal_in_progress",
-      "evidence": "Memoria de 93 páginas revisada: redacción académica, corpus genérico y panel de Evaluación documentado. 98 entradas de índices, estilos, campos y márgenes preservados. 25 comprobaciones JavaScript y build correctos; panel en escritorio y móvil, descarga JSON verificada en Chrome. Sin cambios en los resultados experimentales. Paquete privado en renovación.",
+      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
+      "evidence": "Memoria de 93 páginas revisada, 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Redacción académica y panel genérico Corpus complementario: 315 preguntas, diagnóstico del detector sobre 120 y calibración de 40 soluciones de referencia (122 comprobaciones). 25 comprobaciones JavaScript y build correctos; escritorio y móvil sin desbordamiento, descarga JSON verificada en Chrome. Sin alterar el núcleo. ZIP privado de 524 ficheros manifestados más manifiesto, con integridad y restauración en carpeta nueva verificadas. Sin nuevas inferencias ni pago durante esta revisión. Revisión académica, validación independiente y medición ambiental comparable pendientes.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
