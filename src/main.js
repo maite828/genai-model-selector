@@ -224,11 +224,11 @@ async function initialize(){try{
   }
   if(config.calibration){
     $('catalog-state').textContent='Referencias P1 activadas';
-    $('catalog-evidence').textContent='Calidad asistida por IA · Coste aproximado · Emisiones sin datos · Resultados en Evaluación';
+    $('catalog-evidence').textContent='Calidad de referencia · Coste estimado · Emisiones sin datos · Resultados en Evaluación';
     $('agent-demo').checked=false;
     $('agent-demo').closest('label').hidden=true;
     $('demo-help').textContent='El selector usa Llama y Qwen caracterizados en P1 (20 respuestas por familia y modelo, salida máxima de referencia: 512 tokens). Coste bajo supuestos de 20 W y 6.000 horas de uso; no es una medición ni una garantía. Los demás modelos siguen disponibles en Ejecución directa.';
-    $('quality-method').textContent='Q_IA media de P1, con 20 valoraciones por familia y modelo e intervalos bootstrap descriptivos. Evaluación asistida por IA, sin revisión humana independiente. No es una probabilidad de acierto.';
+    $('quality-method').textContent='Q_IA media de P1: 20 valoraciones por familia y modelo, con intervalos bootstrap descriptivos. Combina comprobaciones objetivas y una rúbrica aplicada con modelos evaluadores, sin calibración humana independiente. La escala de 0 a 1 no representa una probabilidad de acierto.';
     $('cost-method').textContent='Coste estimado con 20 W y 6.000 horas activas, electricidad y amortización. Entrada aproximada por caracteres y salida máxima solicitada; no son tokens facturados ni consumo medido. Emisiones desconocidas y excluidas del cálculo.';
   }
   $('catalog-list').innerHTML=config.catalog.map(c=>{const q=Object.values(c.quality).filter(v=>v!=null);return `<div class="catalog-row"><div><h3>${escape(c.name)}</h3><span class="badge ${c.location==='local'?'success':'neutral'}">${c.location==='local'?'Local':'Remoto'}</span><small class="catalog-binding">${escape(configuredTarget(c))}</small></div><div><small>Q_IA · ${evidenceName(c.evidence?.quality)} · ${sampleLabel(c)}</small><strong>${q.length?qualityReference(Math.min(...q))+'–'+qualityReference(Math.max(...q)):'N/D'}</strong></div><div><small>€/1.000 unidades estimadas · ${evidenceName(c.evidence?.cost)}</small><strong>${fmt(c.eur_per_1k,3)}</strong></div><div><small>gCO₂e/1.000 tokens · ${evidenceName(c.evidence?.emissions)}</small><strong>${fmt(c.g_per_1k,2)}</strong></div></div>`;}).join('');
