@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "memory_verified_private_package_renewal_in_progress",
-      "evidence": "Memoria de 94 páginas con cierre económico por estimación, sensibilidad de nueve escenarios y H2 no evaluable. Revisión individual de privacidad incorporada con sus límites; estilos e índices preservados. Paquete privado en renovación tras este cambio de alcance.",
+      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
+      "evidence": "Memoria de 94 páginas revisada, 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Interfaz con guía de uso por pestaña, acciones y títulos simplificados. Capturas 7–9 actualizadas. Corpus complementario: 315 preguntas, diagnóstico del detector sobre 120 y calibración de 40 soluciones de referencia (122 comprobaciones). 28 comprobaciones JavaScript y build correctos; escritorio, móvil y tableta sin desbordamiento, copia exacta y descarga JSON coincidente con SQLite. Sin alterar el núcleo. ZIP privado de 529 ficheros manifestados más manifiesto, con integridad y restauración en carpeta nueva verificadas. Un control local completado de interfaz y nueve rondas de coordinación fuera del núcleo; sin pago. El empaquetado no añade inferencias. Revisión individual de 32 etiquetas recibida y reconciliada, con condiciones autodeclaradas e identidad no verificada. Detector sin reajuste: 16 TP, 0 FN, 2 FP, 14 TN. Evaluación con casos nuevos, privacidad global y revisión académica pendientes. Alcance económico cerrado como estimación de nueve escenarios; no habrá medición AC en esta entrega y H2 no es evaluable. Medición ambiental comparable como trabajo futuro.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
