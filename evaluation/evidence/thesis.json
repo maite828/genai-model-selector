@@ -2,8 +2,8 @@
   "date_local": "2026-12-07",
   "timezone": "Europe/Madrid",
   "document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "document_sha256": "dc01e958c41a0bfe775446a676e12a2994176b53da3ab1c6ceb90e7dc589d10f",
-  "retained_source_sha256": "61c2fe84be1a436fbbfdc9b8e9f06d8131d4e4cbfd099250d8a6744685c98206",
+  "document_sha256": "07c57b597c3ce54e1dfcd334a49288cf73ada8e70652bdd39f69b551385dc47f",
+  "retained_source_sha256": "dc01e958c41a0bfe775446a676e12a2994176b53da3ab1c6ceb90e7dc589d10f",
   "code_cut": "f221b2870dbd3afcaa59ba820da6c87b20c0a345",
   "pages": 94,
   "index_entries": 98,
@@ -92,14 +92,9 @@
   "visual_qa": {
     "pages": 94,
     "changed_body_pages": [
-      49,
-      64,
-      65,
-      82,
-      83
+      1
     ],
     "body_identical_baseline_map": {
-      "page-1.png": "page-1.png",
       "page-2.png": "page-2.png",
       "page-3.png": "page-3.png",
       "page-4.png": "page-4.png",
@@ -147,6 +142,7 @@
       "page-46.png": "page-46.png",
       "page-47.png": "page-47.png",
       "page-48.png": "page-48.png",
+      "page-49.png": "page-49.png",
       "page-50.png": "page-50.png",
       "page-51.png": "page-51.png",
       "page-52.png": "page-52.png",
@@ -161,6 +157,8 @@
       "page-61.png": "page-61.png",
       "page-62.png": "page-62.png",
       "page-63.png": "page-63.png",
+      "page-64.png": "page-64.png",
+      "page-65.png": "page-65.png",
       "page-66.png": "page-66.png",
       "page-67.png": "page-67.png",
       "page-68.png": "page-68.png",
@@ -177,6 +175,8 @@
       "page-79.png": "page-79.png",
       "page-80.png": "page-80.png",
       "page-81.png": "page-81.png",
+      "page-82.png": "page-82.png",
+      "page-83.png": "page-83.png",
       "page-84.png": "page-84.png",
       "page-85.png": "page-85.png",
       "page-86.png": "page-86.png",
@@ -201,15 +201,12 @@
     "tracked_changes": 0,
     "passed": true,
     "native_pages_inspected": [
-      49,
-      64,
-      65,
-      82,
-      83
+      1
     ],
-    "unchanged_pages_reused_from_verified_baseline": 89,
-    "document_sha256": "dc01e958c41a0bfe775446a676e12a2994176b53da3ab1c6ceb90e7dc589d10f",
-    "baseline_document_sha256": "61c2fe84be1a436fbbfdc9b8e9f06d8131d4e4cbfd099250d8a6744685c98206",
+    "unchanged_pages_reused_from_verified_baseline": 93,
+    "verified_baseline": "energy_scope_closure/final",
+    "document_sha256": "07c57b597c3ce54e1dfcd334a49288cf73ada8e70652bdd39f69b551385dc47f",
+    "baseline_document_sha256": "dc01e958c41a0bfe775446a676e12a2994176b53da3ab1c6ceb90e7dc589d10f",
     "index_entries_verified": 98,
     "media_unchanged": true
   },
@@ -825,7 +822,7 @@
     "source_commit": "6eb5035db97e6b11686a22c853758a9f763742ed",
     "source_cut_precedes_final_packaging_receipt": true,
     "public_upload": false,
-    "status": "restored_and_integrity_verified"
+    "status": "renewing_with_word_and_pdf_for_director_review"
   },
   "packet_transport_v2": {
     "result": "evaluation/evidence/privacy-packet-v2-transport.json",
@@ -936,6 +933,32 @@
     },
     "boundary": "Client-observed generator window only; electricity scenario plus hardware amortization. Excludes analyst/coordinators, idle outside each request, labour, network equipment and other costs. Not full TCO.",
     "interpretation": "Energy and economic values are scenario estimates, not meter readings. Sensitivity ranges are parameter scenarios, not confidence intervals. Existing results are not retroactively converted to measurements.",
+    "new_model_calls": 0,
+    "new_paid_calls": 0
+  },
+  "review_submission": {
+    "purpose": "director_review",
+    "date_local": "2026-12-07",
+    "cover_date": "2026-12-07",
+    "document_sha256": "07c57b597c3ce54e1dfcd334a49288cf73ada8e70652bdd39f69b551385dc47f",
+    "pdf_name": "TFE_Echeverry_Torres_TFM_actualizado.pdf",
+    "pdf_sha256": "edbd5e2320d1ac1eac91b3a23bad3c6e0ff2be134b88eede19e4ec9c1c38dcd5",
+    "pdf_bytes": 1902043,
+    "pdf_pages": 94,
+    "index_entries_verified": 98,
+    "comments": 0,
+    "tracked_changes": 0,
+    "unresolved_placeholder_markers": 0,
+    "style_and_layout_preserved": true,
+    "pdf_export_of_current_word": true,
+    "academic_approval_claimed": false,
+    "deposit_or_submission_performed": false,
+    "ci_verified": {
+      "head_sha": "0eb3d1a92584b77d58460ccfe29c4a323af506c2",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/maite828/genai-model-selector/actions/runs/47739414750"
+    },
     "new_model_calls": 0,
     "new_paid_calls": 0
   }

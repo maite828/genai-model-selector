@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "dc01e958c41a0bfe775446a676e12a2994176b53da3ab1c6ceb90e7dc589d10f",
+  "source_document_sha256": "07c57b597c3ce54e1dfcd334a49288cf73ada8e70652bdd39f69b551385dc47f",
   "core": {
     "generators": 2,
     "families": 5,
@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
-      "evidence": "Memoria de 94 páginas revisada, 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Interfaz con guía de uso por pestaña, acciones y títulos simplificados. Capturas 7–9 actualizadas. Corpus complementario: 315 preguntas, diagnóstico del detector sobre 120 y calibración de 40 soluciones de referencia (122 comprobaciones). 28 comprobaciones JavaScript y build correctos; escritorio, móvil y tableta sin desbordamiento, copia exacta y descarga JSON coincidente con SQLite. Sin alterar el núcleo. ZIP privado de 529 ficheros manifestados más manifiesto, con integridad y restauración en carpeta nueva verificadas. Un control local completado de interfaz y nueve rondas de coordinación fuera del núcleo; sin pago. El empaquetado no añade inferencias. Revisión individual de 32 etiquetas recibida y reconciliada, con condiciones autodeclaradas e identidad no verificada. Detector sin reajuste: 16 TP, 0 FN, 2 FP, 14 TN. Evaluación con casos nuevos, privacidad global y revisión académica pendientes. Alcance económico cerrado como estimación de nueve escenarios; no habrá medición AC en esta entrega y H2 no es evaluable. Medición ambiental comparable como trabajo futuro.",
+      "status": "word_and_pdf_verified_director_review_package_renewing",
+      "evidence": "Entrega para revisión del director: Word y PDF equivalentes de 94 páginas, portada del 7 de diciembre y 98 entradas de índices comprobadas. Sin comentarios, cambios pendientes ni marcadores sin rellenar. Conserva los resultados y las limitaciones científicas declaradas. No se requiere aprobación previa para preparar esta entrega de revisión; no se afirma depósito o aceptación académica. Paquete privado en renovación para incluir el PDF.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -319,7 +319,7 @@
     "start_P3": "P1/P2 completed; evaluation provenance accepted; catalogue, bounds, profile, B1/B2, hypotheses and materials frozen.",
     "deliver": "Experimental results or explicit non-evaluability supported; software acceptance evidence and complete coherent memory checked."
   },
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-07",
   "prospective_extension": {
     "reasoning_only_remote": true,
     "additional_P1": 20,
@@ -627,6 +627,32 @@
     },
     "boundary": "Client-observed generator window only; electricity scenario plus hardware amortization. Excludes analyst/coordinators, idle outside each request, labour, network equipment and other costs. Not full TCO.",
     "interpretation": "Energy and economic values are scenario estimates, not meter readings. Sensitivity ranges are parameter scenarios, not confidence intervals. Existing results are not retroactively converted to measurements.",
+    "new_model_calls": 0,
+    "new_paid_calls": 0
+  },
+  "review_submission": {
+    "purpose": "director_review",
+    "date_local": "2026-12-07",
+    "cover_date": "2026-12-07",
+    "document_sha256": "07c57b597c3ce54e1dfcd334a49288cf73ada8e70652bdd39f69b551385dc47f",
+    "pdf_name": "TFE_Echeverry_Torres_TFM_actualizado.pdf",
+    "pdf_sha256": "edbd5e2320d1ac1eac91b3a23bad3c6e0ff2be134b88eede19e4ec9c1c38dcd5",
+    "pdf_bytes": 1902043,
+    "pdf_pages": 94,
+    "index_entries_verified": 98,
+    "comments": 0,
+    "tracked_changes": 0,
+    "unresolved_placeholder_markers": 0,
+    "style_and_layout_preserved": true,
+    "pdf_export_of_current_word": true,
+    "academic_approval_claimed": false,
+    "deposit_or_submission_performed": false,
+    "ci_verified": {
+      "head_sha": "0eb3d1a92584b77d58460ccfe29c4a323af506c2",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/maite828/genai-model-selector/actions/runs/47739414750"
+    },
     "new_model_calls": 0,
     "new_paid_calls": 0
   }
