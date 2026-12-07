@@ -1,0 +1,32 @@
+{
+  "version": "privacy-human-label-review-v1",
+  "created_at": "2026-12-07T02:36:22.612582+00:00",
+  "source_commit": "02eb035666f55745979d8e107d2a22e8b7dde68c",
+  "pack_id": "45718559490de650cb16c35f11144782",
+  "annotations_sha256": "c338acd6d407dadbca9d463c4c19e52de8d059c619b225b6f5a0d29fbb4dc26f",
+  "source_sha256": "9ca25dd6f2b6992beba6e4bf1beb569e8217fc657456bc681d0109e713df33ba",
+  "guard_sha256": "850a0ecdaf2556bb08ac480418e0db43623e8672f944eeb43bdc9085f4b72da6",
+  "reviewers": 1,
+  "reviewer_conditions_self_declared": true,
+  "identity_verified_by_tool": false,
+  "original_set_externally_independent": false,
+  "total_cases": 32,
+  "definitive_labels": 32,
+  "tp": 16,
+  "fp": 2,
+  "tn": 14,
+  "fn": 0,
+  "uncertain": 0,
+  "agreement_with_original": 32,
+  "recall": 1.0,
+  "precision": 0.8888888888888888,
+  "original_label_agreement": 1.0,
+  "global_transport_validated": false,
+  "new_model_calls": 0,
+  "new_paid_calls": 0,
+  "limitations": [
+    "Existing AI-authored synthetic cases, not a new held-out or representative population.",
+    "One reviewer with self-declared conditions, no adjudication, identity verification or measured inter-rater agreement.",
+    "Ambiguous cases excluded from binary metrics with explicit denominator; no detector tuning or transport validation."
+  ]
+}

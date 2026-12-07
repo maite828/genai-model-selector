@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "f08f8662543197e77298cf3b8212625cca05813293ccd675a60f2739dd9069f5",
+  "source_document_sha256": "61c2fe84be1a436fbbfdc9b8e9f06d8131d4e4cbfd099250d8a6744685c98206",
   "core": {
     "generators": 2,
     "families": 5,
@@ -156,8 +156,8 @@
         "RP-03",
         "RP-04"
       ],
-      "status": "runtime_v4_and_contained_packet_observation_verified_independent_detector_and_ordinary_runtime_pending",
-      "evidence": "Diagnóstico nuevo v3: 64 casos, 16 TP, 16 FN, 6 FP y 26 TN; 1536/1536 políticas correctas no corrigen los falsos negativos. Refuerzo de entrada API v4 posterior al núcleo, sin cambiar fuentes históricas: 32 casos nuevos, 16 TP, 0 FN, 2 FP y 14 TN; 768/768 políticas y 384 despachos (356 bloqueos, 28 puertas interceptadas), cero casos protegidos a credenciales. Son datos sintéticos creados con IA con exposición al código, sin validación humana o externa. Transporte v3: 684 caminos bloqueados sin sockets, cuatro remotos forjados bloqueados, receptor positivo en loopback y dos inferencias locales en Ollama hijo contenido por macOS. El servidor ordinario y toda la máquina no están cubiertos; tasa global desconocida. Bloqueo v4 comprobado en navegador con caso ficticio sindical declarado público y autorizado: sin intentos de proveedor. PKTAP v2 completado: 1.049 registros atribuidos loopback, cero descartes declarados, ocho bloqueos, dos controles públicos locales, dos selecciones y dos generaciones internas. Reconciliación de originales correcta; núcleo intacto y sin pago. Alcance contenido; no valida el detector ni todo el entorno ordinario.",
+      "status": "individual_label_review_reconciled_expanded_detector_and_ordinary_runtime_validation_pending",
+      "evidence": "Diagnóstico nuevo v3: 64 casos, 16 TP, 16 FN, 6 FP y 26 TN; 1536/1536 políticas correctas no corrigen los falsos negativos. Refuerzo de entrada API v4 posterior al núcleo, sin cambiar fuentes históricas: 32 casos nuevos, 16 TP, 0 FN, 2 FP y 14 TN; 768/768 políticas y 384 despachos (356 bloqueos, 28 puertas interceptadas), cero casos protegidos a credenciales. El diagnóstico original utiliza datos sintéticos creados con exposición al código. Una revisión individual recibida el 7 de diciembre aporta 32 etiquetas definitivas, concordantes con las originales, bajo condiciones autodeclaradas. Reconciliación y archivo original preservado; v4 mantiene 16 TP, 0 FN, 2 FP y 14 TN. No se verifica identidad ni independencia efectiva y no es una muestra nueva; H4 general y el entorno ordinario permanecen abiertos. Transporte v3: 684 caminos bloqueados sin sockets, cuatro remotos forjados bloqueados, receptor positivo en loopback y dos inferencias locales en Ollama hijo contenido por macOS. El servidor ordinario y toda la máquina no están cubiertos; tasa global desconocida. Bloqueo v4 comprobado en navegador con caso ficticio sindical declarado público y autorizado: sin intentos de proveedor. PKTAP v2 completado: 1.049 registros atribuidos loopback, cero descartes declarados, ocho bloqueos, dos controles públicos locales, dos selecciones y dos generaciones internas. Reconciliación de originales correcta; núcleo intacto y sin pago. Alcance contenido; no valida el detector ni todo el entorno ordinario.",
       "deliverable": "Correcciones sobre desarrollo; batería independiente sellada, métricas del detector, pruebas de políticas y observación/contención de comunicaciones del cliente y Ollama.",
       "acceptance": "Tres denominadores separados: detector, política y transporte. Todas las salidas y fallos conservados; ninguna relajación de privacidad por falta de modelo.",
       "packet_transport_preparation": {
@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
-      "evidence": "Memoria de 93 páginas revisada, 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Interfaz con guía de uso por pestaña, acciones y títulos simplificados. Capturas 7–9 actualizadas. Corpus complementario: 315 preguntas, diagnóstico del detector sobre 120 y calibración de 40 soluciones de referencia (122 comprobaciones). 28 comprobaciones JavaScript y build correctos; escritorio, móvil y tableta sin desbordamiento, copia exacta y descarga JSON coincidente con SQLite. Sin alterar el núcleo. ZIP privado de 526 ficheros manifestados más manifiesto, con integridad y restauración en carpeta nueva verificadas. Un control local completado de interfaz y nueve rondas de coordinación fuera del núcleo; sin pago. El empaquetado no añade inferencias. Revisión académica, validación independiente y medición ambiental comparable pendientes.",
+      "status": "memory_verified_private_package_renewal_in_progress",
+      "evidence": "Memoria de 94 páginas, 75 referencias y 98 entradas de índices comprobadas. Revisión individual de 32 etiquetas recibida y reconciliada con condiciones autodeclaradas; identidad no verificada. Detector sin reajuste: 16 TP, 0 FN, 2 FP, 14 TN. La evaluación con casos nuevos, la privacidad global y la medición ambiental comparable permanecen abiertas. Núcleo y capturas preservados. Paquete privado en renovación.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -561,5 +561,25 @@
     "original_kappa_verified": false,
     "new_model_calls": 0,
     "core_changed": false
+  },
+  "privacy_label_review": {
+    "evidence": "evaluation/evidence/privacy-human-review.json",
+    "audit_evidence": "evaluation/evidence/privacy-human-review-audit.json",
+    "date_local": "2026-12-07",
+    "submitted_reviews": 1,
+    "definitive_labels": 32,
+    "uncertain": 0,
+    "TP": 16,
+    "FN": 0,
+    "FP": 2,
+    "TN": 14,
+    "agreement_with_original": 32,
+    "conditions_self_declared": true,
+    "identity_verified": false,
+    "original_set_externally_independent": false,
+    "inter_rater_agreement_measured": false,
+    "global_transport_validated": false,
+    "new_model_calls": 0,
+    "new_paid_calls": 0
   }
 }
