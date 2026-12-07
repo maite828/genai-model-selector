@@ -1,0 +1,48 @@
+{
+  "version": "energy-estimation-scope-closure-v1",
+  "date_local": "2026-12-07",
+  "status": "economic_scope_closed_as_estimation_environmental_measurement_not_evaluated",
+  "source_evidence": "evaluation/evidence/local-cost-scenarios.json",
+  "source_evidence_sha256": "78819acee7f9cd71c897c2c53ccd68189b754e665addf6fbd64896e9d9f8abdc",
+  "record_count": 200,
+  "sensitivity_scenarios": 9,
+  "model_scenario_aggregates_reconciled": 18,
+  "central_assumed_AC_watts": 20,
+  "central_lifetime_active_hours": 6000,
+  "hardware_eur_user_declared": 1400.0,
+  "historical_electricity_eur_kwh": 0.1513517709704,
+  "power_is_assumed": true,
+  "whole_device_AC_measurement_available": false,
+  "whole_device_AC_measurement_planned_for_this_submission": false,
+  "comparable_emissions_available": false,
+  "H2_evaluable": false,
+  "criterion_emissions_kept_unknown": true,
+  "existing_cost_rates_changed": false,
+  "frozen_experiment_changed": false,
+  "models": {
+    "Llama": {
+      "requests": 100,
+      "observed_generator_wall_seconds": 480.2156874667853,
+      "estimated_energy_Wh_per_100_requests": 2.66786493037103,
+      "estimated_electricity_eur_per_100_requests": 0.0004037860819214782,
+      "estimated_amortization_eur_per_100_requests": 0.03112509085432868,
+      "estimated_complete_eur_per_100_requests": 0.03152887693625016,
+      "sensitivity_complete_eur_per_100_requests_min": 0.02095195361051319,
+      "sensitivity_complete_eur_per_100_requests_max": 0.06305775387250032
+    },
+    "Qwen": {
+      "requests": 100,
+      "observed_generator_wall_seconds": 1070.6248706667684,
+      "estimated_energy_Wh_per_100_requests": 5.947915948148713,
+      "estimated_electricity_eur_per_100_requests": 0.0009002276123353936,
+      "estimated_amortization_eur_per_100_requests": 0.06939235272840165,
+      "estimated_complete_eur_per_100_requests": 0.07029258034073704,
+      "sensitivity_complete_eur_per_100_requests_min": 0.0467116822917688,
+      "sensitivity_complete_eur_per_100_requests_max": 0.1405851606814741
+    }
+  },
+  "boundary": "Client-observed generator window only; electricity scenario plus hardware amortization. Excludes analyst/coordinators, idle outside each request, labour, network equipment and other costs. Not full TCO.",
+  "interpretation": "Energy and economic values are scenario estimates, not meter readings. Sensitivity ranges are parameter scenarios, not confidence intervals. Existing results are not retroactively converted to measurements.",
+  "new_model_calls": 0,
+  "new_paid_calls": 0
+}

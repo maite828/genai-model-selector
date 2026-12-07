@@ -2,7 +2,7 @@
   "date": "2026-12-03",
   "target_date": "2026-12-07",
   "source_document": "TFE_Echeverry_Torres_TFM_actualizado.docx",
-  "source_document_sha256": "61c2fe84be1a436fbbfdc9b8e9f06d8131d4e4cbfd099250d8a6744685c98206",
+  "source_document_sha256": "dc01e958c41a0bfe775446a676e12a2994176b53da3ab1c6ceb90e7dc589d10f",
   "core": {
     "generators": 2,
     "families": 5,
@@ -137,8 +137,8 @@
         "H1",
         "H2"
       ],
-      "status": "estimated_cost_operational_AC_unmeasured",
-      "evidence": "Nueve escenarios reproducibles sobre los 200 tiempos originales; referencia aproximada autorizada de 20 W y 6000 horas activas, precio declarado 1400 € y tarifa histórica 0,1513517709704 €/kWh. Electricidad y amortización centrales: 0,031529 € por cien solicitudes Llama y 0,070293 € por cien Qwen. Perfil de coste estimado propuesto, sin nuevas inferencias. Sensor SoC no equivale a electricidad AC; coste medido y emisiones siguen desconocidos. H1/H2 no confirmadas. Evidencia: evaluation/evidence/local-cost-scenarios.json. Tasas estimadas ya integradas en el selector; no se atribuye medición AC.",
+      "status": "economic_estimation_and_sensitivity_closed_AC_and_emissions_not_evaluated",
+      "evidence": "Se cierra el alcance económico como estimación: 200 tiempos P1, nueve escenarios y 18 agregados modelo/escenario reconciliados. Supuesto central 20 W y 6000 horas, precio declarado 1400 € y tarifa histórica 0,1513517709704 €/kWh. Coste estimado por cien solicitudes: Llama 0,031529 €; Qwen 0,070293 €. No se dispone de medición AC ni se prevé incorporarla a esta entrega. Las emisiones comparables se conservan desconocidas y H2 no es evaluable. Las tasas del catálogo y los resultados congelados no cambian. Evidencia: energy-estimation-scope.json.",
       "deliverable": "Energía CPU/GPU/ANE de ventanas experimentales con cobertura/incertidumbre, factores ambientales documentados y escenarios económicos explícitos.",
       "acceptance": "No convertir SoC en enchufe ni imputar desconocidos a cero. H1/H2 solo se evalúan con evidencia compatible; no evaluables se justifican, no se declaran confirmadas. Elegir perfil antes de P3 según la alternativa ya prevista en memoria."
     },
@@ -166,7 +166,7 @@
         "historical_launcher_failure": "evaluation/evidence/privacy-packet-launcher-failure.json",
         "live_capture_executed": true,
         "new_model_calls": 2,
-        "next_action": "Independent human label review and global ordinary-runtime observation remain open; no replay of the completed contained protocol.",
+        "next_action": "One individual label review received and reconciled with self-declared conditions. New independent cases and ordinary-runtime network observation remain open; do not replay the completed contained protocol.",
         "result": "evaluation/evidence/privacy-packet-v2-transport.json",
         "audit": "evaluation/evidence/privacy-packet-v2-audit.json"
       }
@@ -265,8 +265,8 @@
         "OE8",
         "RF-17"
       ],
-      "status": "technical_memory_references_and_delivery_package_verified_with_declared_limits",
-      "evidence": "Memoria de 94 páginas revisada, 75 referencias y 98 entradas de índices contrastadas. Estilos, campos y márgenes preservados. Interfaz con guía de uso por pestaña, acciones y títulos simplificados. Capturas 7–9 actualizadas. Corpus complementario: 315 preguntas, diagnóstico del detector sobre 120 y calibración de 40 soluciones de referencia (122 comprobaciones). 28 comprobaciones JavaScript y build correctos; escritorio, móvil y tableta sin desbordamiento, copia exacta y descarga JSON coincidente con SQLite. Sin alterar el núcleo. ZIP privado de 529 ficheros manifestados más manifiesto, con integridad y restauración en carpeta nueva verificadas. Un control local completado de interfaz y nueve rondas de coordinación fuera del núcleo; sin pago. El empaquetado no añade inferencias. Revisión individual de 32 etiquetas recibida y reconciliada, con condiciones autodeclaradas e identidad no verificada. Detector sin reajuste: 16 TP, 0 FN, 2 FP, 14 TN. Evaluación con casos nuevos, privacidad global, revisión académica y medición ambiental comparable pendientes.",
+      "status": "memory_verified_private_package_renewal_in_progress",
+      "evidence": "Memoria de 94 páginas con cierre económico por estimación, sensibilidad de nueve escenarios y H2 no evaluable. Revisión individual de privacidad incorporada con sus límites; estilos e índices preservados. Paquete privado en renovación tras este cambio de alcance.",
       "deliverable": "Capítulos de implementación, evaluación y conclusiones actualizados; referencias verificadas, índices, tablas, diagramas, anexos y enlace/commit reproducibles.",
       "acceptance": "Estilos UNIR preservados y render revisado; ninguna hipótesis favorable o autoría/revisión inventada; pendientes y limitaciones coherentes en todo el documento."
     }
@@ -579,6 +579,54 @@
     "original_set_externally_independent": false,
     "inter_rater_agreement_measured": false,
     "global_transport_validated": false,
+    "new_model_calls": 0,
+    "new_paid_calls": 0
+  },
+  "energy_estimation_scope": {
+    "version": "energy-estimation-scope-closure-v1",
+    "date_local": "2026-12-07",
+    "status": "economic_scope_closed_as_estimation_environmental_measurement_not_evaluated",
+    "source_evidence": "evaluation/evidence/local-cost-scenarios.json",
+    "source_evidence_sha256": "78819acee7f9cd71c897c2c53ccd68189b754e665addf6fbd64896e9d9f8abdc",
+    "record_count": 200,
+    "sensitivity_scenarios": 9,
+    "model_scenario_aggregates_reconciled": 18,
+    "central_assumed_AC_watts": 20,
+    "central_lifetime_active_hours": 6000,
+    "hardware_eur_user_declared": 1400.0,
+    "historical_electricity_eur_kwh": 0.1513517709704,
+    "power_is_assumed": true,
+    "whole_device_AC_measurement_available": false,
+    "whole_device_AC_measurement_planned_for_this_submission": false,
+    "comparable_emissions_available": false,
+    "H2_evaluable": false,
+    "criterion_emissions_kept_unknown": true,
+    "existing_cost_rates_changed": false,
+    "frozen_experiment_changed": false,
+    "models": {
+      "Llama": {
+        "requests": 100,
+        "observed_generator_wall_seconds": 480.2156874667853,
+        "estimated_energy_Wh_per_100_requests": 2.66786493037103,
+        "estimated_electricity_eur_per_100_requests": 0.0004037860819214782,
+        "estimated_amortization_eur_per_100_requests": 0.03112509085432868,
+        "estimated_complete_eur_per_100_requests": 0.03152887693625016,
+        "sensitivity_complete_eur_per_100_requests_min": 0.02095195361051319,
+        "sensitivity_complete_eur_per_100_requests_max": 0.06305775387250032
+      },
+      "Qwen": {
+        "requests": 100,
+        "observed_generator_wall_seconds": 1070.6248706667684,
+        "estimated_energy_Wh_per_100_requests": 5.947915948148713,
+        "estimated_electricity_eur_per_100_requests": 0.0009002276123353936,
+        "estimated_amortization_eur_per_100_requests": 0.06939235272840165,
+        "estimated_complete_eur_per_100_requests": 0.07029258034073704,
+        "sensitivity_complete_eur_per_100_requests_min": 0.0467116822917688,
+        "sensitivity_complete_eur_per_100_requests_max": 0.1405851606814741
+      }
+    },
+    "boundary": "Client-observed generator window only; electricity scenario plus hardware amortization. Excludes analyst/coordinators, idle outside each request, labour, network equipment and other costs. Not full TCO.",
+    "interpretation": "Energy and economic values are scenario estimates, not meter readings. Sensitivity ranges are parameter scenarios, not confidence intervals. Existing results are not retroactively converted to measurements.",
     "new_model_calls": 0,
     "new_paid_calls": 0
   }
